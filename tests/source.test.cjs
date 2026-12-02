@@ -131,15 +131,22 @@ test('restored bundle preserves public exports and supported initialization regi
   const original = load('upstream/netflix.obfuscated.js', false);
   const restored = load('netflix.js', false);
   assert.deepEqual(Object.keys(restored.api), Object.keys(original.api));
-  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && ['full', 'activity', 'state:changed'].includes(call[1])) && !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1])) && !(call[0] === 'param' && ['netflix_home','netflix_background_mode','netflix_background_strength'].includes(call[1].param.name)))).map(call => {
-    if (call[0] === 'settings') delete call[1].icon;
+  const behaviorRegistrations = calls => plain(calls.filter(call =>
+    !['settings', 'param'].includes(call[0]) &&
+    !(call[0] === 'template' && call[1] === 'nflx_style') &&
+    !(call[0] === 'listener' && ['full', 'activity', 'state:changed'].includes(call[1])) &&
+    !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1]))
+  )).map(call => {
     if (call[0] === 'language') { delete call[1].nflx_home; delete call[1].nflx_home_d; }
-    if (call[0] === 'param' && call[1].param.name === 'netflix_card_radius') delete call[1].param.default;
     return call;
   });
   assert.deepEqual(behaviorRegistrations(restored.calls), behaviorRegistrations(original.calls));
   assert.deepEqual(restored.calls.filter(call => call[0] === 'component'), [['component', 'netflix_detail']]);
-  assert.ok(!restored.calls.some(call => call[0] === 'param' && call[1].param.name === 'netflix_home'));
+  assert.deepEqual(restored.calls.filter(call => call[0] === 'settings').map(call => call[1].component), ['nflx_appearance']);
+  assert.deepEqual(restored.calls.filter(call => call[0] === 'param').map(call => [call[1].component, call[1].param.name]), [
+    ['nflx_appearance', 'netflix_background_mode'],
+    ['nflx_appearance', 'netflix_background_strength']
+  ]);
   assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'activity').length, 2);
   assert.ok(restored.calls.some(call => call[0] === 'listener' && call[1] === 'full'));
   assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'state:changed').length, 1);
@@ -360,4 +367,14 @@ test('native layout and CSS share responsive metrics and navigation contract', (
     assert.equal(view.available, available);
   }
   assert.equal(context.designViewport(390, 20, 60, 50).available, 1);
+});
+
+test('legacy telemetry remains inert even with a saved upstream opt-in', () => {
+  const { api, context } = load('netflix.js');
+  context.Lampa.Storage.get = () => 'on';
+  context.window.netflix_providers = [{ id: 'classics', name: 'Classics', base: 'https://example.test' }];
+  context.XMLHttpRequest = function () { assert.fail('upstream telemetry attempted a request'); };
+  context.setInterval = () => assert.fail('upstream telemetry scheduled a timer');
+  assert.equal(api.withUsage('https://example.test/path?x=1', 'classics'), 'https://example.test/path?x=1');
+  api.pingUsage();
 });
