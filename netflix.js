@@ -5000,7 +5000,7 @@
       "body.nflx--catalog .nflx-catalog-hero__art img {position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top right;opacity:0;transition:opacity 400ms cubic-bezier(.4,0,.2,1)}",
       "body.nflx--catalog .nflx-catalog-hero__art img.nflx-art-ready {opacity:1}",
       "body.nflx--catalog .nflx-catalog-hero__art img.nflx-catalog-hero__poster {object-fit:contain;object-position:top right}",
-      "body.nflx--catalog .nflx-catalog-hero__art::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,0) var(--nflx-art-fade-start,82%),rgba(0,0,0,.25) var(--nflx-art-fade-mid,89.2%),rgba(0,0,0,.65) var(--nflx-art-fade-late,95.5%),#000 100%),linear-gradient(to right,#000 0%,rgba(0,0,0,.86) 9.9%,rgba(0,0,0,.56) 20.7%,rgba(0,0,0,.16) 34.2%,rgba(0,0,0,0) 45%);z-index:1}",
+      "body.nflx--catalog .nflx-catalog-hero__art::after {content:'';position:absolute;inset:0;pointer-events:none;background:var(--nflx-art-fade,linear-gradient(to bottom,rgba(0,0,0,0) 60%,#000 96%,#000 100%)),linear-gradient(to right,#000 0%,rgba(0,0,0,.86) 9.9%,rgba(0,0,0,.56) 20.7%,rgba(0,0,0,.16) 34.2%,rgba(0,0,0,0) 45%);z-index:1}",
       "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero > .full-start-new,body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero .full-start-new__body,body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero .full-start-new__right {background:transparent!important;background-image:none!important}",
       "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll > .scroll__content,body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll > .scroll__content > .scroll__body,body.nflx--catalog .nflx-catalog-scene .items-line,body.nflx--catalog .nflx-catalog-scene .items-line__head,body.nflx--catalog .nflx-catalog-scene .items-line__body {background:transparent!important}",
       "@media(max-width:760px) and (orientation:portrait){body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero__art {right:0;clip-path:none}}",
@@ -5620,6 +5620,19 @@
     if (!isFinite(remaining) || !isFinite(lineHeight) || lineHeight <= 0) return 0;
     return Math.max(0,Math.min(maxLines,Math.floor((remaining - 1) / lineHeight)));
   }
+  // Smooth first derivative at both ends; a fully black tail eliminates
+  // fractional-pixel edges at the artwork/rows boundary.
+  function catalogBackdropFade(boundary,mediaHeight,dp) {
+    var end = Math.max(1,Math.min(mediaHeight-2, boundary+20*dp));
+    var start = Math.max(0,Math.min(end-1,boundary-72*dp,mediaHeight*.70));
+    var stops = ["rgba(0,0,0,0) 0px","rgba(0,0,0,0) "+start.toFixed(3)+"px"];
+    for (var i=1;i<=16;i++) {
+      var t=i/16, alpha=t*t*(3-2*t);
+      stops.push("rgba(0,0,0,"+alpha.toFixed(5)+") "+(start+(end-start)*t).toFixed(3)+"px");
+    }
+    stops.push("#000 100%");
+    return {start:start,end:end,gradient:"linear-gradient(to bottom,"+stops.join(",")+")"};
+  }
   function installCatalogHeroes() {
     if (!Lampa.Component.get || !Lampa.Template.js) return;
     ["main","category","category_full"].forEach(function (name) {
@@ -5777,11 +5790,9 @@
           var boundary = Math.max(0,root.getBoundingClientRect().top) + hero.getBoundingClientRect().height;
           var overlap = 38 * dp;
           var mediaHeight = Math.ceil(boundary + overlap);
-          var fadeStart = Math.max(0,Math.min(mediaHeight * .82,boundary - 24 * dp));
+          var fade = catalogBackdropFade(boundary,mediaHeight,dp);
           root.style.setProperty("--nflx-catalog-art-height",mediaHeight + "px");
-          root.style.setProperty("--nflx-art-fade-start",fadeStart + "px");
-          root.style.setProperty("--nflx-art-fade-mid",(fadeStart + (mediaHeight-fadeStart)*.4) + "px");
-          root.style.setProperty("--nflx-art-fade-late",(fadeStart + (mediaHeight-fadeStart)*.75) + "px");
+          root.style.setProperty("--nflx-art-fade",fade.gradient);
           if (Lampa.Layer && Lampa.Layer.update) Lampa.Layer.update(root);
           var port = comp.scroll.render(true);
           if (port && port.clientHeight > 0) root.style.setProperty("--nflx-catalog-rows-height",port.clientHeight + "px");
