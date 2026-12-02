@@ -5579,7 +5579,7 @@
   // Nuvio Modern Home: top-end aligned crop viewport.
   function installCatalogHeroes() {
     if (!Lampa.Component.get || !Lampa.Template.js) return;
-    ["category","category_full"].forEach(function (name) {
+    ["main","category","category_full"].forEach(function (name) {
       var Native = Lampa.Component.get(name);
       if (typeof Native !== "function" || Native.nflxCatalogHero) return;
       function Catalog(object) {
@@ -5801,7 +5801,7 @@
         var nativeDetail = d0.component === "full";
         $("body").toggleClass("nflx--detail", nativeDetail);
         $("body").toggleClass("nflx--feed", d0.component === "feed");
-        $("body").toggleClass("nflx--catalog", d0.component === "category" || d0.component === "category_full");
+        $("body").toggleClass("nflx--catalog", d0.component === "main" || d0.component === "category" || d0.component === "category_full");
         $("body").toggleClass("nflx--catalog-grid", d0.component === "category_full");
         var d1 = nativeDetail || d0.component === "netflix_detail";
         $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on"), $("body").toggleClass("nflx--headnav", d1 && Lampa.Platform.screen("mobile") && window.innerWidth > 580);
