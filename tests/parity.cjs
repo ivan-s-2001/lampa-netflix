@@ -27,7 +27,7 @@ function plain(value) {
 
 const before = load(original);
 const after = load(recovered);
-assert.deepEqual(Object.keys(after).sort(), Object.keys(before).sort());
+assert.deepEqual(Object.keys(after).filter(key => key !== 'designTokens').sort(), Object.keys(before).sort());
 for (const name of Object.keys(before)) {
   assert.equal(typeof after[name], typeof before[name], name);
   if (typeof before[name] !== 'function' && before[name] !== undefined) {
@@ -42,6 +42,28 @@ for (const args of [
 ]) {
   const a = before.geometry(...args);
   const b = after.geometry(...args);
-  assert.deepEqual(plain(b), plain(a), 'geometry parity');
+  if (a.narrow) {
+    assert.deepEqual(plain(b), plain(a), 'narrow geometry parity');
+  } else {
+    const unit = Math.min(args[0] / 960, args[1] / 540);
+    assert.equal(b.pad, Math.round(52 * unit));
+    assert.equal(b.cardW, Math.round(126 * 1.24 * 1.34 * unit));
+    assert.equal(b.cardH, Math.round(b.cardW / 1.77));
+    assert.equal(b.btnH, Math.round(52 * unit));
+    assert.equal(b.topH, Math.round(189 * unit));
+    assert.equal(b.radius, Math.round(16 * unit * ((args[3].radius ?? 0.25) / 0.25)));
+    assert.equal(b.rowGap, Math.round(Math.round(24 * unit) * ((args[3].rowGap ?? 0.8) / 0.8)));
+    const sample = [{ title: 'Test title', poster: '/poster.jpg', backdrop: '/backdrop.jpg', progress: 50 }];
+    const rail = after.payloadRow('continue', 'Continue', 'standard', sample, b);
+    assert.equal(rail.style, 'continue');
+    assert.equal(rail.cards[0].progress, 50);
+    assert.equal(rail.cardW, b.cardWidth('continue'));
+    assert.equal(rail.cardH, b.cardHeight('continue'));
+    assert.ok(rail.cards[0].x >= 0);
+  }
 }
-console.log('Export and geometry parity checks passed.');
+assert.equal(after.designTokens.color.background, '#0D0D0D');
+assert.equal(after.designTokens.type.family, 'Inter, Arial, sans-serif');
+assert.equal(after.designTokens.motion.scale, 1.02);
+assert.equal(after.designTokens.stroke.focus, 2);
+console.log('Original exports, narrow layout, Nuvio geometry and progress data checks passed.');
