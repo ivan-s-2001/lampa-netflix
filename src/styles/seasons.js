@@ -1,7 +1,7 @@
   function styleSeasons(){
     return [
       "/* NFLX_NATIVE_SEASON_SCREEN */",
-      ".nflx-season-screen .mapping--list {position:relative;box-sizing:border-box;padding:var(--nflx-space-8) var(--nflx-screen-inset) var(--nflx-space-24);gap:var(--nflx-card-gap);background:#000}",
+      ".nflx-season-screen .mapping--list {position:relative;box-sizing:border-box;padding:var(--nflx-space-8) var(--nflx-screen-inset) var(--nflx-space-24);gap:var(--nflx-card-gap);background:var(--nflx-color-bg,#000)}",
       ".nflx-season-screen .season-episode {position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--nflx-card-gap);padding:var(--nflx-space-6);border-radius:var(--nflx-poster-radius);background:#151515;margin:0 0 var(--nflx-card-gap);box-sizing:border-box;color:#fff;will-change:auto}",
       ".nflx-season-screen .season-episode__img {width:var(--nflx-wide-width);min-height:0;aspect-ratio:16/9;border-radius:var(--nflx-poster-radius);overflow:hidden;background:#202020}",
       ".nflx-season-screen .season-episode__img > img {border-radius:inherit;object-fit:cover}",

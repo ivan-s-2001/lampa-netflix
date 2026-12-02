@@ -27,7 +27,7 @@ test('layer contract keeps native overlays separate and fallback gradient above 
 
 test('nested detail surfaces have one dim layer and paint is CSS owned', () => {
   const code = fs.readFileSync(path.join(__dirname, '..', 'netflix.js'), 'utf8');
-  assert.ok(code.includes('--nflx-detail-dim:rgba(0,0,0,.90)'));
+  assert.ok(code.includes('--nflx-detail-dim:rgba(var(--nflx-ambient-rgb),.90)'));
   assert.ok(code.includes('.nflx-fixed-art-ready .nflx-detail-group > .nflx-detail-page {background:transparent!important}'));
   assert.ok(code.includes('var(--nflx-detail-dim,rgba(0,0,0,.90)) 100%)'));
   assert.ok(!code.includes('function shadeDetailRows('));

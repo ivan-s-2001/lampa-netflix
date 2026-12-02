@@ -48,6 +48,7 @@
       if(event.type === "start"){
         stopCatalogWarm();
         suspendInactiveCatalogRows(document);
+        syncActiveAmbient();
         if(event.component !== "full"){stopNativeLogo();stopCatalogFullObservation();}
       }
       var activity=event.object && event.object.activity;
@@ -72,6 +73,7 @@
         if(root && root.nflxProgressRefresh)root.nflxProgressRefresh();
       }
     });
+    if(Lampa.Storage.listener && Lampa.Storage.listener.follow)Lampa.Storage.listener.follow("change",refreshAmbientSettings);
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
     }), Lampa.Listener.follow("activity", function (d0) {

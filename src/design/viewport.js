@@ -64,16 +64,16 @@
     if (!isFinite(remaining) || !isFinite(lineHeight) || lineHeight <= 0) return 0;
     return Math.max(0,Math.min(maxLines,Math.floor((remaining - 1) / lineHeight)));
   }
-  // Smooth first derivative at both ends; a fully black tail eliminates
+  // Smooth first derivative at both ends; a fully opaque ambient tail eliminates
   // fractional-pixel edges at the artwork/rows boundary.
   function catalogBackdropFade(boundary,mediaHeight,dp) {
     var end = Math.max(1,Math.min(mediaHeight-2, boundary+20*dp));
     var start = Math.max(0,Math.min(end-1,boundary-72*dp,mediaHeight*.70));
-    var stops = ["rgba(0,0,0,0) 0px","rgba(0,0,0,0) "+start.toFixed(3)+"px"];
+    var stops = ["rgba(var(--nflx-ambient-rgb,0,0,0),0) 0px","rgba(var(--nflx-ambient-rgb,0,0,0),0) "+start.toFixed(3)+"px"];
     for (var i=1;i<=16;i++) {
       var t=i/16, alpha=t*t*(3-2*t);
-      stops.push("rgba(0,0,0,"+alpha.toFixed(5)+") "+(start+(end-start)*t).toFixed(3)+"px");
+      stops.push("rgba(var(--nflx-ambient-rgb,0,0,0),"+alpha.toFixed(5)+") "+(start+(end-start)*t).toFixed(3)+"px");
     }
-    stops.push("#000 100%");
+    stops.push("var(--nflx-color-bg,#000) 100%");
     return {start:start,end:end,gradient:"linear-gradient(to bottom,"+stops.join(",")+")"};
   }

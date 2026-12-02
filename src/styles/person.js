@@ -45,6 +45,6 @@
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-intro {margin-bottom:0}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:var(--nflx-layer-art);background:#171717}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient img {position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;object-position:center 30%;filter:blur(calc(18 * var(--nflx-catalog-dp)));opacity:.75}",
-      "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient::after {content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.75),rgba(0,0,0,.48) 45%,rgba(0,0,0,.22)),linear-gradient(to bottom,rgba(0,0,0,.12),transparent 65%,#000 100%)}"
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient::after {content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(var(--nflx-ambient-rgb,0,0,0),.75),rgba(var(--nflx-ambient-rgb,0,0,0),.48) 45%,rgba(var(--nflx-ambient-rgb,0,0,0),.22)),linear-gradient(to bottom,rgba(var(--nflx-ambient-rgb,0,0,0),.12),transparent 65%,var(--nflx-color-bg,#000) 100%)}"
     ];
   }

@@ -12,6 +12,7 @@
   "src/canvas/detail.js",
   "src/canvas/home-grid.js",
   "src/core/settings.js",
+  "src/design/palette.js",
   "src/design/primitives.js",
   "src/styles/shell.js",
   "src/styles/detail-base.js",

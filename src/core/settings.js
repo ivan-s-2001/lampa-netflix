@@ -264,4 +264,16 @@
         description: tr("nflx_debug_d")
       }
     });
+    var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+    Lampa.SettingsApi.addParam({
+      component:"netflix",
+      param:{name:"netflix_background_mode",type:"select",values:{black:ru?"Чёрный":"Black",artwork:ru?"Цвет обложки":"Artwork color"},"default":"artwork"},
+      field:{name:ru?"Фон интерфейса":"Interface background",description:ru?"Чёрный или тёмный оттенок изображения":"Black or dark artwork tint"}
+    });
+    var strengths={};for(var percent=0;percent<=100;percent+=10)strengths[String(percent)]=percent+"%";
+    Lampa.SettingsApi.addParam({
+      component:"netflix",
+      param:{name:"netflix_background_strength",type:"select",values:strengths,"default":"50"},
+      field:{name:ru?"Интенсивность подкрашивания":"Background tint intensity",description:ru?"0% — чёрный; 100% — максимальный тёмный оттенок":"0% — black; 100% — maximum dark tint"}
+    });
   }

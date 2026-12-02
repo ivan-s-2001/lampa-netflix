@@ -130,10 +130,14 @@
         var remembered=nativeFocusTarget(root,actionMemory.get(item));
         return buttons && remembered && buttons.contains(remembered)?remembered:firstNativeFocus(root,buttons);
       }
+      function tintSlide(item){
+        var image=item && item.querySelector(".nflx-feed-art img");
+        if(item)setAmbientArtwork(item,image && image.complete && image.naturalWidth>0?image:null);
+      }
       function focusSlide(item) {
         var target=slideTarget(item),port=viewport();
         if(!target || !focusNativeTarget(rootNode(),target,false))return false;
-        current=item;actionMemory.set(item,target);loadLogo(item);
+        current=item;actionMemory.set(item,target);loadLogo(item);tintSlide(item);
         if(port && port.Scroll)port.Scroll.update(item);
         return true;
       }
@@ -205,6 +209,7 @@
               img.alt = "";
               img.loading = "lazy";
               img.decoding = "async";
+              img.onload=function(){if(!destroyed && current===item)tintSlide(item);};
               img.onerror = function () {
                 if (!poster && card.poster_path) {
                   poster = true;
@@ -220,7 +225,7 @@
             var identity = feedLogoIdentity(element), title = item.querySelector(".feed-item__title");
             if (identity && title) logoEntries.set(item,{identity:identity,text:title.textContent,token:0,key:null});
             item.classList.add("nflx-feed-hero");
-            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current=item;actionMemory.set(item,this);loadLogo(item); });
+            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current=item;actionMemory.set(item,this);loadLogo(item);tintSlide(item); });
           });
           refreshAlignment();
           mountHeader();

@@ -7,7 +7,7 @@
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__tagline:empty { display:none; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__reactions { display:none; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__buttons > .button--play span { display:inline; }",
-      "body.nflx--detail .nflx-native-root { background:#000000; }",
+      "body.nflx--detail .nflx-native-root { background:var(--nflx-color-bg,#000); }",
       "body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero { position:relative; isolation:isolate; box-sizing:border-box; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__left { display:none; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__right { min-width:0; }",
@@ -15,7 +15,7 @@
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__rate-line { margin:0; min-height:0; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__buttons { font-size:.9em; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__buttons > .full-start__button > svg { width:1.4em; height:1.4em; }",
-      "body.nflx--detail .nflx-native-root .full-descr { background:#000000; }",
+      "body.nflx--detail .nflx-native-root .full-descr { background:var(--nflx-color-bg,#000); }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__title { font-family:Roboto,Arial,sans-serif; font-weight:700; margin:0; }",
       "body.nflx--detail .nflx-native-root .nflx-native-title-logo {display:block;width:auto;height:auto;max-width:100%;max-height:3em;object-fit:contain;object-position:left center}",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__rate-line { flex-wrap:wrap; gap:.5em; }",
@@ -27,6 +27,6 @@
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__buttons > .button--play { background:#f1f1f1; color:#000000; }",
       "body.nflx--detail .nflx-native-root .nflx-detail-banner { display:block; position:absolute; inset:0; width:100%; max-width:none; height:100%; object-fit:contain; object-position:center; opacity:1; z-index:var(--nflx-layer-art); pointer-events:none; }",
       "  body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero::after { content:\"\"; position:absolute; inset:0; z-index:var(--nflx-layer-scrim); pointer-events:none;  }",
-      "  body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero { background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55) 60%,transparent); }"
+      "  body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero { background:linear-gradient(90deg,rgba(var(--nflx-ambient-rgb,0,0,0),.92),rgba(var(--nflx-ambient-rgb,0,0,0),.55) 60%,transparent); }"
     ];
   }

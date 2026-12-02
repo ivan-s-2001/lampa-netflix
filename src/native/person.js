@@ -58,7 +58,8 @@
           if(!ambient){
             ambient=document.createElement("div");ambient.className="nflx-person-ambient";ambient.setAttribute("aria-hidden","true");
             var backdrop=document.createElement("img");backdrop.alt="";ambient.appendChild(backdrop);intro.insertBefore(ambient,intro.firstChild);
-            backdrop.onerror=function(){backdrop.style.visibility="hidden";};
+            backdrop.onload=function(){if(!dead && root.isConnected)setAmbientArtwork(root,backdrop);};
+            backdrop.onerror=function(){backdrop.style.visibility="hidden";if(!dead)setAmbientArtwork(root,null);};
           }
           var image=ambient.querySelector("img");
           if(image && image.getAttribute("src")!==profileUrl){image.style.visibility="";image.src=profileUrl;}

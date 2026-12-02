@@ -131,7 +131,7 @@ test('restored bundle preserves public exports and supported initialization regi
   const original = load('upstream/netflix.obfuscated.js', false);
   const restored = load('netflix.js', false);
   assert.deepEqual(Object.keys(restored.api), Object.keys(original.api));
-  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && ['full', 'activity', 'state:changed'].includes(call[1])) && !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1])) && !(call[0] === 'param' && call[1].param.name === 'netflix_home'))).map(call => {
+  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && ['full', 'activity', 'state:changed'].includes(call[1])) && !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1])) && !(call[0] === 'param' && ['netflix_home','netflix_background_mode','netflix_background_strength'].includes(call[1].param.name)))).map(call => {
     if (call[0] === 'settings') delete call[1].icon;
     if (call[0] === 'language') { delete call[1].nflx_home; delete call[1].nflx_home_d; }
     if (call[0] === 'param' && call[1].param.name === 'netflix_card_radius') delete call[1].param.default;

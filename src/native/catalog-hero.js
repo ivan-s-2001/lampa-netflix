@@ -414,7 +414,7 @@
           serial++;stopArtwork();retryArtwork=false;selected=card;pending=card;
           if(initialGate){initialGate.version=serial;initialGate.assets=0;initialGate.baseReady=true;}
           stopLabels();stopMetadataFit();
-          art.replaceChildren();art.hidden=true;
+          art.replaceChildren();art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
           var tpl=document.createElement("div"),body=document.createElement("div"),right=document.createElement("div");
           tpl.className="full-start-new";body.className="full-start-new__body";right.className="full-start-new__right";
           var heading=document.createElement("div");heading.className="full-start-new__title";heading.textContent=model.title;
@@ -454,7 +454,7 @@
         }
         function clearPreview(){
           serial++;stopArtwork();retryArtwork=false;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
-          stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;
+          stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
           if(initialGate){initialGate.baseReady=true;initialGate.assets=0;maybeFinishInitial();}
           if(!embedded && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(comp.render(true));
         }
@@ -496,13 +496,13 @@
             cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
               if (dead || paused || serial !== version) {backdropReady();return;}
               if(!image){
-                clearTimeout(artworkTimer);art.textContent="";art.hidden=true;backdropReady();return;
+                clearTimeout(artworkTimer);art.textContent="";art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);backdropReady();return;
               }
               image.alt="";
               var chosen=paths.find(function(entry){return entry.url===url;});
               if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
               trimCatalogArtwork(art,1);
-              art.appendChild(image);art.hidden=false;
+              art.appendChild(image);art.hidden=false;if(!embedded)setAmbientArtwork(comp.render(true),image);
               image.getBoundingClientRect();
               image.classList.add("nflx-art-ready");
               clearTimeout(artworkTimer);
@@ -515,7 +515,7 @@
               warmNeighbor(card,version);
             },3000);
           } else {
-            clearTimeout(artworkTimer);art.textContent="";art.hidden=true;
+            clearTimeout(artworkTimer);art.textContent="";art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
           }
           // A plugin can supply display-only metadata asynchronously for this preview.
           function addMetadata(value) {
@@ -672,7 +672,7 @@
             if(name!=="favorite" && name!=="bookmarks" && name!=="mytorrents" && name!=="relise" && name!=="subscribes" && name!=="myperson" && name!=="recomend" && name!=="watch_history")return;
             clearTimeout(timer);clearTimeout(artworkTimer);pending=null;selected=null;serial++;stopArtwork();retryArtwork=false;
             stopLabels();stopMetadataFit();hero.hidden=true;art.hidden=true;
-            hero.replaceChildren();art.replaceChildren();
+            hero.replaceChildren();art.replaceChildren();setAmbientArtwork(comp.render(true),null);
             if(comp.scroll && comp.scroll.minus)comp.scroll.minus(hero);
           },
           onInstance:function (item) {
