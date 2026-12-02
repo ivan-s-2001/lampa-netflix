@@ -4760,6 +4760,13 @@
       ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-masthead .feed-head__info {font-size:12px;line-height:15px}",
       ".nflx-feed.nflx-feed--mobile.nflx-feed--compact:not(.nflx-feed--portrait) .nflx-feed-meta .feed-item__title {font-size:clamp(18px,5vh,23px)}",
       ".nflx-feed.nflx-feed--mobile.nflx-feed--compact:not(.nflx-feed--portrait) .nflx-feed-meta .feed-item__tags {-webkit-line-clamp:1}",
+      ".nflx-feed .nflx-feed-meta .feed-item__title.nflx-feed-title--logo {display:block;width:fit-content;max-width:100%;overflow:visible;line-height:1}",
+      ".nflx-feed .nflx-feed-title--logo > .nflx-feed-title-text {display:none}",
+      ".nflx-feed .nflx-feed-title-logo {display:block;width:auto;height:auto;max-width:100%;max-height:2.1em;object-fit:contain;object-position:left center}",
+      ".nflx-feed .nflx-feed-hero--right .nflx-feed-title-logo {margin-left:auto;object-position:right center}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-title-logo {max-height:clamp(38px,12vw,60px)}",
+      ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-title-logo {max-height:clamp(34px,14vh,68px)}",
+      ".nflx-feed.nflx-feed--compact .nflx-feed-title-logo {max-height:1.75em}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -4819,6 +4826,41 @@
     item.appendChild(meta);
     return meta;
   }
+  // Compatibility with lampaplugins/store/logo.js. That plugin has no public
+  // logo lookup API; reuse its TMDB endpoint and the same interface setting.
+  var feedLogoCache = new Map();
+  function feedLogosEnabled() {
+    return !!window.logoplugin && String(Lampa.Storage.get("logo_glav", "0")) !== "1" &&
+      !!(Lampa.TMDB && Lampa.TMDB.api && Lampa.TMDB.key && Lampa.TMDB.image);
+  }
+  function feedLogoIdentity(element) {
+    var card = element && element.data;
+    if (!card || card.source && card.source !== "tmdb") return null;
+    var id = String(card.id || card.tmdb_id || element.card_id || "");
+    if (!/^[1-9][0-9]*$/.test(id)) return null;
+    var type = element.card_type === "tv" || element.card_type === "movie" ? element.card_type :
+      card.media_type === "tv" || card.first_air_date || card.name ? "tv" : "movie";
+    return {id:id,type:type};
+  }
+  function getFeedLogo(identity, language) {
+    var key = identity.type + ":" + identity.id + ":" + language;
+    if (feedLogoCache.has(key)) return feedLogoCache.get(key);
+    var promise = new Promise(function (resolve) {
+      try {
+        var url = Lampa.TMDB.api(identity.type + "/" + identity.id + "/images?api_key=" +
+          encodeURIComponent(Lampa.TMDB.key()) + "&language=" + encodeURIComponent(language));
+        $.ajax({url:url,dataType:"json",timeout:10000}).done(function (data) {
+          var logo = data && Array.isArray(data.logos) && data.logos.find(function (entry) {
+            return entry && typeof entry.file_path === "string" && entry.file_path.charAt(0) === "/";
+          });
+          resolve(logo ? Lampa.TMDB.image("/t/p/w300" + logo.file_path.replace(/\.svg$/i, ".png")) : null);
+        }).fail(function () { feedLogoCache.delete(key); resolve(null); });
+      } catch (error) { resolve(null); }
+    });
+    feedLogoCache.set(key,promise);
+    if (feedLogoCache.size > 200) feedLogoCache.delete(feedLogoCache.keys().next().value);
+    return promise;
+  }
   function installFeedHeroes() {
     if (!Lampa.Component.get) return;
     var NativeFeed = Lampa.Component.get("feed");
@@ -4828,6 +4870,80 @@
       var originalAppend = this.append, originalStart = this.start, originalDestroy = this.destroy;
       if (typeof originalAppend !== "function") return;
       var self = this, current = null, observer = null, timer = null, destroyed = false;
+      var logoObserver = null, logoPort = null, logoEntries = new Map();
+      function resetLogo(item, state) {
+        state.token++;
+        state.key = null;
+        var title = item.querySelector(".feed-item__title");
+        if (!title) return;
+        var img = title.querySelector(".nflx-feed-title-logo");
+        if (img) img.remove();
+        title.classList.remove("nflx-feed-title--logo");
+      }
+      function loadLogo(item) {
+        var state = logoEntries.get(item);
+        if (!state || destroyed) return;
+        if (!feedLogosEnabled()) { if (state.key) resetLogo(item, state); return; }
+        var language = String(Lampa.Storage.get("language", "ru") || "ru"), key = language;
+        if (state.key === key) return;
+        resetLogo(item, state);
+        state.key = key;
+        var token = state.token;
+        getFeedLogo(state.identity, language).then(function (url) {
+          if (!url || destroyed || state.token !== token || !feedLogosEnabled()) return;
+          var title = item.querySelector(".feed-item__title");
+          if (!title) return;
+          var img = document.createElement("img");
+          img.className = "nflx-feed-title-logo";
+          img.alt = state.text;
+          img.decoding = "async";
+          img.onload = function () {
+            if (destroyed || state.token !== token || !feedLogosEnabled()) return;
+            if (!title.querySelector(".nflx-feed-title-text")) {
+              var text = document.createElement("span");
+              text.className = "nflx-feed-title-text";
+              while (title.firstChild) text.appendChild(title.firstChild);
+              title.appendChild(text);
+            }
+            title.appendChild(img);
+            title.classList.add("nflx-feed-title--logo");
+          };
+          img.onerror = function () { if (state.token === token) resetLogo(item, state); };
+          img.src = url;
+        });
+      }
+      function refreshFeedLogos() {
+        var port = viewport();
+        if (!port || destroyed) return;
+        if (!feedLogosEnabled()) {
+          logoEntries.forEach(function (state,item) { if (state.key) resetLogo(item,state); });
+          return;
+        }
+        var item = nearestSlide() || slides()[0];
+        if (!item) return;
+        var items = slides(), index = items.indexOf(item);
+        items.slice(Math.max(0,index-1),index+2).forEach(loadLogo);
+      }
+      function observeFeedLogos(port) {
+        if (!port) return;
+        if (typeof IntersectionObserver === "function" && logoPort !== port) {
+          if (logoObserver) logoObserver.disconnect();
+          logoPort = port;
+          logoObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { if (entry.isIntersecting) loadLogo(entry.target); });
+          }, {root:port,rootMargin:"50% 0px",threshold:0});
+        }
+        if (logoObserver) logoEntries.forEach(function (state,item) {
+          if (state.observed !== logoObserver) {
+            logoObserver.observe(item);
+            state.observed = logoObserver;
+          }
+        });
+        refreshFeedLogos();
+      }
+      function logoSettingChanged(event) {
+        if (!event || !event.name || event.name === "logo_glav" || event.name === "language") refreshFeedLogos();
+      }
       // Native Scroll chooses its backend once; device layout and orientation are separate.
       var nativeMobile = !!Lampa.Platform.screen("mobile");
       var actualTV = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
@@ -4847,6 +4963,7 @@
       }
       function trackMobileScroll() {
         if (mobile && !resizeFrame) current = nearestSlide() || current;
+        if (!logoObserver) refreshFeedLogos();
       }
       function settleTransformSwipe() {
         if (destroyed || !mobile || nativeMobile || resizeFrame) return;
@@ -4891,6 +5008,7 @@
         var target = item.querySelector(".feed-item__buttons .selector"), port = viewport();
         if (!target) return false;
         current = item;
+        loadLogo(item);
         Lampa.Controller.collectionFocus(target, rootNode());
         if (port && port.Scroll) port.Scroll.update(item);
         return true;
@@ -4943,6 +5061,7 @@
           }
         }
         measure();
+        observeFeedLogos(port);
         if (port && port.Scroll) {
           port.Scroll.onWheel = mobile ? function () {} : function (amount) { step(amount > 0 ? 1 : -1); };
           if (mobile && !nativeMobile) port.Scroll.onAnimateEnd = settleTransformSwipe;
@@ -5007,9 +5126,11 @@
               nav.appendChild(button);
             });
             normalizeFeedMetadata(item, card);
+            var identity = feedLogoIdentity(element), title = item.querySelector(".feed-item__title");
+            if (identity && title) logoEntries.set(item,{identity:identity,text:title.textContent,token:0,key:null});
             item.appendChild(nav);
             item.classList.add("nflx-feed-hero");
-            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current = item; });
+            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current = item; loadLogo(item); });
           });
           refreshArrows();
           mountHeader();
@@ -5032,12 +5153,16 @@
         destroyed = true;
         clearTimeout(timer);
         if (observer) observer.disconnect();
+        if (logoObserver) logoObserver.disconnect();
+        logoEntries.clear();
+        if (Lampa.Storage.listener && Lampa.Storage.listener.remove) Lampa.Storage.listener.remove("change", logoSettingChanged);
         if (resizeFrame) cancelAnimationFrame(resizeFrame);
         if (scrollPort) scrollPort.removeEventListener("scroll", trackMobileScroll);
         window.removeEventListener("resize", measure);
         return originalDestroy.apply(this, arguments);
       };
       window.addEventListener("resize", measure);
+      if (Lampa.Storage.listener && Lampa.Storage.listener.follow) Lampa.Storage.listener.follow("change", logoSettingChanged);
     }
     HeroFeed.prototype = NativeFeed.prototype;
     HeroFeed.nflxHeroes = true;
