@@ -4776,6 +4776,23 @@
       ".nflx-feed.nflx-feed--portrait .nflx-feed-meta {flex:0 1 auto}",
       ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__descr {color:#eee}",
       ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__info,.nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__tags {color:#ccc}",
+      ".nflx-feed.nflx-feed--mobile > .scroll {scroll-snap-type:none;scroll-behavior:auto}",
+      ".nflx-feed.nflx-feed--mobile .feed-item.nflx-feed-hero {height:auto;min-height:0;max-height:none;scroll-snap-align:none;scroll-snap-stop:normal}",
+      ".nflx-feed.nflx-feed--mobile .feed-item.nflx-feed-hero + .feed-item.nflx-feed-hero {border-top:1px solid rgba(255,255,255,.16);margin:0}",
+      ".nflx-feed.nflx-feed--portrait .feed-item.nflx-feed-hero {padding:0 0 12px;overflow:visible}",
+      ".nflx-feed.nflx-feed--mobile .feed-item.nflx-feed-hero:first-child {margin-top:48px}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-art {overflow:hidden;height:auto;flex:none}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-art img {width:100%;height:auto;max-height:none;object-fit:contain}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-hero--has-poster .nflx-feed-art--poster img {width:auto;max-height:240px;max-width:100%}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta,.nflx-feed.nflx-feed--portrait.nflx-feed--compact .nflx-feed-meta {padding:6px 16px 8px;gap:8px;max-height:none;flex:none}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta.nflx-feed-meta--poster {grid-template-rows:auto auto auto auto auto auto;gap:8px 12px;align-content:start}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__descr,.nflx-feed.nflx-feed--portrait.nflx-feed--compact .nflx-feed-meta .feed-item__descr,.nflx-feed.nflx-feed--portrait.nflx-feed--tiny .nflx-feed-meta .feed-item__descr {display:block;-webkit-line-clamp:unset;max-height:none;height:auto;overflow:visible;white-space:normal;font-size:clamp(14px,4vw,17px)}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__tags,.nflx-feed.nflx-feed--portrait.nflx-feed--tiny .nflx-feed-meta .feed-item__tags {display:block;-webkit-line-clamp:unset;white-space:normal;overflow:visible}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__buttons {margin-top:8px}",
+      ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .feed-item.nflx-feed-hero {min-height:clamp(260px,72vh,460px);padding-top:18px;padding-bottom:18px}",
+      ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-meta {max-height:none}",
+      ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-meta .feed-item__descr {max-height:none}",
+      ".nflx-feed.nflx-feed--mobile > .feed-head.nflx-feed-masthead {background:linear-gradient(to bottom,#0d0d0d 75%,rgba(13,13,13,.9) 90%,transparent)}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -4982,11 +4999,9 @@
         if (!logoObserver) refreshFeedLogos();
       }
       function settleTransformSwipe() {
+        // Keep the user's actual scroll position; no automatic snap on touch end.
         if (destroyed || !mobile || nativeMobile || resizeFrame) return;
-        var item = nearestSlide(), port = viewport();
-        if (!item || !port || !port.Scroll) return;
-        current = item;
-        if (Math.abs(item.getBoundingClientRect().top - port.getBoundingClientRect().top) > 2) port.Scroll.update(item);
+        trackMobileScroll();
       }
       function rootNode() { return $(self.render())[0]; }
       function slides() { return Array.from(rootNode().querySelectorAll(".nflx-feed-hero")); }
@@ -4997,7 +5012,8 @@
           var root = rootNode(), height = port.clientHeight, width = port.clientWidth || window.innerWidth;
           var next = feedLayout(width,height,actualTV,handheld);
           var changed = lastHeight > 0 && (lastHeight !== height || lastWidth !== width || mobile !== next.mobile || portrait !== next.portrait);
-          var keep = changed ? nearestSlide() || current : null;
+          var modeChanged = mobile !== next.mobile || portrait !== next.portrait;
+          var keep = changed && (modeChanged || !next.mobile) ? nearestSlide() || current : null;
           mobile = next.mobile;
           portrait = next.portrait;
           lastHeight = height;
@@ -5057,7 +5073,11 @@
         if (!port || !port.Scroll) return;
         // A desktop in portrait layout still needs wheel and keyboard input.
         port.Scroll.onWheel = function (amount) {
-          if (!nativeMobile) step(amount > 0 ? 1 : -1);
+          if (mobile) {
+            // Native mobile Scroll uses browser scrolling. Transform-backed
+            // narrow desktop windows instead use incremental native Lampa wheel.
+            if (!nativeMobile) port.Scroll.wheel(amount);
+          } else if (!nativeMobile) step(amount > 0 ? 1 : -1);
         };
         if (mobile && !nativeMobile) port.Scroll.onAnimateEnd = settleTransformSwipe;
         if (nativeMobile && scrollPort !== port) {
