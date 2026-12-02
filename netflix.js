@@ -5003,6 +5003,7 @@
       "@media(max-width:760px) and (orientation:portrait){body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero__art {right:0;clip-path:none}}",
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero__art {right:0;clip-path:none}}",
       "@media(prefers-reduced-motion:reduce){body.nflx--catalog .nflx-catalog-hero__art img {transition:none!important}}",
+      "body.nflx--catalog .nflx-catalog-preparing .nflx-catalog-hero__art img {transition:none!important}",
       "@media (prefers-reduced-motion:reduce) {",
       "  .nflx-btn { transition:none; }",
       "}"
@@ -5647,8 +5648,75 @@
         art.hidden = true;
         var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
         var labelObserver = null, labelTimer = null;
+        var initialGate = null, initialDone = false, initialTimer = null;
         var fitObserver = null, fitResizeObserver = null, fitTimer = null, fitTarget = null;
         var fitOptions = {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","style","src","hidden"]};
+        // Native build() emits and appends its cards synchronously, then
+        // immediately hides the activity loader. Defer only that first
+        // completion, never pagination or subsequent focus changes.
+        function finishInitial() {
+          var gate = initialGate;
+          if (!gate || dead || paused) return;
+          if (!comp.render(true).isConnected) return;
+          clearTimeout(initialTimer);
+          initialTimer = null;
+          initialGate = null;
+          initialDone = true;
+          if (!hero.hidden) layout();
+          comp.render(true).classList.remove("nflx-catalog-preparing");
+          gate.loader.call(gate.activity,false);
+          if (gate.toggleRequested) gate.toggle.call(gate.activity);
+        }
+        function maybeFinishInitial() {
+          var gate = initialGate;
+          if (gate && gate.built && gate.baseReady && gate.assets === 0) finishInitial();
+        }
+        function holdInitialAsset(version) {
+          var gate = initialGate;
+          if (!gate || gate.version !== version) return function(){};
+          gate.assets++;
+          var settled = false;
+          return function() {
+            if (settled) return;
+            settled = true;
+            if (initialGate !== gate || gate.version !== version) return;
+            gate.assets = Math.max(0,gate.assets-1);
+            maybeFinishInitial();
+          };
+        }
+        function prepareInitial() {
+          var gate = initialGate;
+          if (!gate || !gate.built || dead || paused || !comp.render(true).isConnected) return;
+          if (!pending && !selected) { finishInitial(); return; }
+          if (hero.hidden || pending && pending !== selected) show(pending || selected);
+          if (gate.expired) finishInitial();
+          else maybeFinishInitial();
+        }
+        if (typeof comp.build === "function") {
+          var nativeBuild = comp.build;
+          comp.build = function() {
+            var activity = comp.activity;
+            if (initialDone || initialGate || !hero.parentNode || !activity || typeof activity.loader !== "function" || typeof activity.toggle !== "function") return nativeBuild.apply(this,arguments);
+            var gate = initialGate = {activity:activity,loader:activity.loader,toggle:activity.toggle,toggleRequested:false,built:false,baseReady:false,assets:0,version:0,expired:false};
+            comp.render(true).classList.add("nflx-catalog-preparing");
+            activity.loader = function(status) { if (status !== false) return gate.loader.call(this,status); };
+            activity.toggle = function() { gate.toggleRequested = true; };
+            try { return nativeBuild.apply(this,arguments); }
+            finally {
+              activity.loader = gate.loader;
+              activity.toggle = gate.toggle;
+              gate.built = true;
+              initialTimer = setTimeout(function() {
+                if (initialGate !== gate || dead) return;
+                gate.expired = true;
+                prepareInitial();
+              },2500);
+              // The ActivitySlide may still be attaching the component when a
+              // cached result invokes build synchronously during create().
+              setTimeout(function(){if(initialGate === gate) prepareInitial();},0);
+            }
+          };
+        }
         function stopLabels() {
           if (labelObserver) labelObserver.disconnect();
           labelObserver = null;
@@ -5823,23 +5891,26 @@
           if (selected === card && !hero.hidden) return;
           selected = card;
           var version = ++serial, title = String(data.title || data.name);
+          if (initialGate) { initialGate.version = version; initialGate.assets = 0; initialGate.baseReady = false; }
           var year = String(data.release_date || data.first_air_date || "").slice(0,4);
           var vote = Number(data.vote_average || 0);
           var tpl = Lampa.Template.js("full_start_new",{title:title,original_title:data.original_title || data.original_name || "",rating:vote > 0 ? Math.min(10,vote).toFixed(1) : "",tagline:"",descr:"",genres:"",time:"",seasons:"",countries:"",episodes:""});
-          if (!tpl || !tpl.querySelector(".full-start-new__right")) return;
+          if (!tpl || !tpl.querySelector(".full-start-new__right")) { if(initialGate) finishInitial(); return; }
           var path = data.backdrop_path || data.background_image || data.poster_path;
           var previous = Array.from(art.querySelectorAll("img.nflx-art-ready")).pop();
           Array.from(art.querySelectorAll("img")).forEach(function(img){if(img !== previous) img.remove();});
           if (path) {
             var image = document.createElement("img");
+            var backdropReady = holdInitialAsset(version);
             image.alt = "";
             if (!data.backdrop_path && !data.background_image) image.className = "nflx-catalog-hero__poster";
             image.onload = function () {
               if (dead || serial !== version) return;
               image.classList.add("nflx-art-ready");
               if (previous) setTimeout(function () { if (previous.parentNode === art && serial === version) previous.remove(); },400);
+              backdropReady();
             };
-            image.onerror = function () { if (serial !== version) return; image.remove(); if (previous) previous.remove(); art.hidden = true; };
+            image.onerror = function () { if (serial !== version) return; image.remove(); if (previous) previous.remove(); art.hidden = true; backdropReady(); };
             image.src = /^https?:\/\//i.test(path) ? path : Lampa.Api.img(path,data.backdrop_path ? "w1280" : "w500");
             art.appendChild(image);
             art.hidden = false;
@@ -5913,19 +5984,29 @@
           Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open,addMetadata:addMetadata,isCurrent:function(){return !dead && !paused && serial === version;}});
           if (feedLogosEnabled()) {
             var identity = feedLogoIdentity({data:data});
-            if (identity) getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
-              if (!url || dead || serial !== version || !feedLogosEnabled()) return;
+            if (identity) {
+              var logoReady = holdInitialAsset(version);
+              getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
+              if (!url || dead || serial !== version || !feedLogosEnabled()) { logoReady(); return; }
               var heading = tpl.querySelector(".full-start-new__title");
-              if (!heading || heading.querySelector("img,svg") || heading.classList.contains("hide")) return;
+              if (!heading || heading.querySelector("img,svg") || heading.classList.contains("hide")) { logoReady(); return; }
               var logo = document.createElement("img");
               logo.alt = title;
               logo.onload = function () {
-                if (dead || serial !== version || !feedLogosEnabled() || heading.querySelector("img,svg") || !tpl.contains(heading)) return;
-                heading.replaceChildren(logo);
-                heading.classList.add("nflx-catalog-hero__logo");
+                if (!dead && serial === version && feedLogosEnabled() && !heading.querySelector("img,svg") && tpl.contains(heading)) {
+                  heading.replaceChildren(logo);
+                  heading.classList.add("nflx-catalog-hero__logo");
+                }
+                logoReady();
               };
+              logo.onerror = logoReady;
               logo.src = url;
-            });
+            },logoReady);
+            }
+          }
+          if (initialGate && initialGate.version === version) {
+            initialGate.baseReady = true;
+            maybeFinishInitial();
           }
         }
         function schedule(card,delay) {
@@ -5933,7 +6014,7 @@
           clearTimeout(timer);
           pending = card;
           if (paused) return;
-          timer = setTimeout(function () { if (!dead && !paused && pending === card) show(card); },delay);
+          timer = setTimeout(function () { if (!dead && !paused && pending === card) { if(initialGate) prepareInitial(); else show(card); } },initialGate ? 0 : delay);
         }
         function bind(card) {
           if (!card || !card.use || !card.data || bound.has(card)) return;
@@ -5973,10 +6054,10 @@
               }
             });
           },
-          onStart:function () { paused = false; mount(); layout(); if (pending && pending !== selected) schedule(pending,0); else if (selected) { applyCatalogFullMetadata(hero,catalogMetadataKey(selected.data,object.source)); var tpl=hero.querySelector(".full-start-new"); if(tpl) observeMetadataFit(tpl); observeLabels(); extendCatalogPreview(hero,selected.data,selected.data.source || object.source,function(){return !dead && !paused;}); layout(); } },
+          onStart:function () { paused = false; mount(); layout(); if (initialGate) { setTimeout(prepareInitial,0); return; } if (pending && pending !== selected) schedule(pending,0); else if (selected) { applyCatalogFullMetadata(hero,catalogMetadataKey(selected.data,object.source)); var tpl=hero.querySelector(".full-start-new"); if(tpl) observeMetadataFit(tpl); observeLabels(); extendCatalogPreview(hero,selected.data,selected.data.source || object.source,function(){return !dead && !paused;}); layout(); } },
           onResize:layout,
           onPause:function () { paused = true; clearTimeout(timer); stopLabels(); stopMetadataFit(); },
-          onDestroy:function () { dead = true; serial++; clearTimeout(timer); stopLabels(); stopMetadataFit(); hero.remove(); art.remove(); }
+          onDestroy:function () { dead = true; serial++; clearTimeout(timer); clearTimeout(initialTimer); initialGate = null; stopLabels(); stopMetadataFit(); hero.remove(); art.remove(); }
         });
         return comp;
       }
