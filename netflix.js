@@ -7113,6 +7113,31 @@
     return Math.max(.85,Math.min(width / 960,height / 540));
   }
   // Reserve metadata before allocating space to decorative title artwork.
+  // Measure the stationary viewport once, not the translated scroll body.
+  function designViewport(width,height,headHeight,navHeight){
+    var landscape=width>height && height<768;
+    return {width:width,height:height,dp:catalogLogicalScale(width,height),available:Math.max(1,height-Math.max(0,headHeight||0)-(landscape?0:Math.max(0,navHeight||0))),bottom:landscape?0:Math.max(0,navHeight||0)};
+  }
+  function measureDesignViewport(){
+    var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar");
+    return designViewport(window.innerWidth,window.innerHeight,head?head.getBoundingClientRect().height:0,nav?nav.getBoundingClientRect().height:0);
+  }
+  function fitPinnedCatalogHero(scene){
+    var hero=scene && scene.querySelector(".nflx-catalog-hero");
+    if(!hero || !scene.isConnected)return false;
+    var view=measureDesignViewport(),inset=Math.max(0,scene.getBoundingClientRect().top);
+    scene.style.setProperty("--nflx-catalog-available",view.available+"px");
+    scene.style.setProperty("--nflx-catalog-screen-height",view.height+"px");
+    scene.style.setProperty("--nflx-catalog-top-inset",inset+"px");
+    hero.style.maxHeight=catalogHeroHeightLimit(view.available,view.height,view.dp)+"px";
+    var height=hero.getBoundingClientRect().height;
+    if(height>0){
+      var boundary=inset+height,mediaHeight=Math.ceil(boundary+38*view.dp);
+      scene.style.setProperty("--nflx-catalog-art-height",mediaHeight+"px");
+      scene.style.setProperty("--nflx-art-fade",catalogBackdropFade(boundary,mediaHeight,view.dp).gradient);
+    }
+    return true;
+  }
   function catalogHeroHeightLimit(available, screenHeight, dp) {
     available=Math.max(1,available);
     // Leave room for the actual catalog, even after importing verbose addons.
@@ -7454,9 +7479,7 @@
           var tv = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
           var touch = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
           hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= 760));
-          var head = document.querySelector(".head"), nav = document.querySelector(".navigation-bar");
-          var landscape = window.innerWidth > window.innerHeight && window.innerHeight < 768;
-          var available = window.innerHeight - (head ? head.getBoundingClientRect().height : 0) - (nav && !landscape ? nav.getBoundingClientRect().height : 0);
+          var view=measureDesignViewport(),available=view.available;
           root.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
           // The screen-coordinate backdrop and the catalog reservation are
           // deliberately separate. Nuvio adds title line height + 14 dp.
@@ -7471,7 +7494,7 @@
           // Only the first reveal and a real viewport change may alter the
           // reserved height. A different title or a late badge must not
           // resize the backdrop underneath a running image crossfade.
-          var cap = catalogHeroHeightLimit(available,window.innerHeight,catalogLogicalScale(window.innerWidth,window.innerHeight));
+          var cap = catalogHeroHeightLimit(available,view.height,view.dp);
           hero.style.maxHeight = cap + "px";
           var allowResize = geometryChanged || !sceneHeight || sceneHeight > cap || !!initialGate;
           if (!hero.hidden && hero.clientHeight) {
@@ -7483,7 +7506,7 @@
           // The bottom fade spans the actual metadata/row boundary even
           // when plugin metadata changes the reserved hero height.
           // Match the CSS logical scale even on 4K and ultrawide viewports.
-          var dp = catalogLogicalScale(window.innerWidth,window.innerHeight);
+          var dp = view.dp;
           var boundary = topInset + hero.getBoundingClientRect().height;
           var overlap = 38 * dp;
           var mediaHeight = Math.ceil(boundary + overlap);
@@ -8243,28 +8266,7 @@
       frame=requestAnimationFrame(function(){frame=null;if(!dead)build();});
     }
     function fit(){
-      if(!scene || !root.isConnected || !root.clientWidth)return;
-      // Use the exact same viewport reservation, responsive CSS dimensions
-      // and artwork fade as the main catalog. The selector lives INSIDE
-      // that reservation, not below it.
-      var hero=scene.querySelector(".nflx-catalog-hero");
-      if(!hero)return;
-      var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar");
-      var landscape=window.innerWidth>window.innerHeight && window.innerHeight<768;
-      var available=Math.max(1,window.innerHeight-(head?head.getBoundingClientRect().height:0)-(nav && !landscape?nav.getBoundingClientRect().height:0));
-      var topInset=Math.max(0,scene.getBoundingClientRect().top);
-      var dp=catalogLogicalScale(window.innerWidth,window.innerHeight);
-      scene.style.setProperty("--nflx-catalog-available",available+"px");
-      scene.style.setProperty("--nflx-catalog-screen-height",window.innerHeight+"px");
-      scene.style.setProperty("--nflx-catalog-top-inset",topInset+"px");
-      hero.style.maxHeight=catalogHeroHeightLimit(available,window.innerHeight,dp)+"px";
-      var height=hero.getBoundingClientRect().height;
-      if(height>0){
-        var boundary=topInset+height,mediaHeight=Math.ceil(boundary+38*dp);
-        var fade=catalogBackdropFade(boundary,mediaHeight,dp);
-        scene.style.setProperty("--nflx-catalog-art-height",mediaHeight+"px");
-        scene.style.setProperty("--nflx-art-fade",fade.gradient);
-      }
+      if(dead || !root.isConnected || !root.clientWidth || !fitPinnedCatalogHero(scene))return;
       if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(root);
     }
     function focusSeason(){
@@ -8424,15 +8426,14 @@
     var dead=false,observer=null,frame=null,creditHeroes=new WeakSet();
     function fit(){
       if(dead || !root.isConnected)return;
-      var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar"),landscape=window.innerWidth>window.innerHeight && window.innerHeight<768;
-      var available=Math.max(1,window.innerHeight-(head?head.getBoundingClientRect().height:0)-(nav && !landscape?nav.getBoundingClientRect().height:0));
+      var head=document.querySelector(".head"),view=measureDesignViewport(),available=view.available;
       root.style.setProperty("--nflx-person-available",available+"px");
       var inset=detailHeaderInset(root.getBoundingClientRect().top,head?head.getBoundingClientRect().bottom:0);
       var port=comp.scroll && comp.scroll.render(true);
       var viewport=Math.max(1,available+inset);
       root.style.setProperty("--nflx-person-top-inset",inset+"px");
       root.style.setProperty("--nflx-person-viewport",viewport+"px");
-      root.style.setProperty("--nflx-person-hero-cap",catalogHeroHeightLimit(available,window.innerHeight,catalogLogicalScale(window.innerWidth,window.innerHeight))+"px");
+      root.style.setProperty("--nflx-person-hero-cap",catalogHeroHeightLimit(available,view.height,view.dp)+"px");
       if(port)port.classList.add("nflx-person-under-head");
     }
     function decorate(){
@@ -8558,20 +8559,7 @@
       root.classList.add("nflx-torrent-screen","explorer--fullsize");
       var dead=false,scene=null,frame=null,observer=null,resize=null;
       function fit(){
-        if(dead || !scene || !root.isConnected)return;
-        var hero=scene.querySelector(".nflx-catalog-hero");
-        var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar"),landscape=window.innerWidth>window.innerHeight && window.innerHeight<768;
-        var available=Math.max(1,window.innerHeight-(head?head.getBoundingClientRect().height:0)-(nav && !landscape?nav.getBoundingClientRect().height:0));
-        var dp=catalogLogicalScale(window.innerWidth,window.innerHeight),inset=Math.max(0,scene.getBoundingClientRect().top);
-        scene.style.setProperty("--nflx-catalog-available",available+"px");
-        scene.style.setProperty("--nflx-catalog-screen-height",window.innerHeight+"px");
-        scene.style.setProperty("--nflx-catalog-top-inset",inset+"px");
-        hero.style.maxHeight=catalogHeroHeightLimit(available,window.innerHeight,dp)+"px";
-        var boundary=inset+hero.getBoundingClientRect().height,mediaHeight=Math.ceil(boundary+38*dp);
-        if(mediaHeight>0){
-          scene.style.setProperty("--nflx-catalog-art-height",mediaHeight+"px");
-          scene.style.setProperty("--nflx-art-fade",catalogBackdropFade(boundary,mediaHeight,dp).gradient);
-        }
+        if(dead || !root.isConnected || !fitPinnedCatalogHero(scene))return;
         var port=root.querySelector(".explorer__files-body > .scroll");
         if(port && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(port);
       }
@@ -8704,8 +8692,7 @@
           root.classList.add("nflx-company-screen");
           function decorate(){
             if(dead || !root.isConnected)return;
-            var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar"),landscape=window.innerWidth>window.innerHeight && window.innerHeight<768;
-            root.style.setProperty("--nflx-company-height",Math.max(1,window.innerHeight-(head?head.getBoundingClientRect().height:0)-(nav && !landscape?nav.getBoundingClientRect().height:0))+"px");
+            root.style.setProperty("--nflx-company-height",measureDesignViewport().available+"px");
             (comp.items || []).forEach(function(item){
               var row=item && item.render && item.render(true);
               if(!row || row.querySelector(".company-start") || !row.querySelector(".mapping--line > .card"))return;
