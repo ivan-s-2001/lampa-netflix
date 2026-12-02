@@ -45,7 +45,10 @@
     Lampa.Listener.follow("full", observeCatalogFullMetadata);
     Lampa.Listener.follow("full", nativeFullLogo);
     Lampa.Listener.follow("activity",function(event){
-      if(event.type === "start" && event.component !== "full") { stopNativeLogo(); stopCatalogFullObservation(); }
+      if(event.type === "start"){
+        suspendInactiveCatalogRows(document);
+        if(event.component !== "full"){stopNativeLogo();stopCatalogFullObservation();}
+      }
       var activity=event.object && event.object.activity;
       if(event.component==="full" && activity){
         var slide=activity.render(true),root=slide && (slide.classList.contains("nflx-native-root")?slide:slide.querySelector(".nflx-native-root")),gate=detailGates.get(activity);

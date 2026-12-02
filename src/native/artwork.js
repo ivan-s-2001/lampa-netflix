@@ -161,3 +161,13 @@
       logo.src = url;
     },logoReady);
   }
+  // A crossfade needs only the outgoing and incoming image.
+  function trimCatalogArtwork(art,keep){
+    var images=Array.from(art.querySelectorAll("img"));
+    images.slice(0,Math.max(0,images.length-keep)).forEach(function(image){image.remove();});
+  }
+  function suspendInactiveCatalogRows(container){
+    Array.from(container.querySelectorAll(".nflx-related-scope")).forEach(function(row){
+      if(row.nflxCatalogSuspend && !isDesignScreenActive(row))row.nflxCatalogSuspend();
+    });
+  }

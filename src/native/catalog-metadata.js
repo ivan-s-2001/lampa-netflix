@@ -141,11 +141,12 @@
     if(primary.hidden!==p) primary.hidden=p;
     if(secondary.hidden!==q) secondary.hidden=q;
   }
+  var appliedCatalogSnapshots=new WeakMap();
   function applyCatalogFullMetadata(tpl, key) {
     var snapshot = catalogFullMetadata.get(key);
     if (!snapshot || Date.now() - snapshot.time > 600000) return;
     var right = tpl.querySelector(".full-start-new__right");
-    if (!right || !snapshot.visual) return;
+    if (!right || !snapshot.visual || appliedCatalogSnapshots.get(right)===snapshot) return;
     unwrapCatalogMetadata(right);
     var kept = Array.from(right.children).filter(function (node) {
       return node.matches(".nflx-catalog-hero__addon-meta,.nflx-catalog-hero__overview");
@@ -164,6 +165,7 @@
     }
     refreshCatalogMetadataVisibility(tpl);
     arrangeCatalogMetadata(right);
+    appliedCatalogSnapshots.set(right,snapshot);
   }
   // Known extension adapters. Reuse SURS's registered callback with a
   // per-title render target, never broadcast a fake full event.

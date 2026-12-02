@@ -95,7 +95,7 @@
         art.setAttribute("aria-hidden","true");
         art.hidden = true;
         var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
-        var labelObserver = null, labelTimer = null, cancelArtwork=null, retryArtwork=false;
+        var labelObserver = null, labelTimer = null, labelTarget=null, cancelArtwork=null, retryArtwork=false;
         function stopArtwork(){
           var cancelled=cancelArtwork && cancelArtwork();
           cancelArtwork=null;
@@ -182,8 +182,8 @@
         }
         function stopLabels() {
           if (labelObserver) labelObserver.disconnect();
-          labelObserver = null;
-          clearTimeout(labelTimer);
+          labelObserver = null;labelTarget=null;
+          clearTimeout(labelTimer);labelTimer=null;
         }
         function refreshLabels() {
           if (!selected || dead || paused) return;
@@ -193,11 +193,17 @@
           refreshCatalogMetadataVisibility(hero);
         }
         function observeLabels() {
+          var target=selected && selected.render(true);
+          if(labelObserver && labelTarget===target){refreshLabels();return;}
           stopLabels();
           refreshLabels();
-          if (!selected || typeof MutationObserver !== "function") return;
-          labelObserver = new MutationObserver(function(){clearTimeout(labelTimer);labelTimer=setTimeout(refreshLabels,80);});
-          labelObserver.observe(selected.render(true),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","style","src","title"]});
+          if (!target || typeof MutationObserver !== "function") return;
+          labelTarget=target;
+          labelObserver = new MutationObserver(function(){
+            if(dead || paused)return;
+            clearTimeout(labelTimer);labelTimer=setTimeout(function(){labelTimer=null;refreshLabels();},80);
+          });
+          labelObserver.observe(target,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","style","src","title"]});
         }
         function stopMetadataFit() {
           clearTimeout(fitTimer);
@@ -480,6 +486,7 @@
               image.alt="";
               var chosen=paths.find(function(entry){return entry.url===url;});
               if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
+              trimCatalogArtwork(art,1);
               art.appendChild(image);art.hidden=false;
               image.getBoundingClientRect();
               image.classList.add("nflx-art-ready");
@@ -552,7 +559,13 @@
           clearTimeout(timer);
           pending = card;
           if (paused) return;
-          timer = setTimeout(function () { if (!dead && !paused && pending === card) { if(initialGate) prepareInitial(); else try{show(card);}catch(error){console.warn("Netflix focus preview",error);clearPreview();} } },initialGate ? 0 : delay);
+          timer = setTimeout(function () {
+            timer=null;
+            if (!dead && !paused && pending === card && (!embedded || isDesignScreenActive(comp.render(true)))) {
+              if(initialGate) prepareInitial();
+              else try{show(card);}catch(error){console.warn("Netflix focus preview",error);clearPreview();}
+            }
+          },initialGate ? 0 : delay);
         }
         function bind(card) {
           if (!card || !card.use || !card.data || bound.has(card)) return;
@@ -584,25 +597,54 @@
         if(embedded){
           mount();
           function valid(card){return card && card.data && card.data.id && (card.data.title || card.data.name) && !card.data.adult && !card.data.blocked && !card.data.lgbt;}
+          var root=comp.render(true);
+          function attached(card){
+            if(!valid(card) || typeof card.render!=="function")return false;
+            var node=card.render(true);
+            return !!node && root.contains(node);
+          }
+          function suspend(){
+            if(dead || paused)return;
+            paused=true;serial++;
+            clearTimeout(timer);timer=null;
+            clearTimeout(artworkTimer);artworkTimer=null;
+            stopArtwork();stopLabels();stopMetadataFit();
+            // Keep the native row, focus and reserved hero geometry.
+            art.replaceChildren();art.hidden=true;
+            retryArtwork=!!selected;
+          }
           function resume(force){
-            if(dead)return;
-            if(!isDesignScreenActive(comp.render(true)))return;
-            var bounds=comp.render(true).getBoundingClientRect();
+            if(dead || !isDesignScreenActive(root))return;
+            var bounds=root.getBoundingClientRect();
             if(!force && (bounds.bottom<=0 || bounds.top>=window.innerHeight))return;
-            paused=false;
-            mount();
-            if(!selected){var first=(comp.items || []).find(valid);if(first)show(first);}
-            else {var tpl=hero.querySelector(".full-start-new");if(tpl){applyCatalogFullMetadata(tpl,catalogMetadataKey(selected.data,object.source));observeMetadataFit(tpl);}observeLabels();}
+            paused=false;mount();
+            var card=attached(pending)?pending:attached(selected)?selected:null;
+            if(!card){
+              var items=comp.items || [];
+              card=items.find(function(item){return attached(item) && item.render(true).classList.contains("focus");}) || items.find(attached);
+            }
+            if(!card){if(selected)clearPreview();return;}
+            pending=card;
+            if(card!==selected || retryArtwork || hero.hidden)show(card);
+            else {
+              var tpl=hero.querySelector(".full-start-new");
+              if(tpl){applyCatalogFullMetadata(tpl,catalogMetadataKey(selected.data,object.source));observeMetadataFit(tpl);}
+              observeLabels();
+            }
             layout();
           }
-          var root=comp.render(true);
           function safeResume(){try{resume();}catch(error){console.warn("Netflix related preview",error);}}
           root.nflxCatalogResume=safeResume;
+          root.nflxCatalogSuspend=suspend;
           comp.use({
             onActive:function(card){if(valid(card))schedule(card,100);},
             onToggle:function(){try{resume(true);}catch(error){console.warn("Netflix related preview",error);}},
-            onVisible:function(){if(!selected)safeResume();},
-            onDestroy:function(){dead=true;serial++;stopArtwork();clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
+            onVisible:function(){if(paused || !selected)safeResume();},
+            onDestroy:function(){
+              suspend();dead=true;serial++;
+              delete root.nflxCatalogResume;delete root.nflxCatalogSuspend;
+              hero.remove();art.remove();
+            }
           });
           return comp;
         }
