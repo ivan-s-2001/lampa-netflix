@@ -4306,40 +4306,51 @@
   function ambientSettings(){
     return ambientStrength(String(Lampa.Storage.get("netflix_background_mode","artwork")),Lampa.Storage.get("netflix_background_strength","50"));
   }
-  // Sample local edge patches, never the global image average. The median
-  // luminance rejects isolated bright pixels without discarding real highlights.
-  function ambientPatch(pixels,width,height,x,y){
-    var samples=[],rx=Math.max(1,Math.round(width*.075)),ry=Math.max(1,Math.round(height*.075));
-    var cx=Math.round(x*(width-1)),cy=Math.round(y*(height-1));
-    for(var py=Math.max(0,cy-ry);py<=Math.min(height-1,cy+ry);py++){
-      for(var px=Math.max(0,cx-rx);px<=Math.min(width-1,cx+rx);px++){
-        var i=(py*width+px)*4;
-        if(pixels[i+3]<128)continue;
-        var r=pixels[i],g=pixels[i+1],b=pixels[i+2];
-        samples.push({rgb:[r,g,b],light:.2126*r+.7152*g+.0722*b});
+  // Multi-scale, spatially weighted edge sampling. Black is a real color,
+  // not a missing value. Local regions remain distinct instead of averaging
+  // unrelated hues across the whole artwork.
+  function ambientPatch(pixels,width,height,x,y,rx,ry){
+    var sum=[0,0,0],total=0,cx=x*(width-1),cy=y*(height-1);
+    rx=Math.max(1,width*rx);ry=Math.max(1,height*ry);
+    for(var py=Math.max(0,Math.floor(cy-ry));py<=Math.min(height-1,Math.ceil(cy+ry));py++){
+      for(var px=Math.max(0,Math.floor(cx-rx));px<=Math.min(width-1,Math.ceil(cx+rx));px++){
+        var i=(py*width+px)*4,alpha=pixels[i+3]/255;
+        if(!alpha)continue;
+        var dx=(px-cx)/rx,dy=(py-cy)/ry;
+        if(Math.abs(dx)>1 || Math.abs(dy)>1)continue;
+        var weight=alpha*Math.exp(-2*(dx*dx+dy*dy));
+        for(var c=0;c<3;c++)sum[c]+=pixels[i+c]*weight;
+        total+=weight;
       }
     }
-    if(!samples.length)return [0,0,0];
-    samples.sort(function(a,b){return a.light-b.light;});
-    var trim=Math.floor(samples.length*.15),selected=samples.slice(trim,samples.length-trim),sum=[0,0,0];
-    selected.forEach(function(p){for(var i=0;i<3;i++)sum[i]+=p.rgb[i];});
-    return sum.map(function(v){return v/selected.length;});
+    return total?sum.map(function(v){return v/total;}):[0,0,0];
   }
+  function ambientMix(a,b,t){return a.map(function(v,i){return v*(1-t)+b[i]*t;});}
   function ambientTone(rgb,max){
     var peak=Math.max.apply(Math,rgb);
     if(peak<=0)return [0,0,0];
-    // Preserve RGB proportions and local brightness rather than force a hue.
-    var factor=Math.min(.76,max/peak);
-    return rgb.map(function(v){return Math.round(v*factor);});
+    // Preserve channel ratios. Lift shadow detail gently, cap bright scenes.
+    // Exact black remains exact black.
+    var target=Math.min(max,peak*.88+Math.sqrt(peak)*2.1);
+    return rgb.map(function(v){return Math.round(v*target/peak);});
+  }
+  function ambientEdgeSample(pixels,width,height,x,y,edge){
+    var near=ambientPatch(pixels,width,height,x,y,.095,.105);
+    var inside=ambientPatch(pixels,width,height,edge==="left"?.24:x,edge==="bottom"?.76:y,.145,.16);
+    return ambientMix(near,inside,.30);
   }
   function darkArtworkPalette(pixels,width,height){
     width=width || Math.max(1,Math.floor(pixels.length/4));height=height || 1;
-    var left=[.06,.27,.50,.73,.94].map(function(y){return ambientTone(ambientPatch(pixels,width,height,.06,y),120);});
-    var bottom=[.06,.27,.50,.73,.94].map(function(x){return ambientTone(ambientPatch(pixels,width,height,x,.94),120);});
-    var base=ambientTone(bottom[0].map(function(v,i){return (v+bottom[2][i]+bottom[4][i])/3;}),82);
-    // The full edge arrays travel with the base color through the cache.
-    // Keep an RGB array for the existing ambient consumers.
-    base.left=left;base.bottom=bottom;
+    var points=[.06,.27,.50,.73,.94];
+    var leftRaw=points.map(function(y){return ambientEdgeSample(pixels,width,height,.07,y,"left");});
+    var bottomRaw=points.map(function(x){return ambientEdgeSample(pixels,width,height,x,.93,"bottom");});
+    // Tone-map the raw surface once, not the already darkened edge colors.
+    var sum=[0,0,0];
+    bottomRaw.forEach(function(p){for(var i=0;i<3;i++)sum[i]+=p[i]*.14;});
+    leftRaw.forEach(function(p){for(var i=0;i<3;i++)sum[i]+=p[i]*.06;});
+    var base=ambientTone(sum,108);
+    base.left=leftRaw.map(function(p){return ambientTone(p,145);});
+    base.bottom=bottomRaw.map(function(p){return ambientTone(p,145);});
     return base;
   }
   function ambientEdgeGradient(colors,strength,direction,tail){
@@ -4348,7 +4359,9 @@
     return "linear-gradient("+direction+","+values.join(",")+")";
   }
   function ambientRGB(palette,strength){
-    return palette.map(function(channel){return Math.round(channel*strength);}).join(",");
+    // Perceptual intensity: 50% is a visibly tinted midpoint.
+    var gain=Math.sqrt(Math.max(0,Math.min(1,strength)));
+    return palette.map(function(channel){return Math.round(channel*gain);}).join(",");
   }
   function writeAmbient(scope,palette){
     if(!scope || !scope.style)return;
@@ -4372,7 +4385,7 @@
   }
   function readArtworkPalette(image){
     try{
-      var canvas=document.createElement("canvas");canvas.width=48;canvas.height=32;
+      var canvas=document.createElement("canvas");canvas.width=72;canvas.height=48;
       var context=canvas.getContext("2d");
       if(!context)return null;
       // Match the visible cover crop for artwork already mounted in the hero.
@@ -4388,9 +4401,9 @@
           sw=cw;sh=ch;
         }
       }
-      if(sw && sh)context.drawImage(image,sx,sy,sw,sh,0,0,48,32);
-      else context.drawImage(image,0,0,48,32);
-      return darkArtworkPalette(context.getImageData(0,0,48,32).data,48,32);
+      if(sw && sh)context.drawImage(image,sx,sy,sw,sh,0,0,72,48);
+      else context.drawImage(image,0,0,72,48);
+      return darkArtworkPalette(context.getImageData(0,0,72,48).data,72,48);
     }catch(error){return null;}
   }
   function cachedAmbient(url){
@@ -4411,9 +4424,10 @@
       if(ambientStates.get(scope)!==state)return;
       state.pending=false;state.palette=palette || null;state.retryAfter=palette?0:Date.now()+60000;publishAmbient(scope,state);
     }
-    if(record){apply(record.palette);return;}
+    if(record && record.palette){apply(record.palette);return;}
     var palette=readArtworkPalette(state.image);
     if(palette){rememberAmbient(state.url,palette);apply(palette);return;}
+    if(record){apply(null);return;}
     // Do not change the original image's CORS mode. At most two short
     // anonymous sampling attempts may be in flight, with a black fallback.
     if(!isDesignScreenActive(scope) || ambientJobs>=2){
@@ -4721,6 +4735,7 @@
       "body.nflx--catalog .nflx-catalog-scene {background:var(--nflx-edge-left,linear-gradient(#000,#000)) 0 calc(-1 * var(--nflx-catalog-top-inset,0px))/100% var(--nflx-catalog-art-height,0px) no-repeat,var(--nflx-color-bg,#000)}",
       "body.nflx--catalog .nflx-catalog-hero__art::before {content:'';position:absolute;inset:0;pointer-events:none;z-index:var(--nflx-layer-scrim);background:var(--nflx-edge-left,linear-gradient(#000,#000));mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.86) 9.9%,rgba(0,0,0,.56) 20.7%,rgba(0,0,0,.16) 34.2%,transparent 45%);-webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.86) 9.9%,rgba(0,0,0,.56) 20.7%,rgba(0,0,0,.16) 34.2%,transparent 45%)}",
       "body.nflx--catalog .nflx-catalog-hero__art::after {background:linear-gradient(to bottom,transparent 65%,var(--nflx-color-bg,#000) var(--nflx-art-tail,98%),var(--nflx-color-bg,#000) 100%),var(--nflx-edge-bottom,linear-gradient(#000,#000));mask-image:var(--nflx-art-mask,linear-gradient(transparent 82%,#000 100%));-webkit-mask-image:var(--nflx-art-mask,linear-gradient(transparent 82%,#000 100%))}",
+      "body.nflx--catalog:not(.nflx-tv-light) .nflx-catalog-hero__art::before,body.nflx--catalog:not(.nflx-tv-light) .nflx-catalog-hero__art::after {backdrop-filter:blur(calc(12 * var(--nflx-dp)));-webkit-backdrop-filter:blur(calc(12 * var(--nflx-dp)))}",
       "}",
       "body.nflx--catalog .nflx-catalog-hero,body.nflx--catalog .nflx-catalog-hero__art {pointer-events:none}",
       "body.nflx--catalog .nflx-catalog-hero.nflx-more-preview .nflx-library-preview-caption {order:-3;color:var(--nflx-color-muted,#b3b3b3);font-size:var(--nflx-meta-size);font-weight:500}",
@@ -5264,6 +5279,7 @@
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient {background:none}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient::before {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 58%,var(--nflx-color-bg,#000) 100%),var(--nflx-edge-bottom,linear-gradient(#000,#000));mask-image:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,#000 100%)}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient > div {background:var(--nflx-edge-left,linear-gradient(#000,#000));mask-image:linear-gradient(to right,#000,rgba(0,0,0,.9) 23%,rgba(0,0,0,.48) 56%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000,rgba(0,0,0,.9) 23%,rgba(0,0,0,.48) 56%,transparent 100%)}",
+      "body.nflx--detail:not(.nflx-tv-light) .nflx-native-root.nflx-fixed-art-ready .nflx-main-detail-hero > .nflx-hero-gradient::before,body.nflx--detail:not(.nflx-tv-light) .nflx-native-root.nflx-fixed-art-ready .nflx-main-detail-hero > .nflx-hero-gradient > div {backdrop-filter:blur(calc(14 * var(--nflx-dp)));-webkit-backdrop-filter:blur(calc(14 * var(--nflx-dp)))}",
       "}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__body {position:relative;z-index:var(--nflx-layer-scrim);background:transparent!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__loader {z-index:var(--nflx-layer-content)}",
