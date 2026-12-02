@@ -4833,6 +4833,38 @@
       "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__title {font-size:14px}",
       "}",
       "@media(prefers-reduced-motion:reduce){body.nflx--catalog .card > .card__view {transition:none!important;transform:none!important}}",
+      "body.nflx--catalog .nflx-catalog-hero {position:relative;isolation:isolate;width:100%;height:min(56vh,calc(48vh + 38 * var(--nflx-catalog-dp)));overflow:hidden;background:#0d0d0d;box-sizing:border-box;cursor:pointer}",
+      "body.nflx--catalog .nflx-catalog-hero[hidden] {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero__art {position:absolute;inset:0;pointer-events:none;z-index:-1}",
+      "body.nflx--catalog .nflx-catalog-hero__art img {position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;object-position:top right}",
+      "body.nflx--catalog .nflx-catalog-hero__art img.nflx-catalog-hero__poster {object-fit:contain;object-position:top right}",
+      "body.nflx--catalog .nflx-catalog-hero__art::after {content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 82%,rgba(13,13,13,.25) 89.2%,rgba(13,13,13,.65) 95.5%,#0d0d0d 100%),linear-gradient(to right,#0d0d0d 28%,rgba(13,13,13,.86) 31.74%,rgba(13,13,13,.56) 35.82%,rgba(13,13,13,.16) 40.92%,transparent 45%)}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new {height:100%;min-height:0;max-height:none;display:flex;align-items:flex-end;box-sizing:border-box;padding:0 0 calc(16 * var(--nflx-catalog-dp)) var(--nflx-screen-inset);background:transparent}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__body {display:block;width:42%;max-height:100%;margin:0;padding:0}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {width:100%;max-width:none;min-width:0;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:calc(8 * var(--nflx-catalog-dp))}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__left,body.nflx--catalog .nflx-catalog-hero .full-start-new__buttons,body.nflx--catalog .nflx-catalog-hero .buttons--container,body.nflx--catalog .nflx-catalog-hero .full-start-new__reactions,body.nflx--catalog .nflx-catalog-hero .full-start-new__tagline {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:calc(28 * var(--nflx-catalog-dp));font-weight:600;line-height:1.28;margin:0;max-height:2.56em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__title img {display:block;width:auto;height:auto;max-width:min(100%,calc(220 * var(--nflx-catalog-dp)));max-height:min(17vh,calc(100 * var(--nflx-catalog-dp)));object-fit:contain;object-position:left center}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__title.nflx-catalog-hero__logo {max-height:none;display:block}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__head,body.nflx--catalog .nflx-catalog-hero .full-start-new__details {font-size:calc(14 * var(--nflx-catalog-dp));line-height:1.4;margin:0;color:#ddd}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__rate-line {margin:0;gap:.5em}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start__rate {font-size:calc(12 * var(--nflx-catalog-dp))}",
+      "body.nflx--catalog .nflx-catalog-hero__overview {font-size:calc(14 * var(--nflx-catalog-dp));line-height:1.45;color:#ddd;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0}",
+      "@media(max-width:760px) and (orientation:portrait){",
+      "body.nflx--catalog .nflx-catalog-hero {height:clamp(180px,58vw,320px)}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__body {width:65%}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:clamp(19px,5vw,25px)}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__title img {max-height:56px;max-width:100%}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__head,body.nflx--catalog .nflx-catalog-hero .full-start-new__details {font-size:13px}",
+      "body.nflx--catalog .nflx-catalog-hero__overview {-webkit-line-clamp:2;font-size:13px}",
+      "}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){",
+      "body.nflx--catalog .nflx-catalog-hero {height:48vh}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__body {width:55%}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {gap:4px}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:clamp(18px,5vh,24px)}",
+      "body.nflx--catalog .nflx-catalog-hero__overview {-webkit-line-clamp:1;font-size:13px}",
+      "}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5252,8 +5284,144 @@
     HeroFeed.nflxHeroes = true;
     Lampa.Component.add("feed", HeroFeed);
   }
+  // Reuse the native catalog card instances and full_start_new template.
+  // Never send a synthetic "full" event or substitute Activity.active().
+  function installCatalogHeroes() {
+    if (!Lampa.Component.get || !Lampa.Template.js) return;
+    ["category","category_full"].forEach(function (name) {
+      var Native = Lampa.Component.get(name);
+      if (typeof Native !== "function" || Native.nflxCatalogHero) return;
+      function Catalog(object) {
+        var comp = new Native(object);
+        if (!comp || !comp.use || !comp.scroll || !comp.scroll.minus) return comp;
+        var hero = document.createElement("section");
+        hero.className = "nflx-catalog-hero";
+        hero.hidden = true;
+        var selected = null, pending = null, timer = null, serial = 0, dead = false, bound = new WeakSet();
+        function layout() {
+          var root = comp.render(true);
+          if (!root || !root.isConnected) return;
+          if (Lampa.Layer && Lampa.Layer.update) Lampa.Layer.update(root);
+        }
+        function mount() {
+          var root = comp.render(true), port = comp.scroll.render(true);
+          if (!root || !port || hero.parentNode) return;
+          // Do not override an existing explorer or other plugin's height reservation.
+          if (port.mheight) return;
+          root.insertBefore(hero,port.parentNode === root ? port : root.firstChild);
+          comp.scroll.minus(hero);
+        }
+        function setText(root, selector, text) {
+          var el = root.querySelector(selector);
+          if (el) { el.textContent = text || ""; el.classList.toggle("hide",!text); }
+        }
+        function open() {
+          if (!selected || dead || !hero.isConnected) return;
+          var node = selected.render(true);
+          if (node && node.isConnected) $(node).trigger("hover:enter");
+        }
+        function show(card) {
+          if (dead || !card || !hero.parentNode) return;
+          var node = card.render(true), data = card.data;
+          if (!node || !data || !data.id || !(data.title || data.name) || data.blocked || data.adult || data.lgbt) return;
+          if (selected === card && !hero.hidden) return;
+          selected = card;
+          var version = ++serial, title = String(data.title || data.name);
+          var year = String(data.release_date || data.first_air_date || "").slice(0,4);
+          var vote = Number(data.vote_average || 0);
+          var tpl = Lampa.Template.js("full_start_new",{title:title,original_title:data.original_title || data.original_name || "",rating:vote > 0 ? Math.min(10,vote).toFixed(1) : "",tagline:"",descr:"",genres:"",time:"",seasons:"",countries:"",episodes:""});
+          if (!tpl || !tpl.querySelector(".full-start-new__right")) return;
+          var art = document.createElement("div");
+          art.className = "nflx-catalog-hero__art";
+          var path = data.backdrop_path || data.background_image || data.poster_path;
+          if (path) {
+            var image = document.createElement("img");
+            image.alt = "";
+            if (!data.backdrop_path && !data.background_image) image.className = "nflx-catalog-hero__poster";
+            image.src = /^https?:\/\//i.test(path) ? path : Lampa.Api.img(path,data.backdrop_path ? "w1280" : "w500");
+            image.onerror = function () { image.remove(); };
+            art.appendChild(image);
+          }
+          setText(tpl,".full-start-new__head",year);
+          var genres = Array.isArray(data.genres) ? data.genres.map(function (g) { return g && g.name; }).filter(Boolean).slice(0,3).join(" · ") : "";
+          setText(tpl,".full-start-new__details",genres);
+          var rate = tpl.querySelector(".rate--tmdb");
+          if (rate) rate.classList.toggle("hide",!(vote > 0));
+          [["imdb",data.imdb_rating],["kp",data.kp_rating]].forEach(function (pair) {
+            var el = tpl.querySelector(".rate--" + pair[0]);
+            if (el && Number(pair[1]) > 0) { el.classList.remove("hide"); if(el.firstElementChild) el.firstElementChild.textContent = String(pair[1]); }
+          });
+          var overview = document.createElement("div");
+          overview.className = "nflx-catalog-hero__overview";
+          overview.textContent = data.overview || data.description || "";
+          if (overview.textContent) tpl.querySelector(".full-start-new__right").appendChild(overview);
+          // No inactive controls: opening uses the real card's native action.
+          Array.from(tpl.querySelectorAll(".selector")).forEach(function (el) { el.classList.remove("selector","focus"); });
+          hero.replaceChildren(art,tpl);
+          hero.hidden = false;
+          layout();
+          // Add-on authors receive an isolated preview context; existing full
+          // plugins still run unmodified when the user opens the real card.
+          Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open});
+          if (feedLogosEnabled()) {
+            var identity = feedLogoIdentity({data:data});
+            if (identity) getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
+              if (!url || dead || serial !== version || !feedLogosEnabled()) return;
+              var heading = tpl.querySelector(".full-start-new__title");
+              if (!heading) return;
+              var logo = document.createElement("img");
+              logo.alt = title;
+              logo.onload = function () {
+                if (dead || serial !== version || !feedLogosEnabled()) return;
+                heading.replaceChildren(logo);
+                heading.classList.add("nflx-catalog-hero__logo");
+              };
+              logo.src = url;
+            });
+          }
+        }
+        function schedule(card,delay) {
+          if (!card || dead) return;
+          clearTimeout(timer);
+          pending = card;
+          timer = setTimeout(function () { if (!dead && pending === card) show(card); },delay);
+        }
+        function bind(card) {
+          if (!card || !card.use || !card.data || bound.has(card)) return;
+          if (!card.data.id || !(card.data.title || card.data.name) || card.data.blocked || card.data.adult || card.data.lgbt) return;
+          bound.add(card);
+          card.use({
+            onFocus:function () { schedule(card,450); },
+            onCreate:function () {
+              var node = card.render(true);
+              if (!node) return;
+              $(node).on("hover:focus.nflxCatalogHero hover:touch.nflxCatalogHero",function () { schedule(card,450); });
+              if (!pending && !selected) schedule(card,0);
+            },
+            onDestroy:function () { if (pending === card) { clearTimeout(timer); pending = null; } }
+          });
+        }
+        comp.use({
+          onCreate:mount,
+          onInstance:function (item) {
+            if (name === "category_full") bind(item);
+            else if (item && item.use) item.use({onInstance:bind});
+          },
+          onStart:function () { mount(); layout(); if (pending && !selected) schedule(pending,0); },
+          onResize:layout,
+          onPause:function () { clearTimeout(timer); },
+          onDestroy:function () { dead = true; serial++; clearTimeout(timer); hero.remove(); }
+        });
+        hero.addEventListener("click",open);
+        return comp;
+      }
+      Catalog.nflxCatalogHero = true;
+      Lampa.Component.add(name,Catalog);
+    });
+  }
   function initializePlugin() {
     installFeedHeroes();
+    installCatalogHeroes();
     Lampa.Listener.follow("full", decorateNativeDetail);
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").append(Lampa.Template.get("nflx_style", {}, true)), addHeaderNavigation(), cT(), cC(), cb() && cg());
