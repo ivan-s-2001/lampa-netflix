@@ -2287,10 +2287,20 @@
     var d0 = c3.indexOf(cZ);
     d0 >= 0 && c3.splice(d0, 1);
   }
+  // Match Lampa Layer.frameUpdate; do not assume a sidebar is always visible.
+  function nativeContentWidth() {
+    var menu = document.querySelector(".wrap__left"), nav = document.querySelector(".navigation-bar");
+    var rect = menu && menu.getBoundingClientRect();
+    var menuWidth = rect ? rect.width : 0;
+    var menuOffset = document.body.classList.contains("menu--always") || (rect && rect.left === 0 && Lampa.Platform.screen("light")) ? menuWidth : 0;
+    var landscape = window.innerWidth > window.innerHeight && window.innerHeight < 768;
+    var navWidth = landscape && nav ? nav.getBoundingClientRect().width : 0;
+    return Math.max(1,window.innerWidth - menuOffset - navWidth);
+  }
   var c9 = function () {
       function cZ(d0) {
         var d1 = this;
-        this.resume = null, this.network = new Lampa.Reguest(), this.html = $("<div class=\"nflx-canvas\"></div>"), this.canvas = document.createElement("canvas"), this.dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 1920 / window.innerWidth)), this.em = Math.max(window.innerWidth < 1000 ? 16 : 0, parseFloat(window.getComputedStyle(document.body).fontSize) || 16) * this.dpr, this.geom = geometry(Math.round(window.innerWidth * this.dpr - (window.innerWidth >= 1000 ? 5 * this.em : 0)), Math.round(window.innerHeight * this.dpr), this.em, {
+        this.resume = null, this.network = new Lampa.Reguest(), this.html = $("<div class=\"nflx-canvas\"></div>"), this.canvas = document.createElement("canvas"), this.dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 1920 / window.innerWidth)), this.em = Math.max(window.innerWidth < 1000 ? 16 : 0, parseFloat(window.getComputedStyle(document.body).fontSize) || 16) * this.dpr, this.geom = geometry(Math.round(nativeContentWidth() * this.dpr), Math.round(window.innerHeight * this.dpr), this.em, {
           rowGap: parseFloat(Lampa.Storage.get("netflix_row_gap", "0.8")),
           radius: parseFloat(Lampa.Storage.get("netflix_card_radius", "0.6")),
           cardText: Lampa.Storage.get("netflix_card_text", "on") !== "off",
@@ -2365,7 +2375,7 @@
         this.resume = d2 && d2.netflix_resume || null, c4++;
       }
       return cZ.prototype.viewportStale = function () {
-        return Math.abs(window.innerWidth - (window.innerWidth >= 1000 ? 5 * this.em / this.dpr : 0) - this.geom.w / this.dpr) > 1 || Math.abs(window.innerHeight - this.geom.h / this.dpr) > 1;
+        return Math.abs(nativeContentWidth() - this.geom.w / this.dpr) > 1 || Math.abs(window.innerHeight - this.geom.h / this.dpr) > 1;
       }, cZ.prototype.replaceSelf = function () {
         var d0 = Lampa.Activity.active();
         if (!(!d0 || d0.activity !== this.activity)) {
@@ -4541,31 +4551,18 @@
       ".nflx-error__text { font-size:1.4em; margin-bottom:.75em; }",
       ".nflx-error__url { color:#b3b3b3; margin-bottom:1.5em; overflow-wrap:anywhere; }",
       "body.nflx--active { background:#0d0d0d; color:#f1f1f1; }",
-      "body.nflx--active .wrap__content { padding-top:0; }",
-      "body.nflx--active .wrap__content .activity.layer--width { width:100% !important; }",
+      "body.nflx--canvas-detail .wrap__content { padding-top:0; }",
       "body.nflx--active .head { background:linear-gradient(to bottom,rgba(13,13,13,.9),rgba(13,13,13,0)); }",
-      "body.nflx--active .menu__item { border-radius:.6em; }",
-      "body.nflx--active .menu__text { font-size:1.15em; font-weight:500; line-height:1.3; }",
-      "body.nflx--active .menu__item.focus { outline:2px solid #fff; outline-offset:2px; }",
       ".nflx-headnav { display:none; }",
       "body.true--mobile.nflx--headnav .navigation-bar { display:none; }",
       "body.true--mobile.nflx--headnav .head__action.open--search, body.true--mobile.nflx--headnav .head__action.open--settings, body.true--mobile.nflx--headnav .nflx-headnav { display:flex; }",
       "body.true--mobile.nflx--headnav .nflx-headnav { margin-left:0; margin-right:.6em; }",
       "body.nflx--active ::selection { background:#f1f1f1; color:#0d0d0d; }",
-      "@media (min-width:1000px) {",
-      "  body.nflx--active .wrap__left { width:5em; margin-left:0; visibility:visible; background:#0d0d0d; }",
-      "  body.nflx--active .wrap__content { width:calc(100% - 5em) !important; }",
-      "  body.nflx--active:not(.menu--open) .wrap__left .menu__text { display:none; }",
-      "  body.nflx--active.menu--open .wrap__left { transform:translate3d(0,0,0); }",
-      "  body.nflx--active.menu--open .wrap__left > .scroll { width:15em; background:#0d0d0d; }",
-      "  body.nflx--active.menu--open .wrap__content { transform:translate3d(10em,0,0); }",
-      "}",
       "@media (max-width:999px) {",
       "  body.nflx--active .nflx-canvas { padding-bottom:env(safe-area-inset-bottom,0px); box-sizing:border-box; }",
       "  body.nflx--active .head__body { padding-top:env(safe-area-inset-top,0px); }",
       "}",
       "body.nflx--detail .background, body.nflx--detail .full-start__background { display:none; }",
-      "body.nflx--detail .wrap__content { padding-top:4em; }",
       "body.nflx--detail .head { background:#0d0d0d; }",
       "body.nflx--detail .nflx-detail-scroll { -webkit-mask-image:none; mask-image:none; }",
       "body.nflx--detail .nflx-detail-scroll > .scroll__content { padding-top:0; }",
@@ -5007,7 +5004,7 @@
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero__art {right:0;clip-path:none}}",
       "@media(prefers-reduced-motion:reduce){body.nflx--catalog .nflx-catalog-hero__art img {transition:none!important}}",
       "@media (prefers-reduced-motion:reduce) {",
-      "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
+      "  .nflx-btn { transition:none; }",
       "}"
     ].join("\n") + "</style>");
   }
@@ -6004,6 +6001,7 @@
         $("body").toggleClass("nflx--catalog", d0.component === "main" || d0.component === "category" || d0.component === "category_full");
         $("body").toggleClass("nflx--catalog-grid", d0.component === "category_full");
         var d1 = nativeDetail || d0.component === "netflix_detail";
+        $("body").toggleClass("nflx--canvas-detail",d0.component === "netflix_detail");
         $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on"), $("body").toggleClass("nflx--headnav", d1 && Lampa.Platform.screen("mobile") && window.innerWidth > 580);
       }
     });
