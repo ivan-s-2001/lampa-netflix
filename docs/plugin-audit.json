@@ -1,0 +1,308 @@
+[
+  {
+    "id": "card-buttons-editor",
+    "url": "https://bylampa.github.io/card_buttons_editor.js",
+    "finalUrl": "https://bylampa.github.io/card_buttons_editor.js",
+    "status": 200,
+    "bytes": 131266,
+    "sha256": "8fced80ef850fadb11a4ee3a2003aaa0bdbe3120e021539db7f8f252e4d15656",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "buttons--container",
+      "full-start-new",
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "cinema",
+    "url": "https://bylampa.github.io/cinema.js",
+    "finalUrl": "https://bylampa.github.io/cinema.js",
+    "status": 200,
+    "bytes": 425261,
+    "sha256": "e642423316c4804f607f7e63bd5766c1a5600def6eb1c0ecb276b5094008bf9d",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "collections",
+    "url": "https://cub.red/plugin/collections",
+    "error": "fetch failed"
+  },
+  {
+    "id": "color-vote",
+    "url": "https://bylampa.github.io/color_vote.js",
+    "finalUrl": "https://bylampa.github.io/color_vote.js",
+    "status": 200,
+    "bytes": 85477,
+    "sha256": "990396ed041fb7586de2ce0c9f37c0165c8f6f42d48d2b744da9ad8ba43e0e06",
+    "signals": [
+      "complite",
+      "MutationObserver"
+    ]
+  },
+  {
+    "id": "cub-rating",
+    "url": "https://plugin.rootu.top/cub-rating.js",
+    "finalUrl": "https://plugin.rootu.top/cub-rating.js",
+    "status": 200,
+    "bytes": 3578,
+    "sha256": "0268f886aa0f01f512dfd4fb6b16ff3b2b6d4471c58877a5577d0a7473d3b79c",
+    "signals": [
+      "complite"
+    ]
+  },
+  {
+    "id": "free",
+    "url": "https://nb557.github.io/plugins/free.js",
+    "finalUrl": "https://nb557.github.io/plugins/free.js",
+    "status": 200,
+    "bytes": 302,
+    "sha256": "d6a01217f9d3812f71e14e9855c560c796130ffe337c4856ad92f6536d41996f",
+    "signals": []
+  },
+  {
+    "id": "interface",
+    "url": "https://bylampa.github.io/interface.js",
+    "finalUrl": "https://bylampa.github.io/interface.js",
+    "status": 200,
+    "bytes": 40545,
+    "sha256": "b720dda4b5fd3a95ec8e48be99c81d315a19d2e638b342507848af4ed1675d85",
+    "signals": [
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "logo",
+    "url": "https://lampaplugins.github.io/store/logo.js",
+    "finalUrl": "https://lampaplugins.github.io/store/logo.js",
+    "status": 200,
+    "bytes": 1000,
+    "sha256": "e7637bea8ee2c465109916a78922af0bc3268d216d877f7cbd5a0c727dc35fa5",
+    "signals": [
+      "complite",
+      "full-start-new"
+    ]
+  },
+  {
+    "id": "maxsm-ratings",
+    "url": "https://tvigl.github.io/plugins/maxsm_ratings.js",
+    "finalUrl": "https://tvigl.github.io/plugins/maxsm_ratings.js",
+    "status": 200,
+    "bytes": 137716,
+    "sha256": "bc2582b38df4e8d8b1c2ef01996569763a3968a506453dcfb99ed983d6f8a28c",
+    "signals": [
+      "complite",
+      "full-start-new",
+      "Activity.active",
+      "MutationObserver",
+      "Template.add"
+    ]
+  },
+  {
+    "id": "online-mod",
+    "url": "https://nb557.github.io/plugins/online_mod.js",
+    "finalUrl": "https://nb557.github.io/plugins/online_mod.js",
+    "status": 200,
+    "bytes": 604446,
+    "sha256": "f70601cf97a7936a86cde605253d3c1c2e3f85976c7b39d277f38d6fb9a8b8a0",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "Activity.active",
+      "hover:enter",
+      "Component.add",
+      "Template.add"
+    ]
+  },
+  {
+    "id": "rating",
+    "url": "https://nb557.github.io/plugins/rating.js",
+    "finalUrl": "https://nb557.github.io/plugins/rating.js",
+    "status": 200,
+    "bytes": 11132,
+    "sha256": "e0e99f0a874ffbde14f09c9e4244a2ab8d3d1adb3fe100d97d1cae6ad73593df",
+    "signals": [
+      "complite",
+      "Activity.active"
+    ]
+  },
+  {
+    "id": "rating-omdb",
+    "url": "https://tvigl.github.io/plugins/rating_omdb.js",
+    "finalUrl": "https://tvigl.github.io/plugins/rating_omdb.js",
+    "status": 200,
+    "bytes": 138638,
+    "sha256": "2d80f0a7b5647d2bf3f8d701ca7dd6650596b2beaa0b251f6f2f2dc85340cdf6",
+    "signals": [
+      "complite",
+      "full-start-new",
+      "Activity.active",
+      "MutationObserver",
+      "Template.add"
+    ]
+  },
+  {
+    "id": "rootu-rutube",
+    "url": "https://plugin.rootu.top/rutube.js",
+    "finalUrl": "https://plugin.rootu.top/rutube.js",
+    "status": 200,
+    "bytes": 36845,
+    "sha256": "dafb52ff1c8bdf39dbcf8df979a8ffe2337d65e350fcbacf82e83b4d708c6281",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "rutube",
+    "url": "https://tvigl.github.io/plugins/rutube.js",
+    "finalUrl": "https://tvigl.github.io/plugins/rutube.js",
+    "status": 200,
+    "bytes": 22515,
+    "sha256": "a248d76d5a3064d30c69979ffcb084345cb5640863388559443cb41b884b6eb0",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "hover:enter",
+      "Player.listener"
+    ]
+  },
+  {
+    "id": "seasons-episodes",
+    "url": "https://bylampa.github.io/seas_and_eps.js",
+    "finalUrl": "https://bylampa.github.io/seas_and_eps.js",
+    "status": 200,
+    "bytes": 77213,
+    "sha256": "a35d0f1284ce0d8e0ad160f3b1a1876db0624801795038484434d94549be9e87",
+    "signals": [
+      "complite",
+      "full-start-new"
+    ]
+  },
+  {
+    "id": "synology",
+    "url": "https://and7ey.github.io/lampa/synology_nas.js",
+    "finalUrl": "https://and7ey.github.io/lampa/synology_nas.js",
+    "status": 200,
+    "bytes": 30388,
+    "sha256": "1c8dd4577755c0806b3bf74a01c3d545141aa23ac399a5dbe435a20d870db4c0",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "Activity.active",
+      "hover:enter",
+      "Component.add",
+      "Template.add"
+    ]
+  },
+  {
+    "id": "tmdb-proxy",
+    "url": "https://plugin.rootu.top/tmdb.js",
+    "finalUrl": "https://plugin.rootu.top/tmdb.js",
+    "status": 200,
+    "bytes": 935,
+    "sha256": "f33e952a9dae5085b27b9b63049d5bf2fba88f301092e7f61f214f04d0c61b52",
+    "signals": []
+  },
+  {
+    "id": "torrent-download",
+    "url": "https://lampame.github.io/main/td.js",
+    "finalUrl": "https://lampame.github.io/main/td.js",
+    "status": 200,
+    "bytes": 159,
+    "sha256": "2ee8f0702ee5314a3c0c03987c87f25ab125ffea41c65b2d0aae74fec94758a8",
+    "signals": []
+  },
+  {
+    "id": "torrent-manager-source",
+    "url": "https://lampame.github.io/main/torrentmanager/torrentmanager.js",
+    "finalUrl": "https://lampame.github.io/main/torrentmanager/torrentmanager.js",
+    "status": 200,
+    "bytes": 313493,
+    "sha256": "08c1413b30a1d07a7107b957b608245f0a917450627f9e91dfef77316ffa18a3",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "full-start-new",
+      "Activity.active",
+      "hover:enter",
+      "Component.add",
+      "Template.add"
+    ]
+  },
+  {
+    "id": "trailers",
+    "url": "https://plugin.rootu.top/trailers.js",
+    "finalUrl": "https://plugin.rootu.top/trailers.js",
+    "status": 200,
+    "bytes": 6123,
+    "sha256": "f3f586e067813009bf2e5310dc9b0fb66742126e1a668a79f2819d900c20b04c",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "trakt",
+    "url": "https://lampame.github.io/main/trakttv.js",
+    "finalUrl": "https://lampame.github.io/main/trakttv.js",
+    "status": 200,
+    "bytes": 143,
+    "sha256": "c1a6221eae40caa47cf4b0d090fb0e9a4aea8f1645210e062ecdcc5a4645456b",
+    "signals": []
+  },
+  {
+    "id": "trakt-source",
+    "url": "https://lampame.github.io/main/TraktTV/TraktTV.js",
+    "finalUrl": "https://lampame.github.io/main/TraktTV/TraktTV.js",
+    "status": 200,
+    "bytes": 519135,
+    "sha256": "7deb6792d720b731c34fa6984c7e08341dccbf660ef5332c4a1a4598276afe96",
+    "signals": [
+      "complite",
+      "full-start__button",
+      "full-start-new",
+      "Activity.active",
+      "hover:enter",
+      "Component.add",
+      "Template.add",
+      "Player.listener"
+    ]
+  },
+  {
+    "id": "ts-bridge",
+    "url": "https://zgoly.github.io/lampa-plugins/ts-bridge.js",
+    "finalUrl": "https://zgoly.github.io/lampa-plugins/ts-bridge.js",
+    "status": 200,
+    "bytes": 16577,
+    "sha256": "31026d8bb08dd9600413c1225fcc773ec6d19ff44fca1c012c02ef9902dcb5a2",
+    "signals": [
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "ts-preload",
+    "url": "https://plugin.rootu.top/ts-preload.js",
+    "finalUrl": "https://plugin.rootu.top/ts-preload.js",
+    "status": 200,
+    "bytes": 11417,
+    "sha256": "2baead1dff13bea3825284f0a0d779dbd8be1b41d6fb8256f9d29304bad1ba15",
+    "signals": [
+      "hover:enter"
+    ]
+  },
+  {
+    "id": "youtube",
+    "url": "https://raw.githubusercontent.com/levende/lampa-plugins/master/youtube.js",
+    "finalUrl": "https://raw.githubusercontent.com/levende/lampa-plugins/master/youtube.js",
+    "status": 200,
+    "bytes": 33,
+    "sha256": "d4442abc08ee560192ae990fe496fd258f201197176bd59f78b9f8a9f314a916"
+  }
+]

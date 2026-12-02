@@ -1,0 +1,14 @@
+{
+  "name": "lampa-netflix-source",
+  "private": true,
+  "scripts": {
+    "source:restore": "node scripts/restore-source.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@babel/generator": "^7.28.0",
+    "@babel/parser": "^7.28.0",
+    "@babel/traverse": "^7.28.0",
+    "@babel/types": "^7.28.0"
+  }
+}

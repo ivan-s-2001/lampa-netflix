@@ -1,2 +1,4786 @@
-/* lampa-netflix: a Lampa.Plugin — https://github.com/adambenhassen/lampa-netflix */
-'use strict';(function(a,b){var dG=a0b,c=a();while(!![]){try{var d=-parseInt(dG(0x261))/0x1*(-parseInt(dG(0x4c3))/0x2)+-parseInt(dG(0x58f))/0x3+parseInt(dG(0x347))/0x4*(-parseInt(dG(0x361))/0x5)+-parseInt(dG(0x50d))/0x6+-parseInt(dG(0x346))/0x7+-parseInt(dG(0x313))/0x8+-parseInt(dG(0x36b))/0x9*(-parseInt(dG(0x1d2))/0xa);if(d===b)break;else c['push'](c['shift']());}catch(e){c['push'](c['shift']());}}}(a0a,0x1bd06));function a0a(){var ls=['Ряд\x20стрімінгових\x20сервісів\x20угорі\x20головної\x20—\x20Усі,\x20Netflix\x20та\x20інші,\x20що\x20пропонує\x20сервер.\x20Вимкнено:\x20лише\x20головна\x20Netflix.','nflx_card_text_d','first_air_date','update','Описание','netflix_season','nflx_min','arc','min','сезон','next','Меньше\x20трафика,\x20то\x20же\x20качество.\x20Выключите\x20для\x20JPEG,\x20если\x20устройство\x20не\x20показывает\x20обложки;\x20действует\x20для\x20новых\x20экранов.','Player','nflx_seasons','bmp','col','html','#C9B79C','nflx_home','length','GET','ФИЛЬМ','start_page','Ce\x20film\x20est','playerState','radius','save','Вертикальний\x20простір\x20між\x20рядами\x20на\x20головному\x20екрані.','Назви','1312290WaTvsX','Card\x20cache','Marquer\x20comme\x20non\x20vu','\x22></use></svg></div>','https://www.youtube-nocookie.com/embed/','px\x20monospace','disable_features','#01b4e4','getComputedStyle','Activity','canvas','nflx_trailer_preview_d','/img/providers/netflix.svg','Compact','Combien\x20de\x20cartes\x20dessinées\x20restent\x20en\x20mémoire.\x20Moins\x20si\x20l\x27application\x20redémarre\x20seule\x20en\x20naviguant\x20;\x20plus\x20pour\x20un\x20retour\x20arrière\x20plus\x20fluide.','Could\x20not\x20reach\x20the\x20Netflix\x20companion\x20server','Netflix\x20:\x20impossible\x20de\x20charger\x20le\x20genre','nflx_play_start','resize','Для\x20тайтла\x20без\x20превью\x20сервиса\x20проигрывать\x20его\x20трейлер\x20с\x20YouTube\x20на\x20билборде\x20(бета).','Показати\x20всі','value','hudAt','Пігулки','netflix_card_radius','netflix_classics','FILM','.svg','Вимкнено','addEventListener','loadContinue','levels','network','box','cover','Onglets\x20des\x20services\x20(bêta)','SettingsApi','heroLeft','netflix_home','stripH','Круглые','hash','Проигрывать\x20клипы\x20тайтла\x20поверх\x20билборда,\x20пока\x20он\x20в\x20фокусе.','__proto__','ДОКУМЕНТАЛЬНИЙ','height','pollTimer','dirty','style','<div\x20class=\x22head__action\x20selector\x20nflx-headnav\x22><svg\x20width=\x22100%\x22\x20height=\x22100%\x22><use\x20xlink:href=\x22#sprite-','measureText','hidden','rowAt','nflx_mark_watched','nflx_trailer_preview','row','card_interfice_reactions','innerHeight','nflx_card_text','Просторно','Marquer\x20comme\x20vu','badge','icon','directors','visibility','mobile','Чий\x20Netflix\x20показує\x20головний\x20екран:\x20чарти\x20Топ-10,\x20популярне,\x20тайтли.\x20«Автоматично»\x20—\x20за\x20вашим\x20розташуванням.','nflx_err_play','nflx_classics_name','hideSynopsis','onCard','meta','M\x20pool:','onSetting','heroOverlap','fadeOut','percent','aucune\x20URL\x20de\x20serveur','hls','metaW','runtime','rgba(0,0,0,0)','bitmap','onMessage','ring','continue','bmp:','addComponent','textBaseline','Country','nflx_corners','Arrays','nflx_no_sources','rgba(20,20,20,0)','scrollY','hud','method','number_of_seasons','700\x20','Адрес\x20сопутствующего\x20сервера.\x20Пусто\x20—\x20встроенный\x20по\x20умолчанию.','standard','</span></div></div></div>','touches','/season/','cast','Продюсери','rgba(0,0,0,.35)','seasons_label','nflx_preparing','removeChild','teardownHls','continues','eyeGlyph','nflx_webp','#8c8c8c','metaX','\x20loop:','reactionsGet','activity','800\x20','cardText','<style>.nflx-canvas{position:relative;width:100%;height:100vh;overflow:hidden;background:#141414;font-family:\x22Netflix\x20Sans\x22,\x22Helvetica\x20Neue\x22,Helvetica,Arial,sans-serif}.nflx-canvas\x20canvas{position:relative;display:block;width:100%;height:100%}.nflx-preview{position:absolute;top:0;left:0;width:100%;max-width:none;object-fit:cover;background:#000;display:none}.nflx-btn{display:inline-flex;align-items:center;padding:.55em\x201.8em;border-radius:.25em;background:rgba(109,109,110,.7);color:#fff;font-weight:700;transition:transform\x20.1s\x20ease,background\x20.1s\x20ease}.nflx-btn.focus{background:#fff;color:#000;transform:scale(1.08);box-shadow:0\x20.4em\x201.2em\x20rgba(0,0,0,.55)}.nflx-error{position:relative;padding:4em\x202em;text-align:center}.nflx-error__text{font-size:1.4em;margin-bottom:.5em}.nflx-error__url{color:#808080;margin-bottom:1.5em}body.nflx--active{background:#141414}body.nflx--active\x20.wrap__content{padding-top:0}body.nflx--active\x20.head{background:linear-gradient(to\x20bottom,rgba(0,0,0,.92)\x200,rgba(0,0,0,.55)\x2060%,rgba(0,0,0,0)\x20100%)}body.nflx--glass\x20.navigation-bar__body{background:rgba(255,255,255,.08);box-shadow:inset\x200\x200\x200\x201.5px\x20rgba(255,255,255,.22);-webkit-backdrop-filter:blur(.4em);backdrop-filter:blur(.4em)}.nflx-headnav{display:none}body.true--mobile.nflx--headnav\x20.navigation-bar{display:none}body.true--mobile.nflx--headnav\x20.head__action.open--search,body.true--mobile.nflx--headnav\x20.head__action.open--settings,body.true--mobile.nflx--headnav\x20.nflx-headnav{display:flex}body.true--mobile.nflx--headnav\x20.nflx-headnav{margin-left:0;margin-right:.6em}body.true--mobile.nflx--headnav.orientation--landscape\x20.head\x20.head__body{padding-right:0}</style>','lineWidth','Companion\x20server\x20address.\x20Empty\x20=\x20the\x20built-in\x20default.','The\x20description\x20under\x20the\x20title,\x20and\x20the\x20cast\x20and\x20maker\x20lines\x20on\x20the\x20detail\x20page.\x20Off\x20leaves\x20the\x20name,\x20the\x20year\x20and\x20genres,\x20the\x20rating\x20and\x20netflix\x27s\x20own\x20tagline.','render','FPS,\x20найгірший\x20кадр,\x20черга\x20зображень,\x20картки\x20та\x20пам\x27ять\x20у\x20кутку\x20—\x20для\x20пошуку\x20підлагувань\x20на\x20пристрої.','Название,\x20жанр\x20и\x20год\x20под\x20каждой\x20карточкой.\x20Выключено\x20—\x20только\x20обложки;\x20названия\x20эпизодов\x20и\x20актёров\x20остаются.','Добавлен\x20Apple\x20TV+','failed','24165EkbDDS','rest','top','queue','openTile','Усі','setScene','More\x20Info','standIn','Automatique','netflix_preview','Netflix:\x20не\x20вдалося\x20завантажити\x20трейлер','pause','Timeline','У\x20ролях','Roomy','Tout\x20voir','count','Netflix:\x20не\x20удалось\x20загрузить\x20сезон','heroTrailer','append','all-trending','show','actor','error','Іконки','Відстань\x20між\x20рядами','clear','Netflix:\x20не\x20вдалося\x20завантажити\x20тайтл','Сезони','Цей\x20серіал','swipeHero','border','nflx_more_info','tags','hasOwnProperty','Продовжити\x20перегляд','Whose\x20Netflix\x20the\x20home\x20shows:\x20Top\x2010\x20charts,\x20trending,\x20titles.\x20Automatic\x20follows\x20your\x20location.','netflix:\x20provider\x20play\x20failed','nflx_strip_icons','parse_lang','Названия','color','Seasons','НОВОЕ','nextStop','Без\x20звуку','round','rgba(0,0,0,.8)','Smaller\x20image\x20downloads,\x20same\x20quality.\x20Turn\x20off\x20for\x20JPEG\x20if\x20your\x20device\x20shows\x20no\x20artwork;\x20applies\x20to\x20newly\x20opened\x20screens.','episode_count','e4ef5b2','Start\x20Lampa\x20on\x20the\x20Netflix\x20home\x20and\x20make\x20the\x20Home\x20button\x20return\x20to\x20it.\x20Off:\x20open\x20it\x20from\x20the\x20menu.','progress','\x20—\x20Trailer','epH','open','Espace\x20vertical\x20entre\x20les\x20rangées\x20de\x20l\x27accueil.','nflx_all','#fff','nflx_no','hintBmp','Прев\x27ю\x20на\x20білборді','Netflix\x20comme\x20accueil','observe','visible','Component','follow','rowId','tick','Lang','preparing','Template','parser_use','Изображения\x20WebP','0.25','changedTouches','wheelTimer','mode','kind','refill','btnH','/home?','Эпизоды','release','nflx_default','titleFont','episodes_grid','none','Petit','onload','Directed\x20by','clientX','Огляд','still','torrents','genre_id','Mark\x20as\x20unwatched?','Wordmarks','How\x20the\x20row\x20of\x20streaming\x20services\x20at\x20the\x20top\x20of\x20the\x20home\x20is\x20drawn','ms\x20art:','Noty','nflx_trailer','youtube_trailer','parse','display','heroButtons','.shots-view-button','opts','openedAt','Reprendre\x20la\x20lecture','call','Стеклянные\x20кнопки','Большой','tap','lowImg','retireHint','Отметить\x20сезон\x20просмотренным','Extraits','abs','narrow','Без\x20звука','badges','poster_logo','anime','eps','seasons_grid','Кліпи','Parcourir','cardLate','country=','Provider\x20tabs\x20(beta)','Подробнее','createImageData','pickSeason','stripHintBubble','Episodes','split','Barre\x20des\x20services','collectionFocus','tomatometer','setReactions','fit','Head','toStop','Заокруглені','stroke','reactions_','Classics','nflx_clips','media_type','ringBmp','text','stopPrefetch','nflx_produced','saison','#ffd166','Не\x20вдалося\x20з\x27єднатися\x20із\x20сервером\x20Netflix','Debug\x20overlay','react','counter','ready','Отметить\x20непросмотренным','cardHeight','netflix:\x20classics\x20play\x20fetch\x20failed','#bcbcbc','brand','fadeH','nflx_classics','Спробувати\x20ще\x20раз','hudFrames','touchstart','late','metaH','scene','noText','saisons','loadRest','Вкладки\x20сервісів\x20(бета)','auto','titleSize','Смотреть','lampa_settings','image.tmdb.org/','release_date','All','A\x20row\x20of\x20what\x20you\x27ve\x20started,\x20from\x20Lampa\x27s\x20history\x20—\x20Netflix\x20titles\x20only.','Актори','keep','view','items','nflx_err_title','Card\x20corners','Marquer\x20la\x20saison\x20comme\x20non\x20vue','draw','onStop','Актёры','muted','name','frameTimer','tmdb','mine','heroBottom','btnSize','removeEventListener','nflx--active','native','wrapped','not','markGenreRows','nflx_cache','checked','nflx_more_like','Обычный','metaSubLine','drawImage','Cette\x20série\x20est','media','nflx_retry','overview','disconnect','topW','pendingTimer','Звичайний','destroy','find','Програвати\x20кліпи\x20тайтлу\x20поверх\x20білборда,\x20поки\x20він\x20у\x20фокусі.','#e5e5e5','pop','loader','paintProgress','shown','decode','pending','onBack','closePath','Ряд\x20начатого\x20из\x20истории\x20Lampa\x20—\x20только\x20тайтлы\x20Netflix.','paintRow','classics','/api/','ended','Netflix:\x20showing\x20the\x20US\x20home\x20while\x20this\x20country\x27s\x20is\x20built\x20for\x20the\x20first\x20time,\x20about\x20a\x20minute…','strip','providers','Row\x20spacing','rgba(255,255,255,.1)','Вкладка\x20«Класика»','matches','ensure','composeHero','then','Круглі','Превью\x20на\x20билборде','nflx_continue_d','hitTest','Netflix\x20:\x20rien\x20à\x20lire\x20pour\x20ce\x20titre','asked','#a7e9b8','Сколько\x20отрисованных\x20карточек\x20остаётся\x20в\x20памяти.\x20Меньше\x20—\x20если\x20приложение\x20само\x20перезапускается\x20при\x20просмотре;\x20больше\x20—\x20плавнее\x20листать\x20назад.','get','dpr','streamed','scoreLine','sceneData','Icônes','similar','netflix_glass','nflx_size_normal','Création','prototype','focus','bytes','fillStyle','LIMITED\x20SERIES','responseText','Текст\x20под\x20карточками','rgba(255,255,255,.3)','netflix_providers','nflx_preview','How\x20rounded\x20the\x20cards\x20are.','Скільки\x20намальованих\x20карток\x20лишається\x20в\x20пам\x27яті.\x20Менше\x20—\x20якщо\x20застосунок\x20сам\x20перезапускається\x20під\x20час\x20перегляду;\x20більше\x20—\x20плавніше\x20гортати\x20назад.','first_season','netflix:\x20provider\x20open\x20failed','netflix_country','taglines','glass','cardW','Mark\x20season\x20as\x20unwatched','episode_number','onLong','TMDB','\x20is\x20not\x20a\x20constructor\x20or\x20null','exp','tile','DOCUMENTAIRE','Netflix:\x20could\x20not\x20load\x20the\x20genre','composeHint','netflix_debug','data','#000','textAlign','60eqGmcW','Reguest','\x20vid:','menu','#0d253f','Liquid\x20glass\x20buttons','yearFont','reactions','trim','touchend','hero','fillRect','seen','#2f2f2f','src','swapHero','Netflix:\x20главная\x20для\x20этой\x20страны\x20собирается\x20впервые,\x20около\x20минуты…','tabError','playing','Netflix','cornerBadges','Продолжить\x20просмотр','.nflx-error__btn','episodes','replace','wheel','Tout','about:blank','mute','stopPolling','.nflx-error__url','Кеш\x20карточек','Regarder','Arrondis','flingV','btnPadX','cards','metaSize','heroBtns','Apple\x20TV+\x20a\x20été\x20ajouté','https://www.youtube.com/watch?v=','</div><div\x20class=\x22nflx-error__url\x22></div><div\x20class=\x22selector\x20nflx-btn\x20nflx-error__btn\x22>','corner','Cast','aspect','full','heroBlurBmp','done','Класика','rgba(255,255,255,.4)','URL\x20du\x20serveur','listener','pad','onerror','#fa320a','600\x20','className','floor','Цей\x20фільм','НОВЕ','youtube','resumeState','Адреса\x20супутнього\x20сервера.\x20Порожньо\x20—\x20вбудована\x20за\x20замовчуванням.','Маленький','Superposition\x20de\x20débogage','setEpisodes','querySelectorAll','concat','original_title','screen','pulse','This\x20show\x20is','pointerEvents','\x20·\x20','setLive','Season','</div></div>','Вертикальное\x20расстояние\x20между\x20рядами\x20на\x20главном\x20экране.','Как\x20рисуется\x20ряд\x20стриминговых\x20сервисов\x20вверху\x20главной','heroTimer','Netflix\x20як\x20головна','\x20—\x20','blur','Ряд\x20стриминговых\x20сервисов\x20вверху\x20главной\x20—\x20Все,\x20Netflix\x20и\x20другие,\x20что\x20предлагает\x20сервер.\x20Выключено:\x20только\x20главная\x20Netflix.','polls','nflx_on','label','Adresse\x20du\x20serveur\x20compagnon.\x20Vide\x20=\x20celle\x20intégrée\x20par\x20défaut.','stop','naturalHeight','https://frfx.adambh.dev/usage/ping','head','video.player-video__video','Netflix:\x20сервер\x20недоступен','Включено','Serré','Marquer\x20comme\x20non\x20vu\x20?','onResize','nflx_row_gap_d','Скруглённые','settings_rest_source','Trailer\x20previews','nflx_browse','cub','Наскільки\x20заокруглені\x20картки.','heroStack','w500','max','nflx_mark_unwatched','Позначити\x20сезон\x20як\x20непереглянутий','listening','tagline','hintAt','СЕРИАЛ','Netflix:\x20не\x20вдалося\x20завантажити\x20жанр','Images\x20plus\x20légères,\x20même\x20qualité.\x20Désactivez\x20pour\x20du\x20JPEG\x20si\x20l\x27appareil\x20n\x27affiche\x20aucun\x20visuel\x20;\x20s\x27applique\x20aux\x20écrans\x20ouverts\x20ensuite.','0.8','push','\x22Netflix\x20Sans\x22,\x22Helvetica\x20Neue\x22,Helvetica,Arial,sans-serif','Описание\x20под\x20названием,\x20а\x20на\x20странице\x20фильма\x20—\x20строки\x20актёров\x20и\x20создателей.\x20Выключено\x20—\x20остаются\x20название,\x20год\x20и\x20жанры,\x20рейтинг\x20и\x20собственный\x20подзаголовок\x20netflix.','nflx_size_tiny','function','preview_now','showTiles','season_number','waiting','/img/reactions/','overCard','Отметить\x20просмотренным?','type','sort','rgba(109,109,110,.7)','pan','netflix_id','reactions_ready','nflx_cache_d','addParam','homeUrl','arcTo','loadSource','#3a3a3a','Країна','stops','1vrGfVY','heroH','geom','nflx_mark_title','memory','\x20-\x20','charAt','filter','home','ДОКУМЕНТАЛЬНЫЙ','off','netflix_webp','simpsonsua','Grand','Netflix:\x20для\x20этого\x20тайтла\x20нечего\x20воспроизвести','sin','#0ac855','usedJSHeapSize','rgba(255,255,255,.16)','Lire\x20les\x20extraits\x20du\x20titre\x20sur\x20la\x20bannière\x20tant\x20qu\x27elle\x20a\x20le\x20focus.','netflix','Ronds','Distribution','Netflix:\x20не\x20удалось\x20загрузить\x20трейлер','SERIES','person','wordmarks','Saison','flingRow','search','netflix_synopsis','FPS,\x20худший\x20кадр,\x20очередь\x20изображений,\x20карточки\x20и\x20память\x20в\x20углу\x20—\x20для\x20поиска\x20подтормаживаний\x20на\x20устройстве.','no\x20server\x20url','heroStage','number','{time}\x20left','switchTab','lineJoin','icons','after','/api/continue?','залишилось\x20{time}','block','title_torrents','Trailer','/continue?','every','grid','/default.jpg\x22\x20/>','onFocus','0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#$%*+,-.:;=?@[]^_{|}~','removeAttribute','starved','getElementsByTagName','selectbox_icon','Tiny','status','.hide','rank','shit','check','poster_path','backdrop','prefetchHeads','names','Starring','Netflix\x20as\x20home','hudOn','<img\x20src=\x22','setMuted','0000','showFocus','Cache\x20des\x20cartes','Дивитися\x20спочатку','genreId','Позначити\x20як\x20переглянуте','change','Опис','getAttribute','sound','Production','nameTab','countries','command','setHero','preventDefault','skeleton','Frosted,\x20translucent\x20billboard\x20buttons\x20—\x20and\x20the\x20phone\x27s\x20navigation\x20bar\x20on\x20Netflix\x20screens.\x20Applies\x20when\x20you\x20return\x20to\x20a\x20screen.','Clips','Чей\x20Netflix\x20показывает\x20главный\x20экран:\x20чарты\x20Топ-10,\x20популярное,\x20тайтлы.\x20«Автоматически»\x20—\x20по\x20вашему\x20местоположению.','hudWorst','Вкладка\x20«Классика»','targetY','component','KEEP','creators','prefetchTimer','strokeStyle','Творці','Просторо','post','nflx_see_all','loadedmetadata','splice','pointer','Епізоди','Images\x20WebP','duration','rgba(','busy','Off','Normal','metaLines','settleFocus','faces','Netflix:\x20could\x20not\x20load\x20the\x20title','tmdb_id','netflix_resume','nflx_show_is','В\x20ролях','resume','bmpW','send','stripStyle','playsinline','heroCount','panX','Звичайно','Api','сезонів','cardWidth','progressLabel','Text\x20under\x20cards','Listener','&nowait=1','fadeBottom','again','Select','selectbox_item','short','f=webp','netflix_card_text','ctx','poster','Иконки','createLinearGradient','Mark\x20as\x20unwatched','netflix_card_cache','ФІЛЬМ','rows','metaFont','message','Saisons','wanted','want','art','gap','heroButton','titleH','<svg\x20xmlns=\x22http://www.w3.org/2000/svg\x22\x20viewBox=\x226\x206\x2052\x2052\x22><circle\x20cx=\x2232\x22\x20cy=\x2232\x22\x20r=\x2225\x22\x20fill=\x22#8C7B63\x22/><circle\x20cx=\x2232\x22\x20cy=\x2232\x22\x20r=\x2210\x22\x20fill=\x22#141414\x22/><g\x20fill=\x22#141414\x22><circle\x20cx=\x2232\x22\x20cy=\x2216\x22\x20r=\x225\x22/><circle\x20cx=\x2232\x22\x20cy=\x2248\x22\x20r=\x225\x22/><circle\x20cx=\x2216\x22\x20cy=\x2232\x22\x20r=\x225\x22/><circle\x20cx=\x2248\x22\x20cy=\x2232\x22\x20r=\x225\x22/><circle\x20cx=\x2220.7\x22\x20cy=\x2220.7\x22\x20r=\x224\x22/><circle\x20cx=\x2243.3\x22\x20cy=\x2220.7\x22\x20r=\x224\x22/><circle\x20cx=\x2220.7\x22\x20cy=\x2243.3\x22\x20r=\x224\x22/><circle\x20cx=\x2243.3\x22\x20cy=\x2243.3\x22\x20r=\x224\x22/></g><circle\x20cx=\x2232\x22\x20cy=\x2232\x22\x20r=\x223\x22\x20fill=\x22#C9B79C\x22/></svg>','Désactivé','Classics\x20tab','source_id','retryResume','back','More\x20Like\x20This','art_text','prop','nflx_season_many','lineTo','#E50914','МІНІСЕРІАЛ','rgba(0,0,0,.75)','/api/providers','live','Netflix:\x20джерел\x20не\x20встановлено','slice','Storage','1566232MHDvQY','Менші\x20завантаження,\x20та\x20сама\x20якість.\x20Вимкніть\x20для\x20JPEG,\x20якщо\x20пристрій\x20не\x20показує\x20обкладинки;\x20діє\x20для\x20нових\x20екранів.','M\x20img:','Фильмы\x20из\x20открытого\x20фонда\x20archive.org\x20вкладкой\x20на\x20панели\x20сервисов\x20—\x20немое\x20кино,\x20нуар,\x20ужасы,\x20фантастика,\x20комедии\x20и\x20вестерны;\x20воспроизводятся\x20напрямую\x20с\x20archive.org.','addColorStop','FPS,\x20pire\x20durée\x20d\x27image,\x20file\x20d\x27images,\x20cartes\x20dessinées\x20et\x20mémoire\x20dans\x20le\x20coin\x20—\x20pour\x20traquer\x20les\x20saccades\x20sur\x20l\x27appareil.','rating','resizeTimer','unMute','remove','Platform','Icons','billboardShowing','SÉRIE','indexOf','La\x20description\x20sous\x20le\x20titre,\x20et\x20les\x20lignes\x20de\x20la\x20distribution\x20et\x20des\x20créateurs\x20sur\x20la\x20page\x20du\x20titre.\x20Désactivé\x20:\x20restent\x20le\x20nom,\x20l\x27année\x20et\x20les\x20genres,\x20la\x20note\x20et\x20l\x27accroche\x20de\x20netflix.','blurBmp','perRow','nflx_strip_pills','Tiles','cursor','yt:','armPreview','timer','Created\x20by','trending','url','Pills','loadSeason','Режисер','px\x20Arial\x20Black,Arial,sans-serif','#2a2a2a','create','nflx_err_season','loadBrowse','netflix:\x20cannot\x20register\x20the\x20classics\x20tab','Ряд\x20розпочатого\x20з\x20історії\x20Lampa\x20—\x20лише\x20тайтли\x20Netflix.','bottomFade','Try\x20again','button','NOUVEAU','Netflix:\x20server\x20unreachable','loadProviders','now','Sans\x20le\x20son','Запускати\x20Lampa\x20з\x20головної\x20Netflix;\x20кнопка\x20Home\x20повертає\x20на\x20неї.\x20Вимкнено\x20—\x20відкривайте\x20з\x20меню.','nflx_continue','Матовые\x20полупрозрачные\x20кнопки\x20билборда,\x20а\x20на\x20телефоне\x20и\x20панель\x20навигации\x20на\x20экранах\x20Netflix.\x20Действует\x20после\x20возврата\x20на\x20экран.','load','heroBtnKey','Трейлери\x20на\x20білборді','1468957soBcdj','3432gwwNzk','info','netflix_strip_hint','{time}','wordmark','Netflix:\x20источники\x20не\x20установлены','#141414','genre','nflx_unmark_season','playlist','heroKey','hudSub','loadHead','torrents_use','refreshMarks','hintBox','nflx_providers_d','constructor','glass\x0a','watched','hudLine','Докладніше','Continue\x20Watching','tiles','Bandes-annonces\x20sur\x20la\x20bannière','trailer','305ROAdOL','Hls','\x20мин','clips','nflx_off','px\x20','Rounded','trigger','source','NEW','1165059kzlMhJ','movingUntil','badgeCards','Увімкнено','#232323','lang=','naturalWidth','nflx_providers','Non','touchcancel','catch','nflx_glass','Повторить','netflix_detail','card','#777','Смотреть\x20сначала','nflx_hour_short','<svg\x20viewBox=\x220\x200\x2024\x2024\x22\x20fill=\x22currentColor\x22><path\x20d=\x22M5\x203h4l6\x2012.5V3h4v18h-4L9\x208.5V21H5z\x22/></svg>','billboard','nflx_new','M\x20scr:','\x22\x20/>','arm','hasAttribute','audience','protocol','title','bindPointer','font','Mark\x20as\x20watched','pendingSince','string','Netflix:\x20немає\x20що\x20відтворити\x20для\x20цього\x20тайтлу','nflx_round','nflx_tabs_hint','top10','set','nflx_play','getContext','select','original','rgba(255,255,255,.9)','For\x20a\x20title\x20no\x20service\x20can\x20preview,\x20play\x20its\x20YouTube\x20trailer\x20on\x20the\x20billboard\x20(beta).','alphabetic','postMessage','nflx_starring','result','Public-domain\x20films\x20from\x20archive.org\x20as\x20a\x20tab\x20on\x20the\x20provider\x20strip\x20—\x20silent\x20classics,\x20noir,\x20horror,\x20sci-fi,\x20comedy\x20and\x20westerns;\x20they\x20play\x20from\x20archive.org\x20itself.','/genre/','Titres\x20similaires','lineCap','Автоматически','setPrototypeOf','tabindex','mount','Додано\x20Apple\x20TV+','Billboard\x20preview','900\x20','heads','translate','nflx_err_trailer','year','backward','Class\x20extends\x20value\x20','setButtons','#34c759','viewportStale','contentWindow','metaYearSize','rgba(255,255,255,.7)','Як\x20малюється\x20ряд\x20стрімінгових\x20сервісів\x20угорі\x20головної','cos','play','Synopsis','removeClass','Панель\x20сервисов','strokeText','time','nflx_size_small','Netflix:\x20building\x20this\x20country\x27s\x20home\x20for\x20the\x20first\x20time,\x20about\x20a\x20minute…','cardArtStages','video','Адреса\x20сервера','FPS,\x20worst\x20frame\x20time,\x20image\x20queue,\x20drawn\x20cards\x20and\x20memory\x20in\x20the\x20corner\x20—\x20for\x20hunting\x20stutters\x20on\x20the\x20device.','imdb','Не\x20удалось\x20подключиться\x20к\x20серверу\x20Netflix','some','Netflix\x20:\x20impossible\x20de\x20charger\x20la\x20saison','toFixed','nflx_auto','title_main','promo','nflx_debug_d','match','nflx--headnav','netflix_genre','hide','reactionLine','metaLine','outerHTML','fontSize','nflx_episodes','Позначити\x20як\x20переглянуте?','original_name','composed','right','nflx_country_d','beginPath','Muted','referrerpolicy','Сезон','#111','browse','onPlaying','IMDb','plugin_netflix_ready','isSupported','nflx_yes','pow','setAttribute','Netflix:\x20не\x20вдалося\x20завантажити\x20сезон','stopPreview','Плитки','nflx_created','base','netflix_server','devicePixelRatio','episode','img','f=jpeg','Кути\x20карток','\x20хв','https://lampa-netflix.adambh.dev','width','frame','Netflix\x20:\x20accueil\x20des\x20États-Unis\x20affiché\x20pendant\x20que\x20celui\x20de\x20ce\x20pays\x20se\x20construit\x20pour\x20la\x20première\x20fois,\x20environ\x20une\x20minute…','nflx_no_url','nflx_kind_series','адрес\x20сервера\x20не\x20задан','pills','clip','Démarrer\x20Lampa\x20sur\x20l\x27accueil\x20Netflix\x20;\x20le\x20bouton\x20Accueil\x20y\x20revient.\x20Désactivé\x20:\x20ouvrez-le\x20depuis\x20le\x20menu.','lowKey','shift','\x20•\x20','nflx-preview','toHero','rgba(255,255,255,.28)','netflix_continue','collectionSet','rgba(0,0,0,.7)','Кеш\x20карток','lampa_uid','pendingPolls','budget','showTab','Позначити\x20сезон\x20як\x20переглянутий','lastFrame','headsRun','nflx_synopsis','fillText','plate','start','seasons','Обычно','globalAlpha','Marquer\x20la\x20saison\x20comme\x20vue','scores','heroBlurKey','btn','center','Так','online_watched_last','nflx_err_reach','Vertical\x20space\x20between\x20rows\x20on\x20the\x20home\x20screen.','provider_tab','ⓘ︎\x20\x20','Avec','targetX','moveTo','Controller','fatal','nflx_time_left','Отметить\x20непросмотренным?','active','Малий','season','preview','Default','releaseRows','hintSeen','Impossible\x20de\x20joindre\x20le\x20serveur\x20compagnon\x20Netflix','.head__menu-icon','nflx_directed','object','face','/preview/','ontimeout','parentNode','allow','nflx_cast','nflx_preview_d','all','Позначити\x20як\x20непереглянуте','Для\x20тайтлу\x20без\x20прев\x27ю\x20сервісу\x20програвати\x20його\x20трейлер\x20з\x20YouTube\x20на\x20білборді\x20(бета).','nflx_muted','genres','netflix_strip','reactionsAdd','tileW','#1db954','prefetched','boxart','nice','watch','Mark\x20season\x20as\x20watched','nflx_roomy','deltaX','nflx_rounded','nflx_strip_wordmarks','Капсулы','svg','rgba(255,255,255,.18)','clearRect','Activé','putImageData','tab','ERROR','buttons','producers','nflx_strip_d','restore','/img/','toggle','logo','onButton','/api/countries','subtitle','headsTimer','MANIFEST_PARSED','nflx_country','timeout','cardH','#b9b9b9','nflx_debug','full_torrents','toggleClass','<li\x20class=\x22menu__item\x20selector\x22\x20data-action=\x22netflix\x22><div\x20class=\x22menu__ico\x22><svg\x20viewBox=\x220\x200\x2024\x2024\x22\x20fill=\x22currentColor\x22><path\x20d=\x22M5\x203h4l6\x2012.5V3h4v18h-4L9\x208.5V21H5z\x22/></svg></div><div\x20class=\x22menu__text\x22>Netflix</div></li>','Coins\x20des\x20cartes','Netflix:\x20nothing\x20to\x20play\x20for\x20this\x20title','Comment\x20la\x20rangée\x20des\x20services\x20est\x20dessinée\x20en\x20haut\x20de\x20l\x27accueil','nflx_unmark_title','Netflix\x20как\x20главная','nflx_kind_film','extend','Utils','touchmove','map','webp','nflx_kind_doc','<img\x20class=\x22size-youtube\x22\x20src=\x22https://img.youtube.com/vi/','heroBlur','field','Épisodes','getBoundingClientRect','running','Server\x20URL','nflx_classics_d','Oui','\x20год','Small','Netflix\x20:\x20impossible\x20de\x20charger\x20le\x20titre','Насколько\x20скруглены\x20карточки.','#e50914','сезонов','each','rgba(0,0,0,.45)','deltaY','toRow','start_deep_link','Classiques','photo','Netflix:\x20сервер\x20недоступний','СЕРІАЛ','topGap','The\x20name,\x20genre\x20and\x20year\x20under\x20each\x20card.\x20Off\x20shows\x20artwork\x20only;\x20episode\x20and\x20cast\x20names\x20stay.','Продюсеры','host','sources','test','Скляні\x20кнопки','main','Netflix:\x20головна\x20для\x20цієї\x20країни\x20збирається\x20вперше,\x20близько\x20хвилини…','s=1','rgba(0,0,0,.6)','rowGap','left','Minuscule','Трейлер','videoHeight','join','panRow','movie','addedNodes','Netflix:\x20could\x20not\x20load\x20season','По\x20умолчанию','createElement','nflx_strip_tiles','nflx_standin','body','nflx_normal','nid','Plus\x20d\x27infos','content','btnGap','crossorigin','composeRing','activate','Automatic','rgba(0,0,0,0.65)','#242424','МИНИСЕРИАЛ','language','Les\x20films\x20du\x20domaine\x20public\x20d\x27archive.org\x20dans\x20un\x20onglet\x20de\x20la\x20barre\x20des\x20services\x20—\x20muets,\x20noir,\x20horreur,\x20science-fiction,\x20comédie\x20et\x20westerns\x20;\x20lus\x20directement\x20depuis\x20archive.org.','nflx_season_one','DOCUMENTARY','netflix:\x20classics\x20play\x20answered','Onglet\x20Classiques','prefetch','think','moved','How\x20many\x20drawn\x20cards\x20stay\x20in\x20memory.\x20Smaller\x20if\x20the\x20app\x20restarts\x20itself\x20while\x20browsing;\x20larger\x20for\x20smoother\x20scrolling\x20back.','fill','yes','landRow','Создатели','held','pointerFocus','nflx_style','rgba(255,255,255,.35)','add','people','nflx_err_server','43916WCtKbb','Favorite','vote','provider','ensureFrame','sid','attachMedia','nflx_webp_d','#ffffff','Boutons\x20en\x20verre','Похожие','Produced\x20by','Events','autoplay;\x20encrypted-media','middle','&sid=','nflx_canvas','/genres','heroCol','nflx_season','netflix_row_gap','nodeType','keyFor','nflx_error','cardGap','Browse','hover','Texte\x20sous\x20les\x20cartes','strict-origin-when-cross-origin','<div\x20class=\x22full-start-new__buttons\x22><div\x20class=\x22buttons--container\x22><div\x20class=\x22full-start__button\x20view--torrent\x20hide\x22><svg><use\x20xlink:href=\x22#sprite-torrent\x22></use></svg><span>','cache','Выключено','See\x20all','Крошечный','replaceSelf','mine_reactions','Вкладки\x20сервисов\x20(бета)','netflix_trailer_preview','L\x27arrondi\x20des\x20cartes.','Pastilles','hover:enter','nflx_server_d','innerWidth','\x20cards:','heroBmp'];a0a=function(){return ls;};return a0a();}function a0b(a,b){a=a-0x191;var c=a0a();var d=c[a];return d;}(function(){var dO=a0b,a={'en':!0x0,'uk':!0x0,'ru':!0x0,'fr':!0x0};function b(cZ){var dH=a0b,d0=Lampa[dH(0x312)]['get'](dH(0x4ae),'en');return Lampa[dH(0x5d5)][dH(0x3a7)](cZ,a[d0]?d0:'en');}function c(cZ,d0,d1,d2){var dI=a0b,d3=cZ<=0x244*(d2&&d2['dpr']||0x1),d4=d0<0x2a*d1,d5=d2&&d2[dI(0x493)]!==void 0x0&&d2[dI(0x493)]>=0x0?d2[dI(0x493)]:0.8,d6=d2&&d2[dI(0x509)]!==void 0x0&&d2[dI(0x509)]>=0x0?d2[dI(0x509)]:0.25,d7=Math[dI(0x5be)]((d3?0xf:0x19)*d1),d8=Math['round'](0xd*d1),d9=Math[dI(0x5be)]((d3?15.5:21.5)*d1),da=Math[dI(0x5be)](1.55*d1),db=Math['round'](1.15*d1),dc=Math['round'](0.95*d1),dd=Math[dI(0x5be)](db*1.25),df=0x2,dg=Math[dI(0x5be)](dc*1.2),dh={'w':cZ,'h':d0,'em':d1,'narrow':d3,'short':d4,'cardText':!(d2&&d2['cardText']===!0x1),'pad':Math[dI(0x5be)]((d3?1.5:2.5)*d1),'gap':Math[dI(0x5be)](0.4*d1),'topGap':Math[dI(0x5be)]((d3?0x1:0.8)*d1),'radius':Math['round'](d6*d1),'cardW':d7,'topW':d8,'epW':d9,'titleSize':da,'metaSize':db,'metaYearSize':dc,'metaX':Math[dI(0x5be)](0.35*d1),'rowGap':Math[dI(0x5be)](d5*d1),'fadeH':Math[dI(0x5be)](0x3*d1),'heroH':d4?Math['min'](Math[dI(0x5be)](0x23*d1),Math[dI(0x5be)](d0*0.95)):Math[dI(0x23d)](Math[dI(0x5be)](d0*0.76),Math[dI(0x5be)](0x18*d1)),'heroOverlap':Math[dI(0x5be)]((d4?1.5:4.5)*d1),'heroLeft':Math[dI(0x5be)]((d3?0x1:2.5)*d1),'heroBottom':Math[dI(0x5be)]((d4?0x3:0x7)*d1),'btnH':Math[dI(0x5be)](2.4*d1),'btnGap':Math[dI(0x5be)](0.8*d1),'btnPadX':Math[dI(0x5be)](1.8*d1),'btnSize':Math[dI(0x5be)](1.05*d1),'cardH':Math[dI(0x5be)](d7*0x9/0x10),'topH':Math[dI(0x5be)](d8*0x3/0x2),'epH':Math[dI(0x5be)](d9*0x9/0x10),'titleH':Math[dI(0x5be)](da*1.2+1.05*d1),'metaLine':dd,'metaLines':df,'metaSubLine':dg,'metaH':Math[dI(0x5be)](0.9*d1)+df*dd+0x2*dg,'tileW':Math[dI(0x5be)]((d3?0xc:0x14)*d1),'tileH':Math['round'](0x6*d1),'stripW':Math['round'](0x7*d1),'stripH':Math[dI(0x5be)](2.4*d1),'headH':Math[dI(0x5be)](4.8*d1),'cardHeight':function(di){var dJ=dI;return di===dJ(0x38f)||di===dJ(0x27a)||di===dJ(0x290)?dh['topH']:di===dJ(0x3eb)?dh[dJ(0x5c6)]:di===dJ(0x1ca)?dh['tileH']:di==='providers'?dh[dJ(0x534)]:dh[dJ(0x45e)];},'cardWidth':function(di){var dK=dI;return di===dK(0x38f)||di===dK(0x27a)||di==='grid'?dh[dK(0x66c)]:di===dK(0x3eb)?dh['epW']:di===dK(0x1ca)?dh[dK(0x43d)]:di===dK(0x198)?dh['stripW']:dh[dK(0x1c3)];},'cardGap':function(di){var dL=dI;return di==='top10'||di==='person'||di===dL(0x290)?dh[dL(0x488)]:di===dL(0x198)?Math['round'](0.5*d1):dh[dL(0x2fd)];},'pitch':function(di){var dM=dI;return dh[dM(0x632)](di)+dh[dM(0x2ff)]+a9({'style':di},dh)+dh[dM(0x493)];}};return dh;}function e(cZ,d0,d1){var dN=a0b,d2=[{'id':dN(0x3b4),'text':t(d0)},{'id':'info','text':dN(0x41c)+b(dN(0x5b0))}];return d1!==!0x1&&d2[dN(0x247)]({'id':dN(0x360),'text':b(dN(0x5f5))}),d2[dN(0x247)]({'id':dN(0x1ee),'text':'','icon':cZ?dN(0x1ee):dN(0x2b0)}),d2;}var f={'SERIES':dO(0x3f5),'LIMITED\x20SERIES':'nflx_kind_limited','FILM':dO(0x469),'DOCUMENTARY':dO(0x46f)};function g(cZ){return f[cZ]?b(f[cZ]):cZ;}function h(cZ,d0){var dP=dO;return{'art':cZ[dP(0x1dc)]||cZ[dP(0x29f)]||cZ['boxart']||cZ[dP(0x2f0)]||null,'logo':cZ[dP(0x456)]||null,'title':cZ['title']||'','overview':cZ[dP(0x66a)]||'','type':cZ[dP(0x394)]&&(!cZ[dP(0x4c6)]||cZ[dP(0x4c6)]===dP(0x275))?g(cZ[dP(0x5de)]||(cZ[dP(0x625)]==='tv'?dP(0x279):dP(0x527))):null,'rating':cZ[dP(0x319)]||null,'tagline':cZ['taglines']&&cZ[dP(0x1c1)][0x0]||null,'scores':null,'reactions':null,'meta':null,'people':[],'buttons':d0||e(!0x1),'focus':cZ['focus']&&cZ[dP(0x1b3)][dP(0x1dc)]||null,'data':cZ};}function i(cZ){var dQ=dO;return cZ?cZ[dQ(0x321)](dQ(0x646))>=0x0?!0x0:/^\/img\/(?:fit\/\d+|w\d+|original)\/(?!nfx-)[^/]+$/[dQ(0x48d)](cZ[dQ(0x618)]('?')[0x0]):!0x1;}function l(cZ,d0){var dR=dO,d1=cZ['blur'];return!d1||!d0?null:(d0===cZ[dR(0x1dc)]?d1[dR(0x1dc)]:d0===cZ[dR(0x29f)]?d1[dR(0x29f)]:d0===cZ[dR(0x440)]?d1[dR(0x440)]:d0===cZ[dR(0x2f0)]?d1[dR(0x2f0)]:null)||null;}var m=0x140;function n(cZ,d0,d1){var dS=dO;return Math[dS(0x606)](cZ)>=0x3*d1||Math[dS(0x606)](d0)>0.3;}var o=0x60;function p(cZ){var dT=dO;return Math[dT(0x5be)](0x14*cZ['em']);}function q(cZ,d0){var dU=dO;return Math['round'](cZ*(d0===dU(0x38f)?0.7:0.55));}function r(cZ,d0){var dV=dO,d1=h(cZ,u(cZ,d0)),d2=cZ[dV(0x625)]==='tv',d3=cZ['ratings'],d4={'tmdb':cZ['vote']?cZ['vote']:null,'imdb':d3?d3[dV(0x3c0)]:null,'tomatometer':d3?d3[dV(0x61b)]:null,'audience':d3?d3[dV(0x384)]:null};d1[dV(0x413)]=d4[dV(0x657)]!==null||d4[dV(0x3c0)]!==null||d4[dV(0x61b)]!==null||d4[dV(0x384)]!==null?d4:null;var d5=[];cZ[dV(0x3a9)]&&d5[dV(0x247)](String(cZ[dV(0x3a9)])),d2&&cZ[dV(0x40f)]&&cZ[dV(0x40f)]['length']?d5[dV(0x247)](cZ[dV(0x578)]||cZ[dV(0x40f)][dV(0x503)]+'\x20'+b(cZ[dV(0x40f)][dV(0x503)]===0x1?dV(0x4b0):dV(0x309))):cZ[dV(0x55d)]&&d5[dV(0x247)](cZ[dV(0x55d)]+'\x20'+b(dV(0x4f6))),cZ[dV(0x43a)]&&cZ[dV(0x43a)]['length']&&d5[dV(0x247)](cZ[dV(0x43a)][dV(0x311)](0x0,0x3)[dV(0x498)](',\x20')),d1[dV(0x554)]=d5['join'](dV(0x3fc))||null;var d6=function(d7,d8){var dW=dV;d8&&d8[dW(0x503)]&&d1[dW(0x4c1)][dW(0x247)]({'label':d7+':\x20','names':d8[dW(0x311)](0x0,0x4)[dW(0x498)](',\x20')});};return d6(b(dV(0x629)),cZ[dV(0x451)]),d6(b(dV(0x399)),cZ[dV(0x575)]),d6(b(d2?dV(0x3e7):dV(0x42d)),d2?cZ[dV(0x2c0)]:cZ[dV(0x54c)]),d6(b(d2?dV(0x2d7):'nflx_film_is'),cZ[dV(0x5b1)]),d1;}function s(cZ){var dX=dO;return cZ['youtube_trailer']?dX(0x20e):cZ['trailer']?dX(0x360):cZ[dX(0x364)]&&cZ[dX(0x364)][dX(0x503)]||cZ[dX(0x3c7)]?'clips':null;}function t(cZ){var dY=dO;return'▶︎\x20\x20'+(cZ?b(dY(0x341))+(cZ[dY(0x228)]?dY(0x21b)+cZ[dY(0x228)]:''):b(dY(0x391)));}function u(cZ,d0,d1){var dZ=dO,d2=[{'id':dZ(0x3b4),'text':t(d1&&d1[dZ(0x35a)])}],d3=s(cZ);return d3&&d2['push']({'id':dZ(0x360),'text':b(d3==='clips'?dZ(0x624):dZ(0x5f5))}),cZ[dZ(0x625)]==='tv'&&cZ['seasons']&&cZ[dZ(0x40f)][dZ(0x503)]&&!cZ[dZ(0x60d)]&&d2[dZ(0x247)]({'id':dZ(0x426),'text':b(dZ(0x4d6))+'\x20'+(d0||S(cZ))}),d2[dZ(0x247)]({'id':'full','text':'','icon':'info'}),d1&&d1[dZ(0x1de)]!==void 0x0&&d2['push']({'id':dZ(0x35a),'text':'','icon':d1[dZ(0x1de)]?dZ(0x662):'check'}),d1&&d1[dZ(0x1d9)]&&d2['push']({'id':dZ(0x62e),'text':'','icon':dZ(0x62e)}),d1&&d1[dZ(0x654)]!==void 0x0&&d2[dZ(0x247)]({'id':dZ(0x1ee),'text':'','icon':d1[dZ(0x654)]?dZ(0x1ee):dZ(0x2b0)}),d2;}var v=dO(0x436),w=!0x0,x=!0x0,y=0x2ee0,A=0x44c;function B(cZ,d0,d1,d2){var e0=dO;if(!x||d2)return null;var d3=cZ[e0(0x2f6)][0x0];if(!d3||d3[e0(0x53d)]!=='providers')return null;var d4=d1<y,d5=d4?0.5+0.5*Math['sin'](0x2*Math['PI']*d1/A):0x0,d6=d3['y']+a6(d3,d0),d7=d3[e0(0x1f6)][d3[e0(0x1f6)][e0(0x503)]-0x1];return{'right':d3[e0(0x1f6)][0x0]['x']-Math[e0(0x5be)](0.6*d0['em']),'top':d6,'h':d3[e0(0x45e)],'text':b(e0(0x38e)),'pulse':d5,'ring':d4&&d7?{'x':d7['x'],'y':d6,'w':d3[e0(0x1c3)],'h':d3[e0(0x45e)]}:null};}function C(cZ,d0,d1,d2){var e1=dO;for(var d3=d1['cardGap'](e1(0x198)),d4={'id':v,'name':b(e1(0x5c9)),'color':'#ffffff','logo':''},d5=(w?[d4]:[])[e1(0x215)](cZ),d6=0x0,d7=0x0;d7<d5[e1(0x503)];d7++)d6=Math[e1(0x23d)](d6,d5[d7]['name'][e1(0x503)]);var d8=d2?d1[e1(0x632)](e1(0x198)):Math[e1(0x23d)](d1[e1(0x2e3)](e1(0x198)),Math['round']((0.85*d6+0x2)*d1['em'])),d9=d1['w']-0x2*d1[e1(0x206)]-(d5[e1(0x503)]-0x1)*d3;d8*d5[e1(0x503)]>d9&&(d8=Math[e1(0x23d)](0x1,Math[e1(0x20b)](d9/d5[e1(0x503)])));for(var da=[],db=Math[e1(0x23d)](d1[e1(0x206)],d1['w']-d1[e1(0x206)]-d5[e1(0x503)]*(d8+d3)+d3),d7=0x0;d7<d5['length'];d7++){var dc=d5[d7];da[e1(0x247)]({'art':null,'logo':null,'title':dc['name'],'year':null,'genre':'','rating':null,'rank':null,'progress':null,'progressLabel':null,'plate':dc[e1(0x655)],'brand':dc[e1(0x5b9)],'active':dc['id']===d0,'focus':null,'data':{'provider_tab':dc['id'],'title':dc[e1(0x655)],'logo':dc['logo']||void 0x0},'x':db+d7*(d8+d3)});}var dd=a3('',e1(0x198),da,d8,d3,d1);return dd['id']=e1(0x198),dd;}function G(cZ){var e2=dO;return cZ[e2(0x2f6)][e2(0x503)]&&cZ[e2(0x2f6)][0x0][e2(0x53d)]===e2(0x198)?0x1:0x0;}function H(cZ,d0,d1){var e3=dO,d2={'hero':null,'rows':[],'height':0x0};cZ[e3(0x37e)]&&(d2[e3(0x1dc)]=h(cZ[e3(0x37e)])),d1&&d2[e3(0x2f6)][e3(0x247)](C(d1['list'],d1[e3(0x424)],d0,d1[e3(0x287)]));for(var d3=cZ['rows']||[],d4=0x0;d4<d3[e3(0x503)];d4++){var d5=d3[d4],d6=d5[e3(0x64d)]||[];if(d6[e3(0x503)]){for(var d7=ad(d5,d0),d8=0x0;d8<d7['length'];d8++)d2['rows'][e3(0x247)](d7[d8]);}}return ab(d2,d0),d2;}function L(cZ,d0,d1,d2,d3){var e4=dO,d4={'hero':r(cZ,d1),'rows':[],'height':0x0};if(d0&&d0[e4(0x503)]){for(var d5=O(d0,cZ,d2,d1),d6=0x0;d6<d5[e4(0x503)];d6++)d4[e4(0x2f6)][e4(0x247)](d5[d6]);}else d3&&d3[e4(0x1e9)]&&d4[e4(0x2f6)][e4(0x247)](a1(b(e4(0x3d1)),e4(0x3eb),d2));if(cZ[e4(0x60d)]&&cZ[e4(0x40f)]&&cZ[e4(0x40f)][e4(0x503)]){for(var d7=Q(cZ[e4(0x40f)],cZ[e4(0x60d)],b(e4(0x4fd)),d2),d6=0x0;d6<d7['length'];d6++)d4[e4(0x2f6)]['push'](d7[d6]);}return cZ[e4(0x1ae)]&&cZ[e4(0x1ae)][e4(0x503)]?d4[e4(0x2f6)][e4(0x247)](a2(null,b(e4(0x663)),e4(0x571),cZ[e4(0x1ae)],d2)):d3&&d3[e4(0x1ae)]&&d4[e4(0x2f6)][e4(0x247)](a1(b(e4(0x663)),e4(0x571),d2)),cZ[e4(0x4c1)]&&cZ[e4(0x4c1)][e4(0x503)]&&d4[e4(0x2f6)]['push'](V(cZ[e4(0x4c1)],d2)),ab(d4,d2),d4;}function M(cZ){var e5=dO;return typeof cZ==e5(0x283)&&cZ>0x0&&isFinite(cZ)?cZ:0x0;}function O(cZ,d0,d1,d2,d3){var e6=dO,d4=a0(cZ,d0,d1,d2);d0[e6(0x60d)]&&d2!==void 0x0&&(d4[e6(0x386)]=P(d0,d2,d3));var d5=d0[e6(0x5e6)];if(!d5)return[d4];d4['id']=e6(0x1e9);var d6=M(d5[e6(0x1fe)]);d6&&(d4[e6(0x1c3)]=d1[e6(0x2e3)](e6(0x290)),d4[e6(0x45e)]=Math[e6(0x5be)](d4['cardW']*d6));var d7=ai(d4,d1,d6?d1[e6(0x4db)](e6(0x290)):void 0x0);if(d5['notext']===!0x0){for(var d8=0x0;d8<d7['length'];d8++)d7[d8]['noText']=!0x0;}return d7;}function P(cZ,d0,d1){var e7=dO,d2=(cZ[e7(0x40f)]||[])[e7(0x268)](function(d3){var e8=e7;return d3[e8(0x24e)]===d0;})[0x0];return d1||d2&&d2['name']||b('nflx_season')+'\x20'+d0;}function Q(cZ,d0,d1,d2){var e9=dO;for(var d3=[],d4=0x0;d4<cZ[e9(0x503)];d4++){var d5=cZ[d4];d3[e9(0x247)]({'title':d5[e9(0x655)]||'','poster':d5[e9(0x2f0)]||null,'season_number':d5['season_number']});}return ad({'id':'seasons','title':d1,'style':'grid','aspect':d0['aspect'],'notext':d0['notext'],'items':d3},d2);}function S(cZ){var ea=dO;if(cZ[ea(0x1be)])return cZ[ea(0x1be)]['season_number'];for(var d0=cZ[ea(0x40f)]||[],d1=0x0;d1<d0[ea(0x503)];d1++)if(d0[d1][ea(0x24e)]>0x0)return d0[d1][ea(0x24e)];return d0[ea(0x503)]?d0[0x0]['season_number']:void 0x0;}function V(cZ,d0){var eb=dO;for(var d1=d0['cardWidth'](eb(0x27a)),d2=d0[eb(0x4db)]('person'),d3=[],d4=0x0;d4<cZ[eb(0x503)];d4++){var d5=cZ[d4];d3['push']({'art':d5[eb(0x485)]||null,'blur':d5[eb(0x224)]||null,'logo':null,'title':d5[eb(0x655)],'year':null,'genre':d5['character'],'rating':null,'rank':null,'progress':null,'progressLabel':null,'plate':null,'focus':{'x':0.5,'y':0.25},'data':{'person':d5,'title':d5[eb(0x655)]},'x':d0[eb(0x206)]+d4*(d1+d2)});}return a3(b(eb(0x434)),eb(0x27a),d3,d1,d2,d0);}function a0(cZ,d0,d1,d2){var ec=dO;for(var d3=d1[ec(0x2e3)](ec(0x3eb)),d4=d1[ec(0x4db)](ec(0x3eb)),d5=[],d6=cZ[ec(0x46d)](function(da){return{'number':da['episode_number'],'name':da['name']||''};}),d7=0x0;d7<cZ[ec(0x503)];d7++){var d8=cZ[d7],d9=d2?{'season':d2,'episode':d8[ec(0x1c5)],'title':d8[ec(0x1c5)]+'.\x20'+(d8[ec(0x655)]||''),'episodes':d6}:void 0x0;d5[ec(0x247)]({'art':d8[ec(0x5ed)]||null,'blur':d8['blur']||null,'logo':null,'title':d8['episode_number']+'.\x20'+(d8['name']||''),'year':d8[ec(0x55d)]?d8[ec(0x55d)]+'\x20'+b(ec(0x4f6)):null,'genre':'','rating':null,'rank':d8['episode_number']||null,'progress':null,'progressLabel':null,'plate':null,'focus':null,'data':d0,'watch':d9,'x':d1[ec(0x206)]+d7*(d3+d4)});}return a3(b(ec(0x3d1)),ec(0x3eb),d5,d3,d4,d1);}function a1(cZ,d0,d1){var ed=dO;d0===ed(0x571)&&d1['narrow']&&(d0='top10');for(var d2=d1[ed(0x2e3)](d0),d3=d1['cardGap'](d0),d4=Math['ceil'](d1['w']/(d2+d3))+0x1,d5=[],d6=0x0;d6<d4;d6++)d5[ed(0x247)]({'art':null,'logo':null,'title':'','year':null,'genre':'','rating':null,'rank':null,'progress':null,'progressLabel':null,'plate':null,'focus':null,'data':{},'x':d1['pad']+d6*(d2+d3)});var d7=a3(cZ,d0,d5,d2,d3,d1);return d7[ed(0x2b7)]=!0x0,d7;}function a2(cZ,d0,d1,d2,d3){var ee=dO;d1===ee(0x571)&&d3[ee(0x607)]&&(d1=ee(0x38f));for(var d4=d1===ee(0x38f),d5=d3[ee(0x2e3)](d1),d6=d3[ee(0x4db)](d1),d7=[],d8=0x0;d8<d2[ee(0x503)];d8++){var d9=d2[d8],da=d4?d9[ee(0x2f0)]||d9[ee(0x440)]||d9[ee(0x29f)]||null:d9[ee(0x29f)]||d9[ee(0x440)]||d9[ee(0x2f0)]||null;d7[ee(0x247)]({'art':da,'blur':l(d9,da),'logo':d4&&!d9[ee(0x60a)]?null:d9[ee(0x456)]||null,'title':d9[ee(0x386)]||'','year':d9[ee(0x3a9)]||null,'genre':(d9[ee(0x43a)]||[])[ee(0x311)](0x0,0x2)[ee(0x498)](ee(0x3fc)),'rating':d9[ee(0x319)]||null,'rank':d4&&d9[ee(0x29b)]?d9[ee(0x29b)]:null,'progress':typeof d9[ee(0x5c4)]==ee(0x283)&&d9[ee(0x5c4)]>0x0?Math[ee(0x4f8)](0x64,d9[ee(0x5c4)]):null,'progressLabel':d9['progress_label']||null,'plate':null,'focus':d9[ee(0x1b3)]&&(d4?d9[ee(0x1b3)][ee(0x2f0)]:d9[ee(0x1b3)]['backdrop'])||null,'data':d9,'x':d3['pad']+d8*(d5+d6)});}var db=a3(d0,d1,d7,d5,d6,d3);return cZ&&(db['id']=cZ),db;}function a3(cZ,d0,d1,d2,d3,d4){var ef=dO;return{'title':cZ,'style':d0,'cardW':d2,'cardH':d4[ef(0x632)](d0),'y':0x0,'pan':0x0,'focus':0x0,'width':d4[ef(0x206)]*0x2+d1['length']*(d2+d3)-d3,'cards':d1};}function a4(cZ){var eg=dO,d0=G(cZ),d1=cZ[eg(0x2f6)][eg(0x503)]>d0?cZ['rows'][d0]['id']:'';return d1===eg(0x32c)||d1==='all-watching-now'||d1===eg(0x5a4)?d0+0x1:d0;}function a5(cZ,d0,d1,d2){var eh=dO,d3=cZ[eh(0x2f6)][d0],d4=d3?d3['y']:cZ[eh(0x53a)];return cZ[eh(0x2f6)]['splice'](d0,0x0,d1),ab(cZ,d2),(d3?d3['y']:cZ[eh(0x53a)])-d4;}function a6(cZ,d0){var ei=dO;return(cZ[ei(0x53d)]===ei(0x290)||cZ[ei(0x65e)])&&!cZ[ei(0x386)]||cZ[ei(0x53d)]===ei(0x198)?0x0:d0['titleH'];}function a7(cZ,d0){return a9(cZ,d0);}function a8(cZ,d0){var ej=dO;return!cZ[ej(0x63e)]&&(d0['cardText']||cZ[ej(0x53d)]==='episode'||cZ['style']===ej(0x27a));}function a9(cZ,d0){var ek=dO;return cZ['style']===ek(0x1ca)||cZ[ek(0x53d)]===ek(0x198)?0x0:a8(cZ,d0)?d0[ek(0x63c)]:Math[ek(0x5be)](0.9*d0['em']);}function aa(cZ,d0){var el=dO;return a6(cZ,d0)+cZ[el(0x45e)]+a7(cZ,d0)+d0[el(0x493)];}function ab(cZ,d0){var em=dO;for(var d1=cZ[em(0x1dc)]?d0[em(0x262)]-d0[em(0x557)]:d0['headH'],d2=0x0;d2<cZ[em(0x2f6)][em(0x503)];d2++){if(d2===0x0&&cZ[em(0x1dc)]&&cZ[em(0x2f6)][0x0][em(0x53d)]===em(0x198)){cZ[em(0x2f6)][0x0]['y']=d0['headH'];continue;}cZ[em(0x2f6)][d2]['y']=d1,d1+=aa(cZ[em(0x2f6)][d2],d0);}cZ['height']=d1+d0[em(0x493)]+(d0[em(0x607)]?Math[em(0x5be)](0x8*d0['em']):0x0);}function ac(cZ,d0,d1,d2){var en=dO,d3=M(d2),d4=d3>0x0&&d3<0x1,d5=d4?aj('grid',cZ,d0,d1,ag(d1[en(0x2e3)](en(0x290)),d1[en(0x4db)](en(0x290)),d1)):aj(en(0x290),cZ,d0,d1);if(d3){for(var d6=0x0;d6<d5[en(0x503)];d6++)d5[d6][en(0x45e)]=Math['round'](d5[d6][en(0x1c3)]*d3);}var d7={'hero':null,'rows':d5,'height':0x0};return ab(d7,d1),d7;}function ad(cZ,d0){var eo=dO,d1=af(cZ,d0);if(cZ['notext']===!0x0){for(var d2=0x0;d2<d1[eo(0x503)];d2++)d1[d2][eo(0x63e)]=!0x0;}return d1;}function af(cZ,d0){var ep=dO,d1=cZ['items']||[];if(cZ[ep(0x53d)]===ep(0x43a)){var d2=al(d1[ep(0x46d)](function(d7){var eq=ep;return{'id':d7[eq(0x5ef)]||'','title':d7[eq(0x386)]||''};}),d0);return d2['title']=cZ[ep(0x386)]||d2[ep(0x386)],cZ['id']&&(d2['id']=cZ['id']),[d2];}if(cZ[ep(0x53d)]!=='grid')return[a2(cZ['id']||null,cZ[ep(0x386)]||'',cZ[ep(0x53d)]||ep(0x571),d1,d0)];for(var d3=aj(cZ['id']||ep(0x290),cZ[ep(0x386)]||'',d1,d0),d4=M(cZ[ep(0x1fe)]),d5=d4&&d3[ep(0x503)]?Math[ep(0x5be)](d3[0x0][ep(0x1c3)]*d4):0x0,d6=0x0;d6<d3[ep(0x503)];d6++)d6&&(d3[d6]['id']=d3[0x0]['id']+'-'+d6),d5&&(d3[d6]['cardH']=d5);return d3;}function ag(cZ,d0,d1){var er=dO,d2=d1['w']-0x2*d1[er(0x206)],d3=Math[er(0x23d)](0x1,Math['floor']((d2+d0)/(cZ+d0)));return Math[er(0x20b)]((d2-d0*(d3-0x1))/d3);}function ah(cZ,d0,d1){var es=dO,d2=Math[es(0x23d)](0x1,Math[es(0x20b)]((d1['w']-0x2*d1[es(0x206)]+d0)/(cZ+d0)));return{'perRow':d2,'gap':d2>0x1?Math[es(0x20b)]((d1['w']-0x2*d1[es(0x206)]-d2*cZ)/(d2-0x1)):d0};}function ai(cZ,d0,d1){var et=dO;for(var d2=d1===void 0x0?d0[et(0x4db)](cZ[et(0x53d)]):d1,d3=d0['w']-0x2*d0[et(0x206)],d4=Math['max'](0x1,Math[et(0x5be)]((d3+d2)/(cZ[et(0x1c3)]+d2))),d5=Math['floor']((d3-(d4-0x1)*d2)/d4),d6=Math[et(0x5be)](cZ[et(0x45e)]*d5/cZ[et(0x1c3)]),d7=cZ['id']||cZ['style'],d8=[],d9=0x0;d9<cZ[et(0x1f6)][et(0x503)];d9+=d4){for(var da=cZ[et(0x1f6)][et(0x311)](d9,d9+d4),db=0x0;db<da[et(0x503)];db++)da[db]['x']=d0[et(0x206)]+db*(d5+d2);var dc=a3(d9?'':cZ[et(0x386)],cZ[et(0x53d)],da,d5,d2,d0);dc[et(0x45e)]=d6,dc['id']=d9?d7+'-'+d9/d4:d7,dc['wrapped']=!0x0,d8[et(0x247)](dc);}return d8;}function aj(cZ,d0,d1,d2,d3,d4){var eu=dO;for(var d5=[],d6=d3||d2[eu(0x2e3)](eu(0x290)),d7=ah(d6,d4||d2[eu(0x4db)]('grid'),d2),d8=d7[eu(0x324)],d9=d7[eu(0x2fd)],da=0x0;da<d1[eu(0x503)];da+=d8){for(var db=[],dc=0x0;dc<d8&&da+dc<d1[eu(0x503)];dc++){var dd=d1[da+dc];db[eu(0x247)]({'art':dd[eu(0x2f0)]||dd[eu(0x440)]||dd[eu(0x29f)]||null,'logo':null,'title':dd[eu(0x386)]||'','year':dd['year']||null,'genre':(dd[eu(0x43a)]||[])[eu(0x311)](0x0,0x2)[eu(0x498)]('\x20•\x20'),'rating':dd[eu(0x319)]||null,'rank':null,'progress':null,'progressLabel':null,'plate':null,'focus':dd[eu(0x1b3)]&&dd[eu(0x1b3)][eu(0x2f0)]||null,'data':dd,'x':d2[eu(0x206)]+dc*(d6+d9)});}var df=a3(da===0x0?d0:'','grid',db,d6,d9,d2);df['id']=cZ,d5[eu(0x247)](df);}return d5;}function ak(cZ,d0,d1,d2){return{'art':null,'logo':null,'title':d1,'year':null,'genre':'','rating':null,'rank':null,'progress':null,'progressLabel':null,'plate':cZ,'focus':null,'data':{'genre_id':d0,'title':d1},'x':d2};}function al(cZ,d0){var ev=dO;for(var d1=d0['cardWidth'](ev(0x1ca)),d2=d0[ev(0x4db)]('tile'),d3=[],d4=0x0;d4<cZ[ev(0x503)];d4++)d3[ev(0x247)](ak(cZ[d4][ev(0x386)],cZ[d4]['id'],cZ[d4][ev(0x386)],d0[ev(0x206)]+d4*(d1+d2)));var d5=a3(b(ev(0x238)),ev(0x1ca),d3,d1,d2,d0);return d5['id']=ev(0x3dc),d5;}function am(cZ,d0,d1,d2){var ew=dO,d3=d2[ew(0x4db)](cZ[ew(0x53d)]);cZ[ew(0x1f6)][ew(0x247)](ak(b(ew(0x2c6))+'\x20→︎',d0,d1,d2[ew(0x206)]+cZ[ew(0x1f6)][ew(0x503)]*(cZ[ew(0x1c3)]+d3))),cZ[ew(0x3f1)]+=cZ[ew(0x1c3)]+d3;}var ao=0x1e;function ap(cZ){var ex=dO;return!!(cZ[ex(0x3d3)]||cZ[ex(0x4f2)]||cZ[ex(0x56e)]);}function aq(cZ){var ey=dO;if(!(cZ[ey(0x2cc)]>0x0)||!(cZ['time']>=0x0))return'';var d0=Math[ey(0x23d)](0x0,Math[ey(0x5be)]((cZ[ey(0x2cc)]-cZ[ey(0x3b9)])/0x3c)),d1=Math[ey(0x20b)](d0/0x3c),d2=d0%0x3c,d3=(d1?d1+b(ey(0x37c))+'\x20':'')+d2+b('nflx_min_short');return b(ey(0x422))[ey(0x1ea)](ey(0x34a),d3);}function as(cZ){var ez=dO,d0=Lampa[ez(0x59c)];if(ap(cZ)){var d1=(Lampa[ez(0x312)][ez(0x1a8)](ez(0x418),'{}')||{})[Lampa[ez(0x46b)][ez(0x536)](cZ[ez(0x216)]||cZ[ez(0x3d3)]||'')];if(d1&&d1['episode']){var d2=d0[ez(0x64c)](Lampa[ez(0x46b)][ez(0x536)]([d1[ez(0x426)],d1[ez(0x426)]>0xa?':':'',d1['episode'],cZ[ez(0x216)]||cZ[ez(0x3d3)]][ez(0x498)]('')));return{'percent':d2['percent']||0x0,'label':'S'+d1[ez(0x426)]+':E'+d1['episode'],'view':d2,'season':d1['season'],'episode':d1[ez(0x3eb)]};}var d3=d0[ez(0x35a)](cZ,!0x0)||[],d4=d3['length']?d3[d3[ez(0x503)]-0x1]:null;return d4?{'percent':d4[ez(0x64c)][ez(0x559)]||0x0,'label':'E'+d4['ep'],'view':d4[ez(0x64c)],'season':0x1,'episode':d4['ep']}:{'percent':0x0,'label':''};}var d5=d0[ez(0x35a)](cZ,!0x0)||{'percent':0x0,'time':0x0,'duration':0x0};return{'percent':d5[ez(0x559)]||0x0,'label':d5['percent']?aq(d5):'','view':d5};}var au={};function av(cZ,d0){var eA=dO,d1=cZ[eA(0x2d5)];if(d1){if(cZ['original_title'])return d0(cZ['original_title']);if(au[d1])return d0(au[d1]);var d2=cZ[eA(0x625)]==='tv'?'tv':'movie';Lampa[eA(0x2e1)][eA(0x48c)][eA(0x657)]['get'](d2+'/'+d1,{},function(d3){var eB=eA,d4=d3['original_name']||d3[eB(0x216)]||'';d4&&(au[d1]=d4,d0(d4));},function(){});}}function aw(cZ,d0,d1){var eC=dO;return Lampa['Utils'][eC(0x536)]([d0,d0>0xa?':':'',d1,cZ][eC(0x498)](''));}function ax(cZ,d0,d1){var eD=dO,d2=Lampa[eD(0x59c)][eD(0x64c)](aw(cZ,d0,d1));return d2['percent']||0x0;}function ay(cZ,d0,d1,d2){var eE=dO,d3=Lampa[eE(0x59c)]['view'](aw(cZ,d0,d1));d3[eE(0x559)]=d2?0x5f:0x0,d3['time']=d2&&typeof d3[eE(0x2cc)]==eE(0x283)?d3['duration']*0.95:0x0,Lampa[eE(0x59c)][eE(0x4f3)](d3);}function az(cZ){var eF=dO;return Lampa[eF(0x59c)][eF(0x64c)](Lampa[eF(0x46b)]['hash'](cZ));}function aA(cZ,d0){var eG=dO;if(d0[eG(0x625)]!=='tv')return(az(cZ)[eG(0x559)]||0x0)>=0x5a;for(var d1=d0[eG(0x40f)]||[],d2=!0x1,d3=0x0;d3<d1[eG(0x503)];d3++)for(var d4=0x1;d4<=(d1[d3]['episode_count']||0x0);d4++)if(d2=!0x0,!ax(cZ,d1[d3][eG(0x24e)],d4))return!0x1;return d2;}function aB(cZ,d0,d1){var eH=dO;if(d0[eH(0x625)]!=='tv'){var d2=az(cZ);d2[eH(0x559)]=d1?0x5f:0x0,d2[eH(0x3b9)]=d1&&typeof d2[eH(0x2cc)]==eH(0x283)?d2[eH(0x2cc)]*0.95:0x0,Lampa[eH(0x59c)][eH(0x4f3)](d2);return;}for(var d3=d0[eH(0x40f)]||[],d4=0x0;d4<d3[eH(0x503)];d4++)for(var d5=0x1;d5<=(d3[d4][eH(0x5c1)]||0x0);d5++)ay(cZ,d3[d4][eH(0x24e)],d5,d1);}function aC(cZ){var eI=dO,d0=cZ[eI(0x64c)];!d0||!d0[eI(0x536)]||(d0[eI(0x559)]=0x0,d0[eI(0x3b9)]=0x0,Lampa[eI(0x59c)]['update'](d0));}function aD(cZ,d0,d1){var eJ=dO;for(var d2=0x0;d2<cZ[eJ(0x503)];d2++)if(cZ[d2][eJ(0x24e)]===d0){if(d1<(cZ[d2][eJ(0x5c1)]||0x0))return{'season':d0,'episode':d1+0x1};var d3=cZ[d2+0x1];return d3&&d3[eJ(0x24e)]>0x0&&(d3[eJ(0x5c1)]||0x0)>0x0?{'season':d3[eJ(0x24e)],'episode':0x1}:null;}return null;}function aE(cZ){var eK=dO,d0=Lampa[eK(0x4c4)];if(!cZ[eK(0x2d5)]||!d0||!d0[eK(0x57c)]||!Lampa['Timeline'])return null;for(var d1=cZ['media_type']==='tv'?['tv',eK(0x60b)]:[eK(0x49a),eK(0x60b)],d2=0x0;d2<d1[eK(0x503)];d2++)for(var d3=d0[eK(0x57c)](d1[d2])||[],d4=0x0;d4<d3[eK(0x503)];d4++)if(d3[d4]['id']===cZ[eK(0x2d5)]){var d5=as(d3[d4]);if(!d5[eK(0x559)])return null;if(cZ[eK(0x625)]!=='tv')return d5[eK(0x559)]>=0x5a?null:d5;if(d5[eK(0x559)]>=0x5a&&d5['season']&&d5[eK(0x3eb)]&&cZ['seasons']){var d6=aD(cZ['seasons'],d5[eK(0x426)],d5[eK(0x3eb)]);if(d6)return{'percent':0x0,'label':'S'+d6[eK(0x426)]+':E'+d6[eK(0x3eb)],'season':d6[eK(0x426)],'episode':d6[eK(0x3eb)]};}return d5;}return null;}function aF(){var eL=dO,cZ=Lampa[eL(0x4c4)];if(!cZ||!cZ[eL(0x57c)]||!Lampa[eL(0x59c)])return'';for(var d0={},d1=[],d2=['tv','movie',eL(0x60b)],d3=0x0;d3<d2[eL(0x503)]&&d1[eL(0x503)]<ao;d3++)for(var d4=cZ[eL(0x57c)](d2[d3])||[],d5=0x0;d5<d4[eL(0x503)]&&d1['length']<ao;d5++){var d6=d4[d5];if(!(!d6||!d6['id'])){var d7=ap(d6)?'tv':eL(0x49a),d8=d7+':'+d6['id'];if(!d0[d8]){d0[d8]=!0x0;var d9=as(d6);d1[eL(0x247)](d8+':'+Math[eL(0x5be)](d9[eL(0x559)])+':'+encodeURIComponent(d9['label']));}}}return d1[eL(0x498)](',');}var aG=dO(0x3f0),aH=dO(0x22c);function aI(){var eM=dO,cZ=Lampa['Storage'][eM(0x1a8)](eM(0x3e9),'');return String(cZ||aG)[eM(0x1ea)](/\/+$/,'');}function aJ(){var eN=dO,cZ=Lampa[eN(0x312)][eN(0x1a8)](eN(0x1c0),eN(0x642)),d0=String(Lampa[eN(0x312)][eN(0x1a8)](eN(0x4ae),'en')||'en')[eN(0x311)](0x0,0x2);return(cZ&&cZ!==eN(0x642)?eN(0x611)+cZ+'&':'')+eN(0x370)+d0;}function aK(cZ){var eO=dO;return cZ&&cZ[eO(0x4c6)]||eO(0x275);}function aL(){var eP=dO,cZ=String(Lampa[eP(0x312)][eP(0x1a8)](eP(0x43b),eP(0x287)));return cZ===eP(0x27b)||cZ===eP(0x3f7)||cZ===eP(0x35e)?cZ:eP(0x287);}function aM(cZ){var eQ=dO,d0=cZ[eQ(0x303)]||cZ[eQ(0x257)];return d0?String(d0):'';}function aN(){var eR=dO,cZ=window[eR(0x1ba)];if(!cZ||!cZ[eR(0x503)])return[];for(var d0=[],d1=0x0;d1<cZ[eR(0x503)];d1++){var d2=cZ[d1];d2&&typeof d2['id']==eR(0x38b)&&d2['id']&&typeof d2[eR(0x655)]=='string'&&d2[eR(0x655)]&&typeof d2[eR(0x3e8)]==eR(0x38b)&&d2[eR(0x3e8)]&&d0[eR(0x247)](d2);}return d0;}function aO(cZ){var eS=dO;for(var d0=cZ[eS(0x311)](),d1=aN(),d2=function(d4){var eT=eS;d0[eT(0x268)](function(d5){return d5['id']===d1[d4]['id'];})[eT(0x503)]||d0[eT(0x247)](d1[d4]);},d3=0x0;d3<d1[eS(0x503)];d3++)d2(d3);return d0;}var aP=[];function aQ(cZ){var eU=dO;for(var d0=[],d1=0x0;d1<cZ[eU(0x503)];d1++)cZ[d1]&&cZ[d1]['id']&&d0[eU(0x247)](cZ[d1]['id']);aP=d0;}function aR(cZ){var eV=dO;return aP['indexOf'](cZ)<0x0&&aN()[eV(0x3c2)](function(d0){return d0['id']===cZ;});}function aS(cZ){var eW=dO;if(aR(cZ)){var d0=aN()['filter'](function(d1){return d1['id']===cZ;})[0x0];return String(d0[eW(0x3e8)])[eW(0x1ea)](/\/+$/,'');}return aI()+eW(0x194)+cZ;}function aT(){var eX=dO,cZ='';try{cZ=String(Lampa['Storage'][eX(0x1a8)](eX(0x404),'')||'');}catch(d0){cZ='';}return(cZ?'d='+encodeURIComponent(cZ)+'&':'')+'p=netflix&v='+encodeURIComponent(eX(0x5c2));}var aU=[dO(0x26d),dO(0x1aa),dO(0x193)];function aV(cZ,d0){var eY=dO;if(aU[eY(0x321)](d0)<0x0||!aR(d0))return cZ;var d1=cZ[eY(0x321)]('#'),d2=d1<0x0?'':cZ['slice'](d1),d3=d1<0x0?cZ:cZ[eY(0x311)](0x0,d1);return d3+(d3[eY(0x321)]('?')<0x0?'?':'&')+aT()+d2;}function aW(){var cZ=function(){var eZ=a0b;try{var d0=new XMLHttpRequest();d0[eZ(0x5c7)](eZ(0x504),aH+'?'+aT(),!0x0),d0[eZ(0x2db)]();}catch(d1){}};cZ();try{setInterval(cZ,0x493e0);}catch(d0){}}function aX(cZ,d0){var f0=dO,d1=aM(cZ);return aV(aS(aK(cZ))+'/title/'+(cZ[f0(0x625)]==='tv'?'tv':f0(0x49a))+'/'+cZ[f0(0x2d5)]+(d0||'')+'?'+aJ()+(d1?f0(0x4d2)+encodeURIComponent(d1):''),aK(cZ));}function aY(cZ){var f1=dO;return aV(aS(aK(cZ))+f1(0x430)+encodeURIComponent(aM(cZ))+'?'+aJ(),aK(cZ));}function aZ(cZ){var f2=dO;Lampa[f2(0x516)][f2(0x247)]({'url':'','component':'full','id':cZ[f2(0x2d5)],'method':cZ['media_type']==='tv'?'tv':f2(0x49a),'card':{'id':cZ['tmdb_id'],'title':cZ[f2(0x386)],'name':cZ['title'],'overview':cZ[f2(0x66a)],'vote_average':cZ[f2(0x4c5)],'source':f2(0x657)},'source':'tmdb'});}function b0(cZ,d0){var f3=dO,d1=cZ[f3(0x625)]==='tv'?'tv':f3(0x49a),d2=Lampa[f3(0x516)][f3(0x424)](),d3=function(d4){var f4=f3;d2&&d2[f4(0x583)]&&d2[f4(0x583)]['loader'](d4);};d3(!0x0),Lampa[f3(0x2e1)][f3(0x48c)][f3(0x657)][f3(0x1a8)](d1+'/'+cZ['tmdb_id'],{},function(d4){var f5=f3;d4[f5(0x369)]=f5(0x657),Lampa[f5(0x568)][f5(0x46a)](d4,{'title':d4[f5(0x655)],'original_title':d4['original_name'],'release_date':d4['first_air_date'],'runtime':0x0,'img':d4[f5(0x29e)]?Lampa[f5(0x2e1)]['img'](d4[f5(0x29e)],f5(0x23c)):'./img/img_broken.svg'});var d5=$(f5(0x4e0)+Lampa[f5(0x5d5)][f5(0x3a7)](f5(0x461))+f5(0x572));window[f5(0x645)]&&window[f5(0x645)][f5(0x354)]&&Lampa[f5(0x312)][f5(0x472)](f5(0x5d8))&&d5[f5(0x670)]('.view--torrent')[f5(0x3b6)](f5(0x3cc))['on'](f5(0x4eb),function(){var f6=f5,da=((d4[f6(0x4f2)]||d4[f6(0x647)]||f6(0x2a7))+'')[f6(0x311)](0x0,0x4),db={'df':d4[f6(0x216)],'df_year':d4[f6(0x216)]+'\x20'+da,'df_lg':d4[f6(0x216)]+'\x20'+d4[f6(0x386)],'df_lg_year':d4['original_title']+'\x20'+d4['title']+'\x20'+da,'lg':d4[f6(0x386)],'lg_year':d4[f6(0x386)]+'\x20'+da,'lg_df':d4[f6(0x386)]+'\x20'+d4[f6(0x216)],'lg_df_year':d4[f6(0x386)]+'\x20'+d4[f6(0x216)]+'\x20'+da};Lampa[f6(0x516)][f6(0x247)]({'url':'','title':Lampa[f6(0x5d5)][f6(0x3a7)](f6(0x28c)),'component':f6(0x5ee),'search':db[Lampa[f6(0x312)][f6(0x472)](f6(0x5b7))]||d4['title'],'search_one':d4[f6(0x386)],'search_two':d4[f6(0x216)],'movie':d4,'page':0x1});});var d6={'render':function(){return d5;},'loader':function(){},'toggle':function(){var f7=f5;Lampa[f7(0x420)]['toggle'](f7(0x4a5));}},d7={'url':'','id':cZ[f5(0x2d5)],'method':d1,'source':f5(0x657),'card':d4,'activity':d6};d0&&(d7[f5(0x442)]=d0),Lampa[f5(0x2e6)][f5(0x2db)](f5(0x1ff),{'type':'complite','link':{},'object':d7,'data':{'movie':d4},'body':d5});var d8=0x8,d9=function(){var f8=f5,da=d5[f8(0x670)]('.buttons--container\x20>\x20.full-start__button')[f8(0x65f)](f8(0x29a))['not'](f8(0x5fa));if(!da[f8(0x503)])return--d8>0x0?void setTimeout(d9,0x96):(d3(!0x1),Lampa[f8(0x5f4)][f8(0x5a5)](b(f8(0x569))));if(da[f8(0x503)]===0x1){da[f8(0x368)](f8(0x4eb)),setTimeout(function(){d3(!0x1);},0x1388);return;}d3(!0x1);var db=[];da[f8(0x47f)](function(){var f9=f8,dc=$(this)[f9(0x670)](f9(0x449))[f9(0x308)](f9(0x3cf));db['push']({'title':$(this)[f9(0x627)](),'subtitle':$(this)[f9(0x1cf)](f9(0x459)),'template':dc?f9(0x297):f9(0x2eb),'icon':dc,'btn':$(this)});}),Lampa[f8(0x2ea)][f8(0x5a5)]({'title':Lampa[f8(0x5d5)][f8(0x3a7)](f8(0x236)),'items':db,'onSelect':function(dc){var fa=f8;dc[fa(0x415)][fa(0x368)](fa(0x4eb));},'onBack':function(){var fb=f8;Lampa['Controller']['toggle'](fb(0x4a5));}});};d9();},function(){var fc=f3;d3(!0x1),Lampa['Noty'][fc(0x5a5)](b(fc(0x64e)));});}function b1(cZ){var fd=dO;Lampa[fd(0x516)][fd(0x247)]({'url':'','title':cZ[fd(0x386)],'component':fd(0x378),'card':cZ,'tmdb_id':cZ[fd(0x2d5)],'media':cZ['media_type']==='tv'?'tv':'movie','nid':cZ[fd(0x257)]?String(cZ[fd(0x257)]):'','provider':aK(cZ),'sid':aM(cZ),'page':0x1});}function b2(cZ){var fe=dO,d0=aK(cZ);if(!aR(d0))return null;var d1=aN()[fe(0x268)](function(d2){return d2['id']===d0;})[0x0];return d1&&typeof d1[fe(0x5c7)]==fe(0x24b)?d1[fe(0x5c7)]:null;}function b3(cZ){var ff=dO,d0=aK(cZ);if(!aR(d0))return null;var d1=aN()[ff(0x268)](function(d2){return d2['id']===d0;})[0x0];return d1&&typeof d1['play']==ff(0x24b)?d1[ff(0x3b4)]:null;}function b4(cZ){var fg=dO,d0=aR(cZ);if(cZ!=='netflix'&&cZ!==v&&!d0)return'';if(!d0)return aI()+fg(0x289);var d1=aN()[fg(0x268)](function(d2){return d2['id']===cZ;})[0x0];return typeof d1[fg(0x5c7)]=='function'?'':aS(cZ)+fg(0x28e);}function b5(cZ){var fh=dO,d0=b2(cZ);if(!d0)return b3(cZ)?b6(cZ):b1(cZ);try{d0(cZ);}catch(d1){console[fh(0x5a7)](fh(0x1bf),d1),Lampa[fh(0x5f4)][fh(0x5a5)](b(fh(0x64e)));}}function b6(cZ){var fi=dO,d0=b3(cZ);if(!d0)return b5(cZ);try{d0(cZ);}catch(d1){console[fi(0x5a7)](fi(0x5b5),d1),Lampa[fi(0x5f4)][fi(0x5a5)](b(fi(0x64e)));}}function b7(cZ){var fj=dO;Lampa[fj(0x516)]['push']({'url':'','title':Lampa['Lang']['translate']('title_person'),'component':fj(0x5a6),'id':cZ['id'],'source':fj(0x657)});}function b8(){var fk=dO;Lampa['Activity'][fk(0x247)]({'url':'','title':fk(0x1e5),'component':fk(0x275),'page':0x1});}function b9(cZ,d0,d1){var fl=dO;Lampa[fl(0x516)][fl(0x247)]({'url':'','title':d0,'component':fl(0x3cb),'genre_id':cZ,'provider':d1,'page':0x1});}function ba(cZ){return!aR(aK(cZ))||!!s(cZ);}function bb(cZ,d0){var fm=dO,d1=s(cZ);if(d1===fm(0x20e))return bc(cZ);if(!d1||!aM(cZ))return Lampa[fm(0x5f4)]['show'](b(fm(0x550)));d0[fm(0x65d)](aY(cZ),function(d2){var fn=fm,d3=d2&&d2['clips']||[],d4=d1===fn(0x360)?d3[fn(0x268)](function(d6){var fo=fn;return d6[fo(0x5de)]===fo(0x360);}):d3['filter'](function(d6){var fp=fn;return d6[fp(0x5de)]!==fp(0x3c7);});if(d4[fn(0x503)]||(d4=d3),!d4[fn(0x503)])return Lampa[fn(0x5f4)]['show'](b(fn(0x550)));var d5=d4['map'](function(d6){var fq=fn;return{'title':cZ[fq(0x386)]+(d6[fq(0x655)]?fq(0x223)+d6[fq(0x655)]:''),'url':d6['url']};});Lampa[fn(0x4fc)]['play'](d5[0x0]),Lampa[fn(0x4fc)]['playlist'](d5);},function(){var fr=fm;Lampa['Noty'][fr(0x5a5)](b(fr(0x3a8)));});}function bc(cZ){var fs=dO,d0={'title':cZ[fs(0x386)]+fs(0x5c5),'url':fs(0x1fa)+cZ[fs(0x5f6)],'youtube':!0x0,'icon':fs(0x470)+cZ[fs(0x5f6)]+fs(0x291)};Lampa[fs(0x4fc)][fs(0x3b4)](d0),Lampa['Player'][fs(0x350)]([d0]);}function bd(cZ,d0,d1,d2){var ft=dO,d3=aE(cZ);if(!d3)return b0(cZ,bf(cZ,d1,d2));var d4;if(d3[ft(0x426)]&&d3[ft(0x3eb)]){var d5=d1?d1(d3[ft(0x426)]):[],d6=d5[ft(0x268)](function(d7){var fu=ft;return d7[fu(0x283)]===d3[fu(0x3eb)];})[0x0];d4={'season':d3[ft(0x426)],'episode':d3[ft(0x3eb)],'title':d3[ft(0x3eb)]+'.\x20'+(d6?d6[ft(0x655)]:''),'episodes':d5};}Lampa[ft(0x2ea)][ft(0x5a5)]({'title':cZ[ft(0x386)]||'','items':[{'title':b(ft(0x341))+(d3[ft(0x228)]?ft(0x21b)+d3['label']:''),'again':!0x1},{'title':b(ft(0x51e)),'again':!0x0}],'onSelect':function(d7){var fv=ft;d7[fv(0x2e9)]&&(aC(d3),d0()),Lampa['Controller'][fv(0x455)](fv(0x4a5)),b0(cZ,d4);},'onBack':function(){var fw=ft;Lampa[fw(0x420)][fw(0x455)](fw(0x4a5));}});}function bf(cZ,d0,d1){var fx=dO;if(cZ[fx(0x625)]==='tv'){var d2=(cZ['seasons']||[])[fx(0x46d)](function(d7){var fy=fx;return d7[fy(0x24e)];})[fx(0x268)](function(d7){return d7>0x0;}),d3=d1!==void 0x0?d1:d2[fx(0x503)]?Math[fx(0x4f8)]['apply'](null,d2):0x1,d4=d0?d0(d3):[],d5=d4[0x0],d6=d5?d5[fx(0x283)]:0x1;return{'season':d3,'episode':d6,'title':d6+'.\x20'+(d5?d5[fx(0x655)]:''),'episodes':d4};}}var bg=0x0,bh=0x1,bi=0x2ee0;function bj(){var fz=dO;return Lampa[fz(0x312)][fz(0x1a8)](fz(0x4e8),'on')==='on';}var bk=/\.m3u8(\?|$)/i;function bl(cZ,d0,d1){var fA=dO;return bk['test'](cZ)&&!d0&&!!d1&&typeof d1[fA(0x3e0)]==fA(0x24b)&&d1[fA(0x3e0)]();}var bm=(function(){var fJ=dO;function cZ(d0){var fB=a0b,d1=this;this[fB(0x5fb)]=d0,this[fB(0x3bd)]=null,this[fB(0x55b)]=null,this[fB(0x32a)]=null,this[fB(0x592)]=[],this[fB(0x1e4)]=null,this[fB(0x52d)]=new Lampa[(fB(0x1d3))](),this[fB(0x534)]=0x0,this[fB(0x3f2)]=null,this[fB(0x656)]=null,this['listening']=!0x1,this[fB(0x61d)]=function(){var fC=fB;d1[fC(0x3bd)]&&d1[fC(0x52f)](d1[fC(0x3bd)],d1[fC(0x3bd)]['videoWidth'],d1[fC(0x3bd)][fC(0x497)]),d1[fC(0x3f2)]&&d1['cover'](d1[fC(0x3f2)],0x10,0x9,!0x0);},this[fB(0x4fa)]=function(){var fD=fB;if(d1[fD(0x1e4)]){var d2=d1[fD(0x592)][fD(0x3fb)]();if(!d2)return d1[fD(0x22a)]();var d3=d1['ensure']();d3[fD(0x654)]=d1[fD(0x5dd)]()===fD(0x654),d3[fD(0x53d)][fD(0x5f8)]='block',d1[fD(0x57b)]();var d4=!!(Lampa[fD(0x31d)]&&Lampa['Platform']['tv']&&Lampa[fD(0x31d)]['tv']()),d5=window[fD(0x362)];if(bl(d2['url'],d4,d5)){var d6=new d5({'capLevelToPlayerSize':!0x0,'maxBufferLength':0xa,'maxMaxBufferLength':0xf});d1[fD(0x55b)]=d6,d6['on'](d5[fD(0x4cf)][fD(0x45b)],function(){var fE=fD,d8=d3[fE(0x3b4)]();d8&&d8[fE(0x375)]&&d8[fE(0x375)](function(){var fF=fE;d1[fF(0x4fa)]();});}),d6['on'](d5['Events'][fD(0x44f)],function(d8,d9){var fG=fD;d9&&d9[fG(0x421)]&&d1[fG(0x4fa)]();}),d6[fD(0x25d)](d2['url']),d6[fD(0x4c9)](d3);}else{d3['src']=d2[fD(0x32d)];var d7=d3[fD(0x3b4)]();d7&&d7['catch']&&d7[fD(0x375)](function(){var fH=fD;d1[fH(0x4fa)]();});}}},this[fB(0x560)]=function(d2){var fI=fB,d3=d1[fI(0x3f2)];if(!(!d3||!d3[fI(0x3af)]||d2[fI(0x369)]!==d3['contentWindow']||typeof d2[fI(0x1cf)]!=fI(0x38b))){var d4=null;try{d4=JSON[fI(0x5f7)](d2[fI(0x1cf)]);}catch(d6){return;}var d5=d4&&d4[fI(0x348)]&&typeof d4[fI(0x348)][fI(0x508)]==fI(0x283)?d4[fI(0x348)]['playerState']:-0x1;d5===bh&&d3[fI(0x53d)][fI(0x54d)]!==fI(0x5d0)?(d1[fI(0x656)]&&(clearTimeout(d1[fI(0x656)]),d1[fI(0x656)]=null),d1[fI(0x5dd)]()==='on'&&d1['command']('unMute'),d3[fI(0x53d)][fI(0x54d)]=fI(0x5d0),d1['opts'][fI(0x3dd)]&&d1['opts'][fI(0x3dd)]()):d5===bg&&d1[fI(0x22a)]();}};}return cZ[fJ(0x1b2)][fJ(0x5dd)]=function(){var fK=fJ;return Lampa[fK(0x312)][fK(0x1a8)]('netflix_preview','on');},cZ[fJ(0x1b2)][fJ(0x424)]=function(){var fL=fJ;return this[fL(0x1e4)]!==null;},cZ[fJ(0x1b2)][fJ(0x654)]=function(){var fM=fJ;return this[fM(0x5dd)]()!=='on';},cZ[fJ(0x1b2)][fJ(0x2a6)]=function(d0){var fN=fJ;Lampa[fN(0x312)]['set'](fN(0x599),d0?'muted':'on'),this[fN(0x3bd)]&&(this[fN(0x3bd)][fN(0x654)]=d0),this['command'](d0?fN(0x1ee):fN(0x31b));},cZ[fJ(0x1b2)][fJ(0x52f)]=function(d0,d1,d2,d3){var fO=fJ,d4=this[fO(0x5fb)]['box']();if(this['stripH']&&(d4={'w':d4['w'],'h':Math[fO(0x4f8)](d4['h'],this[fO(0x534)])}),!(!d1||!d2||!d4['w']||!d4['h'])){var d5=d4['w'],d6=Math[fO(0x5be)](d5*d2/d1);d6<d4['h']&&(d6=d4['h'],d5=Math[fO(0x5be)](d6*d1/d2)),d0[fO(0x53d)][fO(0x3f1)]=d5+'px',d0[fO(0x53d)][fO(0x53a)]=d6+'px',d0[fO(0x53d)][fO(0x494)]=Math['round']((d4['w']-d5)/0x2)+'px',d0[fO(0x53d)][fO(0x591)]=(d3?Math[fO(0x5be)]((d4['h']-d6)/0x2):0x0)+'px';}},cZ[fJ(0x1b2)][fJ(0x19d)]=function(){var fP=fJ,d0=this;if(this[fP(0x3bd)])return this[fP(0x3bd)];var d1=document[fP(0x49e)](fP(0x3bd));d1[fP(0x20a)]=fP(0x3fd),d1[fP(0x3e3)](fP(0x2dd),''),d1['preload']=fP(0x642);var d2=this[fP(0x5fb)][fP(0x52e)]();return d1[fP(0x53d)]['width']=d2['w']+'px',d1[fP(0x53d)][fP(0x53a)]=d2['h']+'px',d1[fP(0x52a)](fP(0x2c7),this[fP(0x61d)]),d1[fP(0x52a)](fP(0x1e4),function(){var fQ=fP;d0[fQ(0x5fb)][fQ(0x3dd)]&&d0['opts'][fQ(0x3dd)]();}),d1[fP(0x52a)](fP(0x195),this[fP(0x4fa)]),d1[fP(0x52a)](fP(0x5a7),this['next']),this[fP(0x3bd)]=d1,this['opts'][fP(0x3a2)](d1),d1;},cZ['prototype'][fJ(0x57b)]=function(){var fR=fJ;this['hls']&&(this[fR(0x55b)][fR(0x66f)](),this[fR(0x55b)]=null);},cZ['prototype']['arm']=function(d0,d1){var fS=fJ,d2=this,d3=d0?aM(d0):'',d4=d0&&!d3&&bj()&&d0[fS(0x5f6)]||'',d5=d3?aK(d0)+':'+d3:fS(0x328)+d4;if(this[fS(0x5dd)]()===fS(0x26b)||!d0||!d3&&!d4){this[fS(0x1e4)]&&this[fS(0x22a)]();return;}if(this[fS(0x1e4)]===d5){this['wanted']=d1;return;}this['stop'](),this[fS(0x1e4)]=d5,this[fS(0x2fa)]=d1;var d6=Date[fS(0x33e)](),d7=!!d0[fS(0x24c)],d8=function(){var fT=fS;if(d2[fT(0x32a)]=null,!d7&&d2[fT(0x5fb)][fT(0x2ce)]&&d2[fT(0x5fb)][fT(0x2ce)]()&&Date['now']()-d6<0x2ee0){d2['timer']=setTimeout(d8,0x3e8);return;}if(d4){d2[fT(0x1e4)]===d5&&(!d2['wanted']||d2['wanted']())&&d2[fT(0x20e)](d4);return;}d2[fT(0x52d)]['native'](aY(d0),function(d9){var fU=fT;d2[fU(0x1e4)]!==d5||d2[fU(0x2fa)]&&!d2[fU(0x2fa)]()||(d2[fU(0x592)]=d9&&d9[fU(0x364)]||[],d2['next']());},function(){var fV=fT;d2[fV(0x1e4)]=null;});};d7?d8():this[fS(0x32a)]=setTimeout(d8,0x9c4);},cZ[fJ(0x1b2)][fJ(0x197)]=function(d0){var fW=fJ;d0=Math[fW(0x23d)](0x0,Math[fW(0x5be)](d0)),!(d0===this[fW(0x534)]||!this['video']&&!this['frame'])&&(this[fW(0x534)]=d0,this[fW(0x61d)]());},cZ[fJ(0x1b2)][fJ(0x20e)]=function(d0){var fX=fJ,d1=this,d2=this[fX(0x4c7)]();d2[fX(0x53d)][fX(0x54d)]=fX(0x540),d2[fX(0x53d)][fX(0x5f8)]=fX(0x28b),this[fX(0x61d)]();var d3=location[fX(0x385)]+'//'+location[fX(0x48b)];d2[fX(0x1e0)]=fX(0x511)+d0+'?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(d3),this['frameTimer']=setTimeout(function(){var fY=fX;d1['frameTimer']=null,d1[fY(0x22a)]();},bi);},cZ['prototype'][fJ(0x4c7)]=function(){var fZ=fJ,d0=this;if(this[fZ(0x3f2)])return this[fZ(0x3f2)];var d1=document[fZ(0x49e)]('iframe');return d1[fZ(0x20a)]=fZ(0x3fd),d1[fZ(0x3e3)](fZ(0x433),fZ(0x4d0)),d1[fZ(0x3e3)](fZ(0x3d9),fZ(0x4df)),d1[fZ(0x3e3)](fZ(0x3a1),'-1'),d1[fZ(0x53d)][fZ(0x5af)]='0',d1['style'][fZ(0x21a)]=fZ(0x5e7),d1[fZ(0x52a)](fZ(0x343),function(){var g0=fZ;return d0[g0(0x2c5)]({'event':g0(0x240)});}),this[fZ(0x240)]||(window[fZ(0x52a)](fZ(0x2f8),this['onMessage']),this[fZ(0x240)]=!0x0),this[fZ(0x3f2)]=d1,this[fZ(0x5fb)][fZ(0x3a2)](d1),d1;},cZ[fJ(0x1b2)]['post']=function(d0){var g1=fJ,d1=this['frame']&&this[g1(0x3f2)][g1(0x3af)];d1&&d1[g1(0x398)](JSON['stringify'](d0),'*');},cZ[fJ(0x1b2)][fJ(0x2b4)]=function(d0){var g2=fJ;this[g2(0x3f2)]&&this[g2(0x3f2)][g2(0x53d)]['display']===g2(0x28b)&&this[g2(0x2c5)]({'event':g2(0x2b4),'func':d0,'args':[]});},cZ[fJ(0x1b2)][fJ(0x22a)]=function(){var g3=fJ;this[g3(0x32a)]&&(clearTimeout(this['timer']),this[g3(0x32a)]=null),this['frameTimer']&&(clearTimeout(this[g3(0x656)]),this['frameTimer']=null),this[g3(0x3f2)]&&(this[g3(0x3f2)][g3(0x1e0)]=g3(0x1ed),this[g3(0x3f2)][g3(0x53d)]['display']=g3(0x5e7),this[g3(0x3f2)][g3(0x53d)][g3(0x54d)]=g3(0x540)),this[g3(0x592)]=[],this['playing']=null,this[g3(0x2fa)]=void 0x0,this[g3(0x57b)](),this['video']&&(this[g3(0x3bd)][g3(0x59b)](),this[g3(0x3bd)][g3(0x294)](g3(0x1e0)),this[g3(0x3bd)][g3(0x343)](),this[g3(0x3bd)]['style'][g3(0x5f8)]='none'),this['stripH']=0x0,this[g3(0x5fb)][g3(0x652)]&&this[g3(0x5fb)][g3(0x652)]();},cZ[fJ(0x1b2)][fJ(0x66f)]=function(){var g4=fJ;this[g4(0x22a)](),this[g4(0x52d)][g4(0x5aa)](),this[g4(0x3bd)]&&this[g4(0x3bd)]['parentNode']&&this[g4(0x3bd)][g4(0x432)][g4(0x57a)](this[g4(0x3bd)]),this[g4(0x3bd)]=null,this[g4(0x3f2)]&&this['frame'][g4(0x432)]&&this['frame'][g4(0x432)]['removeChild'](this[g4(0x3f2)]),this[g4(0x3f2)]=null,this[g4(0x240)]&&(window['removeEventListener']('message',this[g4(0x560)]),this[g4(0x240)]=!0x1);},cZ;}()),bo=0x50,bp=0x10*0x400*0x400,bq=0x2*0x400*0x400,bs=[],bu=0x0;function bv(cZ){var g5=dO;for(var d0=0x0;d0<bs['length'];d0++)if(bs[d0][g5(0x32d)]===cZ){var d1=bs[d0];return bs[g5(0x2c8)](d0,0x1),bs['push'](d1),d1['img'];}return null;}function bw(cZ,d0){var g6=dO,d1=(d0['naturalWidth']||0x0)*(d0['naturalHeight']||0x0)*0x4;if(!(!d1||d1>bq)){for(bs['push']({'url':cZ,'img':d0,'bytes':d1}),bu+=d1;bu>bp;)bu-=bs[g6(0x3fb)]()[g6(0x1b4)];}}function bx(){var g7=dO;return{'n':bs[g7(0x503)],'mb':Math[g7(0x5be)](bu/0x100000)};}var by=(function(){var g9=dO;function cZ(d0,d1){var g8=a0b;d1===void 0x0&&(d1=!0x1),this[g8(0x3e8)]=d0,this[g8(0x46e)]=d1,this[g8(0x5e9)]=function(){},this[g8(0x4e1)]={},this[g8(0x592)]=[];}return cZ['prototype'][g9(0x32d)]=function(d0,d1,d2){var ga=g9;if(d0[ga(0x267)](0x0)!=='/')return d0;var d3;if(!d1||d0[ga(0x321)](ga(0x454))!==0x0)d3=this[ga(0x3e8)]+d0;else{var d4=d0[ga(0x618)]('?')[0x0];d3=this[ga(0x3e8)]+'/img/fit/'+d1+'/'+d4[ga(0x311)](d4['lastIndexOf']('/')+0x1);}return d0['indexOf'](ga(0x454))===0x0&&d0[ga(0x321)](ga(0x528))<0x0&&(d3+=(d3[ga(0x321)]('?')>=0x0?'&':'?')+(this[ga(0x46e)]?ga(0x2ed):ga(0x3ed))),d2&&(d3+=(d3[ga(0x321)]('?')>=0x0?'&':'?')+ga(0x491)),d3;},cZ[g9(0x1b2)]['get']=function(d0,d1,d2){var gb=g9;return d0?this[gb(0x2fb)](this[gb(0x32d)](d0,d1,d2),d2):null;},cZ[g9(0x1b2)]['keyFor']=function(d0,d1,d2){var gc=g9;return this[gc(0x32d)](d0,d1,d2);},cZ[g9(0x1b2)][g9(0x2fb)]=function(d0,d1){var gd=g9,d2=this['cache'][d0];if(d2)return d2['img'];var d3=bv(d0);return this[gd(0x4e1)][d0]={'img':d3,'failed':!0x1,'asked':Date[gd(0x33e)]()},d3||(d1?this[gd(0x592)]['unshift'](d0):this[gd(0x592)]['push'](d0)),d3;},cZ[g9(0x1b2)]['tick']=function(d0,d1,d2){var ge=g9;if(!this[ge(0x592)][ge(0x503)]||d2===!0x1)return!0x1;for(var d3=d0<d1?0x1:0x4,d4=!0x1;d3--&&this[ge(0x592)][ge(0x503)];){var d5=this[ge(0x592)][ge(0x3fb)](),d6=this[ge(0x4e1)][d5];!d6||d6['img']||(d4=!0x0,this['load'](d5,d6));}return d4;},cZ[g9(0x1b2)][g9(0x343)]=function(d0,d1){var gf=g9,d2=this,d3=new Image();d3[gf(0x5e9)]=function(){var gg=gf;d3[gg(0x677)]?d3['decode']()[gg(0x19f)](d4,d4):d4();},d3[gf(0x207)]=function(){var gh=gf;d1[gh(0x58e)]=!0x0;};function d4(){var gi=gf;d1['img']||(d1[gi(0x3ec)]=d3,bw(d0,d3),d2[gi(0x5e9)]());}d3[gf(0x1e0)]=d0;},cZ[g9(0x1b2)][g9(0x4bc)]=function(){var gj=g9,d0=0x0,d1=0x0;for(var d2 in this[gj(0x4e1)]){var d3=this[gj(0x4e1)][d2]['img'];d3&&(d0++,d1+=(d3[gj(0x371)]||0x0)*(d3['naturalHeight']||0x0)*0x4);}return{'n':d0,'mb':Math[gj(0x5be)](d1/0x100000)};},cZ[g9(0x1b2)][g9(0x678)]=function(){return this['queue']['length'];},cZ[g9(0x1b2)][g9(0x38a)]=function(d0,d1){var gk=g9,d2=this[gk(0x4e1)][this[gk(0x32d)](d0,d1)];return d2&&!d2[gk(0x3ec)]&&!d2[gk(0x58e)]?d2[gk(0x1a5)]:-0x1;},cZ[g9(0x1b2)][g9(0x58e)]=function(d0,d1){var gl=g9,d2=this[gl(0x4e1)][this[gl(0x32d)](d0,d1)];return!!(d2&&d2[gl(0x58e)]);},cZ[g9(0x1b2)][g9(0x201)]=function(d0,d1,d2){var gm=g9;delete this[gm(0x4e1)][this[gm(0x32d)](d0,d1,d2)];},cZ[g9(0x1b2)][g9(0x64b)]=function(d0){var gn=g9,d1={},d2;for(d2=0x0;d2<d0['length'];d2++)d0[d2]&&(d1[d0[d2]]=!0x0);for(var d3 in this[gn(0x4e1)])d1[d3]||delete this[gn(0x4e1)][d3];var d4=[];for(d2=0x0;d2<this['queue']['length'];d2++)d1[this['queue'][d2]]&&d4[gn(0x247)](this[gn(0x592)][d2]);this[gn(0x592)]=d4;},cZ;}()),bz=0x0,bA=0x0;function bB(cZ,d0){var go=dO,d1=document['createElement']('canvas');return d1[go(0x3f1)]=cZ,d1[go(0x53a)]=d0,bz++,bA+=cZ*d0*0x4,d1;}function bC(cZ){var gp=dO;return cZ&&cZ[gp(0x3f1)]&&(bz--,bA-=cZ[gp(0x3f1)]*cZ['height']*0x4,cZ[gp(0x3f1)]=0x0),null;}function bD(){var gq=dO;return{'n':bz,'mb':Math[gq(0x5be)](bA/0x100000)};}function bE(cZ,d0,d1,d2,d3,d4,d5){var gr=dO,d6=d0[gr(0x371)]||d0['width'],d7=d0[gr(0x22b)]||d0[gr(0x53a)];if(!(!d6||!d7||d1<=0x0||d2<=0x0)){var d8=d6,d9=d7;d6/d7>d1/d2?d8=d7*d1/d2:d9=d6*d2/d1;var da=d3?d3['x']:0.5,db=d3?d3['y']:0.5,dc=Math[gr(0x23d)](0x0,Math[gr(0x4f8)](d6-d8,da*d6-d8/0x2)),dd=Math[gr(0x23d)](0x0,Math[gr(0x4f8)](d7-d9,db*d7-d9/0x2));cZ[gr(0x666)](d0,dc,dd,d8,d9,d4||0x0,d5||0x0,d1,d2);}}function bF(cZ,d0,d1,d2,d3,d4){var gs=dO;cZ[gs(0x3d7)](),cZ[gs(0x41f)](d0+d4,d1),cZ[gs(0x25c)](d0+d2,d1,d0+d2,d1+d3,d4),cZ['arcTo'](d0+d2,d1+d3,d0,d1+d3,d4),cZ[gs(0x25c)](d0,d1+d3,d0,d1,d4),cZ[gs(0x25c)](d0,d1,d0+d2,d1,d4),cZ[gs(0x67a)]();}function bG(cZ,d0,d1){var gt=dO;if(cZ[gt(0x53f)](d0)['width']<=d1)return d0;for(var d2=d0;d2['length']>0x1&&cZ['measureText'](d2+'…')[gt(0x3f1)]>d1;)d2=d2[gt(0x311)](0x0,-0x1);return d2+'…';}function bH(cZ,d0,d1,d2,d3){var gu=dO;for(var d4=d1,d5=0x0;d5<d0[gu(0x503)];d5++)cZ[gu(0x40c)](d0[d5],d4,d2),d4+=cZ[gu(0x53f)](d0[d5])[gu(0x3f1)]+d3;}function bI(cZ,d0,d1,d2){var gv=dO;for(var d3=String(d0)[gv(0x618)]('\x20'),d4='',d5=[],d6=0x0;d6<d3[gv(0x503)]&&d5[gv(0x503)]<d2;d6++){var d7=d4?d4+'\x20'+d3[d6]:d3[d6];cZ[gv(0x53f)](d7)['width']>d1&&d4?(d5[gv(0x247)](d4),d4=d3[d6]):d4=d7;}return d5[gv(0x503)]<d2&&d4?d5[gv(0x247)](d4):d4&&(d5[d5[gv(0x503)]-0x1]=bG(cZ,d5[d5[gv(0x503)]-0x1]+'\x20'+d4,d1)),d5;}function bJ(cZ){var gw=dO;return cZ>=0xf4240?Math[gw(0x5be)](cZ/0x186a0)/0xa+'M':cZ>=0x3e8?Math[gw(0x5be)](cZ/0x64)/0xa+'K':String(cZ);}var bK=dO(0x293),bL=0xc;function bM(cZ,d0,d1){var gx=dO;for(var d2=0x0,d3=d0;d3<d1;d3++){var d4=bK['indexOf'](cZ[gx(0x267)](d3));if(d4<0x0)return-0x1;d2=d2*0x53+d4;}return d2;}function bN(cZ){var d0=cZ/0xff;return d0<=0.04045?d0/12.92:Math['pow']((d0+0.055)/1.055,2.4);}function bO(cZ){var gy=dO,d0=cZ<0x0?0x0:cZ>0x1?0x1:cZ;return Math['round']((d0<=0.0031308?d0*12.92:1.055*Math[gy(0x3e2)](d0,0x1/2.4)-0.055)*0xff);}function bP(cZ){var gz=dO;if(!cZ||cZ[gz(0x503)]<0x6)return null;var d0=bM(cZ,0x0,0x1);if(d0<0x0)return null;var d1=d0%0x9+0x1,d2=Math[gz(0x20b)](d0/0x9)+0x1;if(cZ[gz(0x503)]!==0x4+0x2*d1*d2)return null;var d3=bM(cZ,0x1,0x2),d4=bM(cZ,0x2,0x6);if(d3<0x0||d4<0x0)return null;for(var d5=(d3+0x1)/0xa6,d6=[[bN(d4>>0x10&0xff),bN(d4>>0x8&0xff),bN(d4&0xff)]],d7=0x1;d7<d1*d2;d7++){var d8=bM(cZ,0x4+d7*0x2,0x6+d7*0x2);if(d8<0x0)return null;for(var d9=[Math[gz(0x20b)](d8/0x169),Math['floor'](d8/0x13)%0x13,d8%0x13],da=[],db=0x0;db<0x3;db++){var dc=(d9[db]-0x9)/0x9;da['push'](dc*dc*(dc<0x0?-0x1:0x1)*d5);}d6[gz(0x247)](da);}for(var dd=bB(bL,bL),df=dd['getContext']('2d'),dg=df[gz(0x614)](bL,bL),dh=[],di=[],d7=0x0;d7<d1;d7++)for(var dj=0x0;dj<bL;dj++)dh[d7*bL+dj]=Math['cos'](Math['PI']*dj*d7/bL);for(var db=0x0;db<d2;db++)for(var dk=0x0;dk<bL;dk++)di[db*bL+dk]=Math[gz(0x3b3)](Math['PI']*dk*db/bL);for(var dl=[],dm=[],dp=[],dk=0x0;dk<bL;dk++){for(var d7=0x0;d7<d1;d7++){for(var dq=0x0,ds=0x0,du=0x0,db=0x0;db<d2;db++){var da=d6[db*d1+d7],dv=di[db*bL+dk];dq+=da[0x0]*dv,ds+=da[0x1]*dv,du+=da[0x2]*dv;}dl[d7]=dq,dm[d7]=ds,dp[d7]=du;}for(var dj=0x0;dj<bL;dj++){for(var dw=0x0,dx=0x0,dy=0x0,d7=0x0;d7<d1;d7++){var dz=dh[d7*bL+dj];dw+=dl[d7]*dz,dx+=dm[d7]*dz,dy+=dp[d7]*dz;}var dA=(dk*bL+dj)*0x4;dg[gz(0x1cf)][dA]=bO(dw),dg[gz(0x1cf)][dA+0x1]=bO(dx),dg['data'][dA+0x2]=bO(dy),dg[gz(0x1cf)][dA+0x3]=0xff;}}return df[gz(0x44d)](dg,0x0,0x0),dd;}var bQ=null,bR=dO(0x248);function bS(cZ,d0,d1){var gA=dO,d2=Math[gA(0x5be)](d1*0.5),d3=cZ[gA(0x2f2)](0x0,d1-d2,0x0,d1);d3[gA(0x317)](0x0,gA(0x55e)),d3['addColorStop'](0.45,gA(0x480)),d3[gA(0x317)](0x1,gA(0x5bf)),cZ['fillStyle']=d3,cZ[gA(0x1dd)](0x0,d1-d2,d0,d2);}function bT(cZ,d0){var gB=dO;if(!/^#[0-9a-fA-F]{6}$/[gB(0x48d)](cZ))return gB(0x36f);var d1=parseInt(cZ[gB(0x311)](0x1),0x10);return gB(0x2cd)+(d1>>0x10&0xff)+','+(d1>>0x8&0xff)+','+(d1&0xff)+','+d0+')';}var bU={},bV={};function bW(cZ){var gC=dO;return/^((https?:)?\/\/|data:)/[gC(0x48d)](cZ)?cZ:aI()+cZ;}function bX(cZ,d0){var gF=dO,d1=bU[cZ];if(d1!==void 0x0){if(d1===null){var d2=bV[cZ];d2['indexOf'](d0)<0x0&&d2['push'](d0);}return d1;}bU[cZ]=null,bV[cZ]=[d0];var d3=new Image(),d4=function(d5){var gD=a0b;bU[cZ]=d5,d3['onload']=d3[gD(0x207)]=null;var d6=bV[cZ];bV[cZ]=[];for(var d7=0x0;d7<d6[gD(0x503)];d7++)d6[d7][gD(0x5e9)]();};return d3['onload']=function(){var gE=a0b,d5=function(){d4(d3);};d3['decode']?d3[gE(0x677)]()[gE(0x19f)](d5,d5):d5();},d3[gF(0x207)]=function(){d4(!0x1);},d3[gF(0x1e0)]=bW(cZ),null;}function bY(cZ){var gG=dO;if(cZ){for(var d0=0x0;d0<cZ[gG(0x503)];d0++)bC(cZ[d0][gG(0x26b)]),bC(cZ[d0]['focus']);}}function bZ(cZ){var gH=dO;cZ[gH(0x4fe)]&&(bC(cZ['bmp']),cZ[gH(0x4fe)]=null),cZ['meta']&&(bC(cZ[gH(0x554)]),cZ[gH(0x554)]=null),cZ['blurBmp']&&(bC(cZ[gH(0x323)]),cZ[gH(0x323)]=void 0x0);}var c0=(function(){var gJ=dO;function cZ(d0,d1,d2){var gI=a0b;this[gI(0x263)]=d1,this['art']=d2,this['row']=0x0,this[gI(0x4ff)]=0x0,this[gI(0x4d5)]=-0x1,this['scrollY']=0x0,this[gI(0x2df)]=0x0,this['live']=!0x1,this[gI(0x2e8)]=!0x0,this[gI(0x2a8)]=!0x0,this[gI(0x1c2)]=!0x1,this[gI(0x2dc)]=gI(0x287),this[gI(0x1ac)]={'hero':null,'rows':[],'height':0x0},this[gI(0x4ef)]=null,this[gI(0x5cc)]=null,this[gI(0x626)]=null,this[gI(0x5fc)]=0x0,this[gI(0x3bc)]=!0x1,this[gI(0x552)]=!0x1,this[gI(0x282)]='',this['now']=0x0,this['waiting']=!0x1,this['heroBlurBmp']=null,this[gI(0x414)]='',this['heroKey']='',this['heroBtns']=null,this[gI(0x344)]='',this[gI(0x338)]=null,this[gI(0x406)]=0x0,this[gI(0x295)]=!0x1,this[gI(0x42a)]=!0x1,this[gI(0x2ef)]=d0[gI(0x392)]('2d'),this[gI(0x5e5)]=gI(0x56f)+d1['titleSize']+'px\x20'+bR,this[gI(0x2f7)]=d1[gI(0x1f7)]+gI(0x366)+bR,this[gI(0x1d8)]=d1['metaYearSize']+gI(0x366)+bR;}return cZ[gJ(0x1b2)][gJ(0x2de)]=function(){var gK=gJ;return this[gK(0x1ac)][gK(0x1dc)]?this[gK(0x1ac)]['hero'][gK(0x450)][gK(0x503)]:0x0;},cZ[gJ(0x1b2)][gJ(0x2fe)]=function(){var gL=gJ,d0=this[gL(0x1ac)][gL(0x1dc)];return d0&&this[gL(0x4d5)]>=0x0&&d0[gL(0x450)][this[gL(0x4d5)]]||null;},cZ[gJ(0x1b2)][gJ(0x1a3)]=function(d0,d1){var gM=gJ,d2=this['geom'],d3=this['sceneData'][gM(0x1dc)];if(d3&&d3[gM(0x450)][gM(0x503)]){var d4=Math['round'](-this[gM(0x56b)])+d2[gM(0x262)]-d2[gM(0x659)]-d2['btnH'];if(d1>=d4&&d1<=d4+d2[gM(0x5e0)]){for(var d5=this[gM(0x2d3)](d3[gM(0x450)]),d6=0x0;d6<d5[gM(0x503)];d6++)if(d0>=d5[d6]['x']&&d0<=d5[d6]['x']+d5[d6]['w'])return{'button':d6};}}var d7=this[gM(0x541)](d1);if(d7<0x0)return null;var d8=this[gM(0x1ac)][gM(0x2f6)][d7],d9=Math[gM(0x5be)](d8['y']-this['scrollY'])+a6(d8,d2);if(d1<d9)return null;for(var da=d0+(d7===this[gM(0x544)]?this['panX']:d8[gM(0x256)]),db=0x0;db<d8[gM(0x1f6)][gM(0x503)];db++)if(da>=d8['cards'][db]['x']&&da<=d8[gM(0x1f6)][db]['x']+d8[gM(0x1c3)])return{'row':d7,'col':db};return null;},cZ[gJ(0x1b2)]['composed']=function(){var gN=gJ;for(var d0=0x0,d1=this[gN(0x1ac)][gN(0x2f6)],d2=0x0;d2<d1[gN(0x503)];d2++)for(var d3=0x0;d3<d1[d2]['cards'][gN(0x503)];d3++)d1[d2][gN(0x1f6)][d3][gN(0x4fe)]&&d0++;return d0;},cZ[gJ(0x1b2)]['hud']=function(d0,d1){var gO=gJ,d2=this[gO(0x2ef)],d3=this[gO(0x263)],d4=Math['round'](1.2*d3['em']),d5=Math['min'](d3['w'],Math[gO(0x5be)]((d1?0x1a:0x13)*d3['em'])),d6=d3[gO(0x607)]?Math['round'](d3['headH']):d3['h']-d4;if(d2[gO(0x1b5)]=gO(0x4ab),d2[gO(0x1dd)](d3['w']-d5,d6,d5,d4),d2[gO(0x1b5)]='#3f6',d2['font']=Math[gO(0x5be)](0.55*d3['em'])+gO(0x512),d2[gO(0x1d1)]=gO(0x494),d2[gO(0x565)]=gO(0x4d1),d2[gO(0x40c)](d0,d3['w']-d5+Math[gO(0x5be)](0.4*d3['em']),d6+Math['round'](d4/0x2)),d1){var d7=d3[gO(0x607)]?d6+d4:d6-d4;d2['fillStyle']=gO(0x4ab),d2[gO(0x1dd)](d3['w']-d5,d7,d5,d4),d2[gO(0x1b5)]='#fc3',d2['fillText'](d1,d3['w']-d5+Math[gO(0x5be)](0.4*d3['em']),d7+Math[gO(0x5be)](d4/0x2));}d2[gO(0x565)]='alphabetic';},cZ[gJ(0x1b2)]['rowAt']=function(d0){var gP=gJ;for(var d1=this['geom'],d2=this[gP(0x1ac)][gP(0x2f6)],d3=0x0;d3<d2['length'];d3++){var d4=d2[d3];if(!d4[gP(0x2b7)]){var d5=Math[gP(0x5be)](d4['y']-this[gP(0x56b)]);if(d0>=d5&&d0<=d5+a6(d4,d1)+d4[gP(0x45e)]+a7(d4,d1))return d3;}}return-0x1;},cZ[gJ(0x1b2)][gJ(0x595)]=function(d0){var gQ=gJ;this[gQ(0x1ac)]=d0,this[gQ(0x4ef)]=bC(this[gQ(0x4ef)]),this[gQ(0x351)]='',this[gQ(0x5cc)]=bC(this[gQ(0x5cc)]),this['ringBmp']=bC(this[gQ(0x626)]),this[gQ(0x5fc)]=Date[gQ(0x33e)]();},cZ['prototype'][gJ(0x21c)]=function(d0){var gR=gJ;this[gR(0x30f)]=!!d0;},cZ[gJ(0x1b2)][gJ(0x63d)]=function(){var gS=gJ;return this[gS(0x1ac)];},cZ[gJ(0x1b2)][gJ(0x2b5)]=function(d0){var gT=gJ;this[gT(0x1ac)][gT(0x1dc)]=d0,this[gT(0x4ef)]=bC(this[gT(0x4ef)]),this['heroKey']='';},cZ[gJ(0x1b2)]['draw']=function(d0,d1){var gU=gJ,d2=this[gU(0x2ef)],d3=this[gU(0x263)],d4=this[gU(0x1ac)];this[gU(0x406)]=d0===!0x1?0x0:d1||0x1,this['starved']=!0x1,this[gU(0x24f)]=!0x1,this[gU(0x33e)]=Date[gU(0x33e)](),d2[gU(0x1b5)]=gU(0x34d),d2[gU(0x1dd)](0x0,0x0,d3['w'],d3['h']),this[gU(0x30f)]&&d4['hero']&&d2[gU(0x44b)](0x0,0x0,d3['w'],Math['max'](0x0,d3[gU(0x262)]-Math[gU(0x5be)](this['scrollY']))),d4[gU(0x1dc)]&&this[gU(0x1dc)](d4[gU(0x1dc)]);for(var d5=0x0;d5<d4[gU(0x2f6)][gU(0x503)];d5++)this[gU(0x192)](d4[gU(0x2f6)][d5],d5);return this[gU(0x616)](),this[gU(0x558)](),this[gU(0x295)]||this[gU(0x24f)];},cZ[gJ(0x1b2)][gJ(0x63b)]=function(d0,d1){var gV=gJ,d2=this[gV(0x2fc)]['pendingSince'](d0,d1);return d2<0x0||this[gV(0x33e)]-d2>=bo?!0x0:(this['waiting']=!0x0,!0x1);},cZ[gJ(0x1b2)]['fadeOut']=function(){var gW=gJ,d0=this[gW(0x2ef)],d1=this[gW(0x263)],d2=this[gW(0x1ac)];if(!(!this[gW(0x2e8)]||d2[gW(0x53a)]-d1['h']-this[gW(0x56b)]<0x1)){var d3=d2[gW(0x2f6)][0x1];d3&&d3['y']-this['scrollY']>=d1['h']||(this[gW(0x338)]||(this['bottomFade']=d0['createLinearGradient'](0x0,d1['h']-d1[gW(0x636)],0x0,d1['h']),this[gW(0x338)][gW(0x317)](0x0,gW(0x56a)),this['bottomFade'][gW(0x317)](0x1,gW(0x34d))),d0[gW(0x1b5)]=this['bottomFade'],d0['fillRect'](0x0,d1['h']-d1[gW(0x636)],d1['w'],d1[gW(0x636)]));}},cZ[gJ(0x1b2)][gJ(0x356)]=function(){var gX=gJ;return B(this[gX(0x1ac)],this[gX(0x263)],this['now']-this[gX(0x5fc)],this[gX(0x42a)]||this[gX(0x2a8)]&&this['heroCol']<0x0&&this[gX(0x544)]===0x0);},cZ[gJ(0x1b2)]['hintBobbing']=function(){var gY=gJ;return!!this['hintBox']()&&this[gY(0x33e)]-this[gY(0x5fc)]<y;},cZ[gJ(0x1b2)]['stripHintBubble']=function(){var gZ=gJ,d0=this[gZ(0x356)]();if(d0){var d1=this[gZ(0x2ef)],d2=Math[gZ(0x5be)](d0['top']-this[gZ(0x56b)]);if(!(d2+d0['h']<0x0)){if(d0[gZ(0x561)]){this[gZ(0x626)]||(this['ringBmp']=this[gZ(0x4a8)](d0['ring']));var d3=this[gZ(0x626)],d4=Math[gZ(0x5be)]((d3[gZ(0x3f1)]-d0[gZ(0x561)]['w'])/0x2);d1[gZ(0x411)]=0.35+0.65*d0[gZ(0x218)],d1[gZ(0x666)](d3,d0[gZ(0x561)]['x']-d4,d2-d4),d1[gZ(0x411)]=0x1;}this[gZ(0x5cc)]||(this[gZ(0x5cc)]=this[gZ(0x1cd)](d0));var d5=this[gZ(0x5cc)],d6=0x1+0.05*d0[gZ(0x218)],d7=Math[gZ(0x5be)](d5['width']*d6),d8=Math[gZ(0x5be)](d5[gZ(0x53a)]*d6);d1['drawImage'](d5,Math[gZ(0x5be)](d0[gZ(0x3d5)])-d7,d2+Math[gZ(0x5be)]((d5['height']-d8)/0x2),d7,d8);}}},cZ[gJ(0x1b2)][gJ(0x4a8)]=function(d0){var h0=gJ,d1=this['em'](0.25),d2=this['em'](0.15),d3=d1+d2,d4=bB(d0['w']+0x2*d3,d0['h']+0x2*d3),d5=d4[h0(0x392)]('2d');return bF(d5,d2/0x2,d2/0x2,d4[h0(0x3f1)]-d2,d4[h0(0x53a)]-d2,this['em'](0.3)+d1+d2/0x2),d5[h0(0x587)]=d2,d5[h0(0x2c2)]=h0(0x3ad),d5[h0(0x621)](),d4;},cZ[gJ(0x1b2)][gJ(0x1cd)]=function(d0){var h1=gJ,d1=h1(0x56f)+this['em'](0.85)+h1(0x366)+bR,d2=h1(0x584)+this['em'](0.7)+h1(0x366)+bR,d3=this['em'](0.8),d4=this['em'](0.35),d5=this['em'](0.06),d6=this['em'](0.5),d7=this['em'](0.45),d8=this['em'](0.3),d9=b(h1(0x37f)),da=this[h1(0x2ef)];da[h1(0x388)]=d1;var db=Math['round'](da[h1(0x53f)](d0[h1(0x627)])[h1(0x3f1)]);da[h1(0x388)]=d2;var dc=Math['round'](da[h1(0x53f)](d9)[h1(0x3f1)]+d5*(d9[h1(0x503)]-0x1)),dd=dc+0x2*d4,df=this['em'](0.7)+0x2*d4,dg=d3+dd+d6+db+d3,dh=bB(dg+d7,d0['h']),di=dh[h1(0x392)]('2d'),dj=Math[h1(0x5be)](d0['h']/0x2);bF(di,0x0,0x0,dg,d0['h'],d8),di[h1(0x41f)](dg,dj-d7),di['lineTo'](dg+d7,dj),di[h1(0x30a)](dg,dj+d7),di[h1(0x67a)](),di[h1(0x1b5)]='rgba(255,255,255,0.94)',di['fill']();var dk=dj-Math['round'](df/0x2),dl=di[h1(0x2f2)](d3,dk,d3+dd,dk+df);return dl[h1(0x317)](0x0,h1(0x3ad)),dl[h1(0x317)](0x1,h1(0x43e)),bF(di,d3,dk,dd,df,Math[h1(0x5be)](df/2.6)),di[h1(0x1b5)]=dl,di[h1(0x4b8)](),di[h1(0x1d1)]='left',di[h1(0x565)]='middle',di['font']=d2,di[h1(0x1b5)]=h1(0x4cb),bH(di,d9,d3+d4,dj,d5),di[h1(0x388)]=d1,di[h1(0x1b5)]=h1(0x34d),di['fillText'](d0[h1(0x627)],d3+dd+d6,dj),dh;},cZ[gJ(0x1b2)][gJ(0x1dc)]=function(d0){var h2=gJ,d1=this['ctx'],d2=this[h2(0x263)],d3=Math[h2(0x5be)](-this[h2(0x56b)]);if(!(d3+d2[h2(0x262)]<=0x0)){var d4=this['art'][h2(0x1a8)](d0[h2(0x2fc)],0x0),d5=d0[h2(0x1b3)],d6=!0x1,d7=d0[h2(0x1cf)]?String(d0['data'][h2(0x257)]||d0['data'][h2(0x2d5)]||''):'';!d4&&bQ&&(bQ[h2(0x32d)]===d0[h2(0x2fc)]||d7&&bQ['id']===d7)?(d4=bQ[h2(0x3ec)],d5=bQ[h2(0x1b3)],d6=!0x0):d4&&d0['art']&&(bQ={'url':d0[h2(0x2fc)],'id':d7,'img':d4,'focus':d0[h2(0x1b3)]});var d8=!d4&&!!d0[h2(0x2fc)]&&this['late'](d0[h2(0x2fc)],0x0),d9=d4||!d8?null:this[h2(0x2fc)][h2(0x1a8)](d0[h2(0x2fc)],m,!0x0),da=d4||d9||!d8?null:this[h2(0x471)](d0);this['heroStage']=this['live']?h2(0x30f):d4?d6?h2(0x4bc):h2(0x2fc):d9?'standin':da?h2(0x536):h2(0x5e7);var db=d0[h2(0x456)]?this['art'][h2(0x1a8)](d0['logo'],p(d2)):null,dc=!!d0[h2(0x456)]&&!db&&!this[h2(0x2fc)][h2(0x58e)](d0[h2(0x456)],p(d2)),dd=(d4?'1':'0')+(db?'1':'0')+(dc?'1':'0');if(d0[h2(0x1d9)])for(var df=0x0;df<d0['reactions'][h2(0x503)];df++){var dg=d0[h2(0x1d9)][df];dd+='|'+dg['type']+':'+dg[h2(0x5a0)]+(dg[h2(0x658)]?'*':'')+(dg[h2(0x54b)]?'+':'-');}(!this[h2(0x4ef)]||this[h2(0x351)]!==dd)&&(bC(this[h2(0x4ef)]),this[h2(0x4ef)]=this[h2(0x19e)](d0,db,dc),this[h2(0x351)]=dd);var dh=Math[h2(0x23d)](0x0,-d3),di=Math[h2(0x4f8)](d2[h2(0x262)]-dh,d2['h']-Math[h2(0x23d)](0x0,d3));if(!(di<=0x0)){if(!this[h2(0x30f)]){var dj=d4||d9;dj?bE(d1,dj,d2['w'],di,d5,0x0,d3+dh):da?d1[h2(0x666)](da,0x0,d3+dh,d2['w'],di):(d1[h2(0x1b5)]=h2(0x1df),d1[h2(0x1dd)](0x0,d3+dh,d2['w'],di));}d1[h2(0x666)](this[h2(0x4ef)],0x0,dh,d2['w'],di,0x0,d3+dh,d2['w'],di),this[h2(0x5f9)](d3,d0);}}},cZ['prototype']['wordmark']=function(d0,d1,d2,d3){var h3=gJ;for(var d4=Math['round'](d2*0.7),d5=Math['round'](d3*0.34),d6=Math[h3(0x23d)](this['em'](0.8),Math[h3(0x5be)](d3*0.09)),d7=Math[h3(0x5be)](d3*0.17),d8=[];;){d0[h3(0x388)]=h3(0x3a5)+d7+h3(0x366)+bR,d8=bI(d0,d1,d4,0x2);for(var d9=d8[h3(0x498)]('\x20')===d1&&d8[h3(0x503)]*d7*1.05<=d5,da=0x0;d9&&da<d8['length'];da++)d9=d0[h3(0x53f)](d8[da])['width']<=d4;if(d9||d7<=d6)break;d7=Math[h3(0x23d)](d6,Math['round'](d7*0.9));}d0[h3(0x1b5)]='#fff',d0[h3(0x1d1)]=h3(0x494),d0[h3(0x565)]=h3(0x397);for(var db=Math[h3(0x5be)](d7*1.05),dc=d3-this['em'](0.6),da=0x0;da<d8[h3(0x503)];da++)d0[h3(0x40c)](bG(d0,d8[da],d4),this['em'](0.5),dc-(d8[h3(0x503)]-0x1-da)*db);},cZ[gJ(0x1b2)][gJ(0x1e6)]=function(d0,d1,d2){var h4=gJ,d3=this['em'](0.35),d4=this['em'](1.15),d5=Math[h4(0x5be)](d4*0.32),d6=Math[h4(0x5be)](d4*0.46),d7=Math[h4(0x5be)](d4*0.28),d8={'tl':d3,'tr':d3};d0[h4(0x388)]=h4(0x56f)+this['em'](0.7)+h4(0x366)+bR,d0[h4(0x565)]=h4(0x4d1),d0[h4(0x1d1)]='left';for(var d9=0x0;d9<d1[h4(0x503)];d9++){var da=d1[d9],db=Math[h4(0x5be)](d0[h4(0x53f)](da[h4(0x627)])[h4(0x3f1)]),dc=da[h4(0x54b)]?d6+d7:0x0,dd=d5*0x2+dc+db,df=d8[da[h4(0x1fc)]],dg=da[h4(0x1fc)]==='tl'?d3:d2-d3-dd;bF(d0,dg,df,dd,d4,Math[h4(0x5be)](d4/0x2)),d0[h4(0x1b5)]=da['bg'],d0[h4(0x4b8)]();var dh=dg+d5;da['icon']==='eye'&&(this[h4(0x57d)](d0,dh+d6/0x2,df+d4/0x2,d6),dh+=dc),d0[h4(0x1b5)]=h4(0x5ca),d0[h4(0x40c)](da[h4(0x627)],dh,df+d4/0x2+0x1),d8[da['corner']]=df+d4+Math['round'](0.3*this[h4(0x263)]['em']);}},cZ['prototype'][gJ(0x57d)]=function(d0,d1,d2,d3){var h5=gJ,d4=d3/0x2,d5=d3*0.3;d0[h5(0x2c2)]=h5(0x5ca),d0[h5(0x587)]=Math[h5(0x23d)](0x1,Math[h5(0x5be)](d3*0.16)),d0['lineCap']='round',d0[h5(0x3d7)](),d0[h5(0x4f7)](d1,d2+d5,d4,Math['PI']*1.2,Math['PI']*1.8),d0[h5(0x621)](),d0['beginPath'](),d0[h5(0x4f7)](d1,d2-d5,d4,Math['PI']*0.2,Math['PI']*0.8),d0['stroke'](),d0['fillStyle']=h5(0x5ca),d0[h5(0x3d7)](),d0[h5(0x4f7)](d1,d2,Math[h5(0x23d)](0x1,d3*0.15),0x0,Math['PI']*0x2),d0[h5(0x4b8)]();},cZ['prototype']['heroBlur']=function(d0){var h6=gJ,d1=d0['data']?l(d0[h6(0x1cf)],d0[h6(0x2fc)]):null;return d1?(this[h6(0x414)]!==d1&&(bC(this[h6(0x200)]),this[h6(0x200)]=bP(d1),this[h6(0x414)]=d1),this[h6(0x200)]):null;},cZ['prototype']['heroButtons']=function(d0,d1){var h7=gJ,d2=this[h7(0x2ef)],d3=this[h7(0x263)],d4=this['faces'](d1['buttons']),d5=d0+d3[h7(0x262)]-d3[h7(0x659)]-d3[h7(0x5e0)];if(!(d5+d3[h7(0x5e0)]<0x0||d5>d3['h']))for(var d6=0x0;d6<d4[h7(0x503)];d6++){var d7=d4[d6];if(this[h7(0x4d5)]!==d6||!this[h7(0x2a8)]){d2['drawImage'](d7[h7(0x26b)],d7['x'],d5);continue;}var d8=Math[h7(0x5be)](d7['w']*1.08),d9=Math[h7(0x5be)](d3['btnH']*1.08);d2[h7(0x666)](d7['focus'],d7['x']-Math[h7(0x5be)]((d8-d7['w'])/0x2),d5-Math['round']((d9-d3[h7(0x5e0)])/0x2),d8,d9);}},cZ['prototype']['faces']=function(d0){var h8=gJ;for(var d1=this[h8(0x1c2)]?h8(0x359):'',d2=0x0;d2<d0[h8(0x503)];d2++)d1+=(d0[d2][h8(0x54b)]||'')+d0[d2][h8(0x627)]+'\x0a';if(this['heroBtns']&&this[h8(0x344)]===d1)return this[h8(0x1f8)];bY(this['heroBtns']);var d3=this[h8(0x263)],d4=h8(0x56f)+d3[h8(0x65a)]+'px\x20'+bR;this[h8(0x2ef)][h8(0x388)]=d4;for(var d5=d3[h8(0x532)],d6=[],d7=0x0;d7<d0[h8(0x503)];d7++){var d8=d0[d7][h8(0x54b)]?d3[h8(0x5e0)]:Math[h8(0x5be)](this['ctx'][h8(0x53f)](d0[d7]['text'])[h8(0x3f1)])+d3[h8(0x1f5)]*0x2;d6[h8(0x247)]({'x':d5,'w':d8,'off':this[h8(0x42f)](d0[d7],d8,d4,!0x1),'focus':this[h8(0x42f)](d0[d7],d8,d4,!0x0)}),d5+=d8+d3[h8(0x4a6)];}return this[h8(0x1f8)]=d6,this[h8(0x344)]=d1,d6;},cZ['prototype'][gJ(0x42f)]=function(d0,d1,d2,d3){var h9=gJ,d4=this[h9(0x263)],d5=bB(d1,d4[h9(0x5e0)]),d6=d5['getContext']('2d'),d7=d0[h9(0x54b)]?d4[h9(0x5e0)]/0x2:this[h9(0x1c2)]?Math[h9(0x5be)](0.7*d4['em']):d4[h9(0x509)];if(bF(d6,0x0,0x0,d1,d4[h9(0x5e0)],d7),d6[h9(0x3f8)](),this[h9(0x1c2)]?(d6[h9(0x1b5)]=d3?h9(0x395):h9(0x273),d6[h9(0x1dd)](0x0,0x0,d1,d4['btnH']),bF(d6,0.75,0.75,d1-1.5,d4[h9(0x5e0)]-1.5,d7-0.75),d6[h9(0x2c2)]=d3?h9(0x203):h9(0x3ff),d6[h9(0x587)]=1.5,d6[h9(0x621)]()):(d6[h9(0x1b5)]=d3?h9(0x5ca):h9(0x255),d6['fillRect'](0x0,0x0,d1,d4[h9(0x5e0)])),d6[h9(0x1b5)]=d3?h9(0x1d0):h9(0x5ca),d6[h9(0x1d1)]='center',d6[h9(0x565)]=h9(0x4d1),d0[h9(0x54b)]){var d8=d1/0x2,d9=d4[h9(0x5e0)]/0x2,da=d4['btnH']*0.28;if(d6['strokeStyle']=d6[h9(0x1b5)],d6[h9(0x587)]=Math[h9(0x23d)](1.5,d4[h9(0x5e0)]*0.06),d0[h9(0x54b)]==='info')return d6[h9(0x3d7)](),d6['arc'](d8,d9,da,0x0,Math['PI']*0x2),d6[h9(0x621)](),d6[h9(0x388)]=h9(0x584)+Math[h9(0x5be)](da*1.5)+h9(0x366)+bR,d6[h9(0x40c)]('i',d8,d9+da*0.08),d5;if(d0[h9(0x54b)]===h9(0x29d)||d0[h9(0x54b)]===h9(0x662))return d6['beginPath'](),d6['arc'](d8,d9,da,0x0,Math['PI']*0x2),d0[h9(0x54b)]==='checked'?(d6['fill'](),d6['strokeStyle']=d3?h9(0x5ca):this[h9(0x1c2)]?h9(0x492):h9(0x1d0)):d6['stroke'](),d6[h9(0x39e)]=h9(0x5be),d6[h9(0x286)]='round',d6[h9(0x587)]=Math[h9(0x23d)](0x2,d4[h9(0x5e0)]*0.08),d6[h9(0x3d7)](),d6['moveTo'](d8-da*0.45,d9+da*0.02),d6[h9(0x30a)](d8-da*0.12,d9+da*0.38),d6[h9(0x30a)](d8+da*0.5,d9-da*0.35),d6[h9(0x621)](),d5;if(d0['icon']===h9(0x62e))return d6[h9(0x3d7)](),d6[h9(0x4f7)](d8,d9,da,0x0,Math['PI']*0x2),d6[h9(0x621)](),d6[h9(0x3d7)](),d6[h9(0x4f7)](d8-da*0.35,d9-da*0.25,da*0.12,0x0,Math['PI']*0x2),d6[h9(0x4f7)](d8+da*0.35,d9-da*0.25,da*0.12,0x0,Math['PI']*0x2),d6[h9(0x4b8)](),d6[h9(0x3d7)](),d6['arc'](d8,d9+da*0.05,da*0.55,Math['PI']*0.15,Math['PI']*0.85),d6[h9(0x621)](),d5;var db=da*0.9;return d6[h9(0x3d7)](),d6[h9(0x41f)](d8-db*0.9,d9-db*0.35),d6[h9(0x30a)](d8-db*0.45,d9-db*0.35),d6['lineTo'](d8+db*0.05,d9-db*0.8),d6[h9(0x30a)](d8+db*0.05,d9+db*0.8),d6[h9(0x30a)](d8-db*0.45,d9+db*0.35),d6[h9(0x30a)](d8-db*0.9,d9+db*0.35),d6[h9(0x67a)](),d6[h9(0x4b8)](),d6[h9(0x39e)]=h9(0x5be),d0[h9(0x54b)]===h9(0x2b0)?(d6['beginPath'](),d6[h9(0x4f7)](d8+db*0.1,d9,db*0.5,-Math['PI']/0x4,Math['PI']/0x4),d6[h9(0x621)](),d6['beginPath'](),d6['arc'](d8+db*0.1,d9,db*0.9,-Math['PI']/0x4,Math['PI']/0x4),d6[h9(0x621)]()):(d6[h9(0x3d7)](),d6[h9(0x41f)](d8+db*0.3,d9-db*0.4),d6[h9(0x30a)](d8+db*0x1,d9+db*0.4),d6[h9(0x41f)](d8+db*0x1,d9-db*0.4),d6['lineTo'](d8+db*0.3,d9+db*0.4),d6[h9(0x621)]()),d5;}return d6[h9(0x388)]=d2,d6[h9(0x40c)](d0[h9(0x627)],Math['round'](d1/0x2),Math['round'](d4[h9(0x5e0)]/0x2)),d5;},cZ[gJ(0x1b2)][gJ(0x1ab)]=function(d0,d1,d2,d3){var ha=gJ,d4=this[ha(0x263)]['em'],d5=Math['round'](1.1*d4),d6=d3-0.36*d4,d7=0.95*d4;d0[ha(0x388)]=ha(0x56f)+Math['round'](0x1*d4)+ha(0x366)+bR,d0[ha(0x565)]=ha(0x397);var d8=function(du){var hb=ha;d0[hb(0x1b5)]='#fff',d0['fillText'](du,d2,d3),d2+=Math['round'](d0['measureText'](du)[hb(0x3f1)])+d5;},d9=function(du,dv,dw){var hc=ha;d0[hc(0x50a)](),d0[hc(0x388)]=hc(0x584)+Math[hc(0x5be)](0.62*d4)+hc(0x366)+bR;var dx=Math['round'](d0[hc(0x53f)](du)['width'])+Math[hc(0x5be)](0.5*d4),dy=Math['round'](0.8*d4),dz=Math['round'](d6-dy/0x2);d0['fillStyle']=dv,bF(d0,d2,dz,dx,dy,Math[hc(0x5be)](0.15*d4)),d0[hc(0x4b8)](),d0['fillStyle']=dw,d0[hc(0x1d1)]=hc(0x416),d0[hc(0x565)]=hc(0x4d1),d0[hc(0x40c)](du,d2+dx/0x2,dz+dy/0x2+0x1),d0[hc(0x453)](),d0[hc(0x388)]=hc(0x56f)+Math[hc(0x5be)](0x1*d4)+hc(0x366)+bR,d0[hc(0x1d1)]=hc(0x494),d0[hc(0x565)]=hc(0x397),d2+=dx+Math['round'](0.45*d4);};if(d1[ha(0x3c0)]!==null&&(d9(ha(0x3de),'#f5c518','#000'),d8(d1[ha(0x3c0)][ha(0x3c4)](0x1))),d1['tmdb']!==null&&(d9(ha(0x1c7),ha(0x514),ha(0x1d6)),d8(d1[ha(0x657)][ha(0x3c4)](0x1))),d1[ha(0x61b)]!==null){var da=d1['tomatometer']>=0x3c,db=d7*0.48,dc=d2+d7/0x2,dd=da?d6+db*0.2:d6;if(d0[ha(0x1b5)]=da?ha(0x208):ha(0x271),d0[ha(0x3d7)](),da)d0[ha(0x4f7)](dc,dd,db,0x0,Math['PI']*0x2);else{for(var df=0x0;df<0xc;df++){var dg=df/0xc*Math['PI']*0x2,dh=db*(df%0x2?1.05:0.7),di=dc+Math[ha(0x3b3)](dg)*dh,dj=dd+Math[ha(0x270)](dg)*dh;df?d0['lineTo'](di,dj):d0[ha(0x41f)](di,dj);}d0[ha(0x67a)]();}d0[ha(0x4b8)](),da&&(d0[ha(0x1b5)]=ha(0x271),d0[ha(0x3d7)](),d0['ellipse'](dc+db*0.25,dd-db*0.95,db*0.55,db*0.25,-0.5,0x0,Math['PI']*0x2),d0[ha(0x4b8)]()),d2+=Math[ha(0x5be)](d7)+Math[ha(0x5be)](0.4*d4),d8(d1['tomatometer']+'%');}if(d1[ha(0x384)]!==null){var da=d1['audience']>=0x3c,dk=d7*0.8,dl=d2+(d7-dk)/0x2,dm=d6-d7/0x2,dp=d7*0.62,dq=d6+d7/0x2-dp;d0[ha(0x50a)](),d0[ha(0x3d7)](),d0[ha(0x41f)](dl,dq),d0['lineTo'](dl+dk,dq),d0['lineTo'](dl+dk*0.85,dq+dp),d0[ha(0x30a)](dl+dk*0.15,dq+dp),d0[ha(0x67a)](),d0[ha(0x3f8)](),d0[ha(0x1b5)]=ha(0x5ca),d0[ha(0x1dd)](dl,dq,dk,dp),d0['fillStyle']=da?ha(0x208):ha(0x271);for(var ds=dk/0x5,df=0x0;df<0x5;df+=0x2)d0[ha(0x1dd)](dl+df*ds,dq,ds,dp);d0[ha(0x453)](),d0[ha(0x1b5)]=da?ha(0x62b):ha(0x1a6),d0[ha(0x3d7)](),d0[ha(0x4f7)](dl+dk*0.28,dq,dk*0.22,0x0,Math['PI']*0x2),d0[ha(0x4f7)](dl+dk*0.5,dm+dk*0.22,dk*0.24,0x0,Math['PI']*0x2),d0[ha(0x4f7)](dl+dk*0.74,dq,dk*0.22,0x0,Math['PI']*0x2),d0['fill'](),d2+=Math[ha(0x5be)](d7)+Math[ha(0x5be)](0.4*d4),d8(d1[ha(0x384)]+'%');}return d2;},cZ[gJ(0x1b2)][gJ(0x3cd)]=function(d0,d1,d2,d3){var hd=gJ,d4=this['geom']['em'],d5=Math[hd(0x5be)](1.5*d4),d6=Math[hd(0x5be)](d3-0.36*d4-d5/0x2),d7=Math[hd(0x5be)](1.05*d4);d0[hd(0x388)]=hd(0x209)+Math[hd(0x5be)](0.9*d4)+hd(0x366)+bR,d0[hd(0x1d1)]='left',d0[hd(0x565)]=hd(0x397);for(var d8=0x0;d8<d1[hd(0x503)];d8++){var d9=d1[d8],da=bJ(d9[hd(0x5a0)]),db=Math[hd(0x5be)](d0['measureText'](da)[hd(0x3f1)]),dc=Math[hd(0x5be)](0.45*d4)+d7+Math['round'](0.4*d4)+db+Math[hd(0x5be)](0.6*d4);d0[hd(0x1b5)]=d9[hd(0x658)]?hd(0x1b9):'rgba(0,0,0,.35)',bF(d0,d2,d6,dc,d5,d5/0x2),d0['fill'](),d9['icon']&&d0[hd(0x666)](d9['icon'],d2+Math[hd(0x5be)](0.45*d4),d6+Math[hd(0x5be)]((d5-d7)/0x2),d7,d7),d0[hd(0x1b5)]=hd(0x5ca),d0[hd(0x40c)](da,d2+Math[hd(0x5be)](0.45*d4)+d7+Math['round'](0.4*d4),d3),d2+=dc+Math['round'](0.4*d4);}},cZ['prototype'][gJ(0x19e)]=function(d0,d1,d2){var he=gJ;for(var d3=this[he(0x263)],d4=0x0;;d4++){for(var d5=bB(d3['w'],d3[he(0x262)]),d6=d5[he(0x392)]('2d'),d7=this['sceneData'][he(0x2f6)],d8=d7[he(0x503)]>0x0&&d7[0x0][he(0x53d)]===he(0x198),d9=[[d6[he(0x2f2)](0x0,0x0,0x0,d3['heroH']*(d8?0.3:0.16)),d8?he(0x402):he(0x480),he(0x55e)],[d6[he(0x2f2)](0x0,d3[he(0x262)]*0.65,0x0,d3[he(0x262)]),he(0x56a),'#141414'],[d6['createLinearGradient'](0x0,d3[he(0x262)],d3['w']*0.6,0x0),'rgba(20,20,20,.85)',he(0x56a)]],da=0x0;da<d9['length'];da++)d9[da][0x0][he(0x317)](0x0,d9[da][0x1]),d9[da][0x0][he(0x317)](0x1,d9[da][0x2]),d6[he(0x1b5)]=d9[da][0x0],d6[he(0x1dd)](0x0,0x0,d3['w'],d3[he(0x262)]);var db=this[he(0x23b)](d6,d0,d1,d2,d4);if(db>=0x0||d4>=0x4)return d5;bC(d5);}},cZ['prototype'][gJ(0x23b)]=function(d0,d1,d2,d3,d4){var hf=gJ,d5=this[hf(0x263)],d6=d5['heroLeft'],d7=d5['em'],d8=d5['heroH']-d5[hf(0x659)]-d5[hf(0x5e0)]-Math[hf(0x5be)](1.2*d7),d9=d5[hf(0x607)]?d5['w']-d5[hf(0x532)]*0x2:d5['w']*(d5[hf(0x2ec)]?0.6:0.4);if(d0[hf(0x565)]=hf(0x397),d4<0x1&&(d1[hf(0x413)]||d1[hf(0x1d9)]&&d1[hf(0x1d9)][hf(0x503)])){d8-=Math['round'](0.2*d7);var da=d6;d1['scores']&&(da=this[hf(0x1ab)](d0,d1[hf(0x413)],d6,d8)),d1[hf(0x1d9)]&&d1[hf(0x1d9)][hf(0x503)]&&this['reactionLine'](d0,d1['reactions'],da,d8),d8-=Math['round'](1.7*d7);}if(d4<0x2&&d1[hf(0x4c1)][hf(0x503)]&&!this['hideSynopsis']){var db=Math[hf(0x5be)](1.3*d7);d0[hf(0x388)]=Math['round'](0.9*d7)+hf(0x366)+bR;for(var dc=d1[hf(0x4c1)][hf(0x503)]-0x1;dc>=0x0;dc--){var dd=d1[hf(0x4c1)][dc][hf(0x228)],df=d0[hf(0x53f)](dd)[hf(0x3f1)];d0['fillStyle']=hf(0x37a),d0[hf(0x40c)](dd,d6,d8),d0[hf(0x1b5)]=hf(0x634),d0[hf(0x40c)](bG(d0,d1[hf(0x4c1)][dc][hf(0x2a1)],d9-df),d6+df,d8),d8-=db;}d8-=Math[hf(0x5be)](0.4*d7);}var dg=Math[hf(0x5be)](1.54*d7);d0[hf(0x388)]=Math[hf(0x5be)](1.1*d7)+hf(0x366)+bR;var dh=this['hideSynopsis']?[]:bI(d0,d1[hf(0x66a)],d9,d4>=0x4?0x1:d4>=0x3?0x2:0x3),di=d8-(dh[hf(0x503)]-0x1)*dg-Math[hf(0x5be)](0.9*d7);d0[hf(0x1b5)]=hf(0x5ca);for(var dj=0x0;dj<dh[hf(0x503)];dj++)d0[hf(0x40c)](dh[dj],d6,d8-(dh[hf(0x503)]-0x1-dj)*dg);dh['length']||(di=d8+Math['round'](0.4*d7));var dk=di;if(d1[hf(0x319)]||d1[hf(0x241)]){var dl=di-Math[hf(0x5be)](0.6*d7),dm=d6;if(d0['font']='700\x20'+Math[hf(0x5be)](0.85*d7)+hf(0x366)+bR,d1['rating']){var dp=Math[hf(0x5be)](d0[hf(0x53f)](d1[hf(0x319)])[hf(0x3f1)])+Math[hf(0x5be)](0.8*d7),dq=Math[hf(0x5be)](1.3*d7);d0[hf(0x2c2)]=hf(0x3b1),d0[hf(0x587)]=Math['max'](0x1,Math[hf(0x5be)](0.08*d7)),d0['strokeRect'](dm+0.5,dl-dq+Math['round'](0.3*d7)+0.5,dp,dq),d0[hf(0x1b5)]=hf(0x5ca),d0[hf(0x40c)](d1['rating'],dm+Math['round'](0.4*d7),dl),dm+=dp+Math[hf(0x5be)](0.8*d7);}d1[hf(0x241)]&&(d0[hf(0x1b5)]=hf(0x672),d0['font']=Math['round'](0.95*d7)+hf(0x366)+bR,d0[hf(0x40c)](bG(d0,d1[hf(0x241)],d9-(dm-d6)),dm,dl)),dk=dl-Math[hf(0x5be)](1.4*d7);}if(d1['meta']){var ds=dk-Math['round'](0.4*d7);d0[hf(0x388)]=Math[hf(0x5be)](0x1*d7)+hf(0x366)+bR,d0[hf(0x1b5)]=hf(0x634),d0[hf(0x40c)](bG(d0,d1[hf(0x554)],d9),d6,ds),dk=ds-Math['round'](1.4*d7);}var du=Math[hf(0x5be)](0x5*d7),dv=dk-Math[hf(0x5be)](0.9*d7),dw=dv-du;if(d2&&d2[hf(0x3f1)]){var dx=Math['min'](du,d2[hf(0x53a)]*(0x14*d7)/d2[hf(0x3f1)]),df=d2[hf(0x3f1)]*dx/d2['height'];d0[hf(0x666)](d2,d6,dv-dx,df,dx);}else{if(!d3){var dy=d5['w']*0.44;d0['fillStyle']=hf(0x5ca);var dz=3.2;for(d0['font']='900\x20'+Math[hf(0x5be)](dz*d7)+hf(0x366)+bR;dz>0x2&&d0['measureText'](d1[hf(0x386)])[hf(0x3f1)]>dy;)dz-=0.2,d0[hf(0x388)]=hf(0x3a5)+Math[hf(0x5be)](dz*d7)+hf(0x366)+bR;for(var dA=bI(d0,d1[hf(0x386)],dy,0x2),dx=Math[hf(0x5be)](dz*d7*1.05),dB=0x0;dB<dA[hf(0x503)];dB++)d0['fillText'](dA[dB],d6,dv-(dA[hf(0x503)]-0x1-dB)*dx);}}if(!d1[hf(0x253)])return dw;var dC=dw-Math[hf(0x5be)](0.8*d7),dD=Math[hf(0x5be)](1.5*d7),dE=Math[hf(0x5be)](0.8*d7);d0[hf(0x1b5)]=hf(0x47d),d0[hf(0x388)]=hf(0x3a5)+dD+hf(0x331),d0[hf(0x40c)]('N',d6,dC),d0['fillStyle']=hf(0x45f),d0[hf(0x388)]='700\x20'+dE+'px\x20'+bR;var dF=dC-Math[hf(0x5be)]((dD-dE)*0.72/0x2);return bH(d0,d1[hf(0x253)],d6+Math['round'](1.35*d7),dF,0.35*d7),dC-dD;},cZ[gJ(0x1b2)][gJ(0x192)]=function(d0,d1){var hg=gJ,d2=this[hg(0x2ef)],d3=this['geom'],d4=Math[hg(0x5be)](d0['y']-this[hg(0x56b)]);if(!(d4+a6(d0,d3)+d0[hg(0x45e)]+d3[hg(0x63c)]<0x0||d4>d3['h'])){if(d0[hg(0x2b7)])return this[hg(0x2b7)](d0,d4);d2[hg(0x1b5)]='#e5e5e5',d2['font']=this[hg(0x5e5)],d2['textBaseline']=hg(0x397),d0['title']&&d2[hg(0x40c)](d0[hg(0x386)],d3[hg(0x206)],d4+d3[hg(0x643)]);for(var d5=d4+a6(d0,d3),d6=d1===this[hg(0x544)]?this[hg(0x2df)]:d0[hg(0x256)],d7=-0x1,d8=0x0;d8<d0[hg(0x1f6)][hg(0x503)];d8++){if(this['showFocus']&&this[hg(0x4d5)]<0x0&&d1===this[hg(0x544)]&&d8===this[hg(0x4ff)]){d7=d8;continue;}this[hg(0x379)](d0,d0[hg(0x1f6)][d8],d5,d6,!0x1);}if(d7>=0x0&&this[hg(0x379)](d0,d0[hg(0x1f6)][d7],d5,d6,!0x0),d0[hg(0x53d)]!==hg(0x1ca)&&a8(d0,d3))for(var d9=0x0;d9<d0['cards'][hg(0x503)];d9++){var da=Math[hg(0x5be)](d0[hg(0x1f6)][d9]['x']-d6);if(!(da+d0[hg(0x1c3)]<0x0||da>d3['w'])){var db=this['meta'](d0,d0['cards'][d9]);db&&d2[hg(0x666)](db,da+d3['metaX'],d5+d0[hg(0x45e)]);}}}},cZ[gJ(0x1b2)]['skeleton']=function(d0,d1){var hh=gJ,d2=this[hh(0x2ef)],d3=this['geom'];d2[hh(0x1b5)]='#5a5a5a',d2[hh(0x388)]=this[hh(0x5e5)],d2[hh(0x565)]=hh(0x397),d2[hh(0x40c)](d0[hh(0x386)],d3[hh(0x206)],d1+d3[hh(0x643)]);for(var d4=d1+d3['titleH'],d5=d4+d0['cardH']+this['em'](0.9),d6=0x0;d6<d0[hh(0x1f6)][hh(0x503)];d6++){var d7=d0[hh(0x1f6)][d6]['x'];if(d7>d3['w'])break;d2[hh(0x1b5)]=hh(0x332),bF(d2,d7,d4,d0[hh(0x1c3)],d0['cardH'],d3[hh(0x509)]),d2[hh(0x4b8)](),a8(d0,d3)&&(d2['fillStyle']=hh(0x4ac),d2[hh(0x1dd)](d7+d3[hh(0x580)],d5,Math[hh(0x5be)](d0[hh(0x1c3)]*0.55),Math['round'](d3[hh(0x1f7)]*0.8)),d2[hh(0x1dd)](d7+d3[hh(0x580)],d5+d3[hh(0x3ce)],Math[hh(0x5be)](d0[hh(0x1c3)]*0.25),Math['round'](d3[hh(0x3b0)]*0.8)));}},cZ[gJ(0x1b2)]['card']=function(d0,d1,d2,d3,d4){var hi=gJ,d5=this[hi(0x2ef)],d6=this[hi(0x263)],d7=Math['round'](d1['x']-d3);if(!(d7+d0[hi(0x1c3)]<0x0||d7>d6['w'])){var d8=this['bitmap'](d0,d1);if(!d4){d8?d5[hi(0x666)](d8,d7,d2):this[hi(0x40d)](d1,d7,d2,d0['cardW'],d0['cardH'],this['cardLate'](d1,d0));return;}var d9=Math['round'](d0[hi(0x1c3)]*1.08),da=Math['round'](d0[hi(0x45e)]*1.08),db=d7-Math[hi(0x5be)]((d9-d0[hi(0x1c3)])/0x2),dc=d2-Math[hi(0x5be)]((da-d0[hi(0x45e)])/0x2);d8?d5[hi(0x666)](d8,db,dc,d9,da):this[hi(0x40d)](d1,db,dc,d9,da,this[hi(0x610)](d1,d0)),d5[hi(0x2c2)]=hi(0x5ca),d5['lineWidth']=Math[hi(0x23d)](0x2,Math[hi(0x5be)](0.15*d6['em'])),bF(d5,db,dc,d9,da,d6['radius']),d5[hi(0x621)]();}},cZ['prototype'][gJ(0x610)]=function(d0,d1){var hj=gJ;return this[hj(0x3bc)]&&!!d0[hj(0x2fc)]&&this[hj(0x63b)](d0[hj(0x2fc)],d1[hj(0x1c3)]);},cZ[gJ(0x1b2)][gJ(0x40d)]=function(d0,d1,d2,d3,d4,d5){var hk=gJ,d6=this['ctx'];if(d5){var d7=d0['lowImg'];if(!d7&&d0[hk(0x2fc)]&&(d0[hk(0x3fa)]===void 0x0&&(d0['lowKey']=this[hk(0x2fc)][hk(0x4d9)](d0[hk(0x2fc)],o,!0x0)),d7=d0[hk(0x602)]=this[hk(0x2fc)][hk(0x2fb)](d0[hk(0x3fa)],!0x0)),d7)return bE(d6,d7,d3,d4,d0[hk(0x1b3)],d1,d2);if(d0[hk(0x224)]&&d0[hk(0x323)]===void 0x0&&(d0[hk(0x323)]=bP(d0[hk(0x224)])),d0[hk(0x323)])return void d6[hk(0x666)](d0[hk(0x323)],d1,d2,d3,d4);}d6[hk(0x1b5)]=hk(0x1df),d6[hk(0x1dd)](d1,d2,d3,d4);},cZ[gJ(0x1b2)][gJ(0x55f)]=function(d0,d1){var hl=gJ;if(d1[hl(0x4fe)]&&d1[hl(0x2da)]===d0[hl(0x1c3)])return d1[hl(0x4fe)];var d2=this[hl(0x263)];if(d0[hl(0x53d)]===hl(0x198)){var d3=this[hl(0x2dc)],d4=null;if(d3===hl(0x287)&&d1[hl(0x1cf)][hl(0x456)]){var d5=bX(d1['data']['logo'],this[hl(0x2fc)]);if(d5===null)return null;d5&&(d4=d5);}if(this[hl(0x406)]<=0x0)return this[hl(0x295)]=!0x0,null;this['budget']--;var d6=bB(d0[hl(0x1c3)],d0['cardH']),d7=d6[hl(0x392)]('2d'),d8=d1[hl(0x635)]||'#fff',d9=d1[hl(0x40d)]||d1[hl(0x386)];if(d7['textAlign']=hl(0x416),d7['textBaseline']=hl(0x4d1),d3===hl(0x287)){var da=Math[hl(0x5be)](0.45*d2['em']);if(bF(d7,0x0,0x0,d0['cardW'],d0[hl(0x45e)],Math['round'](0.3*d2['em'])),d7[hl(0x1b5)]=d1[hl(0x424)]?hl(0x44a):hl(0x577),d7[hl(0x4b8)](),d7['globalAlpha']=d1['active']?0x1:0.55,d4)d7[hl(0x666)](d4,da,da,d0[hl(0x1c3)]-0x2*da,d0[hl(0x45e)]-0x2*da);else{var db=Math['round']((d0[hl(0x1c3)]-0x2*da)*0.42),dc=d0[hl(0x1c3)]-0x2*da-0x2*db;d7[hl(0x1b5)]='#fff';for(var dd=0x0;dd<0x4;dd++){var df=da+dd%0x2*(db+dc),dg=da+Math[hl(0x20b)](dd/0x2)*(db+dc);bF(d7,df,dg,db,db,Math[hl(0x5be)](0.1*d2['em'])),d7[hl(0x4b8)]();}}return d7['globalAlpha']=0x1,d1[hl(0x4fe)]=d6,d1[hl(0x2da)]=d0['cardW'],d6;}d3===hl(0x35e)?(bF(d7,0x0,0x0,d0[hl(0x1c3)],d0[hl(0x45e)],d2[hl(0x509)]),d7[hl(0x1b5)]=bT(d8,0.22),d7[hl(0x4b8)](),d7[hl(0x2c2)]=d1[hl(0x424)]?hl(0x5ca):hl(0x44a),d7[hl(0x587)]=0x1,bF(d7,0.5,0.5,d0['cardW']-0x1,d0[hl(0x45e)]-0x1,d2[hl(0x509)]),d7[hl(0x621)](),d7[hl(0x1b5)]=hl(0x5ca)):d3===hl(0x3f7)?(bF(d7,0x0,0x0,d0[hl(0x1c3)],d0[hl(0x45e)],Math['round'](d0[hl(0x45e)]/0x2)),d7['fillStyle']=d1[hl(0x424)]?hl(0x5ca):hl(0x19a),d7[hl(0x4b8)](),d7[hl(0x1b5)]=d1[hl(0x424)]?hl(0x3db):'rgba(255,255,255,.7)'):d1[hl(0x424)]?(d7[hl(0x1b5)]=hl(0x5ca),d7[hl(0x1dd)](Math['round'](d0[hl(0x1c3)]*0.15),d0[hl(0x45e)]-Math['max'](0x2,Math[hl(0x5be)](0.12*d2['em'])),Math[hl(0x5be)](d0['cardW']*0.7),Math[hl(0x23d)](0x2,Math['round'](0.12*d2['em']))),d7[hl(0x1b5)]=d8):d7[hl(0x1b5)]='rgba(255,255,255,.45)',d7[hl(0x388)]=hl(0x584)+this['em'](0x1)+hl(0x366)+bR;var dh=bG(d7,d9,d0[hl(0x1c3)]-this['em'](0x1));return d3==='wordmarks'&&(d7[hl(0x2c2)]=hl(0x492),d7[hl(0x587)]=Math[hl(0x23d)](0x2,Math[hl(0x5be)](0.15*d2['em'])),d7[hl(0x286)]=hl(0x5be),d7[hl(0x3b8)](dh,Math[hl(0x5be)](d0[hl(0x1c3)]/0x2),Math['round'](d0[hl(0x45e)]/0x2))),d7[hl(0x40c)](dh,Math[hl(0x5be)](d0[hl(0x1c3)]/0x2),Math[hl(0x5be)](d0[hl(0x45e)]/0x2)),d1[hl(0x4fe)]=d6,d1[hl(0x2da)]=d0[hl(0x1c3)],d6;}if(d1[hl(0x40d)]){if(this[hl(0x406)]<=0x0)return this[hl(0x295)]=!0x0,null;this[hl(0x406)]--;var di=bB(d0[hl(0x1c3)],d0['cardH']),dj=di[hl(0x392)]('2d');return bF(dj,0x0,0x0,d0['cardW'],d0[hl(0x45e)],d2[hl(0x509)]),dj['fillStyle']=hl(0x36f),dj[hl(0x4b8)](),dj[hl(0x2c2)]=hl(0x25e),dj[hl(0x587)]=0x1,bF(dj,0.5,0.5,d0[hl(0x1c3)]-0x1,d0[hl(0x45e)]-0x1,d2[hl(0x509)]),dj[hl(0x621)](),dj[hl(0x1b5)]=hl(0x5ca),dj[hl(0x388)]=hl(0x56f)+this['em'](1.3)+hl(0x366)+bR,dj[hl(0x1d1)]='center',dj[hl(0x565)]=hl(0x4d1),dj[hl(0x40c)](bG(dj,d1[hl(0x40d)],d0[hl(0x1c3)]-this['em'](1.5)),Math[hl(0x5be)](d0[hl(0x1c3)]/0x2),Math['round'](d0['cardH']/0x2)),d1[hl(0x4fe)]=di,d1[hl(0x2da)]=d0[hl(0x1c3)],di;}if(d1['rank']&&(!d1['art']||this['art'][hl(0x58e)](d1[hl(0x2fc)],d0['cardW']))){if(this[hl(0x406)]<=0x0)return this[hl(0x295)]=!0x0,null;this[hl(0x406)]--;var dk=bB(d0[hl(0x1c3)],d0[hl(0x45e)]),dl=dk[hl(0x392)]('2d');return bF(dl,0x0,0x0,d0[hl(0x1c3)],d0[hl(0x45e)],d2[hl(0x509)]),dl[hl(0x1b5)]=hl(0x36f),dl[hl(0x4b8)](),dl[hl(0x1b5)]=hl(0x4bf),dl[hl(0x388)]=hl(0x3a5)+Math['round'](d0[hl(0x45e)]*0.5)+hl(0x366)+bR,dl['textAlign']=hl(0x416),dl[hl(0x565)]='middle',dl[hl(0x40c)](String(d1[hl(0x29b)]),Math['round'](d0[hl(0x1c3)]/0x2),Math[hl(0x5be)](d0[hl(0x45e)]/0x2)),d1[hl(0x4fe)]=dk,d1[hl(0x2da)]=d0[hl(0x1c3)],dk;}var dm=d1[hl(0x2fc)]?this['art'][hl(0x1a8)](d1[hl(0x2fc)],d0[hl(0x1c3)]):null;if(!dm)return null;if(this['budget']<=0x0)return this[hl(0x295)]=!0x0,null;var dp=null;if(d1[hl(0x456)]&&(dp=this[hl(0x2fc)][hl(0x1a8)](d1[hl(0x456)],q(d0[hl(0x1c3)],d0[hl(0x53d)])),!dp&&!this[hl(0x2fc)][hl(0x58e)](d1['logo'],q(d0[hl(0x1c3)],d0[hl(0x53d)]))))return null;var dq=null;if(d1[hl(0x54a)]){var ds=bX(d1[hl(0x54a)],this['art']);if(ds===null)return null;ds&&(dq=ds);}this[hl(0x406)]--;var du=bB(d0[hl(0x1c3)],d0[hl(0x45e)]),dv=du['getContext']('2d');bF(dv,0x0,0x0,d0[hl(0x1c3)],d0[hl(0x45e)],d2[hl(0x509)]),dv['clip'](),bE(dv,dm,d0[hl(0x1c3)],d0[hl(0x45e)],d1[hl(0x1b3)]);var dw=this['em'](2.4);if(d1[hl(0x29b)]&&!d0[hl(0x63e)]){var dx=String(d1[hl(0x29b)]);dv[hl(0x388)]='900\x20'+this['em'](1.8)+'px\x20'+bR;var dy=Math[hl(0x5be)](dv[hl(0x53f)](dx)[hl(0x3f1)])+this['em'](0.9);dv[hl(0x1b5)]=hl(0x30d),bF(dv,0x0,d0[hl(0x45e)]-dw,dy+d2[hl(0x509)],dw+d2['radius'],d2[hl(0x509)]),dv['fill'](),dv['fillStyle']='#fff',dv['textBaseline']=hl(0x397),dv[hl(0x40c)](dx,this['em'](0.45),d0[hl(0x45e)]-this['em'](0.55));}if(dp&&dp[hl(0x3f1)]){if(bS(dv,d0[hl(0x1c3)],d0['cardH']),d0[hl(0x53d)]==='top10'){var dz=Math[hl(0x4f8)](Math[hl(0x5be)](d0[hl(0x45e)]*0.22),dp[hl(0x53a)]*Math['round'](d0[hl(0x1c3)]*0.7)/dp[hl(0x3f1)]),dA=dp[hl(0x3f1)]*dz/dp['height'],dB=d1[hl(0x29b)]?dw+this['em'](0.4):this['em'](0.6);dv[hl(0x666)](dp,Math[hl(0x5be)]((d0['cardW']-dA)/0x2),d0[hl(0x45e)]-dB-dz,dA,dz);}else{var dz=Math[hl(0x4f8)](Math[hl(0x5be)](d0[hl(0x45e)]*0.3),dp[hl(0x53a)]*Math[hl(0x5be)](d0[hl(0x1c3)]*0.55)/dp[hl(0x3f1)]),dA=dp[hl(0x3f1)]*dz/dp[hl(0x53a)];dv[hl(0x666)](dp,this['em'](0.5),d0[hl(0x45e)]-this['em'](0.5)-dz,dA,dz);}}else d0[hl(0x53d)]===hl(0x571)&&d1[hl(0x386)]&&i(d1[hl(0x2fc)])&&!d1['data'][hl(0x307)]&&(bS(dv,d0[hl(0x1c3)],d0[hl(0x45e)]),this[hl(0x34b)](dv,d1[hl(0x386)],d0[hl(0x1c3)],d0[hl(0x45e)]));if(d1[hl(0x5c4)]){var dC=Math[hl(0x23d)](0x2,this['em'](0.25));dv[hl(0x1b5)]=hl(0x1b9),dv[hl(0x1dd)](0x0,d0[hl(0x45e)]-dC,d0[hl(0x1c3)],dC),dv[hl(0x1b5)]=hl(0x47d),dv[hl(0x1dd)](0x0,d0['cardH']-dC,Math[hl(0x5be)](d0[hl(0x1c3)]*d1[hl(0x5c4)]/0x64),dC);}if(dq){var dD=Math[hl(0x5be)](1.6*d2['em']),dE=d0['cardW']-dD-Math[hl(0x5be)](0.4*d2['em']),dF=d0[hl(0x45e)]-dD-Math[hl(0x5be)](0.4*d2['em']);dv[hl(0x1b5)]='rgba(0,0,0,.55)',bF(dv,dE,dF,dD,dD,Math[hl(0x5be)](0.2*d2['em'])),dv[hl(0x4b8)](),dv[hl(0x666)](dq,dE,dF,dD,dD);}return d1[hl(0x1cf)]['badges']&&d1['data'][hl(0x609)][hl(0x503)]&&this['cornerBadges'](dv,d1[hl(0x1cf)][hl(0x609)],d0[hl(0x1c3)]),d1[hl(0x4fe)]=du,d1[hl(0x2da)]=d0[hl(0x1c3)],d1['art']&&this['art'][hl(0x201)](d1[hl(0x2fc)],d0[hl(0x1c3)]),d1[hl(0x2fc)]&&this[hl(0x3bc)]&&(this[hl(0x2fc)][hl(0x201)](d1[hl(0x2fc)],o,!0x0),d1[hl(0x602)]=null),d1[hl(0x456)]&&this[hl(0x2fc)]['done'](d1['logo'],q(d0[hl(0x1c3)],d0['style'])),du;},cZ[gJ(0x1b2)][gJ(0x5e3)]=function(){var hm=gJ;this[hm(0x4ef)]=bC(this[hm(0x4ef)]),this[hm(0x351)]='',this[hm(0x5cc)]=bC(this['hintBmp']),this[hm(0x626)]=bC(this['ringBmp']),this[hm(0x200)]=bC(this['heroBlurBmp']),this[hm(0x414)]='',bY(this[hm(0x1f8)]),this[hm(0x1f8)]=null,this[hm(0x344)]='';for(var d0=this[hm(0x1ac)][hm(0x2f6)],d1=0x0;d1<d0[hm(0x503)];d1++)for(var d2=d0[d1][hm(0x1f6)],d3=0x0;d3<d2[hm(0x503)];d3++)bZ(d2[d3]);},cZ[gJ(0x1b2)][gJ(0x429)]=function(d0){var hn=gJ;for(var d1=0x0;d1<d0[hn(0x503)];d1++)for(var d2=d0[d1]['cards'],d3=0x0;d3<d2[hn(0x503)];d3++)bZ(d2[d3]);},cZ[gJ(0x1b2)][gJ(0x1da)]=function(d0){var ho=gJ;for(var d1=this[ho(0x1ac)][ho(0x2f6)],d2=this['heroCol']>=0x0?0x0:this[ho(0x544)],d3=[],d4=0x0;d4<d1[ho(0x503)];d4++)for(var d5=d1[d4][ho(0x1f6)],d6=0x0;d6<d5['length'];d6++){var d7=d5[d6];!d7[ho(0x4fe)]&&!d7[ho(0x554)]||d3[ho(0x247)]({'c':d7,'d':Math[ho(0x23d)](Math[ho(0x606)](d4-d2)*0x3,Math[ho(0x606)](d6-this[ho(0x4ff)]))});}if(!(d3[ho(0x503)]<=d0)){d3[ho(0x254)](function(d8,d9){return d8['d']-d9['d'];});for(var d6=d0;d6<d3['length'];d6++)bZ(d3[d6]['c']);}},cZ[gJ(0x1b2)]['meta']=function(d0,d1){var hp=gJ;if(d1[hp(0x40d)])return null;if(d1[hp(0x554)]&&d1[hp(0x55c)]===d0[hp(0x1c3)])return d1[hp(0x554)];if(this[hp(0x406)]<=0x0)return this[hp(0x295)]=!0x0,null;this[hp(0x406)]--;var d2=this[hp(0x2ef)],d3=this[hp(0x263)],d4=d0[hp(0x1c3)]-d3[hp(0x580)],d5;d2['font']=this[hp(0x2f7)];var d6=bI(d2,d1[hp(0x386)],d4,d3[hp(0x2d1)]),d7=0x0;for(d5=0x0;d5<d6['length'];d5++)d7=Math[hp(0x23d)](d7,Math['round'](d2[hp(0x53f)](d6[d5])[hp(0x3f1)]));var d8=d1[hp(0x3a9)]?String(d1[hp(0x3a9)]):'',d9=d1['progressLabel']?d1[hp(0x2e4)]:[d1['rating'],d1[hp(0x34e)]][hp(0x268)](Boolean)[hp(0x498)]('\x20•\x20');d9=d9?bG(d2,d9,d4):'',d2[hp(0x388)]=this[hp(0x1d8)],d9&&(d7=Math[hp(0x23d)](d7,Math['round'](d2['measureText'](d9)[hp(0x3f1)]))),d8&&(d7=Math[hp(0x23d)](d7,Math[hp(0x5be)](d2[hp(0x53f)](d8)[hp(0x3f1)])));var da=bB(Math[hp(0x23d)](0x1,d7),d3[hp(0x63c)]),db=da[hp(0x392)]('2d');db[hp(0x565)]=hp(0x397),db[hp(0x388)]=this[hp(0x2f7)],db[hp(0x1b5)]='#e5e5e5';var dc=this['em'](0.9)+d3[hp(0x1f7)];for(d5=0x0;d5<d6[hp(0x503)];d5++)db[hp(0x40c)](d6[d5],0x0,dc+d5*d3[hp(0x3ce)]);return dc+=(d6[hp(0x503)]-0x1)*d3[hp(0x3ce)],db[hp(0x388)]=this[hp(0x1d8)],db[hp(0x1b5)]=hp(0x57f),d9&&(dc+=d3[hp(0x665)],db[hp(0x40c)](d9,0x0,dc)),d8&&db[hp(0x40c)](d8,0x0,dc+d3[hp(0x665)]),d1[hp(0x554)]=da,d1[hp(0x55c)]=d0[hp(0x1c3)],da;},cZ[gJ(0x1b2)]['em']=function(d0){var hq=gJ;return Math[hq(0x5be)](d0*this[hq(0x263)]['em']);},cZ;}());function c1(cZ,d0,d1){return cZ<d0?d0:cZ>d1?d1:cZ;}var c2=!0x0,c3=[],c4=0x0,c5=0x0,c6=0x1388,c7=0x24;function c8(cZ){var hr=dO,d0=c3[hr(0x321)](cZ);d0>=0x0&&c3['splice'](d0,0x1);}var c9=(function(){var hB=dO;function cZ(d0){var hs=a0b,d1=this;this[hs(0x2d9)]=null,this[hs(0x52d)]=new Lampa[(hs(0x1d3))](),this['html']=$('<div\x20class=\x22nflx-canvas\x22></div>'),this[hs(0x517)]=document[hs(0x49e)]('canvas'),this[hs(0x1a9)]=Math[hs(0x23d)](0x1,Math['min'](window[hs(0x3ea)]||0x1,0x780/window[hs(0x4ed)])),this['em']=(parseFloat(window[hs(0x515)](document[hs(0x4a1)])[hs(0x3d0)])||0x10)*this[hs(0x1a9)],this[hs(0x263)]=c(Math[hs(0x5be)](window[hs(0x4ed)]*this[hs(0x1a9)]),Math['round'](window[hs(0x546)]*this[hs(0x1a9)]),this['em'],{'rowGap':parseFloat(Lampa[hs(0x312)][hs(0x1a8)]('netflix_row_gap','0.8')),'radius':parseFloat(Lampa[hs(0x312)][hs(0x1a8)](hs(0x525),hs(0x5da))),'cardText':Lampa['Storage']['get'](hs(0x2ee),'on')!=='off','dpr':this[hs(0x1a9)]}),this[hs(0x2fc)]=new by(aI(),Lampa[hs(0x312)][hs(0x1a8)](hs(0x26c),'on')==='on'),this[hs(0x64c)]=null,this[hs(0x2e8)]=!0x0,this[hs(0x3bc)]=!0x1,this[hs(0x53c)]=!0x0,this[hs(0x475)]=!0x1,this[hs(0x36c)]=0x0,this[hs(0x5dc)]=null,this[hs(0x2a4)]=!0x1,this[hs(0x523)]=0x0,this[hs(0x242)]=0x0,this[hs(0x639)]=0x0,this[hs(0x2bb)]=0x0,this[hs(0x35b)]='',this[hs(0x352)]='',this[hs(0x409)]=0x0,this[hs(0x2bd)]=0x0,this[hs(0x41e)]=0x0,this['flingV']=0x0,this[hs(0x27d)]=-0x1,this[hs(0x31a)]=null,this[hs(0x233)]=function(){var ht=hs;d1[ht(0x31a)]&&clearTimeout(d1[ht(0x31a)]),d1[ht(0x31a)]=setTimeout(function(){var hu=ht;d1[hu(0x31a)]=null;var d3=Lampa['Activity'][hu(0x424)]();d3&&d3[hu(0x583)]===d1[hu(0x583)]&&d1[hu(0x3ae)]()&&d1[hu(0x4e5)]();},0x12c);},this[hs(0x427)]=new bm({'mount':function(d3){var hv=hs;d1[hv(0x500)]['prepend'](d3);},'box':function(){var hw=hs;return{'w':d1[hw(0x263)]['w']/d1[hw(0x1a9)],'h':d1[hw(0x263)][hw(0x262)]/d1[hw(0x1a9)]};},'busy':function(){var hx=hs;return d1[hx(0x2fc)][hx(0x678)]()>0x0;},'onPlaying':function(){var hy=hs;d1[hy(0x64c)]&&(d1[hy(0x64c)][hy(0x21c)](!0x0),d1[hy(0x53c)]=!0x0);},'onStop':function(){var hz=hs;d1[hz(0x64c)]&&d1[hz(0x64c)][hz(0x30f)]&&(d1[hz(0x64c)]['setLive'](!0x1),d1[hz(0x53c)]=!0x0);}}),this[hs(0x3f2)]=function(){var hA=hs;if(d1[hA(0x475)]){requestAnimationFrame(d1[hA(0x3f2)]);var d3=d1[hA(0x64c)],d4=Date[hA(0x33e)](),d5=d1['lastFrame']?d4-d1['lastFrame']:0x10;d1[hA(0x409)]=d4;var d6=d5<0x18;if(d1['flingV']){var d7=d1[hA(0x27d)]>=0x0?d3[hA(0x63d)]()[hA(0x2f6)][d1['flingRow']]:null;d7?(d1[hA(0x499)](d1[hA(0x27d)],d7[hA(0x256)]+d1[hA(0x1f4)]*d5),d1[hA(0x27d)]===d3[hA(0x544)]&&(d3[hA(0x2df)]=d1[hA(0x41e)])):(d1['targetY']=c1(d1[hA(0x2bd)]+d1[hA(0x1f4)]*d5,0x0,Math[hA(0x23d)](0x0,d3[hA(0x63d)]()['height']-d1[hA(0x263)]['h'])),d3[hA(0x56b)]=d1[hA(0x2bd)]),d1[hA(0x1f4)]*=Math[hA(0x1c9)](-d5/0x145),d1[hA(0x36c)]=d4+0x96;var d8=d7?d7[hA(0x256)]<=0x0||d7[hA(0x256)]>=Math[hA(0x23d)](0x0,d7[hA(0x3f1)]-d1['geom']['w']):d1[hA(0x2bd)]<=0x0||d1[hA(0x2bd)]>=Math[hA(0x23d)](0x0,d3[hA(0x63d)]()[hA(0x53a)]-d1[hA(0x263)]['h']);if(d8||Math[hA(0x606)](d1['flingV'])<0.02){var d9=d1['flingRow'];d1[hA(0x1f4)]=0x0,d1[hA(0x27d)]=-0x1,d1[hA(0x2d2)](d9);}d1['dirty']=!0x0;}var da=!0x1;Math[hA(0x606)](d1['targetY']-d3[hA(0x56b)])>0.5?(d3[hA(0x56b)]+=(d1['targetY']-d3[hA(0x56b)])*0.24,da=!0x0):d3['scrollY']=d1[hA(0x2bd)],Math[hA(0x606)](d1[hA(0x41e)]-d3[hA(0x2df)])>0.5?(d3[hA(0x2df)]+=(d1['targetX']-d3[hA(0x2df)])*0.3,da=!0x0):d3[hA(0x2df)]=d1[hA(0x41e)],d1['art'][hA(0x5d4)](d4,d1['movingUntil'],d6)&&(d1[hA(0x53c)]=!0x0);var db=d1['geom'][hA(0x262)]-d3[hA(0x56b)];if(db<=0x0?d1[hA(0x427)]['active']()&&d1[hA(0x3e5)]():d3[hA(0x30f)]&&d1[hA(0x427)]['strip'](db/d1[hA(0x1a9)]),d1[hA(0x639)]++,d5>d1[hA(0x2bb)]&&(d1[hA(0x2bb)]=d5),d4-d1[hA(0x523)]>=0x3e8){if(d1['hudOn']=Lampa[hA(0x312)][hA(0x1a8)](hA(0x1ce),'off')==='on',d1[hA(0x2a4)]){var dc=performance[hA(0x265)],dd=d1[hA(0x517)][hA(0x474)](),df=dd[hA(0x3f1)]?'\x20s'+(dd[hA(0x3f1)]*d1[hA(0x1a9)]/d1[hA(0x263)]['w'])[hA(0x3c4)](0x2)+'/'+(dd[hA(0x53a)]*d1[hA(0x1a9)]/d1[hA(0x263)]['h'])[hA(0x3c4)](0x2):'';d1[hA(0x35b)]=d1[hA(0x639)]+'fps\x20'+Math[hA(0x5be)](d1[hA(0x2bb)])+hA(0x5f3)+d1[hA(0x2fc)][hA(0x678)]()+hA(0x4ee)+d3[hA(0x3d4)]()+'\x20bb:'+d3[hA(0x282)]+(dc?'\x20'+Math['round'](dc[hA(0x272)]/0x100000)+'M':'')+df+'\x20e4ef5b2';var dg=bD(),dh=d1['art'][hA(0x4bc)](),di=bx(),dj=Lampa['Activity'][hA(0x436)]?Lampa['Activity'][hA(0x436)]()[hA(0x503)]:0x0;d1[hA(0x352)]=hA(0x563)+dg['n']+'/'+dg['mb']+hA(0x315)+dh['n']+'/'+dh['mb']+hA(0x555)+di['n']+'/'+di['mb']+hA(0x380)+c4+hA(0x581)+c5+'\x20act:'+dj+hA(0x1d4)+document[hA(0x296)]('video')[hA(0x503)],d1[hA(0x53c)]=!0x0;}d1[hA(0x639)]=0x0,d1[hA(0x2bb)]=0x0,d1[hA(0x523)]=d4;}d3['hintBobbing']()&&d4-d1[hA(0x242)]>=0x42&&(d1[hA(0x53c)]=!0x0,d1[hA(0x242)]=d4),!(!d1[hA(0x53c)]&&!da)&&(d1[hA(0x53c)]=!0x1,d3[hA(0x651)](d6,da||d4<d1['movingUntil']?0x1:0x4)&&(d1[hA(0x53c)]=!0x0),d1[hA(0x2a4)]&&d1['hudLine']&&d3[hA(0x56c)](d1[hA(0x35b)],d1[hA(0x352)]));}},this[hs(0x2c1)]=null,this[hs(0x43f)]={},this[hs(0x53b)]=null,this[hs(0x226)]=0x0;var d2=d0;this[hs(0x2d9)]=d2&&d2[hs(0x2d6)]||null,c4++;}return cZ['prototype'][hB(0x3ae)]=function(){var hC=hB;return Math[hC(0x606)](window[hC(0x4ed)]-this[hC(0x263)]['w']/this[hC(0x1a9)])>0x50;},cZ[hB(0x1b2)][hB(0x4e5)]=function(){var hD=hB,d0=Lampa[hD(0x516)][hD(0x424)]();if(!(!d0||d0[hD(0x583)]!==this[hD(0x583)])){var d1={};for(var d2 in d0)d2!==hD(0x583)&&(d1[d2]=d0[d2]);var d3=this[hD(0x20f)]();d3&&(d1[hD(0x2d6)]=d3),Lampa[hD(0x516)][hD(0x1ea)](d1,!0x0);}},cZ[hB(0x1b2)][hB(0x20f)]=function(){var hE=hB,d0=this[hE(0x64c)];if(!d0)return null;for(var d1=d0['scene']()[hE(0x2f6)],d2=d0[hE(0x4ff)],d3=0x0;d3<d0['row']&&d3<d1[hE(0x503)];d3++)d2+=d1[d3][hE(0x1f6)][hE(0x503)];var d4=d1[d0[hE(0x544)]];return{'rowId':d4&&d4['id']||null,'row':d0[hE(0x544)],'col':d0[hE(0x4ff)],'heroCol':d0['heroCol'],'flat':d2};},cZ[hB(0x1b2)][hB(0x304)]=function(){var hF=hB,d0=this[hF(0x64c)],d1=this[hF(0x2d9)];if(!(!d0||!d1)){if(d1['heroCol']>=0x0){this[hF(0x2d9)]=null,d0[hF(0x4d5)]=Math[hF(0x4f8)](d1[hF(0x4d5)],Math['max'](0x0,d0[hF(0x2de)]()-0x1)),this[hF(0x4b6)]();return;}var d2=d0[hF(0x63d)]()[hF(0x2f6)],d3=-0x1;if(d1[hF(0x5d3)]){for(var d4=0x0;d4<d2[hF(0x503)];d4++)if(d2[d4]['id']===d1[hF(0x5d3)]){d3=d4;break;}}if(d3<0x0){if(d1[hF(0x5d3)])return;if(d2[hF(0x503)]&&d2[0x0]['style']===hF(0x290)){var d5=Math[hF(0x23d)](0x0,d1['flat']);for(d3=0x0;d3<d2[hF(0x503)]-0x1&&d5>=d2[d3][hF(0x1f6)][hF(0x503)];)d5-=d2[d3][hF(0x1f6)][hF(0x503)],d3++;d1[hF(0x4ff)]=d5;}else d3=Math['min'](Math['max'](0x0,d1[hF(0x544)]),d2[hF(0x503)]-0x1);}var d6=d2[d3];!d6||d6[hF(0x2b7)]||!d6['cards'][hF(0x503)]||(this[hF(0x2d9)]=null,d0['heroCol']=-0x1,d0[hF(0x544)]=d3,d0[hF(0x4ff)]=Math[hF(0x4f8)](Math[hF(0x23d)](0x0,d1[hF(0x4ff)]),d6[hF(0x1f6)][hF(0x503)]-0x1),d6[hF(0x1b3)]=d0[hF(0x4ff)],this[hF(0x4b6)]());}},cZ[hB(0x1b2)]['onLong']=function(d0,d1){},cZ[hB(0x1b2)][hB(0x292)]=function(){},cZ[hB(0x1b2)][hB(0x333)]=function(){var hG=hB;return this[hG(0x517)][hG(0x3f1)]=this[hG(0x263)]['w'],this[hG(0x517)][hG(0x53a)]=this[hG(0x263)]['h'],this[hG(0x517)][hG(0x53d)][hG(0x3f1)]=Math['round'](this[hG(0x263)]['w']/this['dpr'])+'px',this[hG(0x517)][hG(0x53d)][hG(0x53a)]=Math[hG(0x5be)](this['geom']['h']/this['dpr'])+'px',this['html'][hG(0x5a3)](this['canvas']),this[hG(0x387)](),window['addEventListener']('resize',this[hG(0x233)]),this[hG(0x343)](),this['render']();},cZ[hB(0x1b2)][hB(0x4a9)]=function(){var hH=hB,d0=this[hH(0x64c)];if(d0){var d1=d0[hH(0x2fe)]();if(d1){d1['id']!==hH(0x1ee)&&d1['id']!=='react'&&this[hH(0x3e5)](),this['onButton'](d1);return;}if(!(d0[hH(0x4d5)]>=0x0)){var d2=d0[hH(0x63d)]()['rows'][d0[hH(0x544)]];d2&&d2[hH(0x1f6)][d0[hH(0x4ff)]]&&this[hH(0x553)](d2,d2[hH(0x1f6)][d0['col']]);}}},cZ[hB(0x1b2)]['show']=function(d0){var hI=hB,d1=this;this[hI(0x64c)]&&this[hI(0x64c)][hI(0x5e3)]();var d2=new c0(this[hI(0x517)],this[hI(0x263)],this[hI(0x2fc)]);this['view']=d2,d2[hI(0x595)](d0),d2[hI(0x2e8)]=this[hI(0x2e8)],d2[hI(0x3bc)]=this[hI(0x3bc)],d2[hI(0x2a8)]=c2,d2[hI(0x1c2)]=Lampa['Storage'][hI(0x1a8)]('netflix_glass','off')==='on',d2[hI(0x552)]=Lampa[hI(0x312)][hI(0x1a8)](hI(0x27f),'on')===hI(0x26b),d2['stripStyle']=aL(),d2[hI(0x42a)]=Lampa['Storage'][hI(0x1a8)]('netflix_strip_hint','')===hI(0x1de),this[hI(0x2fc)]['onload']=function(){var hJ=hI;d1[hJ(0x53c)]=!0x0;},d2['heroCol']=d2[hI(0x2de)]()?0x0:-0x1,this[hI(0x4b6)](),this['retryResume'](),this[hI(0x329)](),this[hI(0x583)][hI(0x674)](!0x1),this[hI(0x583)]['toggle'](),this[hI(0x475)]||(this['running']=!0x0,c5++,requestAnimationFrame(this['frame']));},cZ[hB(0x1b2)]['billboardShowing']=function(){var hK=hB,d0=this[hK(0x64c)];return!!d0&&(d0[hK(0x4d5)]>=0x0||d0['row']<=G(d0[hK(0x63d)]()))&&this[hK(0x263)]['heroH']-d0[hK(0x56b)]>0x0;},cZ[hB(0x1b2)]['armPreview']=function(){var hL=hB,d0=this;if(this[hL(0x31f)]()){var d1=this['view']['scene']()[hL(0x1dc)];if(!(!d1||!d1[hL(0x1cf)])){var d2=d1[hL(0x1cf)];this[hL(0x427)][hL(0x382)](d2,function(){var hM=hL,d3=d0[hM(0x64c)]&&d0['view'][hM(0x63d)]()[hM(0x1dc)];return d0[hM(0x31f)]()&&!!d3&&d3['data']===d2;});}}},cZ[hB(0x1b2)][hB(0x3e5)]=function(){var hN=hB;this[hN(0x427)][hN(0x22a)]();},cZ[hB(0x1b2)]['moved']=function(){var hO=hB,d0=this[hO(0x64c)],d1=this[hO(0x263)],d2=d0[hO(0x63d)]();if(d0[hO(0x4d5)]>=0x0){this[hO(0x2bd)]=0x0,this[hO(0x36c)]=Date[hO(0x33e)]()+0x96,this[hO(0x53c)]=!0x0;return;}var d3=d2[hO(0x2f6)][d0[hO(0x544)]];if(d3){d0[hO(0x4ff)]>=d3['cards'][hO(0x503)]&&(d0[hO(0x4ff)]=d3[hO(0x1f6)]['length']-0x1),d0[hO(0x4ff)]<0x0&&(d0[hO(0x4ff)]=0x0);var d4=a6(d3,d1)+d3[hO(0x45e)]+a7(d3,d1),d5=d0['row']<=G(d2)?Math['max'](0x0,d3['y']+d4-d1[hO(0x493)]-d1['h']):d3['y']-Math['round']((d1['h']-d4)/0x2);this['targetY']=c1(d5,0x0,Math['max'](0x0,d2[hO(0x53a)]-d1['h']));var d6=d3[hO(0x1f6)][d0['col']];this[hO(0x41e)]=c1(d6['x']+d3[hO(0x1c3)]/0x2-d1['w']/0x2,0x0,Math[hO(0x23d)](0x0,d3[hO(0x3f1)]-d1['w'])),d3[hO(0x256)]=this[hO(0x41e)],d3[hO(0x1b3)]=d0[hO(0x4ff)],this[hO(0x36c)]=Date['now']()+0x96,d0['trim'](parseInt(Lampa[hO(0x312)][hO(0x1a8)]('netflix_card_cache','80'),0xa)||0x50),this[hO(0x53c)]=!0x0,this['onFocus'](),this[hO(0x4b4)]();}},cZ[hB(0x1b2)]['preparing']=function(d0,d1,d2){var hP=hB;return this[hP(0x1ef)](),!d0||!d0[hP(0x5d6)]?(this[hP(0x226)]=0x0,!0x1):(this[hP(0x226)]===0x0&&Lampa[hP(0x5f4)][hP(0x5a5)](b(d0[hP(0x2f6)]?hP(0x4a0):hP(0x579))),++this[hP(0x226)]>c7?(this[hP(0x226)]=0x0,d2(),!0x0):(this[hP(0x53b)]=setTimeout(d1,c6),!0x0));},cZ['prototype'][hB(0x1ef)]=function(){var hQ=hB;this[hQ(0x53b)]&&(clearTimeout(this[hQ(0x53b)]),this['pollTimer']=null);},cZ[hB(0x1b2)][hB(0x4b4)]=function(){var hR=hB,d0=this;this[hR(0x2c1)]&&(clearTimeout(this[hR(0x2c1)]),this[hR(0x2c1)]=null);var d1=this[hR(0x64c)];if(!(!d1||d1[hR(0x4d5)]>=0x0)){var d2=d1[hR(0x63d)]()[hR(0x2f6)][d1[hR(0x544)]],d3=d2&&d2['cards'][d1[hR(0x4ff)]];if(!(!d3||d3[hR(0x40d)]||d2['style']===hR(0x27a))){var d4=d3[hR(0x1cf)];if(!(!d4||!d4[hR(0x2d5)])){var d5=(d4['media_type']||'')+':'+d4['tmdb_id'];this[hR(0x43f)][d5]||(this['prefetchTimer']=setTimeout(function(){var hS=hR;d0[hS(0x2c1)]=null,d0[hS(0x43f)][d5]=!0x0,d0[hS(0x52d)][hS(0x65d)](aX(d4),function(){},function(){});},0x15e));}}}},cZ[hB(0x1b2)][hB(0x387)]=function(){var hT=hB,d0=this,d1=this['canvas'],d2=Math[hT(0x5be)](0.5*this['em']),d3=0x0,d4=0x0,d5=0x0,d6=0x0,d7='',d8=-0x1,d9=0x0,da=0x0,db=0x0,dc=0x0,dd=0x0,df=function(dk){var hU=hT,dl=d1[hU(0x474)]();return{'x':(dk[hU(0x5eb)]-dl['left'])*(dl['width']?d1[hU(0x3f1)]/dl[hU(0x3f1)]:0x1),'y':(dk['clientY']-dl[hU(0x591)])*(dl[hU(0x53a)]?d1[hU(0x53a)]/dl['height']:0x1)};},dg=function(dk,dl){var hV=hT;d7='',d8=-0x1,d3=d9=dk,d4=da=dl,db=Date[hV(0x33e)](),dc=dd=0x0,d0[hV(0x1f4)]=0x0,d0['flingRow']=-0x1,d0['view']&&(d0[hV(0x2bd)]=d0[hV(0x64c)][hV(0x56b)]),d5=d0[hV(0x2bd)];},dh=function(dk,dl){var hW=hT,dm=d0[hW(0x64c)];if(!dm)return!0x1;if(!d7){var dp=dk-d3,dq=dl-d4;if(Math[hW(0x606)](dp)<d2&&Math[hW(0x606)](dq)<d2)return!0x1;if(Math['abs'](dq)>=Math[hW(0x606)](dp))d7='v';else{if(d4<d0[hW(0x263)][hW(0x262)]-dm[hW(0x56b)])d7=hW(0x1dc);else{d7='h',d8=dm[hW(0x541)](d4);var ds=dm[hW(0x63d)]()[hW(0x2f6)][d8];d8===dm[hW(0x544)]&&(d0[hW(0x41e)]=dm[hW(0x2df)],ds[hW(0x256)]=dm[hW(0x2df)]),d6=d8<0x0?0x0:ds['pan'];}}dm[hW(0x4d5)]=-0x1;}var du=Date[hW(0x33e)]();return du>db&&(dc=(d9-dk)/(du-db),dd=(da-dl)/(du-db)),d9=dk,da=dl,db=du,d0[hW(0x36c)]=du+0x96,d7==='v'?(d0[hW(0x2bd)]=c1(d5+(d4-dl),0x0,Math['max'](0x0,dm[hW(0x63d)]()[hW(0x53a)]-d0['geom']['h'])),dm[hW(0x56b)]=d0[hW(0x2bd)]):d8>=0x0&&(d0['panRow'](d8,d6+(d3-dk)),d8===dm[hW(0x544)]&&(dm[hW(0x2df)]=d0[hW(0x41e)])),d0[hW(0x53c)]=!0x0,!0x0;},di=function(){var hX=hT,dk=d0[hX(0x64c)];if(dk&&d7){if(Date[hX(0x33e)]()-db>0x64&&(dc=dd=0x0),d7==='hero'){var dl=d9-d3;n(dl,dc,d0['em'])&&d0[hX(0x5ae)](dl<0x0?0x1:-0x1);}else d7==='v'&&Math[hX(0x606)](dd)>0.05?(d0[hX(0x1f4)]=dd,d0['flingRow']=-0x1):d7==='h'&&d8>=0x0&&Math[hX(0x606)](dc)>0.05?(d0[hX(0x1f4)]=dc,d0['flingRow']=d8):d0[hX(0x2d2)](d7==='h'?d8:-0x1);}d7='',d8=-0x1;};d1[hT(0x52a)](hT(0x63a),function(dk){var hY=hT;if(d0[hY(0x4bd)](!0x1),dk[hY(0x573)][0x0]){var dl=df(dk[hY(0x573)][0x0]);dg(dl['x'],dl['y']);}},{'passive':!0x0}),d1[hT(0x52a)](hT(0x46c),function(dk){var hZ=hT;if(dk[hZ(0x573)][0x0]){var dl=df(dk[hZ(0x573)][0x0]);dh(dl['x'],dl['y'])&&dk[hZ(0x2b6)]();}},{'passive':!0x1}),d1[hT(0x52a)](hT(0x1db),function(dk){var i0=hT;if(dk['preventDefault'](),d7)return di();if(dk[i0(0x5db)][0x0]){var dl=df(dk[i0(0x5db)][0x0]);d0[i0(0x601)](dl['x'],dl['y']);}}),d1[hT(0x52a)](hT(0x374),function(){d7='',d8=-0x1;}),d1['addEventListener']('click',function(dk){var i1=hT,dl=df(dk);d0[i1(0x601)](dl['x'],dl['y']);}),d1[hT(0x52a)]('mousemove',function(dk){var i2=hT,dl=df(dk);d0[i2(0x4dd)](dl['x'],dl['y']);});var dj=-0x1;d1['addEventListener'](hT(0x1eb),function(dk){var i3=hT,dl=d0[i3(0x64c)];if(dl){if(dk[i3(0x2b6)](),Math[i3(0x606)](dk[i3(0x445)])>Math[i3(0x606)](dk[i3(0x481)])){var dm=dl[i3(0x541)](df(dk)['y']);if(dm<0x0)return;dj=dm,d0[i3(0x499)](dm,dl[i3(0x63d)]()['rows'][dm]['pan']+dk[i3(0x445)]);}else dj=-0x1,dl[i3(0x4d5)]=-0x1,d0[i3(0x2bd)]=c1(d0[i3(0x2bd)]+dk[i3(0x481)],0x0,Math['max'](0x0,dl[i3(0x63d)]()[i3(0x53a)]-d0['geom']['h']));d0[i3(0x36c)]=Date[i3(0x33e)]()+0x96,d0['dirty']=!0x0,d0[i3(0x5dc)]&&clearTimeout(d0[i3(0x5dc)]),d0[i3(0x5dc)]=setTimeout(function(){var i4=i3;d0[i4(0x5dc)]=null,d0[i4(0x2d2)](dj);},0xc8);}},{'passive':!0x1});},cZ[hB(0x1b2)]['panRow']=function(d0,d1){var i5=hB,d2=this[i5(0x64c)],d3=d2[i5(0x63d)]()['rows'][d0];if(d3){var d4=c1(d1,0x0,Math[i5(0x23d)](0x0,d3[i5(0x3f1)]-this[i5(0x263)]['w']));d3['pan']=d4,d0===d2[i5(0x544)]&&(this[i5(0x41e)]=d4),this[i5(0x53c)]=!0x0;}},cZ[hB(0x1b2)][hB(0x2d2)]=function(d0){var i6=hB,d1=this[i6(0x64c)];if(d1){var d2=d1[i6(0x63d)](),d3=d0;if(d3<0x0)for(var d4=this[i6(0x2bd)]+this[i6(0x263)]['h']/0x2,d5=0x1/0x0,d6=0x0;d6<d2[i6(0x2f6)]['length'];d6++){var d7=d2[i6(0x2f6)][d6];if(!d7[i6(0x2b7)]){var d8=d7['y']+(a6(d7,this[i6(0x263)])+d7[i6(0x45e)]+a7(d7,this[i6(0x263)]))/0x2,d9=Math[i6(0x606)](d8-d4);d9<d5&&(d5=d9,d3=d6);}}var da=d2[i6(0x2f6)][d3];if(da){for(var db=da['focus'],dc=0x0;dc<da[i6(0x1f6)][i6(0x503)];dc++)if(da['cards'][dc]['x']>=da[i6(0x256)]-0x1){db=dc;break;}da[i6(0x1b3)]=db,d1[i6(0x544)]!==d3&&(d1[i6(0x544)]=d3,d1[i6(0x2df)]=da[i6(0x256)],this[i6(0x41e)]=da[i6(0x256)]),d1[i6(0x4ff)]=db,d1['trim'](parseInt(Lampa[i6(0x312)][i6(0x1a8)]('netflix_card_cache','80'),0xa)||0x50),this[i6(0x31f)]()?this[i6(0x329)]():this[i6(0x3e5)](),this[i6(0x53c)]=!0x0;}}},cZ[hB(0x1b2)][hB(0x4dd)]=function(d0,d1){var i7=hB,d2=this[i7(0x64c)];if(d2){this['pointerFocus'](!0x0);var d3=d2[i7(0x1a3)](d0,d1);if(d3&&i7(0x33a)in d3)d2['heroCol']!==d3[i7(0x33a)]&&(d2[i7(0x4d5)]=d3['button'],this[i7(0x53c)]=!0x0);else{if(d3&&(d2[i7(0x4d5)]>=0x0||d2[i7(0x544)]!==d3[i7(0x544)]||d2[i7(0x4ff)]!==d3[i7(0x4ff)])){var d4=d2[i7(0x63d)]()[i7(0x2f6)][d3[i7(0x544)]];d2[i7(0x4d5)]=-0x1,d2['row']!==d3[i7(0x544)]&&(d2[i7(0x2df)]=d4[i7(0x256)],this[i7(0x41e)]=d4[i7(0x256)]),d2[i7(0x544)]=d3[i7(0x544)],d2[i7(0x4ff)]=d3[i7(0x4ff)],d4['focus']=d3[i7(0x4ff)],this[i7(0x53c)]=!0x0,this[i7(0x292)]();}}this['canvas']['style'][i7(0x327)]=d3?i7(0x2c9):'';}},cZ[hB(0x1b2)][hB(0x4bd)]=function(d0){var i8=hB;c2=d0;var d1=this[i8(0x64c)];d1&&d1['showFocus']!==d0&&(d1[i8(0x2a8)]=d0,this[i8(0x53c)]=!0x0);},cZ[hB(0x1b2)][hB(0x601)]=function(d0,d1){var i9=hB,d2=this[i9(0x64c)];if(d2){var d3=d2['hitTest'](d0,d1);if(d3){if(i9(0x33a)in d3)d2[i9(0x4d5)]=d3[i9(0x33a)];else{var d4=d2['scene']()[i9(0x2f6)][d3[i9(0x544)]];d2[i9(0x4d5)]=-0x1,d2[i9(0x544)]=d3['row'],d2[i9(0x4ff)]=d3[i9(0x4ff)],d4[i9(0x1b3)]=d3[i9(0x4ff)],d2['panX']=d4[i9(0x256)],this[i9(0x41e)]=d4[i9(0x256)];}this[i9(0x53c)]=!0x0,this['activate']();}}},cZ[hB(0x1b2)]['stops']=function(){var ia=hB,d0=this[ia(0x64c)],d1=d0[ia(0x63d)](),d2=G(d1),d3=[];d2>0x0&&d3[ia(0x247)](0x0),d0[ia(0x2de)]()&&d3[ia(0x247)](-0x1);for(var d4=d2;d4<d1[ia(0x2f6)][ia(0x503)];d4++)d1[ia(0x2f6)][d4][ia(0x2b7)]||d3[ia(0x247)](d4);return d3;},cZ['prototype'][hB(0x5bc)]=function(d0){var ib=hB,d1=this[ib(0x64c)],d2=this[ib(0x260)](),d3=d2[ib(0x321)](d1[ib(0x4d5)]>=0x0?-0x1:d1[ib(0x544)]);if(d3>=0x0)return d2[d3+d0];var d4=d2['filter'](function(d5){var ic=ib;return d0>0x0?d5>d1['row']:d5>=0x0&&d5<d1[ic(0x544)];});return d4[ib(0x503)]?d0>0x0?d4[0x0]:d4[d4['length']-0x1]:d0>0x0?void 0x0:d2[0x0];},cZ[hB(0x1b2)][hB(0x61f)]=function(d0){var id=hB;d0<0x0?this[id(0x3fe)]():this[id(0x482)](d0);},cZ['prototype'][hB(0x482)]=function(d0){var ie=hB,d1=this[ie(0x64c)],d2=d1[ie(0x63d)]()[ie(0x2f6)],d3=d2[d0];if(!(!d3||d3['skeleton'])){d0>G(d1['scene']())&&this['stopPreview']();var d4=d1[ie(0x4d5)]<0x0?d2[d1[ie(0x544)]]:null;d1[ie(0x4d5)]=-0x1,d1['row']=d0;var d5=d4&&(d4[ie(0x53d)]===ie(0x290)&&d3['style']===ie(0x290)||d4[ie(0x65e)]&&d3['wrapped']&&d4['style']===d3[ie(0x53d)]);d1[ie(0x4ff)]=d5?Math[ie(0x4f8)](d1[ie(0x4ff)],d3[ie(0x1f6)][ie(0x503)]-0x1):d3[ie(0x1b3)],d1[ie(0x2df)]=d3[ie(0x256)],this[ie(0x4b6)]();}},cZ['prototype'][hB(0x5ae)]=function(d0){},cZ[hB(0x1b2)][hB(0x3fe)]=function(){var ig=hB;this[ig(0x64c)][ig(0x4d5)]=0x0,this['moved'](),this[ig(0x329)]();},cZ[hB(0x1b2)]['start']=function(){var ih=hB,d0=this;if(Lampa['Activity'][ih(0x424)]()[ih(0x583)]===this[ih(0x583)]){if(this[ih(0x3ae)]())return this[ih(0x4e5)]();if(c8(this),this[ih(0x64c)]&&this[ih(0x583)]['loader'](!0x1),this[ih(0x64c)]){var d1=Lampa[ih(0x312)][ih(0x1a8)](ih(0x1af),ih(0x26b))==='on';d1!==this[ih(0x64c)]['glass']&&(this['view'][ih(0x1c2)]=d1);}this['dirty']=!0x0,Lampa[ih(0x420)][ih(0x4c0)](ih(0x4a5),{'toggle':function(){var ii=ih;Lampa[ii(0x420)][ii(0x401)](d0[ii(0x500)]),Lampa[ii(0x420)][ii(0x61a)](!0x1,d0[ii(0x500)]);},'up':function(){var ij=ih;d0[ij(0x4bd)](!0x0);var d2=d0[ij(0x5bc)](-0x1);d2===void 0x0?Lampa['Controller']['toggle']('head'):d0[ij(0x61f)](d2);},'down':function(){var ik=ih;d0['pointerFocus'](!0x0);var d2=d0[ik(0x5bc)](0x1);d2!==void 0x0&&d0['toStop'](d2);},'left':function(){var il=ih;d0[il(0x4bd)](!0x0);var d2=d0[il(0x64c)];d2&&d2[il(0x4d5)]>0x0?(d2[il(0x4d5)]--,d0[il(0x53c)]=!0x0):d2&&d2[il(0x4d5)]<0x0&&d2[il(0x4ff)]>0x0?(d2['col']--,d0[il(0x4b6)]()):Lampa[il(0x420)]['toggle'](il(0x1d5));},'right':function(){var im=ih;d0['pointerFocus'](!0x0);var d2=d0[im(0x64c)];if(d2){if(d2[im(0x4d5)]>=0x0){d2[im(0x4d5)]<d2[im(0x2de)]()-0x1&&(d2['heroCol']++,d0[im(0x53c)]=!0x0);return;}var d3=d2['scene']()[im(0x2f6)][d2['row']];d3&&d2['col']<d3[im(0x1f6)][im(0x503)]-0x1&&(d2[im(0x4ff)]++,d0[im(0x4b6)]());}},'enter':function(){var io=ih;d0['pointerFocus'](!0x0),d0[io(0x4a9)]();},'long':function(){var ip=ih,d2=d0[ip(0x64c)];if(!(!d2||d2[ip(0x4d5)]>=0x0)){var d3=d2[ip(0x63d)]()[ip(0x2f6)][d2[ip(0x544)]];d3&&d3[ip(0x1f6)][d2[ip(0x4ff)]]&&d0['onLong'](d3,d3[ip(0x1f6)][d2['col']]);}},'back':function(){var iq=ih;d0['stopPreview'](),d0[iq(0x679)]();}}),Lampa[ih(0x420)]['toggle'](ih(0x4a5)),this[ih(0x329)]();}},cZ['prototype'][hB(0x59b)]=function(){var ir=hB;this[ir(0x3e5)](),this[ir(0x52f)]();},cZ['prototype'][hB(0x22a)]=function(){var is=hB;this[is(0x3e5)](),this[is(0x52f)]();},cZ[hB(0x1b2)]['render']=function(){return this['html'];},cZ[hB(0x1b2)][hB(0x52f)]=function(){var it=hB;for(c8(this),c3[it(0x247)](this);c3['length']>cZ['KEEP'];)c3[it(0x3fb)]()[it(0x5e3)]();},cZ['prototype']['release']=function(){var iu=hB;this[iu(0x64c)]&&this[iu(0x64c)][iu(0x5e3)](),this['art'][iu(0x64b)]([]);},cZ[hB(0x1b2)]['destroy']=function(){var iv=hB;c8(this),window[iv(0x65b)](iv(0x51f),this['onResize']),this['resizeTimer']&&clearTimeout(this[iv(0x31a)]),this['prefetchTimer']&&clearTimeout(this[iv(0x2c1)]),this[iv(0x1ef)](),this[iv(0x427)]['destroy'](),this['running']&&c5--,this[iv(0x475)]=!0x1,c4--,this[iv(0x52d)][iv(0x5aa)](),this[iv(0x5e3)](),this[iv(0x500)][iv(0x31c)](),this['canvas'][iv(0x3f1)]=0x0,this[iv(0x52d)]=null,this[iv(0x64c)]=null;},cZ[hB(0x2bf)]=0x1,cZ;}()),ca=['fire',dO(0x441),dO(0x4b5),'bore',dO(0x29c)];function cb(){var iw=dO,cZ=window[iw(0x645)]&&window[iw(0x645)]['disable_features']&&window[iw(0x645)][iw(0x513)][iw(0x1d9)];return!cZ&&!!Lampa[iw(0x312)][iw(0x472)](iw(0x545));}function cc(cZ){var ix=dO;return aI()+ix(0x250)+cZ+ix(0x528);}var cd={},cf=function(){};function cg(){var iA=dO;for(var cZ=function(d1){var iy=a0b,d2=ca[d1];if(cd[d2]!==void 0x0)return iy(0x562);cd[d2]=null;var d3=new Image();d3[iy(0x5e9)]=function(){var iz=iy,d4=function(){cd[d2]=d3,cf();};d3[iz(0x677)]?d3[iz(0x677)]()[iz(0x19f)](d4,d4):d4();},d3[iy(0x207)]=function(){delete cd[d2];},d3[iy(0x1e0)]=cc(d2);},d0=0x0;d0<ca[iA(0x503)];d0++)cZ(d0);}function ch(cZ){cf=cZ;}function ci(cZ){var iB=dO;return{'method':cZ[iB(0x625)]==='tv'?'tv':iB(0x49a),'id':cZ[iB(0x2d5)]};}function cj(cZ){var iC=dO,d0=ci(cZ),d1=Lampa[iC(0x312)][iC(0x1a8)]('mine_reactions',{})||{};return d1[d0[iC(0x56d)]+'_'+d0['id']]||[];}function ck(cZ,d0){var iD=dO,d1=ci(cZ),d2=Lampa[iD(0x312)][iD(0x1a8)]('mine_reactions',{})||{},d3=d1[iD(0x56d)]+'_'+d1['id'];d2[d3]||(d2[d3]=[]),d2[d3][iD(0x321)](d0)<0x0&&d2[d3][iD(0x247)](d0),Lampa[iD(0x312)][iD(0x390)](iD(0x4e6),d2);}function cl(cZ,d0){var iE=dO,d1=cj(cZ);return d0[iE(0x268)](function(d2){var iF=iE;return d2&&d2[iF(0x62f)]>0x0;})[iE(0x254)](function(d2,d3){var iG=iE;return d3[iG(0x62f)]-d2[iG(0x62f)];})[iE(0x46d)](function(d2){var iH=iE;return{'type':d2[iH(0x253)],'icon':cd[d2[iH(0x253)]]||null,'count':d2['counter'],'mine':d1['indexOf'](d2[iH(0x253)])>=0x0};});}function cm(cZ,d0){cg();var d1=function(d2){var iI=a0b;Lampa[iI(0x2e1)]['sources'][iI(0x239)][iI(0x582)](ci(cZ),function(d3){var iJ=iI,d4=cl(cZ,d3&&d3[iJ(0x39a)]||[]);if(!d4[iJ(0x503)]&&d2)return d1(!0x1);d0(d4);});};d1(!0x0);}function co(cZ){var iK=dO;return cZ[iK(0x46d)](function(d0){var iL=iK;return{'type':d0[iL(0x253)],'icon':cd[d0[iL(0x253)]]||null,'count':d0[iL(0x5a0)],'mine':d0[iL(0x658)]};});}function cp(cZ,d0,d1){var iN=dO,d2=cj(cZ),d3=ca['map'](function(d4){var iM=a0b;return{'type':d4,'template':iM(0x297),'icon':iM(0x2a5)+cc(d4)+iM(0x381),'ghost':d2[iM(0x321)](d4)>=0x0,'noenter':d2[iM(0x321)](d4)>=0x0,'title':Lampa[iM(0x5d5)]['translate'](iM(0x622)+d4)};});Lampa['Select']['show']({'title':Lampa[iN(0x5d5)][iN(0x3a7)]('title_reactions'),'items':d3,'onSelect':function(d4){var iO=iN;Lampa['Controller'][iO(0x455)]('content');var d5=ci(cZ);Lampa[iO(0x2e1)][iO(0x48c)][iO(0x239)][iO(0x43c)]({'method':d5[iO(0x56d)],'id':d5['id'],'type':d4[iO(0x253)]},function(){var iP=iO;ck(cZ,d4['type']);var d6=d0[iP(0x46d)](function(d8){var iQ=iP;return{'type':d8[iQ(0x253)],'counter':d8[iQ(0x5a0)]};}),d7=d6['filter'](function(d8){var iR=iP;return d8[iR(0x253)]===d4[iR(0x253)];})[0x0];d7?d7[iP(0x62f)]++:d6[iP(0x247)]({'type':d4[iP(0x253)],'counter':0x1}),d1(cl(cZ,d6));},function(){var iS=iO;Lampa[iS(0x5f4)][iS(0x5a5)](Lampa[iS(0x5d5)]['translate'](iS(0x258)));});},'onBack':function(){var iT=iN;Lampa[iT(0x420)]['toggle'](iT(0x4a5));}});}var cq=(function(){var cZ=function(d0,d1){var iU=a0b;return cZ=Object[iU(0x3a0)]||{'__proto__':[]}instanceof Array&&function(d2,d3){var iV=iU;d2[iV(0x538)]=d3;}||function(d2,d3){var iW=iU;for(var d4 in d3)Object[iW(0x1b2)][iW(0x5b2)][iW(0x5fe)](d3,d4)&&(d2[d4]=d3[d4]);},cZ(d0,d1);};return function(d0,d1){var iX=a0b;if(typeof d1!=iX(0x24b)&&d1!==null)throw new TypeError(iX(0x3ab)+String(d1)+iX(0x1c8));cZ(d0,d1);function d2(){var iY=iX;this[iY(0x358)]=d0;}d0[iX(0x1b2)]=d1===null?Object['create'](d1):(d2[iX(0x1b2)]=d1[iX(0x1b2)],new d2());};}()),cs=0x5dc,cu=0xfa0,cv=0x5;function cw(cZ){var iZ=dO;if(cZ[iZ(0x2d5)]){var d0=Lampa[iZ(0x312)]['get']('netflix_season',{})||{},d1=d0[cZ[iZ(0x2d5)]];return typeof d1==iZ(0x283)?d1:void 0x0;}}function cx(cZ,d0){var j0=dO;if(cZ[j0(0x2d5)]){var d1=Lampa[j0(0x312)][j0(0x1a8)](j0(0x4f5),{})||{};d1[cZ[j0(0x2d5)]]=d0,Lampa[j0(0x312)]['set'](j0(0x4f5),d1);}}var cy=function(cZ){var j2=dO;cq(d0,cZ);function d0(d1){var j1=a0b,d2=cZ[j1(0x5fe)](this,d1)||this;return d2['data']=null,d2[j1(0x2e8)]=!0x1,d2['cardArtStages']=!0x0,d2[j1(0x66d)]=null,d2[j1(0x405)]=0x0,d2[j1(0x1d9)]=null,d2[j1(0x60c)]=[],d2[j1(0x35e)]={'title':'','seasons':[]},d2['levels']=[],d2[j1(0x394)]='',d2[j1(0x379)]=d1[j1(0x379)],!d2[j1(0x379)]&&d1['tmdb_id']&&(d2[j1(0x379)]={'tmdb_id':Number(d1[j1(0x2d5)]),'media_type':d1[j1(0x668)]==='tv'?'tv':'movie','title':d1[j1(0x386)]||'','netflix_id':d1[j1(0x4a3)]||void 0x0,'provider':d1[j1(0x4c6)]||'netflix','source_id':d1[j1(0x4c8)]||d1[j1(0x4a3)]||void 0x0}),d2;}return d0[j2(0x1b2)][j2(0x343)]=function(){var j3=j2,d1=this,d2=this[j3(0x379)];if(!d2||!d2[j3(0x2d5)]){this[j3(0x583)]['loader'](!0x1),setTimeout(b8,0x0);return;}this[j3(0x1cf)]=d2;var d3=L(d2,null,void 0x0,this[j3(0x263)],{'episodes':d2[j3(0x625)]==='tv','similar':!0x0});this[j3(0x3ac)](d3,d2),this['show'](d3),cb()&&(cm(d2,function(d4){var j4=j3;return d1[j4(0x61c)](d4);}),ch(function(){var j5=j3;d1[j5(0x1d9)]&&d1[j5(0x61c)](co(d1[j5(0x1d9)]));})),this[j3(0x52d)][j3(0x65d)](aX(d2),function(d4){var j6=j3;return d1[j6(0x4b8)](d4);},function(){var j7=j3;Lampa[j7(0x5f4)][j7(0x5a5)](b(j7(0x64e)));var d4=d1[j7(0x64c)];if(d4){var d5=d4[j7(0x63d)]();d5[j7(0x2f6)]=d5[j7(0x2f6)][j7(0x268)](function(d6){var j8=j7;return!d6[j8(0x2b7)];}),ab(d5,d1[j7(0x263)]),d1[j7(0x53c)]=!0x0;}});},d0[j2(0x1b2)][j2(0x5df)]=function(d1){var j9=j2,d2=this;if(!(!d1['pending']||this[j9(0x405)]>=cv)){var d3=this['pendingPolls']===0x0?cs:cu;this['pendingPolls']++,this[j9(0x66d)]=setTimeout(function(){var ja=j9;d2[ja(0x66d)]=null,!(d2['data']!==d1||!d2[ja(0x64c)]||!d2['network'])&&d2[ja(0x52d)]['native'](aX(d1),function(d4){var jb=ja;d2['data']===d1&&d2[jb(0x4b8)](d4);},function(){});},d3);}},d0[j2(0x1b2)][j2(0x251)]=function(d1){var jc=j2,d2=this[jc(0x379)];if(!d1['pending']||!d2)return d1;var d3={},d4=d2,d5=d1;for(var d6 in d4)Object[jc(0x1b2)][jc(0x5b2)]['call'](d4,d6)&&(d3[d6]=d4[d6]);for(var d6 in d5)if(Object['prototype'][jc(0x5b2)][jc(0x5fe)](d5,d6)){var d7=d5[d6];d7==null||d7===''||(d3[d6]=d7);}return d3;},d0[j2(0x1b2)][j2(0x66f)]=function(){var jd=j2;this[jd(0x66d)]&&(clearTimeout(this[jd(0x66d)]),this[jd(0x66d)]=null),cZ[jd(0x1b2)][jd(0x66f)][jd(0x5fe)](this);},d0['prototype'][j2(0x4b8)]=function(d1){var je=j2,d2=this,d3=this[je(0x64c)];if(d3){d1=this['overCard'](d1),this[je(0x1cf)]=d1,this[je(0x394)]=d1['original_title']||'',this[je(0x394)]||av(d1,function(db){var jf=je;d2[jf(0x1cf)]===d1&&(d2[jf(0x394)]=db,d2[jf(0x355)]());}),this[je(0x5df)](d1);var d4=!!(d1[je(0x625)]==='tv'&&d1[je(0x40f)]&&d1[je(0x40f)]['length']),d5=L(d1,null,void 0x0,this[je(0x263)],{'episodes':d4});this[je(0x3ac)](d5,d1),d3[je(0x2b5)](d5[je(0x1dc)]);var d6=d3[je(0x63d)]();if(d3['releaseRows'](d6['rows']),d6[je(0x2f6)]=d5[je(0x2f6)],d6[je(0x53a)]=d5[je(0x53a)],d3[je(0x4d5)]=Math[je(0x23d)](0x0,d3[je(0x4d5)]),this[je(0x4b6)](),this[je(0x329)](),this[je(0x52c)]=[],this[je(0x35e)]={'title':b('nflx_seasons'),'seasons':d1[je(0x40f)]||[]},d4){var d7=d1[je(0x40f)],d8=cw(d1),d9=d7[je(0x3c2)](function(db){var jg=je;return db[jg(0x24e)]===d8;})?d8:S(d1),da=d1[je(0x1be)];da&&da[je(0x1e9)]&&da['episodes'][je(0x503)]&&da[je(0x24e)]===d9?this['setEpisodes'](da[je(0x1e9)],d9):this[je(0x32f)](d9);}}},d0[j2(0x1b2)]['loadSeason']=function(d1){var jh=j2,d2=this,d3=this[jh(0x1cf)];this[jh(0x52d)][jh(0x65d)](aX(d3,jh(0x574)+d1),function(d4){var ji=jh;d2[ji(0x1cf)]===d3&&d2[ji(0x213)](d4[ji(0x1e9)]||[],d1,!0x1,d4['name']);},function(){var jj=jh;Lampa['Noty'][jj(0x5a5)](b(jj(0x334))+'\x20'+d1),d2[jj(0x1cf)]===d3&&d2[jj(0x213)]([],d1);});},d0[j2(0x1b2)][j2(0x213)]=function(d1,d2,d3,d4){var jk=j2,d5=this[jk(0x64c)];if(d5){this[jk(0x60c)]=d1;for(var d6=this[jk(0x1cf)],d7=d5[jk(0x63d)](),d8=d5[jk(0x4d5)]<0x0?d7[jk(0x2f6)][d5[jk(0x544)]]:null,d9=0x0;d9<d7[jk(0x2f6)][jk(0x503)]&&d7[jk(0x2f6)][d9][jk(0x53d)]===jk(0x3eb);)d9++;d9&&d5['releaseRows'](d7[jk(0x2f6)][jk(0x311)](0x0,d9));var da=d1['length']?O(d1,d6,this[jk(0x263)],d2,d4):[];d7[jk(0x2f6)]=da[jk(0x215)](d7[jk(0x2f6)][jk(0x311)](d9));for(var db=0x0;db<da[jk(0x503)];db++)this['paintProgress'](da[db]);if(ab(d7,this[jk(0x263)]),this[jk(0x3ac)](d7,d6,d2),d3&&d1['length'])d5[jk(0x4d5)]=-0x1,d5[jk(0x544)]=0x0,d5[jk(0x4ff)]=0x0,d7['rows'][0x0][jk(0x1b3)]=0x0,this[jk(0x4b6)]();else{if(d8){var dc=d7['rows'][jk(0x321)](d8);dc<0x0&&d8[jk(0x53d)]===jk(0x3eb)&&d1[jk(0x503)]&&(dc=0x0),dc<0x0?d5['heroCol']=0x0:d5['row']=dc,this[jk(0x4b6)]();}else this[jk(0x53c)]=!0x0;}}},d0[j2(0x1b2)][j2(0x675)]=function(d1){var jl=j2,d2=this[jl(0x64c)];if(!(!d2||!this[jl(0x394)])){for(var d3=!0x1,d4=0x0;d4<d1[jl(0x1f6)][jl(0x503)];d4++){var d5=d1[jl(0x1f6)][d4];if(d5[jl(0x442)]){var d6=ax(this[jl(0x394)],d5[jl(0x442)][jl(0x426)],d5['watch'][jl(0x3eb)])||null;d6!==d5[jl(0x5c4)]&&(d5[jl(0x5c4)]=d6,d5['bmp']&&d2[jl(0x429)]([{'cards':[d5]}]),d3=!0x0);}}d3&&(this[jl(0x53c)]=!0x0);}},d0['prototype']['start']=function(){var jm=j2;cZ[jm(0x1b2)][jm(0x40e)][jm(0x5fe)](this),this[jm(0x355)]();},d0[j2(0x1b2)][j2(0x355)]=function(){var jn=j2,d1=this[jn(0x64c)];if(!(!d1||!this['data'])){var d2=d1[jn(0x63d)]();this[jn(0x3ac)](d2,this[jn(0x1cf)],this['season']);for(var d3=0x0;d3<d2[jn(0x2f6)][jn(0x503)]&&d2['rows'][d3][jn(0x53d)]===jn(0x3eb);d3++)this[jn(0x675)](d2[jn(0x2f6)][d3]);this[jn(0x53c)]=!0x0;}},d0[j2(0x1b2)][j2(0x1c6)]=function(d1,d2){var jo=j2,d3=this;if(!(d1[jo(0x53d)]!==jo(0x3eb)||!d2['watch']||!this[jo(0x394)])){var d4=d2[jo(0x442)],d5=this[jo(0x394)],d6=ax(d5,d4[jo(0x426)],d4[jo(0x3eb)])>0x0,d7=d4[jo(0x1e9)][jo(0x46d)](function(d9){var jp=jo;return d9[jp(0x283)];}),d8=d7[jo(0x28f)](function(d9){var jq=jo;return ax(d5,d4[jq(0x426)],d9)>0x0;});Lampa[jo(0x2ea)][jo(0x5a5)]({'title':d2[jo(0x386)],'items':[{'title':b(d6?jo(0x23e):jo(0x542)),'season':!0x1},{'title':b(d8?jo(0x34f):'nflx_mark_season'),'season':!0x0}],'onSelect':function(d9){var jr=jo;if(d9[jr(0x426)]){for(var da=0x0;da<d7[jr(0x503)];da++)ay(d5,d4[jr(0x426)],d7[da],!d8);}else ay(d5,d4['season'],d4[jr(0x3eb)],!d6);d3[jr(0x355)](),Lampa['Controller'][jr(0x455)]('content');},'onBack':function(){var js=jo;Lampa[js(0x420)]['toggle']('content');}});}},d0[j2(0x1b2)][j2(0x615)]=function(){var jt=j2,d1=this,d2=this[jt(0x1cf)],d3=(d2['seasons']||[])[jt(0x268)](function(d4){var ju=jt;return d4[ju(0x24e)]>0x0;});Lampa[jt(0x2ea)][jt(0x5a5)]({'title':b('nflx_season'),'items':d3[jt(0x46d)](function(d4){var jv=jt;return{'title':d4[jv(0x655)]||b(jv(0x4d6))+'\x20'+d4[jv(0x24e)],'season_number':d4[jv(0x24e)]};}),'onSelect':function(d4){var jw=jt;cx(d2,d4[jw(0x24e)]),d1['loadSeason'](d4[jw(0x24e)]),Lampa['Controller'][jw(0x455)](jw(0x4a5));},'onBack':function(){var jx=jt;Lampa[jx(0x420)][jx(0x455)](jx(0x4a5));}});},d0[j2(0x1b2)]['setButtons']=function(d1,d2,d3){var jy=j2;d1[jy(0x1dc)]&&(this[jy(0x426)]=d3,d1[jy(0x1dc)][jy(0x450)]=u(d2,d3,{'muted':this[jy(0x427)][jy(0x654)](),'reactions':cb(),'watched':aE(d2),'seen':this['original']?aA(this['original'],d2):void 0x0}),d1['hero'][jy(0x1d9)]=this[jy(0x1d9)]);},d0[j2(0x1b2)]['setReactions']=function(d1){var jz=j2;this[jz(0x1d9)]=d1;var d2=this[jz(0x64c)];if(d2){var d3=d2[jz(0x63d)]()[jz(0x1dc)];d3&&(d3[jz(0x1d9)]=d1),this[jz(0x53c)]=!0x0;}},d0['prototype'][j2(0x457)]=function(d1){var jA=j2,d2=this,d3=this['data'];if(d3){if(d1['id']===jA(0x1ee)){this['preview'][jA(0x2a6)](!this['preview'][jA(0x654)]()),d1['icon']=this[jA(0x427)][jA(0x654)]()?jA(0x1ee):jA(0x2b0),this[jA(0x53c)]=!0x0;return;}if(d1['id']===jA(0x35a)){if(!this[jA(0x394)])return;var d4=this[jA(0x394)],d5=aA(d4,d3);Lampa[jA(0x2ea)]['show']({'title':(d3[jA(0x386)]||'')+'\x20—\x20'+b(d5?jA(0x467):jA(0x264)),'items':[{'title':b(jA(0x3e1)),'yes':!0x0},{'title':b(jA(0x5cb)),'yes':!0x1}],'onSelect':function(d6){var jB=jA;d6[jB(0x4b9)]&&(aB(d4,d3,!d5),d2[jB(0x355)]()),Lampa[jB(0x420)][jB(0x455)](jB(0x4a5));},'onBack':function(){var jC=jA;Lampa[jC(0x420)][jC(0x455)]('content');}});return;}if(d1['id']==='react')return cp(d3,this[jA(0x1d9)]||[],function(d6){var jD=jA;return d2[jD(0x61c)](d6);});d1['id']===jA(0x3b4)?this[jA(0x3b4)](d3):d1['id']==='full'?aZ(d3):d1['id']==='trailer'?bb(d3,this[jA(0x52d)]):d1['id']===jA(0x426)&&this[jA(0x615)]();}},d0[j2(0x1b2)][j2(0x593)]=function(d1,d2){var jE=j2,d3=this,d4=this[jE(0x1cf)];this['network']['native'](aX(d4,'/season/'+d1),function(d5){var jF=jE;if(d3[jF(0x1cf)]===d4){if(d5[jF(0x40f)]&&d5[jF(0x40f)][jF(0x503)]){d3['levels'][jF(0x247)](d3[jF(0x35e)]),d3[jF(0x24d)]({'title':d5[jF(0x655)]||d2,'seasons':d5[jF(0x40f)]});return;}cx(d4,d1),d3[jF(0x213)](d5['episodes']||[],d1,!0x0,d5[jF(0x655)]);}},function(){var jG=jE;Lampa['Noty'][jG(0x5a5)](b(jG(0x334))+'\x20'+(d2||d1));});},d0['prototype'][j2(0x24d)]=function(d1){var jH=j2,d2=this['view'],d3=this['data'];if(!(!d2||!d3||!d3[jH(0x60d)])){this[jH(0x35e)]=d1;for(var d4=d2[jH(0x63d)](),d5=-0x1,d6=0x0,d7=0x0;d7<d4[jH(0x2f6)][jH(0x503)];d7++)/^seasons(-\d+)?$/[jH(0x48d)](d4[jH(0x2f6)][d7]['id']||'')&&(d5<0x0&&(d5=d7),d6++);if(!(d5<0x0)){d2['releaseRows'](d4[jH(0x2f6)][jH(0x311)](d5,d5+d6));var d8=Q(d1[jH(0x40f)],d3['seasons_grid'],d1[jH(0x386)],this[jH(0x263)]);d4[jH(0x2f6)]=d4[jH(0x2f6)]['slice'](0x0,d5)[jH(0x215)](d8,d4[jH(0x2f6)][jH(0x311)](d5+d6)),ab(d4,this[jH(0x263)]),d2['heroCol']=-0x1,d2[jH(0x544)]=d5,d2[jH(0x4ff)]=0x0,d4[jH(0x2f6)][d5][jH(0x1b3)]=0x0,this[jH(0x4b6)]();}}},d0[j2(0x1b2)][j2(0x553)]=function(d1,d2){var jI=j2;if(typeof d2[jI(0x1cf)][jI(0x24e)]==jI(0x283)&&/^seasons(-\d+)?$/[jI(0x48d)](d1['id']||''))return this['openTile'](d2['data'][jI(0x24e)],d2[jI(0x1cf)][jI(0x386)]||'');d1[jI(0x53d)]===jI(0x3eb)?b0(d2[jI(0x1cf)],d2[jI(0x442)]):d1[jI(0x53d)]===jI(0x27a)&&d2[jI(0x1cf)][jI(0x27a)]?b7(d2[jI(0x1cf)][jI(0x27a)]):b1(d2[jI(0x1cf)]);},d0[j2(0x1b2)][j2(0x3b4)]=function(d1){var d2=this;bd(d1,function(){var jJ=a0b;return d2[jJ(0x355)]();},function(d3){var jK=a0b;return d3!==d2[jK(0x426)]?[]:d2[jK(0x60c)][jK(0x46d)](function(d4){var jL=jK;return{'number':d4[jL(0x1c5)],'name':d4[jL(0x655)]||''};});},this['season']);},d0[j2(0x1b2)][j2(0x679)]=function(){var jM=j2,d1=this[jM(0x64c)],d2=d1&&d1[jM(0x4d5)]<0x0?d1['scene']()['rows'][d1[jM(0x544)]]:null,d3=this['levels'][jM(0x503)]&&d2&&/^seasons(-\d+)?$/['test'](d2['id']||'')?this[jM(0x52c)][jM(0x673)]():void 0x0;if(d3)return this[jM(0x24d)](d3);Lampa[jM(0x516)][jM(0x3aa)]();},d0;}(c9),cz='https://frfx.adambh.dev/classics',cA=dO(0x300);function cB(){var jN=dO;return Lampa[jN(0x312)][jN(0x1a8)](jN(0x526),'on')==='on';}function cC(){var jO=dO;try{var cZ=window['netflix_providers']=window[jO(0x1ba)]||[],d0=cZ[jO(0x46d)](function(d1){return d1['id'];})['indexOf'](jO(0x193));return cB()?(d0>=0x0||cZ[jO(0x247)]({'id':jO(0x193),'name':b(jO(0x551)),'color':jO(0x501),'logo':'data:image/svg+xml,'+encodeURIComponent(cA),'base':cz,'play':cJ}),!0x0):(d0>=0x0&&cZ[jO(0x2c8)](d0,0x1),!0x1);}catch(d1){return console[jO(0x5a7)](jO(0x336),d1),!0x1;}}var cD=dO(0x22e),cE=null;function cF(cZ){var jP=dO;if(cZ[jP(0x383)](jP(0x4a7))&&(cZ[jP(0x294)](jP(0x4a7)),!!/^https?:/i[jP(0x48d)](cZ[jP(0x2af)](jP(0x1e0))||''))){cZ[jP(0x343)]();var d0=cZ[jP(0x3b4)]();d0&&typeof d0[jP(0x375)]=='function'&&d0[jP(0x375)](function(){});}}function cG(cZ){var jQ=dO;if(!(!cZ||!cZ[jQ(0x214)])){var d0=cZ;typeof d0[jQ(0x19c)]==jQ(0x24b)&&d0['matches'](cD)&&cF(cZ);for(var d1=cZ[jQ(0x214)](cD),d2=0x0;d2<d1['length'];d2++)cF(d1[d2]);}}function cH(){var jS=dO;cG(document),!cE&&(cE=new MutationObserver(function(cZ){var jR=a0b;for(var d0=0x0;d0<cZ[jR(0x503)];d0++)for(var d1=cZ[d0][jR(0x49b)],d2=0x0;d2<d1[jR(0x503)];d2++){var d3=d1[d2];d3[jR(0x4d8)]===0x1&&cG(d3);}}),cE[jS(0x5cf)](document['body'],{'childList':!0x0,'subtree':!0x0}));}function cI(){var jT=dO;cE&&(cE[jT(0x66b)](),cE=null);}function cJ(cZ){var jU=dO,d0=aM(cZ);if(!d0)return Lampa[jU(0x5f4)][jU(0x5a5)](b('nflx_err_play'));var d1=new XMLHttpRequest();d1[jU(0x5c7)](jU(0x504),aV(cz+'/play?item='+encodeURIComponent(d0),jU(0x193)),!0x0),d1[jU(0x45d)]=0x3a98,d1['onload']=function(){var jV=jU,d2='';try{d2=String(JSON[jV(0x5f7)](d1[jV(0x1b7)])[jV(0x32d)]||'');}catch(d4){d2='';}if(d1[jV(0x299)]!==0xc8||!/^https?:/i[jV(0x48d)](d2))return console[jV(0x5a7)](jV(0x4b2),d1[jV(0x299)]),Lampa[jV(0x5f4)]['show'](b(jV(0x550)));Lampa[jV(0x2e6)][jV(0x5d2)]('player',function(d5){var jW=jV;return d5[jW(0x253)]==='destroy'?(cI(),!0x1):!0x0;}),cH();var d3={'title':cZ[jV(0x386)]||'','url':d2,'type':jV(0x49a)};Lampa[jV(0x4fc)][jV(0x3b4)](d3),Lampa['Player']['playlist']([d3]);},d1[jU(0x207)]=d1[jU(0x431)]=function(){var jX=jU;console[jX(0x5a7)](jX(0x633)),Lampa[jX(0x5f4)][jX(0x5a5)](b(jX(0x550)));},d1[jU(0x2db)]();}var cK=(function(){var cZ=function(d0,d1){var jY=a0b;return cZ=Object[jY(0x3a0)]||{'__proto__':[]}instanceof Array&&function(d2,d3){var jZ=jY;d2[jZ(0x538)]=d3;}||function(d2,d3){var k0=jY;for(var d4 in d3)Object[k0(0x1b2)][k0(0x5b2)][k0(0x5fe)](d3,d4)&&(d2[d4]=d3[d4]);},cZ(d0,d1);};return function(d0,d1){var k1=a0b;if(typeof d1!=k1(0x24b)&&d1!==null)throw new TypeError(k1(0x3ab)+String(d1)+k1(0x1c8));cZ(d0,d1);function d2(){var k2=k1;this[k2(0x358)]=d0;}d0[k1(0x1b2)]=d1===null?Object[k1(0x333)](d1):(d2[k1(0x1b2)]=d1['prototype'],new d2());};}());function cL(){var k3=dO;return cM()&&w?v:k3(0x275);}function cM(){var k4=dO;return Lampa[k4(0x312)][k4(0x1a8)](k4(0x1ba),'on')==='on';}var cN={'id':dO(0x275),'name':dO(0x1e5),'color':dO(0x30b),'logo':dO(0x519)};function cO(cZ,d0){var k5=dO;return!!(cZ&&d0&&(cZ===d0||cZ[k5(0x257)]&&cZ[k5(0x257)]===d0[k5(0x257)]));}var cP=function(cZ){var k9=dO;cK(d0,cZ);function d0(d1){var k6=a0b,d2=cZ[k6(0x5fe)](this,d1)||this;return d2[k6(0x221)]=null,d2[k6(0x556)]=function(d3){var k7=k6;if(!(!d3||!d2[k7(0x64c)])){if(d3[k7(0x655)]===k7(0x1c0)||d3[k7(0x655)]==='language'||d3[k7(0x655)]===k7(0x400))return d2[k7(0x343)]();if(d3[k7(0x655)]===k7(0x525)){var d4=parseFloat(String(d3[k7(0x522)]));return d4>=0x0?(d2[k7(0x263)][k7(0x509)]=Math[k7(0x5be)](d4*d2['em']),d2[k7(0x343)]()):void 0x0;}if(d3['name']===k7(0x43b))return d2[k7(0x343)]();if(d3[k7(0x655)]===k7(0x1ba))return d2[k7(0x44e)]=cL(),d2[k7(0x343)]();if(d3['name']===k7(0x526))return cC(),d2['load']();if(d3[k7(0x655)]===k7(0x2ee))return d2[k7(0x263)][k7(0x585)]=d3[k7(0x522)]!==k7(0x26b),ab(d2[k7(0x64c)][k7(0x63d)](),d2[k7(0x263)]),d2[k7(0x4b6)]();if(d3[k7(0x655)]===k7(0x4d7)){var d5=parseFloat(String(d3['value']));d5>=0x0&&(d2[k7(0x263)][k7(0x493)]=Math[k7(0x5be)](d5*d2['em']),ab(d2[k7(0x64c)]['scene'](),d2[k7(0x263)]),d2[k7(0x4b6)]());}}},d2[k6(0x597)]=!0x1,d2[k6(0x44e)]=cL(),d2[k6(0x676)]=d2[k6(0x44e)],d2[k6(0x198)]=[],d2[k6(0x3a6)]={},d2['headsTimer']=null,d2['headsRun']=0x0,Lampa[k6(0x312)][k6(0x205)]['follow'](k6(0x2ad),d2[k6(0x556)]),d2;}return d0['prototype']['swapHero']=function(d1){var k8=a0b,d2=this[k8(0x64c)],d3=d2[k8(0x63d)]()[k8(0x1dc)];if(!(d3&&cO(d3[k8(0x1cf)],d1))){var d4=h(d1,this[k8(0x450)](d1));d2[k8(0x2b5)](d4),d3&&(d3[k8(0x2fc)]&&d3[k8(0x2fc)]!==d4[k8(0x2fc)]&&(this[k8(0x2fc)][k8(0x201)](d3[k8(0x2fc)],0x0),this[k8(0x2fc)][k8(0x201)](d3['art'],m,!0x0)),d3[k8(0x456)]&&d3[k8(0x456)]!==d4[k8(0x456)]&&this[k8(0x2fc)][k8(0x201)](d3[k8(0x456)],0x0)),this['dirty']=!0x0,this[k8(0x329)]();}},d0[k9(0x1b2)]['swipeHero']=function(d1){var ka=k9,d2=this['view'];if(d2){var d3=G(d2[ka(0x63d)]()),d4=d2['scene']()[ka(0x2f6)][d3];if(!(!d4||d4[ka(0x2b7)])){var d5=Math[ka(0x23d)](0x0,Math[ka(0x4f8)](d4[ka(0x1f6)][ka(0x503)]-0x1,(d2[ka(0x544)]===d3?d2[ka(0x4ff)]:0x0)+d1));if(!(d2[ka(0x544)]===d3&&d2[ka(0x4d5)]<0x0&&d5===d2[ka(0x4ff)])){d2[ka(0x4d5)]=-0x1,d2[ka(0x544)]=d3,d2[ka(0x4ff)]=d5,this[ka(0x4b6)](),this[ka(0x221)]&&(clearTimeout(this[ka(0x221)]),this[ka(0x221)]=null);var d6=d4[ka(0x1f6)][d5];d6&&d6[ka(0x1cf)]&&this[ka(0x1e1)](d6[ka(0x1cf)]);}}}},d0[k9(0x1b2)]['retireHint']=function(){var kb=k9,d1=this[kb(0x64c)];if(!(!d1||d1['hintSeen']||d1[kb(0x4d5)]>=0x0||d1['row']!==0x0)){var d2=d1[kb(0x63d)]()[kb(0x2f6)][0x0];!d2||d2[kb(0x53d)]!==kb(0x198)||(d1[kb(0x42a)]=!0x0,Lampa[kb(0x312)][kb(0x390)](kb(0x349),kb(0x1de)),this['dirty']=!0x0);}},d0[k9(0x1b2)][k9(0x292)]=function(){var kc=k9,d1=this;this[kc(0x603)](),this[kc(0x221)]&&(clearTimeout(this[kc(0x221)]),this['heroTimer']=null);var d2=this[kc(0x64c)];if(!(!d2||d2[kc(0x4d5)]>=0x0)){var d3=G(d2[kc(0x63d)]());if(d2['row']===d3){var d4=d2[kc(0x63d)]()[kc(0x2f6)][d3],d5=d4&&d4[kc(0x1f6)][d2[kc(0x4ff)]];!d5||!d5[kc(0x1cf)]||(this['heroTimer']=setTimeout(function(){var kd=kc;d1[kd(0x221)]=null;var d6=d1[kd(0x64c)];d6&&d6['heroCol']<0x0&&d6[kd(0x544)]===d3&&d6[kd(0x63d)]()[kd(0x2f6)][d3][kd(0x1f6)][d6[kd(0x4ff)]]===d5&&d1[kd(0x1e1)](d5[kd(0x1cf)]);},0x15e));}}},d0['prototype'][k9(0x343)]=function(){var ke=k9,d1=this;if(this['activity']['loader'](!0x0),this['network']['clear'](),this['stopPolling'](),this[ke(0x628)](),this['standIn']=!0x1,this[ke(0x3a6)]={},!cM())return this['providers']=[],this[ke(0x353)]();this[ke(0x33d)](function(){var kf=ke;return d1[kf(0x353)]();});},d0[k9(0x1b2)][k9(0x197)]=function(){var kg=k9;return cM()?{'list':this['providers'],'active':this['tab'],'icons':aL()===kg(0x287)}:void 0x0;},d0[k9(0x1b2)][k9(0x33d)]=function(d1){var kh=k9,d2=this;if(this['providers'][kh(0x503)])return d1();this['network'][kh(0x65d)](aI()+kh(0x30e),function(d3){var ki=kh,d4=d3&&d3[ki(0x198)]||[],d5=d4[ki(0x503)]?d4:[cN];aQ(d5),d2[ki(0x198)]=aO(d5),d1();},function(){aQ([cN]),d2['providers']=aO([cN]),d1();});},d0[k9(0x1b2)]['homeUrl']=function(d1,d2){var kj=k9;return aV(aS(d1)+kj(0x5e1)+aJ()+'&part='+d2+(d2===kj(0x22d)?kj(0x2e7):''),d1);},d0['prototype'][k9(0x353)]=function(){var kk=k9,d1=this;this[kk(0x52d)][kk(0x65d)](this[kk(0x25b)](this[kk(0x44e)],kk(0x22d)),function(d2){var kl=kk,d3=d1[kl(0x5d6)](d2,function(){var km=kl;return d1[km(0x353)]();},function(){var kn=kl;d1[kn(0x597)]||d1[kn(0x5a7)]();});if(!(d3&&(!(d2[kl(0x2f6)]||[])[kl(0x503)]||d1[kl(0x597)]))){d1[kl(0x597)]&&d1['network'][kl(0x5aa)](),d1[kl(0x597)]=d3;var d4=H(d2,d1['geom'],d1[kl(0x197)]());d4[kl(0x1dc)]&&(d4[kl(0x1dc)]['buttons']=d1[kl(0x450)](d4[kl(0x1dc)][kl(0x1cf)])),d1[kl(0x44e)]===v&&d1[kl(0x36d)](d4),d1[kl(0x660)](d4,d2['rows']||[],G(d4)),d1[kl(0x676)]=d1['tab'],d1['nameTab'](),d1[kl(0x5a5)](d4),d2[kl(0x590)]?d1[kl(0x640)]():d1[kl(0x335)](),d1[kl(0x52b)](),d1[kl(0x2a0)]();}},function(){return d1['error']();});},d0[k9(0x1b2)]['markGenreRows']=function(d1,d2,d3){var ko=k9;for(var d4=0x0;d4<d2['length'];d4++)if((d2[d4][ko(0x64d)]||[])[ko(0x503)]){var d5=(d2[d4]['id']||'')[ko(0x3c9)](/^genre-(\d+)$/);if(d5){for(var d6=d3;d6<d1[ko(0x2f6)][ko(0x503)];d6++)d1[ko(0x2f6)][d6]['id']===d2[d4]['id']&&d1[ko(0x2f6)][d6]['style']!==ko(0x290)&&am(d1[ko(0x2f6)][d6],d5[0x1],d2[d4][ko(0x386)]||'',this[ko(0x263)]);}}},d0[k9(0x1b2)][k9(0x640)]=function(){var kp=k9,d1=this,d2=this[kp(0x64c)];this[kp(0x52d)][kp(0x65d)](this[kp(0x25b)](this['tab'],kp(0x590)),function(d3){var kq=kp;if(!(!d2||d1[kq(0x64c)]!==d2)){for(var d4=d2[kq(0x63d)](),d5=d4[kq(0x2f6)][kq(0x503)],d6=0x0,d7=d3[kq(0x2f6)]||[];d6<d7[kq(0x503)];d6++){var d8=d7[d6];if((d8[kq(0x64d)]||[])['length'])for(var d9=0x0,da=ad(d8,d1[kq(0x263)]);d9<da[kq(0x503)];d9++){var db=da[d9];a5(d4,d4['rows'][kq(0x503)],db,d1['geom']);}}d1['markGenreRows'](d4,d3[kq(0x2f6)]||[],d5),d1[kq(0x53c)]=!0x0,d1[kq(0x304)](),d1[kq(0x335)]();}},function(){var kr=kp;return d1[kr(0x335)]();});},d0[k9(0x1b2)]['landRow']=function(d1,d2){var ks=k9,d3=d1[ks(0x63d)](),d4=a4(d3),d5=a5(d3,d4,d2,this[ks(0x263)]);d1[ks(0x4d5)]<0x0&&d1[ks(0x544)]>=d4&&(d1['row']++,d1[ks(0x56b)]+=d5,this[ks(0x2bd)]+=d5),this[ks(0x53c)]=!0x0;},d0[k9(0x1b2)][k9(0x335)]=function(){var kt=k9,d1=this;if(this['tab']!==v){var d2=this[kt(0x64c)];this[kt(0x52d)][kt(0x65d)](aV(aS(this[kt(0x44e)])+kt(0x4d4),this['tab']),function(d3){var ku=kt,d4=d3&&d3[ku(0x43a)]||[];if(!(!d4[ku(0x503)]||!d2||d1[ku(0x64c)]!==d2)){var d5=d2[ku(0x63d)]();a5(d5,d5[ku(0x2f6)][ku(0x503)],al(d4,d1[ku(0x263)]),d1['geom']),d1[ku(0x53c)]=!0x0;}},function(){});}},d0[k9(0x1b2)][k9(0x52b)]=function(){var kv=k9,d1=this,d2=b4(this[kv(0x44e)]);if(d2&&Lampa[kv(0x312)][kv(0x1a8)](kv(0x400),'on')!=='off'){var d3=aF();if(d3){var d4=this[kv(0x64c)];this['network'][kv(0x65d)](aV(d2+aJ()+'&items='+d3,this['tab']),function(d5){var kw=kv,d6=d5&&d5[kw(0x64d)]||[];!d6[kw(0x503)]||!d4||d1['view']!==d4||d1[kw(0x4ba)](d4,a2(kw(0x562),b(kw(0x341)),kw(0x571),d6,d1[kw(0x263)]));},function(){});}}},d0[k9(0x1b2)][k9(0x5a7)]=function(){var kx=k9,d1=this;Lampa[kx(0x5f4)][kx(0x5a5)](b(kx(0x4c2)));var d2=Lampa[kx(0x5d7)][kx(0x1a8)](kx(0x4da),{});d2[kx(0x670)](kx(0x1f0))[kx(0x627)](aI()||b(kx(0x3f4))),d2[kx(0x670)](kx(0x1e8))['on'](kx(0x4eb),function(){var ky=kx;d2['remove'](),d1[ky(0x343)]();}),this[kx(0x500)][kx(0x5a3)](d2),this[kx(0x583)][kx(0x674)](!0x1),this[kx(0x583)][kx(0x455)]();},d0['prototype'][k9(0x40e)]=function(){var kz=k9;cZ[kz(0x1b2)]['start'][kz(0x5fe)](this);var d1=this[kz(0x64c)]&&this[kz(0x64c)]['scene']()['hero'];d1&&(d1[kz(0x450)]=this[kz(0x450)](d1[kz(0x1cf)]),this[kz(0x53c)]=!0x0);},d0[k9(0x1b2)][k9(0x457)]=function(d1){var kA=k9,d2=this,d3=this[kA(0x64c)]['scene']()[kA(0x1dc)];if(d3){if(d1['id']==='play'){if(b2(d3['data'])||b3(d3[kA(0x1cf)]))return b6(d3['data']);bd(d3[kA(0x1cf)],function(){var kB=kA;d3[kB(0x450)]=d2[kB(0x450)](d3['data']),d2[kB(0x53c)]=!0x0;});}else d1['id']===kA(0x348)?b5(d3[kA(0x1cf)]):d1['id']===kA(0x1ee)?(this['preview'][kA(0x2a6)](!this[kA(0x427)]['muted']()),d3['buttons']=this[kA(0x450)](d3[kA(0x1cf)]),this[kA(0x53c)]=!0x0):this[kA(0x5a2)](d3[kA(0x1cf)]);}},d0[k9(0x1b2)][k9(0x553)]=function(d1,d2){var kC=k9;if(d2[kC(0x1cf)]['provider_tab'])return this[kC(0x285)](d2[kC(0x1cf)][kC(0x41b)]);if(d2['plate']&&d2[kC(0x1cf)][kC(0x5ef)])return b9(d2[kC(0x1cf)]['genre_id'],d2[kC(0x1cf)][kC(0x386)]||'',this[kC(0x676)]);b5(d2[kC(0x1cf)]);},d0[k9(0x1b2)][k9(0x285)]=function(d1,d2){var kD=k9,d3=this;if(!(!d2&&d1===this['tab'])){this['tab']=d1,this[kD(0x52d)]['clear'](),this[kD(0x1ef)](),this[kD(0x628)](),this[kD(0x3e5)](),d2||(this[kD(0x226)]=0x0,this[kD(0x597)]=!0x1);var d4=this['heads'][d1];if(d4)return this[kD(0x407)](d4);this[kD(0x583)][kD(0x674)](!0x0),this[kD(0x52d)][kD(0x65d)](this[kD(0x25b)](d1,'head'),function(d5){var kG=kD;d3['tab']===d1&&(d3['preparing'](d5,function(){var kE=a0b;return d3[kE(0x285)](d1,!0x0);},function(){var kF=a0b;return d3[kF(0x1e3)]();})||d3[kG(0x407)](d5));},function(){return d3['tabError']();});}},d0[k9(0x1b2)][k9(0x1e3)]=function(){var kH=k9;this['tab']=this[kH(0x676)],Lampa['Noty'][kH(0x5a5)](b(kH(0x4c2))),this[kH(0x583)][kH(0x674)](!0x1);},d0[k9(0x1b2)][k9(0x407)]=function(d1){var kI=k9,d2=this[kI(0x64c)],d3=H(d1,this['geom'],this[kI(0x197)]());d3[kI(0x1dc)]&&(d3[kI(0x1dc)]['buttons']=this[kI(0x450)](d3[kI(0x1dc)]['data'])),this[kI(0x44e)]===v&&this[kI(0x36d)](d3),this['markGenreRows'](d3,d1[kI(0x2f6)]||[],G(d3));var d4=d2?d2['col']:0x0;this[kI(0x676)]=this[kI(0x44e)],this[kI(0x2b2)](),this[kI(0x5a5)](d3);var d5=this[kI(0x64c)];d5[kI(0x4d5)]=-0x1,d5[kI(0x544)]=0x0,d5[kI(0x4ff)]=Math[kI(0x23d)](0x0,Math[kI(0x4f8)](d4,d3[kI(0x2f6)][0x0][kI(0x1f6)][kI(0x503)]-0x1)),this[kI(0x4b6)](),d1[kI(0x590)]?this[kI(0x640)]():this[kI(0x335)](),this[kI(0x52b)](),this[kI(0x2a0)]();},d0[k9(0x1b2)][k9(0x450)]=function(d1){var kJ=k9;return e(this[kJ(0x427)][kJ(0x654)](),aE(d1),ba(d1));},d0[k9(0x1b2)][k9(0x2b2)]=function(){var kK=k9,d1=this,d2=this[kK(0x198)]['filter'](function(d5){return d5['id']===d1['tab'];})[0x0],d3=this[kK(0x44e)]===v?b('nflx_all'):d2?d2[kK(0x655)]:kK(0x1e5),d4=Lampa[kK(0x516)][kK(0x424)]();d4&&d4['activity']===this[kK(0x583)]&&(d4['title']=d3),Lampa['Head'][kK(0x386)](d3);},d0[k9(0x1b2)][k9(0x36d)]=function(d1){var kL=k9;for(var d2={},d3=0x0,d4=this['providers'];d3<d4[kL(0x503)];d3++){var d5=d4[d3];d2[d5['id']]=d5[kL(0x456)];}for(var d6=G(d1);d6<d1[kL(0x2f6)][kL(0x503)];d6++)for(var d7=0x0,d8=d1[kL(0x2f6)][d6][kL(0x1f6)];d7<d8[kL(0x503)];d7++){var d9=d8[d7];d9[kL(0x1cf)][kL(0x4c6)]&&d2[d9[kL(0x1cf)][kL(0x4c6)]]&&(d9[kL(0x54a)]=d2[d9[kL(0x1cf)][kL(0x4c6)]]);}},d0['prototype'][k9(0x2a0)]=function(){var kM=k9,d1=this;if(this[kM(0x628)](),!!cM()){var d2=this['headsRun'],d3=(w?[v]:[])['concat'](this[kM(0x198)][kM(0x46d)](function(d5){return d5['id'];}))[kM(0x268)](function(d5){var kN=kM;return d5!==d1[kN(0x44e)]&&!d1[kN(0x3a6)][d5];}),d4=function(){var kO=kM;if(d1[kO(0x45a)]=null,!(d2!==d1[kO(0x40a)]||!d1[kO(0x52d)])){var d5=d3[kO(0x3fb)]();if(d5){var d6=function(){var kP=kO;d2===d1['headsRun']&&(d1[kP(0x45a)]=setTimeout(d4,0x1f4));};d1[kO(0x52d)][kO(0x65d)](d1[kO(0x25b)](d5,kO(0x22d)),function(d7){var kQ=kO;d7&&!d7['preparing']&&(d7[kQ(0x2f6)]||[])['length']&&(d1[kQ(0x3a6)][d5]=d7),d6();},d6);}}};this['headsTimer']=setTimeout(d4,0x5dc);}},d0[k9(0x1b2)]['stopPrefetch']=function(){var kR=k9;this[kR(0x40a)]++,this['headsTimer']&&(clearTimeout(this['headsTimer']),this[kR(0x45a)]=null);},d0[k9(0x1b2)][k9(0x679)]=function(){var kS=k9;Lampa[kS(0x420)][kS(0x455)](kS(0x1d5));},d0[k9(0x1b2)][k9(0x5a2)]=function(d1){var kT=k9,d2=this;this[kT(0x52d)][kT(0x65d)](aX(d1),function(d3){var kU=kT;bb(d3,d2[kU(0x52d)]);},function(){var kV=kT;Lampa[kV(0x5f4)][kV(0x5a5)](b(kV(0x3a8)));});},d0['prototype'][k9(0x66f)]=function(){var kW=k9;this[kW(0x221)]&&clearTimeout(this[kW(0x221)]),this[kW(0x628)](),Lampa[kW(0x312)][kW(0x205)][kW(0x31c)](kW(0x2ad),this[kW(0x556)]),cZ[kW(0x1b2)][kW(0x66f)][kW(0x5fe)](this);},d0;}(c9),cQ=(function(){var cZ=function(d0,d1){return cZ=Object['setPrototypeOf']||{'__proto__':[]}instanceof Array&&function(d2,d3){var kX=a0b;d2[kX(0x538)]=d3;}||function(d2,d3){var kY=a0b;for(var d4 in d3)Object[kY(0x1b2)][kY(0x5b2)][kY(0x5fe)](d3,d4)&&(d2[d4]=d3[d4]);},cZ(d0,d1);};return function(d0,d1){var kZ=a0b;if(typeof d1!=kZ(0x24b)&&d1!==null)throw new TypeError(kZ(0x3ab)+String(d1)+kZ(0x1c8));cZ(d0,d1);function d2(){var l0=kZ;this[l0(0x358)]=d0;}d0[kZ(0x1b2)]=d1===null?Object['create'](d1):(d2['prototype']=d1['prototype'],new d2());};}()),cR=function(cZ){var l2=dO;cQ(d0,cZ);function d0(d1){var l1=a0b,d2=cZ[l1(0x5fe)](this,d1)||this;return d2[l1(0x2e8)]=!0x1,d2[l1(0x2ab)]=d1[l1(0x5ef)],d2[l1(0x4c6)]=d1['provider']||l1(0x275),d2;}return d0[l2(0x1b2)]['load']=function(){var l3=l2,d1=this;if(!this[l3(0x2ab)]){this['activity'][l3(0x674)](!0x1),setTimeout(b8,0x0);return;}this['activity'][l3(0x674)](!0x0),this[l3(0x52d)]['clear'](),this[l3(0x1ef)](),this[l3(0x52d)][l3(0x65d)](aV(aS(this[l3(0x4c6)])+l3(0x39c)+this[l3(0x2ab)]+'?'+aJ()+l3(0x2e7),this['provider']),function(d2){var l4=l3;d1[l4(0x5d6)](d2,function(){var l5=l4;return d1[l5(0x343)]();},function(){var l6=l4;return d1[l6(0x5a7)]();})||d1[l4(0x5a5)](ac('',d2&&d2[l4(0x64d)]||[],d1[l4(0x263)],d2&&d2[l4(0x1fe)]));},function(){var l7=l3;return d1[l7(0x5a7)]();});},d0[l2(0x1b2)][l2(0x5a7)]=function(){var l8=l2,d1=this;Lampa[l8(0x5f4)][l8(0x5a5)](b('nflx_err_genre'));var d2=Lampa[l8(0x5d7)]['get'](l8(0x4da),{});d2[l8(0x670)]('.nflx-error__url')['text'](aI()),d2[l8(0x670)](l8(0x1e8))['on']('hover:enter',function(){var l9=l8;d2[l9(0x31c)](),d1[l9(0x343)]();}),this[l8(0x500)][l8(0x5a3)](d2),this[l8(0x583)][l8(0x674)](!0x1),this[l8(0x583)][l8(0x455)]();},d0['prototype'][l2(0x457)]=function(d1){},d0[l2(0x1b2)][l2(0x553)]=function(d1,d2){var la=l2;b5(d2[la(0x1cf)]);},d0[l2(0x1b2)][l2(0x679)]=function(){var lb=l2;Lampa[lb(0x516)][lb(0x3aa)]();},d0;}(c9),cS={'nflx_on':{'en':'On','uk':dO(0x36e),'ru':dO(0x230),'fr':dO(0x44c)},'nflx_off':{'en':dO(0x2cf),'uk':dO(0x529),'ru':dO(0x4e2),'fr':dO(0x301)},'nflx_muted':{'en':dO(0x3d8),'uk':dO(0x5bd),'ru':dO(0x608),'fr':dO(0x33f)},'nflx_auto':{'en':dO(0x4aa),'uk':'Автоматично','ru':dO(0x39f),'fr':dO(0x598)},'nflx_country':{'en':dO(0x566),'uk':dO(0x25f),'ru':'Страна','fr':'Pays'},'nflx_country_d':{'en':dO(0x5b4),'uk':dO(0x54f),'ru':dO(0x2ba),'fr':'Le\x20Netflix\x20de\x20quel\x20pays\x20affiche\x20l\x27accueil\x20:\x20classements\x20Top\x2010,\x20tendances,\x20titres.\x20Automatique\x20suit\x20votre\x20position.'},'nflx_home':{'en':dO(0x2a3),'uk':dO(0x222),'ru':dO(0x468),'fr':dO(0x5ce)},'nflx_home_d':{'en':dO(0x5c3),'uk':dO(0x340),'ru':'Запускать\x20Lampa\x20с\x20главной\x20Netflix;\x20кнопка\x20Home\x20возвращает\x20на\x20неё.\x20Выключено\x20—\x20открывайте\x20из\x20меню.','fr':dO(0x3f9)},'nflx_server':{'en':dO(0x476),'uk':dO(0x3be),'ru':'Адрес\x20сервера','fr':dO(0x204)},'nflx_server_d':{'en':dO(0x588),'uk':dO(0x210),'ru':dO(0x570),'fr':dO(0x229)},'nflx_default':{'en':dO(0x428),'uk':'За\x20замовчуванням','ru':dO(0x49d),'fr':'Par\x20défaut'},'nflx_preview':{'en':dO(0x3a4),'uk':dO(0x5cd),'ru':dO(0x1a1),'fr':'Aperçu\x20sur\x20la\x20bannière'},'nflx_preview_d':{'en':'Play\x20the\x20title\x27s\x20clips\x20over\x20the\x20billboard\x20while\x20it\x20has\x20focus.','uk':dO(0x671),'ru':dO(0x537),'fr':dO(0x274)},'nflx_trailer_preview':{'en':dO(0x237),'uk':dO(0x345),'ru':'Трейлеры\x20на\x20билборде','fr':dO(0x35f)},'nflx_trailer_preview_d':{'en':dO(0x396),'uk':dO(0x438),'ru':dO(0x520),'fr':'Pour\x20un\x20titre\x20sans\x20aperçu\x20d\x27un\x20service,\x20lire\x20sa\x20bande-annonce\x20YouTube\x20sur\x20la\x20bannière\x20(bêta).'},'nflx_continue':{'en':dO(0x35d),'uk':dO(0x5b3),'ru':dO(0x1e7),'fr':dO(0x5fd)},'nflx_continue_d':{'en':dO(0x649),'uk':dO(0x337),'ru':dO(0x191),'fr':'Une\x20rangée\x20de\x20ce\x20que\x20vous\x20avez\x20commencé,\x20d\x27après\x20l\x27historique\x20de\x20Lampa\x20—\x20titres\x20Netflix\x20uniquement.'},'nflx_glass':{'en':dO(0x1d7),'uk':dO(0x48e),'ru':dO(0x5ff),'fr':dO(0x4cc)},'nflx_glass_d':{'en':dO(0x2b8),'uk':'Матові\x20напівпрозорі\x20кнопки\x20білборда,\x20а\x20на\x20телефоні\x20й\x20панель\x20навігації\x20на\x20екранах\x20Netflix.\x20Діє\x20після\x20повернення\x20на\x20екран.','ru':dO(0x342),'fr':'Boutons\x20de\x20bannière\x20givrés\x20et\x20translucides,\x20et\x20la\x20barre\x20de\x20navigation\x20du\x20téléphone\x20sur\x20les\x20écrans\x20Netflix.\x20S\x27applique\x20au\x20retour\x20sur\x20un\x20écran.'},'nflx_row_gap':{'en':dO(0x199),'uk':dO(0x5a9),'ru':'Расстояние\x20между\x20рядами','fr':'Espacement\x20des\x20rangées'},'nflx_row_gap_d':{'en':dO(0x41a),'uk':dO(0x50b),'ru':dO(0x21f),'fr':dO(0x5c8)},'nflx_compact':{'en':dO(0x51a),'uk':'Щільно','ru':'Плотно','fr':dO(0x231)},'nflx_normal':{'en':dO(0x2d0),'uk':dO(0x2e0),'ru':dO(0x410),'fr':dO(0x2d0)},'nflx_roomy':{'en':dO(0x59e),'uk':dO(0x2c4),'ru':dO(0x548),'fr':'Aéré'},'nflx_corners':{'en':dO(0x64f),'uk':dO(0x3ee),'ru':'Углы\x20карточек','fr':dO(0x464)},'nflx_corners_d':{'en':dO(0x1bc),'uk':dO(0x23a),'ru':dO(0x47c),'fr':dO(0x4e9)},'nflx_rounded':{'en':dO(0x367),'uk':dO(0x620),'ru':dO(0x235),'fr':dO(0x1f3)},'nflx_round':{'en':'Round','uk':dO(0x1a0),'ru':dO(0x535),'fr':dO(0x276)},'nflx_synopsis':{'en':dO(0x3b5),'uk':dO(0x2ae),'ru':dO(0x4f4),'fr':dO(0x3b5)},'nflx_synopsis_d':{'en':dO(0x589),'uk':'Опис\x20під\x20назвою,\x20а\x20на\x20сторінці\x20фільму\x20—\x20рядки\x20акторів\x20і\x20творців.\x20Вимкнено\x20—\x20лишаються\x20назва,\x20рік\x20і\x20жанри,\x20рейтинг\x20та\x20власний\x20підзаголовок\x20netflix.','ru':dO(0x249),'fr':dO(0x322)},'nflx_card_text':{'en':dO(0x2e5),'uk':'Текст\x20під\x20картками','ru':dO(0x1b8),'fr':dO(0x4de)},'nflx_card_text_d':{'en':dO(0x489),'uk':'Назва,\x20жанр\x20і\x20рік\x20під\x20кожною\x20карткою.\x20Вимкнено\x20—\x20лише\x20обкладинки;\x20назви\x20епізодів\x20та\x20акторів\x20лишаються.','ru':dO(0x58c),'fr':'Le\x20nom,\x20le\x20genre\x20et\x20l\x27année\x20sous\x20chaque\x20carte.\x20Désactivé\x20:\x20visuels\x20seuls\x20;\x20les\x20noms\x20des\x20épisodes\x20et\x20des\x20acteurs\x20restent.'},'nflx_providers':{'en':dO(0x612),'uk':dO(0x641),'ru':dO(0x4e7),'fr':dO(0x530)},'nflx_providers_d':{'en':'A\x20row\x20of\x20streaming\x20services\x20at\x20the\x20top\x20of\x20the\x20home\x20—\x20All,\x20Netflix\x20and\x20the\x20others\x20the\x20server\x20offers.\x20Off:\x20the\x20Netflix\x20home\x20alone.','uk':dO(0x4f0),'ru':dO(0x225),'fr':'Une\x20rangée\x20de\x20services\x20en\x20haut\x20de\x20l\x27accueil\x20—\x20Tous,\x20Netflix\x20et\x20les\x20autres\x20proposés\x20par\x20le\x20serveur.\x20Désactivé\x20:\x20l\x27accueil\x20Netflix\x20seul.'},'nflx_classics':{'en':dO(0x302),'uk':dO(0x19b),'ru':dO(0x2bc),'fr':dO(0x4b3)},'nflx_classics_name':{'en':dO(0x623),'uk':dO(0x202),'ru':'Классика','fr':dO(0x484)},'nflx_classics_d':{'en':dO(0x39b),'uk':'Фільми\x20з\x20відкритого\x20фонду\x20archive.org\x20вкладкою\x20на\x20панелі\x20сервісів\x20—\x20німе\x20кіно,\x20нуар,\x20жахи,\x20фантастика,\x20комедії\x20та\x20вестерни;\x20відтворюються\x20безпосередньо\x20з\x20archive.org.','ru':dO(0x316),'fr':dO(0x4af)},'nflx_strip':{'en':'Provider\x20strip','uk':'Панель\x20сервісів','ru':dO(0x3b7),'fr':dO(0x619)},'nflx_strip_d':{'en':dO(0x5f2),'uk':dO(0x3b2),'ru':dO(0x220),'fr':dO(0x466)},'nflx_strip_icons':{'en':dO(0x31e),'uk':dO(0x5a8),'ru':dO(0x2f1),'fr':dO(0x1ad)},'nflx_strip_wordmarks':{'en':dO(0x5f1),'uk':dO(0x50c),'ru':dO(0x5b8),'fr':'Noms'},'nflx_strip_pills':{'en':dO(0x32e),'uk':dO(0x524),'ru':dO(0x448),'fr':dO(0x4ea)},'nflx_strip_tiles':{'en':dO(0x326),'uk':dO(0x3e6),'ru':dO(0x3e6),'fr':'Tuiles'},'nflx_cache':{'en':dO(0x50e),'uk':dO(0x403),'ru':dO(0x1f1),'fr':dO(0x2a9)},'nflx_cache_d':{'en':dO(0x4b7),'uk':dO(0x1bd),'ru':dO(0x1a7),'fr':dO(0x51b)},'nflx_size_tiny':{'en':dO(0x298),'uk':'Крихітний','ru':dO(0x4e4),'fr':dO(0x495)},'nflx_size_small':{'en':dO(0x47a),'uk':dO(0x425),'ru':dO(0x211),'fr':dO(0x5e8)},'nflx_size_normal':{'en':dO(0x2d0),'uk':dO(0x66e),'ru':dO(0x664),'fr':dO(0x2d0)},'nflx_size_large':{'en':'Large','uk':'Великий','ru':dO(0x600),'fr':dO(0x26e)},'nflx_webp':{'en':'WebP\x20images','uk':'Зображення\x20WebP','ru':dO(0x5d9),'fr':dO(0x2cb)},'nflx_webp_d':{'en':dO(0x5c0),'uk':dO(0x314),'ru':dO(0x4fb),'fr':dO(0x245)},'nflx_debug':{'en':dO(0x62d),'uk':'Діагностичний\x20оверлей','ru':'Диагностический\x20оверлей','fr':dO(0x212)},'nflx_debug_d':{'en':dO(0x3bf),'uk':dO(0x58b),'ru':dO(0x280),'fr':dO(0x318)},'nflx_play':{'en':'Play','uk':'Дивитися','ru':dO(0x644),'fr':dO(0x1f2)},'nflx_mark_watched':{'en':dO(0x389),'uk':dO(0x2ac),'ru':'Отметить\x20просмотренным','fr':dO(0x549)},'nflx_mark_unwatched':{'en':dO(0x2f3),'uk':dO(0x437),'ru':dO(0x631),'fr':dO(0x50f)},'nflx_mark_title':{'en':'Mark\x20as\x20watched?','uk':dO(0x3d2),'ru':dO(0x252),'fr':'Marquer\x20comme\x20vu\x20?'},'nflx_unmark_title':{'en':dO(0x5f0),'uk':'Позначити\x20як\x20непереглянуте?','ru':dO(0x423),'fr':dO(0x232)},'nflx_yes':{'en':'Yes','uk':dO(0x417),'ru':'Да','fr':dO(0x478)},'nflx_no':{'en':'No','uk':'Ні','ru':'Нет','fr':dO(0x373)},'nflx_mark_season':{'en':dO(0x443),'uk':dO(0x408),'ru':dO(0x604),'fr':dO(0x412)},'nflx_unmark_season':{'en':dO(0x1c4),'uk':dO(0x23f),'ru':'Отметить\x20сезон\x20непросмотренным','fr':dO(0x650)},'nflx_play_start':{'en':'Play\x20from\x20start','uk':dO(0x2aa),'ru':dO(0x37b),'fr':'Lire\x20depuis\x20le\x20début'},'nflx_more_info':{'en':dO(0x596),'uk':dO(0x35c),'ru':dO(0x613),'fr':dO(0x4a4)},'nflx_trailer':{'en':dO(0x28d),'uk':dO(0x496),'ru':dO(0x496),'fr':'Bande-annonce'},'nflx_clips':{'en':dO(0x2b9),'uk':dO(0x60e),'ru':'Клипы','fr':dO(0x605)},'nflx_season':{'en':dO(0x21d),'uk':dO(0x3da),'ru':dO(0x3da),'fr':dO(0x27c)},'nflx_seasons':{'en':dO(0x5ba),'uk':dO(0x5ac),'ru':'Сезоны','fr':dO(0x2f9)},'nflx_season_one':{'en':dO(0x21d),'uk':dO(0x4f9),'ru':dO(0x4f9),'fr':dO(0x62a)},'nflx_season_many':{'en':dO(0x5ba),'uk':dO(0x2e2),'ru':dO(0x47e),'fr':dO(0x63f)},'nflx_min':{'en':dO(0x4f8),'uk':'хв','ru':'мин','fr':dO(0x4f8)},'nflx_episodes':{'en':dO(0x617),'uk':dO(0x2ca),'ru':dO(0x5e2),'fr':dO(0x473)},'nflx_more_like':{'en':dO(0x306),'uk':'Схожі','ru':dO(0x4cd),'fr':dO(0x39d)},'nflx_cast':{'en':dO(0x1fd),'uk':dO(0x64a),'ru':dO(0x653),'fr':dO(0x277)},'nflx_browse':{'en':dO(0x4dc),'uk':dO(0x5ec),'ru':'Обзор','fr':dO(0x60f)},'nflx_all':{'en':dO(0x648),'uk':dO(0x594),'ru':'Все','fr':dO(0x1ec)},'nflx_tabs_hint':{'en':'Apple\x20TV+\x20was\x20added','uk':dO(0x3a3),'ru':dO(0x58d),'fr':dO(0x1f9)},'nflx_new':{'en':dO(0x36a),'uk':dO(0x20d),'ru':dO(0x5bb),'fr':dO(0x33b)},'nflx_see_all':{'en':dO(0x4e3),'uk':dO(0x521),'ru':'Показать\x20все','fr':dO(0x59f)},'nflx_produced':{'en':dO(0x4ce),'uk':dO(0x576),'ru':dO(0x48a),'fr':dO(0x2b1)},'nflx_starring':{'en':dO(0x2a2),'uk':dO(0x59d),'ru':dO(0x2d8),'fr':dO(0x41d)},'nflx_created':{'en':dO(0x32b),'uk':dO(0x2c3),'ru':dO(0x4bb),'fr':dO(0x1b1)},'nflx_directed':{'en':dO(0x5ea),'uk':dO(0x330),'ru':'Режиссёр','fr':'Réalisation'},'nflx_show_is':{'en':dO(0x219),'uk':dO(0x5ad),'ru':'Этот\x20сериал','fr':dO(0x667)},'nflx_film_is':{'en':'This\x20film\x20is','uk':dO(0x20c),'ru':'Этот\x20фильм','fr':dO(0x507)},'nflx_kind_series':{'en':'SERIES','uk':dO(0x487),'ru':dO(0x243),'fr':dO(0x320)},'nflx_kind_limited':{'en':dO(0x1b6),'uk':dO(0x30c),'ru':dO(0x4ad),'fr':'MINI-SÉRIE'},'nflx_kind_film':{'en':dO(0x527),'uk':dO(0x2f5),'ru':dO(0x505),'fr':'FILM'},'nflx_kind_doc':{'en':dO(0x4b1),'uk':dO(0x539),'ru':dO(0x26a),'fr':dO(0x1cb)},'nflx_time_left':{'en':dO(0x284),'uk':dO(0x28a),'ru':'осталось\x20{time}','fr':'il\x20reste\x20{time}'},'nflx_hour_short':{'en':'h','uk':dO(0x479),'ru':'\x20ч','fr':'\x20h'},'nflx_min_short':{'en':'m','uk':dO(0x3ef),'ru':dO(0x363),'fr':'\x20min'},'nflx_no_sources':{'en':'Netflix:\x20no\x20sources\x20installed','uk':dO(0x310),'ru':dO(0x34c),'fr':'Netflix\x20:\x20aucune\x20source\x20installée'},'nflx_err_title':{'en':dO(0x2d4),'uk':dO(0x5ab),'ru':'Netflix:\x20не\x20удалось\x20загрузить\x20тайтл','fr':dO(0x47b)},'nflx_err_play':{'en':dO(0x465),'uk':dO(0x38c),'ru':dO(0x26f),'fr':dO(0x1a4)},'nflx_err_trailer':{'en':'Netflix:\x20could\x20not\x20load\x20the\x20trailer','uk':dO(0x59a),'ru':dO(0x278),'fr':'Netflix\x20:\x20impossible\x20de\x20charger\x20la\x20bande-annonce'},'nflx_err_genre':{'en':dO(0x1cc),'uk':dO(0x244),'ru':'Netflix:\x20не\x20удалось\x20загрузить\x20жанр','fr':dO(0x51d)},'nflx_err_season':{'en':dO(0x49c),'uk':dO(0x3e4),'ru':dO(0x5a1),'fr':dO(0x3c3)},'nflx_preparing':{'en':dO(0x3bb),'uk':dO(0x490),'ru':dO(0x1e2),'fr':'Netflix\x20:\x20l\x27accueil\x20de\x20ce\x20pays\x20se\x20construit\x20pour\x20la\x20première\x20fois,\x20environ\x20une\x20minute…'},'nflx_standin':{'en':dO(0x196),'uk':'Netflix:\x20показано\x20головну\x20США,\x20поки\x20для\x20цієї\x20країни\x20збирається\x20перша,\x20близько\x20хвилини…','ru':'Netflix:\x20показана\x20главная\x20США,\x20пока\x20для\x20этой\x20страны\x20собирается\x20первая,\x20около\x20минуты…','fr':dO(0x3f3)},'nflx_err_server':{'en':dO(0x33c),'uk':dO(0x486),'ru':dO(0x22f),'fr':'Netflix\x20:\x20serveur\x20injoignable'},'nflx_err_reach':{'en':dO(0x51c),'uk':dO(0x62c),'ru':dO(0x3c1),'fr':dO(0x42b)},'nflx_retry':{'en':dO(0x339),'uk':dO(0x638),'ru':dO(0x377),'fr':'Réessayer'},'nflx_no_url':{'en':dO(0x281),'uk':'адресу\x20сервера\x20не\x20задано','ru':dO(0x3f6),'fr':dO(0x55a)}};function cT(){var ld=dO,cZ=function(d0){var lc=a0b;Lampa['SettingsApi']['addParam']({'component':lc(0x275),'param':{'name':lc(0x1c0),'type':lc(0x393),'values':d0,'default':'auto'},'field':{'name':b(lc(0x45c)),'description':b(lc(0x3d6))}});};new Lampa[(ld(0x1d3))]()[ld(0x65d)](aI()+ld(0x458),function(d0){var le=ld;for(var d1={'auto':b(le(0x3c5))},d2=0x0,d3=d0&&d0[le(0x2b3)]||[];d2<d3['length'];d2++){var d4=d3[d2];d1[d4['code']]=d4[le(0x655)];}cZ(d1);},function(){var lf=ld;return cZ({'auto':b(lf(0x3c5))});});}function cU(){var lg=dO;Lampa[lg(0x5d5)]['add'](cS),Lampa['SettingsApi'][lg(0x564)]({'component':lg(0x275),'name':lg(0x1e5),'icon':lg(0x37d)}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x533),'type':lg(0x393),'values':{'off':b(lg(0x365)),'on':b(lg(0x227))},'default':lg(0x26b)},'field':{'name':b(lg(0x502)),'description':b('nflx_home_d')}}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x3e9),'type':'input','values':'','default':'','placeholder':b(lg(0x5e4))},'field':{'name':b('nflx_server'),'description':b(lg(0x4ec))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x599),'type':lg(0x393),'values':{'on':b(lg(0x227)),'muted':b(lg(0x439)),'off':b(lg(0x365))},'default':'on'},'field':{'name':b(lg(0x1bb)),'description':b(lg(0x435))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x4e8),'type':lg(0x393),'values':{'on':b('nflx_on'),'off':b(lg(0x365))},'default':'on'},'field':{'name':b(lg(0x543)),'description':b(lg(0x518))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x400),'type':lg(0x393),'values':{'on':b(lg(0x227)),'off':b(lg(0x365))},'default':'on'},'field':{'name':b(lg(0x341)),'description':b(lg(0x1a2))}}),Lampa[lg(0x531)]['addParam']({'component':lg(0x275),'param':{'name':'netflix_glass','type':lg(0x393),'values':{'off':b(lg(0x365)),'on':b(lg(0x227))},'default':lg(0x26b)},'field':{'name':b(lg(0x376)),'description':b('nflx_glass_d')}}),Lampa[lg(0x531)]['addParam']({'component':lg(0x275),'param':{'name':'netflix_row_gap','type':lg(0x393),'values':{'0.4':b('nflx_compact'),'0.8':b(lg(0x4a2)),'1.6':b(lg(0x444))},'default':lg(0x246)},'field':{'name':b('nflx_row_gap'),'description':b(lg(0x234))}}),Lampa[lg(0x531)]['addParam']({'component':lg(0x275),'param':{'name':lg(0x525),'type':'select','values':{'0.25':b('nflx_default'),'0.6':b(lg(0x446)),'1.2':b(lg(0x38d))},'default':lg(0x5da)},'field':{'name':b(lg(0x567)),'description':b('nflx_corners_d')}}),Lampa['SettingsApi'][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x27f),'type':lg(0x393),'values':{'on':b('nflx_on'),'off':b(lg(0x365))},'default':'on'},'field':{'name':b(lg(0x40b)),'description':b('nflx_synopsis_d')}}),Lampa['SettingsApi'][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x2ee),'type':lg(0x393),'values':{'on':b(lg(0x227)),'off':b(lg(0x365))},'default':'on'},'field':{'name':b(lg(0x547)),'description':b(lg(0x4f1))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x1ba),'type':lg(0x393),'values':{'off':b(lg(0x365)),'on':b(lg(0x227))},'default':'on'},'field':{'name':b(lg(0x372)),'description':b(lg(0x357))}}),Lampa[lg(0x531)]['addParam']({'component':lg(0x275),'param':{'name':lg(0x526),'type':'select','values':{'off':b(lg(0x365)),'on':b(lg(0x227))},'default':'on'},'field':{'name':b(lg(0x637)),'description':b(lg(0x477))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':'netflix','param':{'name':lg(0x43b),'type':lg(0x393),'values':{'icons':b(lg(0x5b6)),'wordmarks':b(lg(0x447)),'pills':b(lg(0x325)),'tiles':b(lg(0x49f))},'default':lg(0x287)},'field':{'name':b('nflx_strip'),'description':b(lg(0x452))}}),Lampa['SettingsApi'][lg(0x25a)]({'component':'netflix','param':{'name':lg(0x2f4),'type':lg(0x393),'values':{0x18:b(lg(0x24a)),0x28:b(lg(0x3ba)),0x50:b(lg(0x1b0)),0xa0:b('nflx_size_large')},'default':'80'},'field':{'name':b(lg(0x661)),'description':b(lg(0x259))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':lg(0x275),'param':{'name':lg(0x26c),'type':lg(0x393),'values':{'on':b(lg(0x227)),'off':b(lg(0x365))},'default':'on'},'field':{'name':b(lg(0x57e)),'description':b(lg(0x4ca))}}),Lampa[lg(0x531)][lg(0x25a)]({'component':'netflix','param':{'name':lg(0x1ce),'type':lg(0x393),'values':{'off':b(lg(0x365)),'on':b(lg(0x227))},'default':lg(0x26b)},'field':{'name':b(lg(0x460)),'description':b(lg(0x3c8))}});}function cV(){var lh=dO;Lampa[lh(0x5d7)][lh(0x4c0)](lh(0x4da),'<div\x20class=\x22nflx-error\x22><div\x20class=\x22nflx-error__text\x22>'+b(lh(0x419))+lh(0x1fb)+b(lh(0x669))+lh(0x21e)),Lampa[lh(0x5d7)]['add'](lh(0x4be),lh(0x586));}function cW(){var li=dO,cZ=$(li(0x463));cZ['on'](li(0x4eb),b8),$('.menu\x20.menu__list')['eq'](0x0)['prepend'](cZ);}function cX(){var lk=dO,cZ=function(d2,d3){var lj=a0b,d4=$(lj(0x53e)+d2+lj(0x510));return d4['on'](lj(0x4eb),d3),d4;},d0=cZ(lk(0x3aa),function(){var ll=lk;Lampa['Controller'][ll(0x305)]();}),d1=cZ(lk(0x269),function(){var lm=lk;Lampa[lm(0x516)]['push']({'url':'','title':Lampa[lm(0x5d5)]['translate'](lm(0x3c6))+lm(0x266)+Lampa[lm(0x312)][lm(0x472)](lm(0x369))['toUpperCase'](),'component':lm(0x48f),'source':Lampa[lm(0x312)][lm(0x472)](lm(0x369))});});Lampa[lk(0x61e)][lk(0x58a)]()[lk(0x670)](lk(0x42c))[lk(0x288)](d0,d1);}function cY(){var ln=dO;Lampa[ln(0x5d1)][ln(0x4c0)]('netflix',cP),Lampa['Component'][ln(0x4c0)](ln(0x378),cy),Lampa[ln(0x5d1)][ln(0x4c0)](ln(0x3cb),cR),cU(),cV(),aW(),Lampa[ln(0x2e6)][ln(0x5d2)]('app',function(d0){var lo=ln;d0[lo(0x253)]===lo(0x630)&&($('body')[lo(0x5a3)](Lampa[lo(0x5d7)][lo(0x1a8)](lo(0x4be),{},!0x0)),cW(),cX(),cT(),cC(),cb()&&cg());}),Lampa[ln(0x2e6)][ln(0x5d2)](ln(0x583),function(d0){var lp=ln;if(d0[lp(0x253)]===lp(0x40e)){var d1=d0[lp(0x2be)]==='netflix'||d0[lp(0x2be)]===lp(0x378)||d0[lp(0x2be)]===lp(0x3cb);$(lp(0x4a1))[lp(0x462)](lp(0x65c),d1),$('body')[lp(0x462)]('nflx--glass',d1&&Lampa[lp(0x312)][lp(0x1a8)](lp(0x1af),lp(0x26b))==='on'),$(lp(0x4a1))[lp(0x462)](lp(0x3ca),d1&&Lampa['Platform'][lp(0x217)](lp(0x54e))&&window[lp(0x4ed)]>0x244);}});var cZ=!0x1;!window[ln(0x483)]&&Lampa[ln(0x312)][ln(0x1a8)]('netflix_home',ln(0x26b))==='on'&&Lampa[ln(0x312)][ln(0x472)](ln(0x506))===ln(0x48f)&&!/[?&](component|card)=/[ln(0x48d)](window['location'][ln(0x27e)])&&(window[ln(0x483)]={'url':'','title':ln(0x1e5),'component':ln(0x275)}),Lampa[ln(0x2e6)][ln(0x5d2)]('activity',function(d0){var lq=ln;if(d0[lq(0x253)]===lq(0x40e)){var d1=!cZ;if(cZ=!0x0,Lampa[lq(0x312)]['get'](lq(0x533),'off')==='on'){var d2=d0[lq(0x2be)]===lq(0x275)||d0[lq(0x2be)]===lq(0x378)&&d0[lq(0x42e)]&&(d0['object'][lq(0x379)]||d0[lq(0x42e)][lq(0x2d5)])||d0[lq(0x2be)]===lq(0x3cb)&&d0[lq(0x42e)]&&d0[lq(0x42e)][lq(0x5ef)];d2||d0[lq(0x2be)]===lq(0x48f)&&setTimeout(d1?b8:function(){var lr=lq;Lampa[lr(0x516)][lr(0x1ea)]({'url':'','title':lr(0x1e5),'component':'netflix','page':0x1},!0x0);},0x0);}}});}window[dO(0x4d3)]={'geometry':c,'insertAt':a4,'bareArt':i,'openingTab':cL,'buildScene':H,'buildDetailScene':L,'detailHero':r,'detailButtons':u,'episodeRow':a0,'personRow':V,'skeletonRow':a1,'layoutRows':ab,'insertRow':a5,'payloadRow':a2,'payloadRows':ad,'seasonRows':Q,'defaultSeason':S,'episodeRows':O,'seasonTitle':P,'wrapRow':ai,'buildGridScene':ac,'tileRow':al,'providerRow':C,'heroRowIndex':G,'homeButtons':e,'ALL_TAB':v,'ALL_TAB_SHOWN':w,'stripHint':B,'STRIP_HINT':x,'HINT_BOB_MS':y,'seeAllCard':am,'rowTitleH':a6,'rowMetaH':a7,'rowPitch':aa,'rowShowsText':a8,'heroLogoWidth':p,'cardLogoWidth':q,'HERO_LOW':m,'blur':bP,'blurOf':l,'continueQuery':aF,'continueUrl':b4,'providerOf':aK,'registeredProviders':aN,'registeredTab':aR,'offersTrailer':ba,'firstEpisode':bf,'openerOf':b2,'openCard':b5,'mergeProviders':aO,'setServerProviders':aQ,'badgeSrc':bW,'sourceIdOf':aM,'titleUrl':aX,'withUsage':aV,'pingUsage':aW,'previewUrl':aY,'heroFrom':h,'swipeQualifies':n,'tr':b,'Art':by,'Renderer':c0,'LATE_MS':bo,'surfaceStats':bD,'CanvasHome':cP,'CanvasDetail':cy,'CanvasGrid':cR,'Preview':bm,'playCard':b6,'playerOf':b3,'useHls':bl},window[dO(0x3df)]||(window['plugin_netflix_ready']=!0x0,cY());}());
+/* lampa-netflix: restored readable source. Upstream: https://github.com/adambenhassen/lampa-netflix */
+'use strict';
+
+(function () {
+  var a = {
+    en: true,
+    uk: true,
+    ru: true,
+    fr: true
+  };
+  function tr(cZ) {
+    var d0 = Lampa.Storage.get("language", "en");
+    return Lampa.Lang.translate(cZ, a[d0] ? d0 : "en");
+  }
+  function geometry(cZ, d0, d1, d2) {
+    var d3 = cZ <= 700 * (d2 && d2.dpr || 1),
+      d4 = d0 < 42 * d1,
+      d5 = d2 && d2.rowGap !== void 0 && d2.rowGap >= 0 ? d2.rowGap : 0.8,
+      d6 = d2 && d2.radius !== void 0 && d2.radius >= 0 ? d2.radius : 0.6,
+      d7 = Math.round(d3 ? Math.min(cZ * 0.72, 21 * d1) : 18 * d1),
+      d8 = Math.round((d3 ? 9 : 11) * d1),
+      d9 = Math.round((d3 ? 16 : 19) * d1),
+      da = Math.round(1.35 * d1),
+      db = Math.round(1.15 * d1),
+      dc = Math.round(0.95 * d1),
+      dd = Math.round(db * 1.25),
+      df = 2,
+      dg = Math.round(dc * 1.2),
+      dh = {
+        w: cZ,
+        h: d0,
+        em: d1,
+        narrow: d3,
+        bannerH: Math.round(cZ * 9 / 16),
+        bannerTop: Math.round(3 * d1),
+        short: d4,
+        cardText: !(d2 && d2.cardText === false),
+        pad: Math.round((d3 ? 1.15 : 2.5) * d1),
+        gap: Math.round(0.85 * d1),
+        topGap: Math.round((d3 ? 1 : 0.8) * d1),
+        radius: Math.round(d6 * d1),
+        cardW: d7,
+        topW: d8,
+        epW: d9,
+        titleSize: da,
+        metaSize: db,
+        metaYearSize: dc,
+        metaX: Math.round(0.35 * d1),
+        rowGap: Math.round(d5 * d1),
+        fadeH: Math.round(3 * d1),
+        heroH: d3 ? Math.round(cZ * 9 / 16 + 21 * d1) : d4 ? Math.round(d0 * 0.96) : Math.max(Math.round(d0 * 0.62), Math.round(24 * d1)),
+        heroOverlap: Math.round((d4 || d3 ? 0 : 2) * d1),
+        heroLeft: Math.round((d3 ? 1.15 : 2.5) * d1),
+        heroBottom: Math.round((d3 ? 1 : d4 ? 1.5 : 4) * d1),
+        btnH: Math.max(Math.round(3 * d1), Math.round(48 * (d2 && d2.dpr || 1))),
+        btnGap: Math.round(0.6 * d1),
+        btnPadX: Math.round((d3 ? 0.9 : 1.5) * d1),
+        btnSize: Math.round(1 * d1),
+        cardH: Math.round(d7 * 9 / 16),
+        topH: Math.round(d8 * 3 / 2),
+        epH: Math.round(d9 * 9 / 16),
+        titleH: Math.round(da * 1.2 + 1.05 * d1),
+        metaLine: dd,
+        metaLines: df,
+        metaSubLine: dg,
+        metaH: Math.round(0.9 * d1) + df * dd + 2 * dg,
+        tileW: Math.round((d3 ? 12 : 20) * d1),
+        tileH: Math.round(6 * d1),
+        stripW: Math.round(7 * d1),
+        stripH: Math.round(2.4 * d1),
+        headH: Math.round(4.8 * d1),
+        cardHeight: function (di) {
+          if (di === "season-tabs") return dh.btnH;
+          return di === "top10" || di === "person" || di === "grid" ? dh.topH : di === "episode" ? dh.epH : di === "tile" ? dh.tileH : di === "providers" ? dh.stripH : dh.cardH;
+        },
+        cardWidth: function (di) {
+          if (di === "season-tabs") return Math.round(9 * d1);
+          return di === "top10" || di === "person" || di === "grid" ? dh.topW : di === "episode" ? dh.epW : di === "tile" ? dh.tileW : di === "providers" ? dh.stripW : dh.cardW;
+        },
+        cardGap: function (di) {
+          return di === "top10" || di === "person" || di === "grid" ? dh.topGap : di === "providers" ? Math.round(0.5 * d1) : dh.gap;
+        },
+        pitch: function (di) {
+          return dh.cardHeight(di) + dh.titleH + a9({
+            style: di
+          }, dh) + dh.rowGap;
+        }
+      };
+    return dh;
+  }
+  function homeButtons(cZ, d0, d1) {
+    var d2 = [{
+      id: "play",
+      text: t(d0)
+    }, {
+      id: "info",
+      text: "\u24D8\uFE0E  " + tr("nflx_more_info")
+    }];
+    return d1 !== false && d2.push({
+      id: "trailer",
+      text: tr("nflx_trailer")
+    }), d2.push({
+      id: "mute",
+      text: "",
+      icon: cZ ? "mute" : "sound"
+    }), d2;
+  }
+  var f = {
+    SERIES: "nflx_kind_series",
+    "LIMITED SERIES": "nflx_kind_limited",
+    FILM: "nflx_kind_film",
+    DOCUMENTARY: "nflx_kind_doc"
+  };
+  function g(cZ) {
+    return f[cZ] ? tr(f[cZ]) : cZ;
+  }
+  function heroFrom(cZ, d0) {
+    return {
+      art: cZ.hero || cZ.backdrop || cZ.boxart || cZ.poster || null,
+      logo: cZ.logo || null,
+      title: cZ.title || "",
+      overview: cZ.overview || "",
+      type: cZ.original && (!cZ.provider || cZ.provider === "netflix") ? g(cZ.kind || (cZ.media_type === "tv" ? "SERIES" : "FILM")) : null,
+      rating: cZ.rating || null,
+      tagline: cZ.taglines && cZ.taglines[0] || null,
+      scores: null,
+      reactions: null,
+      meta: null,
+      people: [],
+      buttons: d0 || homeButtons(false),
+      focus: cZ.focus && cZ.focus.hero || null,
+      data: cZ
+    };
+  }
+  function bareArt(cZ) {
+    return cZ ? cZ.indexOf("image.tmdb.org/") >= 0 ? true : /^\/img\/(?:fit\/\d+|w\d+|original)\/(?!nfx-)[^/]+$/.test(cZ.split("?")[0]) : false;
+  }
+  function blurOf(cZ, d0) {
+    var d1 = cZ.blur;
+    return !d1 || !d0 ? null : (d0 === cZ.hero ? d1.hero : d0 === cZ.backdrop ? d1.backdrop : d0 === cZ.boxart ? d1.boxart : d0 === cZ.poster ? d1.poster : null) || null;
+  }
+  var HERO_LOW = 320;
+  function swipeQualifies(cZ, d0, d1) {
+    return Math.abs(cZ) >= 3 * d1 || Math.abs(d0) > 0.3;
+  }
+  var o = 96;
+  function heroLogoWidth(cZ) {
+    return Math.round(Math.min(20 * cZ.em, cZ.w - cZ.heroLeft * 2));
+  }
+  function cardLogoWidth(cZ, d0) {
+    return Math.round(cZ * (d0 === "top10" ? 0.7 : 0.55));
+  }
+  function detailHero(cZ, d0) {
+    var d1 = heroFrom(cZ, detailButtons(cZ, d0)),
+      d2 = cZ.media_type === "tv",
+      d3 = cZ.ratings,
+      d4 = {
+        tmdb: cZ.vote ? cZ.vote : null,
+        imdb: d3 ? d3.imdb : null,
+        tomatometer: d3 ? d3.tomatometer : null,
+        audience: d3 ? d3.audience : null
+      };
+    d1.detail = true;
+    d1.scores = d4.tmdb !== null || d4.imdb !== null || d4.tomatometer !== null || d4.audience !== null ? d4 : null;
+    var d5 = [];
+    cZ.year && d5.push(String(cZ.year)), d2 && cZ.seasons && cZ.seasons.length ? d5.push(cZ.seasons_label || cZ.seasons.length + " " + tr(cZ.seasons.length === 1 ? "nflx_season_one" : "nflx_season_many")) : cZ.runtime && d5.push(cZ.runtime + " " + tr("nflx_min")), cZ.genres && cZ.genres.length && d5.push(cZ.genres.slice(0, 3).join(", ")), d1.meta = d5.join(" \u2022 ") || null;
+    var d6 = function (d7, d8) {
+      d8 && d8.length && d1.people.push({
+        label: d7 + ": ",
+        names: d8.slice(0, 4).join(", ")
+      });
+    };
+    return d6(tr("nflx_produced"), cZ.producers), d6(tr("nflx_starring"), cZ.cast), d6(tr(d2 ? "nflx_created" : "nflx_directed"), d2 ? cZ.creators : cZ.directors), d6(tr(d2 ? "nflx_show_is" : "nflx_film_is"), cZ.tags), d1;
+  }
+  function s(cZ) {
+    return cZ.youtube_trailer ? "youtube" : cZ.trailer ? "trailer" : cZ.clips && cZ.clips.length || cZ.promo ? "clips" : null;
+  }
+  function t(cZ) {
+    return "\u25B6\uFE0E  " + (cZ ? tr("nflx_continue") + (cZ.label ? " \xB7 " + cZ.label : "") : tr("nflx_play"));
+  }
+  function detailButtons(cZ, d0, d1) {
+    var d2 = [{
+        id: "play",
+        text: t(d1 && d1.watched)
+      }],
+      d3 = s(cZ);
+    return d3 && d2.push({
+      id: "trailer",
+      text: tr(d3 === "clips" ? "nflx_clips" : "nflx_trailer")
+    }), d2.push({
+      id: "full",
+      text: "",
+      icon: "info"
+    }), d1 && d1.seen !== void 0 && d2.push({
+      id: "watched",
+      text: "",
+      icon: d1.seen ? "checked" : "check"
+    }), d1 && d1.reactions && d2.push({
+      id: "react",
+      text: "",
+      icon: "react"
+    }), d1 && d1.muted !== void 0 && d2.push({
+      id: "mute",
+      text: "",
+      icon: d1.muted ? "mute" : "sound"
+    }), d2;
+  }
+  var ALL_TAB = "all",
+    ALL_TAB_SHOWN = true,
+    STRIP_HINT = false,
+    HINT_BOB_MS = 12000,
+    A = 1100;
+  function stripHint(cZ, d0, d1, d2) {
+    if (!STRIP_HINT || d2) return null;
+    var d3 = cZ.rows[0];
+    if (!d3 || d3.style !== "providers") return null;
+    var d4 = d1 < HINT_BOB_MS,
+      d5 = d4 ? 0.5 + 0.5 * Math.sin(2 * Math.PI * d1 / A) : 0,
+      d6 = d3.y + rowTitleH(d3, d0),
+      d7 = d3.cards[d3.cards.length - 1];
+    return {
+      right: d3.cards[0].x - Math.round(0.6 * d0.em),
+      top: d6,
+      h: d3.cardH,
+      text: tr("nflx_tabs_hint"),
+      pulse: d5,
+      ring: d4 && d7 ? {
+        x: d7.x,
+        y: d6,
+        w: d3.cardW,
+        h: d3.cardH
+      } : null
+    };
+  }
+  function providerRow(cZ, d0, d1, d2) {
+    for (var d3 = d1.cardGap("providers"), d4 = {
+        id: ALL_TAB,
+        name: tr("nflx_all"),
+        color: "#ffffff",
+        logo: ""
+      }, d5 = (ALL_TAB_SHOWN ? [d4] : []).concat(cZ), d6 = 0, d7 = 0; d7 < d5.length; d7++) d6 = Math.max(d6, d5[d7].name.length);
+    var d8 = d2 ? d1.cardHeight("providers") : Math.max(d1.cardWidth("providers"), Math.round((0.85 * d6 + 2) * d1.em)),
+      d9 = d1.w - 2 * d1.pad - (d5.length - 1) * d3;
+    d8 * d5.length > d9 && (d8 = Math.max(1, Math.floor(d9 / d5.length)));
+    for (var da = [], db = Math.max(d1.pad, d1.w - d1.pad - d5.length * (d8 + d3) + d3), d7 = 0; d7 < d5.length; d7++) {
+      var dc = d5[d7];
+      da.push({
+        art: null,
+        logo: null,
+        title: dc.name,
+        year: null,
+        genre: "",
+        rating: null,
+        rank: null,
+        progress: null,
+        progressLabel: null,
+        plate: dc.name,
+        brand: dc.color,
+        active: dc.id === d0,
+        focus: null,
+        data: {
+          provider_tab: dc.id,
+          title: dc.name,
+          logo: dc.logo || void 0
+        },
+        x: db + d7 * (d8 + d3)
+      });
+    }
+    var dd = a3("", "providers", da, d8, d3, d1);
+    return dd.id = "providers", dd;
+  }
+  function heroRowIndex(cZ) {
+    return cZ.rows.length && cZ.rows[0].style === "providers" ? 1 : 0;
+  }
+  function buildScene(cZ, d0, d1) {
+    var d2 = {
+      hero: null,
+      rows: [],
+      height: 0
+    };
+    cZ.billboard && (d2.hero = heroFrom(cZ.billboard)), d1 && d2.rows.push(providerRow(d1.list, d1.active, d0, d1.icons));
+    for (var d3 = cZ.rows || [], d4 = 0; d4 < d3.length; d4++) {
+      var d5 = d3[d4],
+        d6 = d5.items || [];
+      if (d6.length) {
+        for (var d7 = payloadRows(d5, d0), d8 = 0; d8 < d7.length; d8++) d2.rows.push(d7[d8]);
+      }
+    }
+    return layoutRows(d2, d0), d2;
+  }
+  function buildDetailScene(cZ, d0, d1, d2, d3) {
+    var d4 = {
+      hero: detailHero(cZ, d1),
+      rows: [],
+      height: 0
+    };
+    var tabs = seasonTabsRow(cZ, d1, d2);
+    if (tabs) d4.rows.push(tabs);
+    if (d0 && d0.length) {
+      for (var d5 = episodeRows(d0, cZ, d2, d1), d6 = 0; d6 < d5.length; d6++) d4.rows.push(d5[d6]);
+    } else d3 && d3.episodes && d4.rows.push(skeletonRow(tr("nflx_episodes"), "episode", d2));
+    if (cZ.seasons_grid && cZ.seasons && cZ.seasons.length) {
+      for (var d7 = seasonRows(cZ.seasons, cZ.seasons_grid, tr("nflx_seasons"), d2), d6 = 0; d6 < d7.length; d6++) d4.rows.push(d7[d6]);
+    }
+    return cZ.similar && cZ.similar.length ? d4.rows.push(payloadRow(null, tr("nflx_more_like"), "standard", cZ.similar, d2)) : d3 && d3.similar && d4.rows.push(skeletonRow(tr("nflx_more_like"), "standard", d2)), cZ.people && cZ.people.length && d4.rows.push(personRow(cZ.people, d2)), layoutRows(d4, d2), d4;
+  }
+  function seasonTabsRow(data, selected, geom) {
+    if (data.media_type !== "tv" || data.seasons_grid || !data.seasons || !data.seasons.length) return null;
+    var seasons = data.seasons.slice().sort(function (a, b) {
+      return (a.season_number === 0 ? Infinity : a.season_number) - (b.season_number === 0 ? Infinity : b.season_number);
+    });
+    var active = selected === void 0 ? defaultSeason(data) : selected;
+    var width = geom.cardWidth("season-tabs"), gap = geom.cardGap("season-tabs");
+    var cards = seasons.map(function (season, index) {
+      var label = season.name && !/^season\s+\d+$/i.test(season.name) ? season.name : tr("nflx_season") + " " + season.season_number;
+      return { title: label, plate: label, selected: season.season_number === active,
+        data: { season_number: season.season_number }, x: geom.pad + index * (width + gap) };
+    });
+    var row = a3(tr("nflx_seasons"), "season-tabs", cards, width, gap, geom);
+    row.id = "season-tabs";
+    row.noText = true;
+    row.focus = Math.max(0, seasons.map(function (season) { return season.season_number; }).indexOf(active));
+    // Keep the selected season visible when many seasons extend beyond the viewport.
+    row.pan = Math.max(0, Math.min(cards[row.focus].x - geom.pad, row.width - geom.w));
+    return row;
+  }
+  function M(cZ) {
+    return typeof cZ == "number" && cZ > 0 && isFinite(cZ) ? cZ : 0;
+  }
+  function episodeRows(cZ, d0, d1, d2, d3) {
+    var d4 = episodeRow(cZ, d0, d1, d2);
+    d2 !== void 0 && (d4.title = tr("nflx_episodes") + " \u00b7 " + seasonTitle(d0, d2, d3));
+    var d5 = d0.episodes_grid;
+    if (!d5) return [d4];
+    d4.id = "episodes";
+    var d6 = M(d5.aspect);
+    d6 && (d4.cardW = d1.cardWidth("grid"), d4.cardH = Math.round(d4.cardW * d6));
+    var d7 = wrapRow(d4, d1, d6 ? d1.cardGap("grid") : void 0);
+    if (d5.notext === true) {
+      for (var d8 = 0; d8 < d7.length; d8++) d7[d8].noText = true;
+    }
+    return d7;
+  }
+  function seasonTitle(cZ, d0, d1) {
+    var d2 = (cZ.seasons || []).filter(function (d3) {
+      return d3.season_number === d0;
+    })[0];
+    var title = d1 || d2 && d2.name;
+    return title && !/^season\s+\d+$/i.test(title) ? title : tr("nflx_season") + " " + d0;
+  }
+  function seasonRows(cZ, d0, d1, d2) {
+    for (var d3 = [], d4 = 0; d4 < cZ.length; d4++) {
+      var d5 = cZ[d4];
+      d3.push({
+        title: d5.name || "",
+        poster: d5.poster || null,
+        season_number: d5.season_number
+      });
+    }
+    return payloadRows({
+      id: "seasons",
+      title: d1,
+      style: "grid",
+      aspect: d0.aspect,
+      notext: d0.notext,
+      items: d3
+    }, d2);
+  }
+  function defaultSeason(cZ) {
+    if (cZ.first_season) return cZ.first_season.season_number;
+    for (var d0 = cZ.seasons || [], d1 = 0; d1 < d0.length; d1++) if (d0[d1].season_number > 0) return d0[d1].season_number;
+    return d0.length ? d0[0].season_number : void 0;
+  }
+  function personRow(cZ, d0) {
+    for (var d1 = d0.cardWidth("person"), d2 = d0.cardGap("person"), d3 = [], d4 = 0; d4 < cZ.length; d4++) {
+      var d5 = cZ[d4];
+      d3.push({
+        art: d5.photo || null,
+        blur: d5.blur || null,
+        logo: null,
+        title: d5.name,
+        year: null,
+        genre: d5.character,
+        rating: null,
+        rank: null,
+        progress: null,
+        progressLabel: null,
+        plate: null,
+        focus: {
+          x: 0.5,
+          y: 0.25
+        },
+        data: {
+          person: d5,
+          title: d5.name
+        },
+        x: d0.pad + d4 * (d1 + d2)
+      });
+    }
+    return a3(tr("nflx_cast"), "person", d3, d1, d2, d0);
+  }
+  function episodeRow(cZ, d0, d1, d2) {
+    for (var d3 = d1.cardWidth("episode"), d4 = d1.cardGap("episode"), d5 = [], d6 = cZ.map(function (da) {
+        return {
+          number: da.episode_number,
+          name: da.name || ""
+        };
+      }), d7 = 0; d7 < cZ.length; d7++) {
+      var d8 = cZ[d7],
+        d9 = d2 !== void 0 ? {
+          season: d2,
+          episode: d8.episode_number,
+          title: d8.episode_number + ". " + (d8.name || ""),
+          episodes: d6
+        } : void 0;
+      d5.push({
+        art: d8.still || null,
+        blur: d8.blur || null,
+        logo: null,
+        title: d8.episode_number + ". " + (d8.name || ""),
+        year: d8.runtime ? d8.runtime + " " + tr("nflx_min") : null,
+        genre: d8.overview || "",
+        rating: null,
+        rank: d8.episode_number || null,
+        progress: null,
+        progressLabel: null,
+        plate: null,
+        focus: null,
+        data: d0,
+        watch: d9,
+        x: d1.pad + d7 * (d3 + d4)
+      });
+    }
+    return a3(tr("nflx_episodes"), "episode", d5, d3, d4, d1);
+  }
+  function skeletonRow(cZ, d0, d1) {
+    d0 === "standard" && d1.narrow && (d0 = "top10");
+    for (var d2 = d1.cardWidth(d0), d3 = d1.cardGap(d0), d4 = Math.ceil(d1.w / (d2 + d3)) + 1, d5 = [], d6 = 0; d6 < d4; d6++) d5.push({
+      art: null,
+      logo: null,
+      title: "",
+      year: null,
+      genre: "",
+      rating: null,
+      rank: null,
+      progress: null,
+      progressLabel: null,
+      plate: null,
+      focus: null,
+      data: {},
+      x: d1.pad + d6 * (d2 + d3)
+    });
+    var d7 = a3(cZ, d0, d5, d2, d3, d1);
+    return d7.skeleton = true, d7;
+  }
+  function payloadRow(cZ, d0, d1, d2, d3) {
+    d1 === "standard" && (d1 = "top10");
+    for (var d4 = d1 === "top10", d5 = d3.cardWidth(d1), d6 = d3.cardGap(d1), d7 = [], d8 = 0; d8 < d2.length; d8++) {
+      var d9 = d2[d8],
+        da = d4 ? d9.poster || d9.boxart || d9.backdrop || null : d9.backdrop || d9.boxart || d9.poster || null;
+      d7.push({
+        art: da,
+        blur: blurOf(d9, da),
+        logo: d4 && !d9.poster_logo ? null : d9.logo || null,
+        title: d9.title || "",
+        year: d9.year || null,
+        genre: (d9.genres || []).slice(0, 2).join(" \u2022 "),
+        rating: d9.rating || null,
+        rank: d4 && d9.rank ? d9.rank : null,
+        progress: typeof d9.progress == "number" && d9.progress > 0 ? Math.min(100, d9.progress) : null,
+        progressLabel: d9.progress_label || null,
+        plate: null,
+        focus: d9.focus && (d4 ? d9.focus.poster : d9.focus.backdrop) || null,
+        data: d9,
+        x: d3.pad + d8 * (d5 + d6)
+      });
+    }
+    var db = a3(d0, d1, d7, d5, d6, d3);
+    return cZ && (db.id = cZ), db;
+  }
+  function a3(cZ, d0, d1, d2, d3, d4) {
+    return {
+      title: cZ,
+      style: d0,
+      cardW: d2,
+      cardH: d4.cardHeight(d0),
+      y: 0,
+      pan: 0,
+      focus: 0,
+      width: d4.pad * 2 + d1.length * (d2 + d3) - d3,
+      cards: d1
+    };
+  }
+  function insertAt(cZ) {
+    var d0 = heroRowIndex(cZ),
+      d1 = cZ.rows.length > d0 ? cZ.rows[d0].id : "";
+    return d1 === "trending" || d1 === "all-watching-now" || d1 === "all-trending" ? d0 + 1 : d0;
+  }
+  function insertRow(cZ, d0, d1, d2) {
+    var d3 = cZ.rows[d0],
+      d4 = d3 ? d3.y : cZ.height;
+    return cZ.rows.splice(d0, 0, d1), layoutRows(cZ, d2), (d3 ? d3.y : cZ.height) - d4;
+  }
+  function rowTitleH(cZ, d0) {
+    return (cZ.style === "grid" || cZ.wrapped) && !cZ.title || cZ.style === "providers" ? 0 : d0.titleH;
+  }
+  function rowMetaH(cZ, d0) {
+    return a9(cZ, d0);
+  }
+  function rowShowsText(cZ, d0) {
+    return !cZ.noText && (d0.cardText || cZ.style === "episode" || cZ.style === "person");
+  }
+  function a9(cZ, d0) {
+    return cZ.style === "tile" || cZ.style === "providers" || cZ.style === "season-tabs" ? 0 : rowShowsText(cZ, d0) ? d0.metaH : Math.round(0.9 * d0.em);
+  }
+  function rowPitch(cZ, d0) {
+    return rowTitleH(cZ, d0) + cZ.cardH + rowMetaH(cZ, d0) + d0.rowGap;
+  }
+  function layoutRows(cZ, d0) {
+    for (var d1 = cZ.hero ? d0.heroH - d0.heroOverlap : d0.headH, d2 = 0; d2 < cZ.rows.length; d2++) {
+      if (d2 === 0 && cZ.hero && cZ.rows[0].style === "providers") {
+        if (d0.narrow) {
+          cZ.rows[0].y = d1, d1 += rowPitch(cZ.rows[0], d0);
+        } else cZ.rows[0].y = d0.headH;
+        continue;
+      }
+      cZ.rows[d2].y = d1, d1 += rowPitch(cZ.rows[d2], d0);
+    }
+    cZ.height = d1 + d0.rowGap + (d0.narrow ? Math.round(8 * d0.em) : 0);
+  }
+  function buildGridScene(cZ, d0, d1, d2) {
+    var d3 = M(d2),
+      d4 = d3 > 0 && d3 < 1,
+      d5 = d4 ? aj("grid", cZ, d0, d1, ag(d1.cardWidth("grid"), d1.cardGap("grid"), d1)) : aj("grid", cZ, d0, d1);
+    if (d3) {
+      for (var d6 = 0; d6 < d5.length; d6++) d5[d6].cardH = Math.round(d5[d6].cardW * d3);
+    }
+    var d7 = {
+      hero: null,
+      rows: d5,
+      height: 0
+    };
+    return layoutRows(d7, d1), d7;
+  }
+  function payloadRows(cZ, d0) {
+    var d1 = af(cZ, d0);
+    if (cZ.notext === true) {
+      for (var d2 = 0; d2 < d1.length; d2++) d1[d2].noText = true;
+    }
+    return d1;
+  }
+  function af(cZ, d0) {
+    var d1 = cZ.items || [];
+    if (cZ.style === "genres") {
+      var d2 = tileRow(d1.map(function (d7) {
+        return {
+          id: d7.genre_id || "",
+          title: d7.title || ""
+        };
+      }), d0);
+      return d2.title = cZ.title || d2.title, cZ.id && (d2.id = cZ.id), [d2];
+    }
+    if (cZ.style !== "grid") return [payloadRow(cZ.id || null, cZ.title || "", cZ.style || "standard", d1, d0)];
+    for (var d3 = aj(cZ.id || "grid", cZ.title || "", d1, d0), d4 = M(cZ.aspect), d5 = d4 && d3.length ? Math.round(d3[0].cardW * d4) : 0, d6 = 0; d6 < d3.length; d6++) d6 && (d3[d6].id = d3[0].id + "-" + d6), d5 && (d3[d6].cardH = d5);
+    return d3;
+  }
+  function ag(cZ, d0, d1) {
+    var d2 = d1.w - 2 * d1.pad,
+      d3 = Math.max(1, Math.floor((d2 + d0) / (cZ + d0)));
+    return Math.floor((d2 - d0 * (d3 - 1)) / d3);
+  }
+  function ah(cZ, d0, d1) {
+    var d2 = Math.max(1, Math.floor((d1.w - 2 * d1.pad + d0) / (cZ + d0)));
+    return {
+      perRow: d2,
+      gap: d2 > 1 ? Math.floor((d1.w - 2 * d1.pad - d2 * cZ) / (d2 - 1)) : d0
+    };
+  }
+  function wrapRow(cZ, d0, d1) {
+    for (var d2 = d1 === void 0 ? d0.cardGap(cZ.style) : d1, d3 = d0.w - 2 * d0.pad, d4 = Math.max(1, Math.round((d3 + d2) / (cZ.cardW + d2))), d5 = Math.floor((d3 - (d4 - 1) * d2) / d4), d6 = Math.round(cZ.cardH * d5 / cZ.cardW), d7 = cZ.id || cZ.style, d8 = [], d9 = 0; d9 < cZ.cards.length; d9 += d4) {
+      for (var da = cZ.cards.slice(d9, d9 + d4), db = 0; db < da.length; db++) da[db].x = d0.pad + db * (d5 + d2);
+      var dc = a3(d9 ? "" : cZ.title, cZ.style, da, d5, d2, d0);
+      dc.cardH = d6, dc.id = d9 ? d7 + "-" + d9 / d4 : d7, dc.wrapped = true, d8.push(dc);
+    }
+    return d8;
+  }
+  function aj(cZ, d0, d1, d2, d3, d4) {
+    for (var d5 = [], d6 = d3 || d2.cardWidth("grid"), d7 = ah(d6, d4 || d2.cardGap("grid"), d2), d8 = d7.perRow, d9 = d7.gap, da = 0; da < d1.length; da += d8) {
+      for (var db = [], dc = 0; dc < d8 && da + dc < d1.length; dc++) {
+        var dd = d1[da + dc];
+        db.push({
+          art: dd.poster || dd.boxart || dd.backdrop || null,
+          logo: null,
+          title: dd.title || "",
+          year: dd.year || null,
+          genre: (dd.genres || []).slice(0, 2).join(" \u2022 "),
+          rating: dd.rating || null,
+          rank: null,
+          progress: null,
+          progressLabel: null,
+          plate: null,
+          focus: dd.focus && dd.focus.poster || null,
+          data: dd,
+          x: d2.pad + dc * (d6 + d9)
+        });
+      }
+      var df = a3(da === 0 ? d0 : "", "grid", db, d6, d9, d2);
+      df.id = cZ, d5.push(df);
+    }
+    return d5;
+  }
+  function ak(cZ, d0, d1, d2) {
+    return {
+      art: null,
+      logo: null,
+      title: d1,
+      year: null,
+      genre: "",
+      rating: null,
+      rank: null,
+      progress: null,
+      progressLabel: null,
+      plate: cZ,
+      focus: null,
+      data: {
+        genre_id: d0,
+        title: d1
+      },
+      x: d2
+    };
+  }
+  function tileRow(cZ, d0) {
+    for (var d1 = d0.cardWidth("tile"), d2 = d0.cardGap("tile"), d3 = [], d4 = 0; d4 < cZ.length; d4++) d3.push(ak(cZ[d4].title, cZ[d4].id, cZ[d4].title, d0.pad + d4 * (d1 + d2)));
+    var d5 = a3(tr("nflx_browse"), "tile", d3, d1, d2, d0);
+    return d5.id = "browse", d5;
+  }
+  function seeAllCard(cZ, d0, d1, d2) {
+    var d3 = d2.cardGap(cZ.style);
+    cZ.cards.push(ak(tr("nflx_see_all") + " \u2192\uFE0E", d0, d1, d2.pad + cZ.cards.length * (cZ.cardW + d3))), cZ.width += cZ.cardW + d3;
+  }
+  var ao = 30;
+  function ap(cZ) {
+    return !!(cZ.original_name || cZ.first_air_date || cZ.number_of_seasons);
+  }
+  function aq(cZ) {
+    if (!(cZ.duration > 0) || !(cZ.time >= 0)) return "";
+    var d0 = Math.max(0, Math.round((cZ.duration - cZ.time) / 60)),
+      d1 = Math.floor(d0 / 60),
+      d2 = d0 % 60,
+      d3 = (d1 ? d1 + tr("nflx_hour_short") + " " : "") + d2 + tr("nflx_min_short");
+    return tr("nflx_time_left").replace("{time}", d3);
+  }
+  function as(cZ) {
+    var d0 = Lampa.Timeline;
+    if (ap(cZ)) {
+      var d1 = (Lampa.Storage.get("online_watched_last", "{}") || {})[Lampa.Utils.hash(cZ.original_title || cZ.original_name || "")];
+      if (d1 && d1.episode) {
+        var d2 = d0.view(Lampa.Utils.hash([d1.season, d1.season > 10 ? ":" : "", d1.episode, cZ.original_title || cZ.original_name].join("")));
+        return {
+          percent: d2.percent || 0,
+          label: "S" + d1.season + ":E" + d1.episode,
+          view: d2,
+          season: d1.season,
+          episode: d1.episode
+        };
+      }
+      var d3 = d0.watched(cZ, true) || [],
+        d4 = d3.length ? d3[d3.length - 1] : null;
+      return d4 ? {
+        percent: d4.view.percent || 0,
+        label: "E" + d4.ep,
+        view: d4.view,
+        season: 1,
+        episode: d4.ep
+      } : {
+        percent: 0,
+        label: ""
+      };
+    }
+    var d5 = d0.watched(cZ, true) || {
+      percent: 0,
+      time: 0,
+      duration: 0
+    };
+    return {
+      percent: d5.percent || 0,
+      label: d5.percent ? aq(d5) : "",
+      view: d5
+    };
+  }
+  var au = {};
+  function av(cZ, d0) {
+    var d1 = cZ.tmdb_id;
+    if (d1) {
+      if (cZ.original_title) return d0(cZ.original_title);
+      if (au[d1]) return d0(au[d1]);
+      var d2 = cZ.media_type === "tv" ? "tv" : "movie";
+      Lampa.Api.sources.tmdb.get(d2 + "/" + d1, {}, function (d3) {
+        var d4 = d3.original_name || d3.original_title || "";
+        d4 && (au[d1] = d4, d0(d4));
+      }, function () {});
+    }
+  }
+  function aw(cZ, d0, d1) {
+    return Lampa.Utils.hash([d0, d0 > 10 ? ":" : "", d1, cZ].join(""));
+  }
+  function ax(cZ, d0, d1) {
+    var d2 = Lampa.Timeline.view(aw(cZ, d0, d1));
+    return d2.percent || 0;
+  }
+  function ay(cZ, d0, d1, d2) {
+    var d3 = Lampa.Timeline.view(aw(cZ, d0, d1));
+    d3.percent = d2 ? 95 : 0, d3.time = d2 && typeof d3.duration == "number" ? d3.duration * 0.95 : 0, Lampa.Timeline.update(d3);
+  }
+  function az(cZ) {
+    return Lampa.Timeline.view(Lampa.Utils.hash(cZ));
+  }
+  function aA(cZ, d0) {
+    if (d0.media_type !== "tv") return (az(cZ).percent || 0) >= 90;
+    for (var d1 = d0.seasons || [], d2 = false, d3 = 0; d3 < d1.length; d3++) for (var d4 = 1; d4 <= (d1[d3].episode_count || 0); d4++) if (d2 = true, !ax(cZ, d1[d3].season_number, d4)) return false;
+    return d2;
+  }
+  function aB(cZ, d0, d1) {
+    if (d0.media_type !== "tv") {
+      var d2 = az(cZ);
+      d2.percent = d1 ? 95 : 0, d2.time = d1 && typeof d2.duration == "number" ? d2.duration * 0.95 : 0, Lampa.Timeline.update(d2);
+      return;
+    }
+    for (var d3 = d0.seasons || [], d4 = 0; d4 < d3.length; d4++) for (var d5 = 1; d5 <= (d3[d4].episode_count || 0); d5++) ay(cZ, d3[d4].season_number, d5, d1);
+  }
+  function aC(cZ) {
+    var d0 = cZ.view;
+    !d0 || !d0.hash || (d0.percent = 0, d0.time = 0, Lampa.Timeline.update(d0));
+  }
+  function aD(cZ, d0, d1) {
+    for (var d2 = 0; d2 < cZ.length; d2++) if (cZ[d2].season_number === d0) {
+      if (d1 < (cZ[d2].episode_count || 0)) return {
+        season: d0,
+        episode: d1 + 1
+      };
+      var d3 = cZ[d2 + 1];
+      return d3 && d3.season_number > 0 && (d3.episode_count || 0) > 0 ? {
+        season: d3.season_number,
+        episode: 1
+      } : null;
+    }
+    return null;
+  }
+  function aE(cZ) {
+    var d0 = Lampa.Favorite;
+    if (!cZ.tmdb_id || !d0 || !d0.continues || !Lampa.Timeline) return null;
+    for (var d1 = cZ.media_type === "tv" ? ["tv", "anime"] : ["movie", "anime"], d2 = 0; d2 < d1.length; d2++) for (var d3 = d0.continues(d1[d2]) || [], d4 = 0; d4 < d3.length; d4++) if (d3[d4].id === cZ.tmdb_id) {
+      var d5 = as(d3[d4]);
+      if (!d5.percent) return null;
+      if (cZ.media_type !== "tv") return d5.percent >= 90 ? null : d5;
+      if (d5.percent >= 90 && d5.season && d5.episode && cZ.seasons) {
+        var d6 = aD(cZ.seasons, d5.season, d5.episode);
+        if (d6) return {
+          percent: 0,
+          label: "S" + d6.season + ":E" + d6.episode,
+          season: d6.season,
+          episode: d6.episode
+        };
+      }
+      return d5;
+    }
+    return null;
+  }
+  function continueQuery() {
+    var cZ = Lampa.Favorite;
+    if (!cZ || !cZ.continues || !Lampa.Timeline) return "";
+    for (var d0 = {}, d1 = [], d2 = ["tv", "movie", "anime"], d3 = 0; d3 < d2.length && d1.length < ao; d3++) for (var d4 = cZ.continues(d2[d3]) || [], d5 = 0; d5 < d4.length && d1.length < ao; d5++) {
+      var d6 = d4[d5];
+      if (!(!d6 || !d6.id)) {
+        var d7 = ap(d6) ? "tv" : "movie",
+          d8 = d7 + ":" + d6.id;
+        if (!d0[d8]) {
+          d0[d8] = true;
+          var d9 = as(d6);
+          d1.push(d8 + ":" + Math.round(d9.percent) + ":" + encodeURIComponent(d9.label));
+        }
+      }
+    }
+    return d1.join(",");
+  }
+  var aG = "https://lampa-netflix.adambh.dev",
+    aH = "https://frfx.adambh.dev/usage/ping";
+  function serverBaseUrl() {
+    var cZ = Lampa.Storage.get("netflix_server", "");
+    return String(cZ || aG).replace(/\/+$/, "");
+  }
+  function countryLanguageQuery() {
+    var cZ = Lampa.Storage.get("netflix_country", "auto"),
+      d0 = String(Lampa.Storage.get("language", "en") || "en").slice(0, 2);
+    return (cZ && cZ !== "auto" ? "country=" + cZ + "&" : "") + "lang=" + d0;
+  }
+  function providerOf(cZ) {
+    return cZ && cZ.provider || "netflix";
+  }
+  function providerStripStyle() {
+    var cZ = String(Lampa.Storage.get("netflix_strip", "icons"));
+    return cZ === "wordmarks" || cZ === "pills" || cZ === "tiles" ? cZ : "icons";
+  }
+  function sourceIdOf(cZ) {
+    var d0 = cZ.source_id || cZ.netflix_id;
+    return d0 ? String(d0) : "";
+  }
+  function registeredProviders() {
+    var cZ = window.netflix_providers;
+    if (!cZ || !cZ.length) return [];
+    for (var d0 = [], d1 = 0; d1 < cZ.length; d1++) {
+      var d2 = cZ[d1];
+      d2 && typeof d2.id == "string" && d2.id && typeof d2.name == "string" && d2.name && typeof d2.base == "string" && d2.base && d0.push(d2);
+    }
+    return d0;
+  }
+  function mergeProviders(cZ) {
+    for (var d0 = cZ.slice(), d1 = registeredProviders(), d2 = function (d4) {
+        d0.filter(function (d5) {
+          return d5.id === d1[d4].id;
+        }).length || d0.push(d1[d4]);
+      }, d3 = 0; d3 < d1.length; d3++) d2(d3);
+    return d0;
+  }
+  var aP = [];
+  function setServerProviders(cZ) {
+    for (var d0 = [], d1 = 0; d1 < cZ.length; d1++) cZ[d1] && cZ[d1].id && d0.push(cZ[d1].id);
+    aP = d0;
+  }
+  function registeredTab(cZ) {
+    return aP.indexOf(cZ) < 0 && registeredProviders().some(function (d0) {
+      return d0.id === cZ;
+    });
+  }
+  function providerBaseUrl(cZ) {
+    if (registeredTab(cZ)) {
+      var d0 = registeredProviders().filter(function (d1) {
+        return d1.id === cZ;
+      })[0];
+      return String(d0.base).replace(/\/+$/, "");
+    }
+    return serverBaseUrl() + "/api/" + cZ;
+  }
+  function usageQuery() {
+    var cZ = "";
+    try {
+      cZ = String(Lampa.Storage.get("lampa_uid", "") || "");
+    } catch (d0) {
+      cZ = "";
+    }
+    return (cZ ? "d=" + encodeURIComponent(cZ) + "&" : "") + "p=netflix&v=" + encodeURIComponent("e4ef5b2");
+  }
+  var aU = ["simpsonsua", "streamed", "classics"];
+  function withUsage(cZ, d0) {
+    if (aU.indexOf(d0) < 0 || !registeredTab(d0)) return cZ;
+    var d1 = cZ.indexOf("#"),
+      d2 = d1 < 0 ? "" : cZ.slice(d1),
+      d3 = d1 < 0 ? cZ : cZ.slice(0, d1);
+    return d3 + (d3.indexOf("?") < 0 ? "?" : "&") + usageQuery() + d2;
+  }
+  function pingUsage() {
+    var cZ = function () {
+      try {
+        var d0 = new XMLHttpRequest();
+        d0.open("GET", aH + "?" + usageQuery(), true), d0.send();
+      } catch (d1) {}
+    };
+    cZ();
+    try {
+      setInterval(cZ, 300000);
+    } catch (d0) {}
+  }
+  function titleUrl(cZ, d0) {
+    var d1 = sourceIdOf(cZ);
+    return withUsage(providerBaseUrl(providerOf(cZ)) + "/title/" + (cZ.media_type === "tv" ? "tv" : "movie") + "/" + cZ.tmdb_id + (d0 || "") + "?" + countryLanguageQuery() + (d1 ? "&sid=" + encodeURIComponent(d1) : ""), providerOf(cZ));
+  }
+  function previewUrl(cZ) {
+    return withUsage(providerBaseUrl(providerOf(cZ)) + "/preview/" + encodeURIComponent(sourceIdOf(cZ)) + "?" + countryLanguageQuery(), providerOf(cZ));
+  }
+  function aZ(cZ) {
+    Lampa.Activity.push({
+      url: "",
+      component: "full",
+      id: cZ.tmdb_id,
+      method: cZ.media_type === "tv" ? "tv" : "movie",
+      card: {
+        id: cZ.tmdb_id,
+        title: cZ.title,
+        name: cZ.title,
+        overview: cZ.overview,
+        vote_average: cZ.vote,
+        source: "tmdb"
+      },
+      source: "tmdb"
+    });
+  }
+  function b0(cZ, d0) {
+    var d1 = cZ.media_type === "tv" ? "tv" : "movie",
+      d2 = Lampa.Activity.active(),
+      d3 = function (d4) {
+        d2 && d2.activity && d2.activity.loader(d4);
+      };
+    d3(true), Lampa.Api.sources.tmdb.get(d1 + "/" + cZ.tmdb_id, {}, function (d4) {
+      d4.source = "tmdb", Lampa.Arrays.extend(d4, {
+        title: d4.name,
+        original_title: d4.original_name,
+        release_date: d4.first_air_date,
+        runtime: 0,
+        img: d4.poster_path ? Lampa.Api.img(d4.poster_path, "w500") : "./img/img_broken.svg"
+      });
+      var d5 = $("<div class=\"full-start-new__buttons\"><div class=\"buttons--container\"><div class=\"full-start__button view--torrent hide\"><svg><use xlink:href=\"#sprite-torrent\"></use></svg><span>" + Lampa.Lang.translate("full_torrents") + "</span></div></div></div>");
+      window.lampa_settings && window.lampa_settings.torrents_use && Lampa.Storage.field("parser_use") && d5.find(".view--torrent").removeClass("hide").on("hover:enter", function () {
+        var da = ((d4.first_air_date || d4.release_date || "0000") + "").slice(0, 4),
+          db = {
+            df: d4.original_title,
+            df_year: d4.original_title + " " + da,
+            df_lg: d4.original_title + " " + d4.title,
+            df_lg_year: d4.original_title + " " + d4.title + " " + da,
+            lg: d4.title,
+            lg_year: d4.title + " " + da,
+            lg_df: d4.title + " " + d4.original_title,
+            lg_df_year: d4.title + " " + d4.original_title + " " + da
+          };
+        Lampa.Activity.push({
+          url: "",
+          title: Lampa.Lang.translate("title_torrents"),
+          component: "torrents",
+          search: db[Lampa.Storage.field("parse_lang")] || d4.title,
+          search_one: d4.title,
+          search_two: d4.original_title,
+          movie: d4,
+          page: 1
+        });
+      });
+      var d6 = {
+          render: function () {
+            return d5;
+          },
+          loader: function () {},
+          toggle: function () {
+            Lampa.Controller.toggle("content");
+          }
+        },
+        d7 = {
+          url: "",
+          id: cZ.tmdb_id,
+          method: d1,
+          source: "tmdb",
+          card: d4,
+          activity: d6
+        };
+      d0 && (d7.watch = d0), Lampa.Listener.send("full", {
+        type: "complite",
+        link: {},
+        object: d7,
+        data: {
+          movie: d4
+        },
+        body: d5
+      });
+      var d8 = 8,
+        d9 = function () {
+          var da = d5.find(".buttons--container > .full-start__button").not(".hide").not(".shots-view-button");
+          if (!da.length) return --d8 > 0 ? void setTimeout(d9, 150) : (d3(false), Lampa.Noty.show(tr("nflx_no_sources")));
+          if (da.length === 1) {
+            da.trigger("hover:enter"), setTimeout(function () {
+              d3(false);
+            }, 5000);
+            return;
+          }
+          d3(false);
+          var db = [];
+          da.each(function () {
+            var dc = $(this).find("svg").prop("outerHTML");
+            db.push({
+              title: $(this).text(),
+              subtitle: $(this).data("subtitle"),
+              template: dc ? "selectbox_icon" : "selectbox_item",
+              icon: dc,
+              btn: $(this)
+            });
+          }), Lampa.Select.show({
+            title: Lampa.Lang.translate("settings_rest_source"),
+            items: db,
+            onSelect: function (dc) {
+              dc.btn.trigger("hover:enter");
+            },
+            onBack: function () {
+              Lampa.Controller.toggle("content");
+            }
+          });
+        };
+      d9();
+    }, function () {
+      d3(false), Lampa.Noty.show(tr("nflx_err_title"));
+    });
+  }
+  function b1(cZ) {
+    if (cZ.tmdb_id && !cZ.seasons_grid && !cZ.episodes_grid && !registeredTab(providerOf(cZ))) return aZ(cZ);
+    Lampa.Activity.push({
+      url: "",
+      title: cZ.title,
+      component: "netflix_detail",
+      card: cZ,
+      tmdb_id: cZ.tmdb_id,
+      media: cZ.media_type === "tv" ? "tv" : "movie",
+      nid: cZ.netflix_id ? String(cZ.netflix_id) : "",
+      provider: providerOf(cZ),
+      sid: sourceIdOf(cZ),
+      page: 1
+    });
+  }
+  function openerOf(cZ) {
+    var d0 = providerOf(cZ);
+    if (!registeredTab(d0)) return null;
+    var d1 = registeredProviders().filter(function (d2) {
+      return d2.id === d0;
+    })[0];
+    return d1 && typeof d1.open == "function" ? d1.open : null;
+  }
+  function playerOf(cZ) {
+    var d0 = providerOf(cZ);
+    if (!registeredTab(d0)) return null;
+    var d1 = registeredProviders().filter(function (d2) {
+      return d2.id === d0;
+    })[0];
+    return d1 && typeof d1.play == "function" ? d1.play : null;
+  }
+  function continueUrl(cZ) {
+    var d0 = registeredTab(cZ);
+    if (cZ !== "netflix" && cZ !== ALL_TAB && !d0) return "";
+    if (!d0) return serverBaseUrl() + "/api/continue?";
+    var d1 = registeredProviders().filter(function (d2) {
+      return d2.id === cZ;
+    })[0];
+    return typeof d1.open == "function" ? "" : providerBaseUrl(cZ) + "/continue?";
+  }
+  function openCard(cZ) {
+    var d0 = openerOf(cZ);
+    if (!d0) return playerOf(cZ) ? playCard(cZ) : b1(cZ);
+    try {
+      d0(cZ);
+    } catch (d1) {
+      console.error("netflix: provider open failed", d1), Lampa.Noty.show(tr("nflx_err_title"));
+    }
+  }
+  function playCard(cZ) {
+    var d0 = playerOf(cZ);
+    if (!d0) return openCard(cZ);
+    try {
+      d0(cZ);
+    } catch (d1) {
+      console.error("netflix: provider play failed", d1), Lampa.Noty.show(tr("nflx_err_title"));
+    }
+  }
+  function b7(cZ) {
+    Lampa.Activity.push({
+      url: "",
+      title: Lampa.Lang.translate("title_person"),
+      component: "actor",
+      id: cZ.id,
+      source: "tmdb"
+    });
+  }
+  function b8() {
+    Lampa.Activity.push({
+      url: "",
+      title: "Netflix",
+      component: "netflix",
+      page: 1
+    });
+  }
+  function b9(cZ, d0, d1) {
+    Lampa.Activity.push({
+      url: "",
+      title: d0,
+      component: "netflix_genre",
+      genre_id: cZ,
+      provider: d1,
+      page: 1
+    });
+  }
+  function offersTrailer(cZ) {
+    return !registeredTab(providerOf(cZ)) || !!s(cZ);
+  }
+  function bb(cZ, d0) {
+    var d1 = s(cZ);
+    if (d1 === "youtube") return bc(cZ);
+    if (!d1 || !sourceIdOf(cZ)) return Lampa.Noty.show(tr("nflx_err_play"));
+    d0.native(previewUrl(cZ), function (d2) {
+      var d3 = d2 && d2.clips || [],
+        d4 = d1 === "trailer" ? d3.filter(function (d6) {
+          return d6.kind === "trailer";
+        }) : d3.filter(function (d6) {
+          return d6.kind !== "promo";
+        });
+      if (d4.length || (d4 = d3), !d4.length) return Lampa.Noty.show(tr("nflx_err_play"));
+      var d5 = d4.map(function (d6) {
+        return {
+          title: cZ.title + (d6.name ? " \u2014 " + d6.name : ""),
+          url: d6.url
+        };
+      });
+      Lampa.Player.play(d5[0]), Lampa.Player.playlist(d5);
+    }, function () {
+      Lampa.Noty.show(tr("nflx_err_trailer"));
+    });
+  }
+  function bc(cZ) {
+    var d0 = {
+      title: cZ.title + " \u2014 Trailer",
+      url: "https://www.youtube.com/watch?v=" + cZ.youtube_trailer,
+      youtube: true,
+      icon: "<img class=\"size-youtube\" src=\"https://img.youtube.com/vi/" + cZ.youtube_trailer + "/default.jpg\" />"
+    };
+    Lampa.Player.play(d0), Lampa.Player.playlist([d0]);
+  }
+  function bd(cZ, d0, d1, d2) {
+    var d3 = aE(cZ);
+    if (!d3) return b0(cZ, firstEpisode(cZ, d1, d2));
+    var d4;
+    if (d3.season && d3.episode) {
+      var d5 = d1 ? d1(d3.season) : [],
+        d6 = d5.filter(function (d7) {
+          return d7.number === d3.episode;
+        })[0];
+      d4 = {
+        season: d3.season,
+        episode: d3.episode,
+        title: d3.episode + ". " + (d6 ? d6.name : ""),
+        episodes: d5
+      };
+    }
+    Lampa.Select.show({
+      title: cZ.title || "",
+      items: [{
+        title: tr("nflx_continue") + (d3.label ? " \xB7 " + d3.label : ""),
+        again: false
+      }, {
+        title: tr("nflx_play_start"),
+        again: true
+      }],
+      onSelect: function (d7) {
+        d7.again && (aC(d3), d0()), Lampa.Controller.toggle("content"), b0(cZ, d4);
+      },
+      onBack: function () {
+        Lampa.Controller.toggle("content");
+      }
+    });
+  }
+  function firstEpisode(cZ, d0, d1) {
+    if (cZ.media_type === "tv") {
+      var d2 = (cZ.seasons || []).map(function (d7) {
+          return d7.season_number;
+        }).filter(function (d7) {
+          return d7 > 0;
+        }),
+        d3 = d1 !== void 0 ? d1 : d2.length ? Math.min.apply(null, d2) : 1,
+        d4 = d0 ? d0(d3) : [],
+        d5 = d4[0],
+        d6 = d5 ? d5.number : 1;
+      return {
+        season: d3,
+        episode: d6,
+        title: d6 + ". " + (d5 ? d5.name : ""),
+        episodes: d4
+      };
+    }
+  }
+  var bg = 0,
+    bh = 1,
+    bi = 12000;
+  function bj() {
+    return Lampa.Storage.get("netflix_trailer_preview", "on") === "on";
+  }
+  var bk = /\.m3u8(\?|$)/i;
+  function useHls(cZ, d0, d1) {
+    return bk.test(cZ) && !d0 && !!d1 && typeof d1.isSupported == "function" && d1.isSupported();
+  }
+  var Preview = function () {
+      function cZ(d0) {
+        var d1 = this;
+        this.opts = d0, this.video = null, this.hls = null, this.timer = null, this.queue = [], this.playing = null, this.network = new Lampa.Reguest(), this.stripH = 0, this.frame = null, this.frameTimer = null, this.listening = false, this.fit = function () {
+          d1.video && d1.cover(d1.video, d1.video.videoWidth, d1.video.videoHeight), d1.frame && d1.cover(d1.frame, 16, 9, true);
+        }, this.next = function () {
+          if (d1.playing) {
+            var d2 = d1.queue.shift();
+            if (!d2) return d1.stop();
+            var d3 = d1.ensure();
+            d3.muted = d1.mode() === "muted", d3.style.display = "block", d1.teardownHls();
+            var d4 = !!(Lampa.Platform && Lampa.Platform.tv && Lampa.Platform.tv()),
+              d5 = window.Hls;
+            if (useHls(d2.url, d4, d5)) {
+              var d6 = new d5({
+                capLevelToPlayerSize: true,
+                maxBufferLength: 10,
+                maxMaxBufferLength: 15
+              });
+              d1.hls = d6, d6.on(d5.Events.MANIFEST_PARSED, function () {
+                var d8 = d3.play();
+                d8 && d8["catch"] && d8["catch"](function () {
+                  d1.next();
+                });
+              }), d6.on(d5.Events.ERROR, function (d8, d9) {
+                d9 && d9.fatal && d1.next();
+              }), d6.loadSource(d2.url), d6.attachMedia(d3);
+            } else {
+              d3.src = d2.url;
+              var d7 = d3.play();
+              d7 && d7["catch"] && d7["catch"](function () {
+                d1.next();
+              });
+            }
+          }
+        }, this.onMessage = function (d2) {
+          var d3 = d1.frame;
+          if (!(!d3 || !d3.contentWindow || d2.source !== d3.contentWindow || typeof d2.data != "string")) {
+            var d4 = null;
+            try {
+              d4 = JSON.parse(d2.data);
+            } catch (d6) {
+              return;
+            }
+            var d5 = d4 && d4.info && typeof d4.info.playerState == "number" ? d4.info.playerState : -1;
+            d5 === bh && d3.style.visibility !== "visible" ? (d1.frameTimer && (clearTimeout(d1.frameTimer), d1.frameTimer = null), d1.mode() === "on" && d1.command("unMute"), d3.style.visibility = "visible", d1.opts.onPlaying && d1.opts.onPlaying()) : d5 === bg && d1.stop();
+          }
+        };
+      }
+      return cZ.prototype.mode = function () {
+        return Lampa.Storage.get("netflix_preview", "on");
+      }, cZ.prototype.active = function () {
+        return this.playing !== null;
+      }, cZ.prototype.muted = function () {
+        return this.mode() !== "on";
+      }, cZ.prototype.setMuted = function (d0) {
+        Lampa.Storage.set("netflix_preview", d0 ? "muted" : "on"), this.video && (this.video.muted = d0), this.command(d0 ? "mute" : "unMute");
+      }, cZ.prototype.cover = function (d0, d1, d2, d3) {
+        var d4 = this.opts.box();
+        if (this.stripH && (d4 = {
+          w: d4.w,
+          h: Math.min(d4.h, this.stripH),
+          top: d4.top,
+          contain: d4.contain
+        }), !(!d1 || !d2 || !d4.w || !d4.h)) {
+          var d5 = d4.w,
+            d6 = Math.round(d5 * d2 / d1);
+          (d4.contain ? d6 > d4.h : d6 < d4.h) && (d6 = d4.h, d5 = Math.round(d6 * d1 / d2)), d0.style.width = d5 + "px", d0.style.height = d6 + "px", d0.style.left = Math.round((d4.w - d5) / 2) + "px", d0.style.top = ((d4.top || 0) + (d3 || d4.contain ? Math.round((d4.h - d6) / 2) : 0)) + "px";
+        }
+      }, cZ.prototype.ensure = function () {
+        var d0 = this;
+        if (this.video) return this.video;
+        var d1 = document.createElement("video");
+        d1.className = "nflx-preview", d1.setAttribute("playsinline", ""), d1.preload = "auto";
+        var d2 = this.opts.box();
+        return d1.style.width = d2.w + "px", d1.style.height = d2.h + "px", d1.addEventListener("loadedmetadata", this.fit), d1.addEventListener("playing", function () {
+          d0.opts.onPlaying && d0.opts.onPlaying();
+        }), d1.addEventListener("ended", this.next), d1.addEventListener("error", this.next), this.video = d1, this.opts.mount(d1), d1;
+      }, cZ.prototype.teardownHls = function () {
+        this.hls && (this.hls.destroy(), this.hls = null);
+      }, cZ.prototype.arm = function (d0, d1) {
+        var d2 = this,
+          d3 = d0 ? sourceIdOf(d0) : "",
+          d4 = d0 && !d3 && bj() && d0.youtube_trailer || "",
+          d5 = d3 ? providerOf(d0) + ":" + d3 : "yt:" + d4;
+        if (this.mode() === "off" || !d0 || !d3 && !d4) {
+          this.playing && this.stop();
+          return;
+        }
+        if (this.playing === d5) {
+          this.wanted = d1;
+          return;
+        }
+        this.stop(), this.playing = d5, this.wanted = d1;
+        var d6 = Date.now(),
+          d7 = !!d0.preview_now,
+          d8 = function () {
+            if (d2.timer = null, !d7 && d2.opts.busy && d2.opts.busy() && Date.now() - d6 < 12000) {
+              d2.timer = setTimeout(d8, 1000);
+              return;
+            }
+            if (d4) {
+              d2.playing === d5 && (!d2.wanted || d2.wanted()) && d2.youtube(d4);
+              return;
+            }
+            d2.network.native(previewUrl(d0), function (d9) {
+              d2.playing !== d5 || d2.wanted && !d2.wanted() || (d2.queue = d9 && d9.clips || [], d2.next());
+            }, function () {
+              d2.playing = null;
+            });
+          };
+        d7 ? d8() : this.timer = setTimeout(d8, 2500);
+      }, cZ.prototype.strip = function (d0) {
+        d0 = Math.max(0, Math.round(d0)), !(d0 === this.stripH || !this.video && !this.frame) && (this.stripH = d0, this.fit());
+      }, cZ.prototype.youtube = function (d0) {
+        var d1 = this,
+          d2 = this.ensureFrame();
+        d2.style.visibility = "hidden", d2.style.display = "block", this.fit();
+        var d3 = location.protocol + "//" + location.host;
+        d2.src = "https://www.youtube-nocookie.com/embed/" + d0 + "?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(d3), this.frameTimer = setTimeout(function () {
+          d1.frameTimer = null, d1.stop();
+        }, bi);
+      }, cZ.prototype.ensureFrame = function () {
+        var d0 = this;
+        if (this.frame) return this.frame;
+        var d1 = document.createElement("iframe");
+        return d1.className = "nflx-preview", d1.setAttribute("allow", "autoplay; encrypted-media"), d1.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"), d1.setAttribute("tabindex", "-1"), d1.style.border = "0", d1.style.pointerEvents = "none", d1.addEventListener("load", function () {
+          return d0.post({
+            event: "listening"
+          });
+        }), this.listening || (window.addEventListener("message", this.onMessage), this.listening = true), this.frame = d1, this.opts.mount(d1), d1;
+      }, cZ.prototype.post = function (d0) {
+        var d1 = this.frame && this.frame.contentWindow;
+        d1 && d1.postMessage(JSON.stringify(d0), "*");
+      }, cZ.prototype.command = function (d0) {
+        this.frame && this.frame.style.display === "block" && this.post({
+          event: "command",
+          func: d0,
+          args: []
+        });
+      }, cZ.prototype.stop = function () {
+        this.timer && (clearTimeout(this.timer), this.timer = null), this.frameTimer && (clearTimeout(this.frameTimer), this.frameTimer = null), this.frame && (this.frame.src = "about:blank", this.frame.style.display = "none", this.frame.style.visibility = "hidden"), this.queue = [], this.playing = null, this.wanted = void 0, this.teardownHls(), this.video && (this.video.pause(), this.video.removeAttribute("src"), this.video.load(), this.video.style.display = "none"), this.stripH = 0, this.opts.onStop && this.opts.onStop();
+      }, cZ.prototype.destroy = function () {
+        this.stop(), this.network.clear(), this.video && this.video.parentNode && this.video.parentNode.removeChild(this.video), this.video = null, this.frame && this.frame.parentNode && this.frame.parentNode.removeChild(this.frame), this.frame = null, this.listening && (window.removeEventListener("message", this.onMessage), this.listening = false);
+      }, cZ;
+    }(),
+    LATE_MS = 80,
+    bp = 16 * 1024 * 1024,
+    bq = 2 * 1024 * 1024,
+    bs = [],
+    bu = 0;
+  function bv(cZ) {
+    for (var d0 = 0; d0 < bs.length; d0++) if (bs[d0].url === cZ) {
+      var d1 = bs[d0];
+      return bs.splice(d0, 1), bs.push(d1), d1.img;
+    }
+    return null;
+  }
+  function bw(cZ, d0) {
+    var d1 = (d0.naturalWidth || 0) * (d0.naturalHeight || 0) * 4;
+    if (!(!d1 || d1 > bq)) {
+      for (bs.push({
+        url: cZ,
+        img: d0,
+        bytes: d1
+      }), bu += d1; bu > bp;) bu -= bs.shift().bytes;
+    }
+  }
+  function bx() {
+    return {
+      n: bs.length,
+      mb: Math.round(bu / 1048576)
+    };
+  }
+  var Art = function () {
+      function cZ(d0, d1) {
+        d1 === void 0 && (d1 = false), this.base = d0, this.webp = d1, this.onload = function () {}, this.cache = {}, this.queue = [];
+      }
+      return cZ.prototype.url = function (d0, d1, d2) {
+        if (d0.charAt(0) !== "/") return d0;
+        var d3;
+        if (!d1 || d0.indexOf("/img/") !== 0) d3 = this.base + d0;else {
+          var d4 = d0.split("?")[0];
+          d3 = this.base + "/img/fit/" + d1 + "/" + d4.slice(d4.lastIndexOf("/") + 1);
+        }
+        return d0.indexOf("/img/") === 0 && d0.indexOf(".svg") < 0 && (d3 += (d3.indexOf("?") >= 0 ? "&" : "?") + (this.webp ? "f=webp" : "f=jpeg")), d2 && (d3 += (d3.indexOf("?") >= 0 ? "&" : "?") + "s=1"), d3;
+      }, cZ.prototype.get = function (d0, d1, d2) {
+        return d0 ? this.want(this.url(d0, d1, d2), d2) : null;
+      }, cZ.prototype.keyFor = function (d0, d1, d2) {
+        return this.url(d0, d1, d2);
+      }, cZ.prototype.want = function (d0, d1) {
+        var d2 = this.cache[d0];
+        if (d2) return d2.img;
+        var d3 = bv(d0);
+        return this.cache[d0] = {
+          img: d3,
+          failed: false,
+          asked: Date.now()
+        }, d3 || (d1 ? this.queue.unshift(d0) : this.queue.push(d0)), d3;
+      }, cZ.prototype.tick = function (d0, d1, d2) {
+        if (!this.queue.length || d2 === false) return false;
+        for (var d3 = d0 < d1 ? 1 : 4, d4 = false; d3-- && this.queue.length;) {
+          var d5 = this.queue.shift(),
+            d6 = this.cache[d5];
+          !d6 || d6.img || (d4 = true, this.load(d5, d6));
+        }
+        return d4;
+      }, cZ.prototype.load = function (d0, d1) {
+        var d2 = this,
+          d3 = new Image();
+        d3.onload = function () {
+          d3.decode ? d3.decode().then(d4, d4) : d4();
+        }, d3.onerror = function () {
+          d1.failed = true;
+        };
+        function d4() {
+          d1.img || (d1.img = d3, bw(d0, d3), d2.onload());
+        }
+        d3.src = d0;
+      }, cZ.prototype.held = function () {
+        var d0 = 0,
+          d1 = 0;
+        for (var d2 in this.cache) {
+          var d3 = this.cache[d2].img;
+          d3 && (d0++, d1 += (d3.naturalWidth || 0) * (d3.naturalHeight || 0) * 4);
+        }
+        return {
+          n: d0,
+          mb: Math.round(d1 / 1048576)
+        };
+      }, cZ.prototype.pending = function () {
+        return this.queue.length;
+      }, cZ.prototype.pendingSince = function (d0, d1) {
+        var d2 = this.cache[this.url(d0, d1)];
+        return d2 && !d2.img && !d2.failed ? d2.asked : -1;
+      }, cZ.prototype.failed = function (d0, d1) {
+        var d2 = this.cache[this.url(d0, d1)];
+        return !!(d2 && d2.failed);
+      }, cZ.prototype.done = function (d0, d1, d2) {
+        delete this.cache[this.url(d0, d1, d2)];
+      }, cZ.prototype.keep = function (d0) {
+        var d1 = {},
+          d2;
+        for (d2 = 0; d2 < d0.length; d2++) d0[d2] && (d1[d0[d2]] = true);
+        for (var d3 in this.cache) d1[d3] || delete this.cache[d3];
+        var d4 = [];
+        for (d2 = 0; d2 < this.queue.length; d2++) d1[this.queue[d2]] && d4.push(this.queue[d2]);
+        this.queue = d4;
+      }, cZ;
+    }(),
+    bz = 0,
+    bA = 0;
+  function bB(cZ, d0) {
+    var d1 = document.createElement("canvas");
+    return d1.width = cZ, d1.height = d0, bz++, bA += cZ * d0 * 4, d1;
+  }
+  function bC(cZ) {
+    return cZ && cZ.width && (bz--, bA -= cZ.width * cZ.height * 4, cZ.width = 0), null;
+  }
+  function surfaceStats() {
+    return {
+      n: bz,
+      mb: Math.round(bA / 1048576)
+    };
+  }
+  function bE(cZ, d0, d1, d2, d3, d4, d5) {
+    var d6 = d0.naturalWidth || d0.width,
+      d7 = d0.naturalHeight || d0.height;
+    if (!(!d6 || !d7 || d1 <= 0 || d2 <= 0)) {
+      var d8 = d6,
+        d9 = d7;
+      d6 / d7 > d1 / d2 ? d8 = d7 * d1 / d2 : d9 = d6 * d2 / d1;
+      var da = d3 ? d3.x : 0.5,
+        db = d3 ? d3.y : 0.5,
+        dc = Math.max(0, Math.min(d6 - d8, da * d6 - d8 / 2)),
+        dd = Math.max(0, Math.min(d7 - d9, db * d7 - d9 / 2));
+      cZ.drawImage(d0, dc, dd, d8, d9, d4 || 0, d5 || 0, d1, d2);
+    }
+  }
+  function bF(cZ, d0, d1, d2, d3, d4) {
+    cZ.beginPath(), cZ.moveTo(d0 + d4, d1), cZ.arcTo(d0 + d2, d1, d0 + d2, d1 + d3, d4), cZ.arcTo(d0 + d2, d1 + d3, d0, d1 + d3, d4), cZ.arcTo(d0, d1 + d3, d0, d1, d4), cZ.arcTo(d0, d1, d0 + d2, d1, d4), cZ.closePath();
+  }
+  function bG(cZ, d0, d1) {
+    if (cZ.measureText(d0).width <= d1) return d0;
+    for (var d2 = d0; d2.length > 1 && cZ.measureText(d2 + "\u2026").width > d1;) d2 = d2.slice(0, -1);
+    return d2 + "\u2026";
+  }
+  function bH(cZ, d0, d1, d2, d3) {
+    for (var d4 = d1, d5 = 0; d5 < d0.length; d5++) cZ.fillText(d0[d5], d4, d2), d4 += cZ.measureText(d0[d5]).width + d3;
+  }
+  function bI(cZ, d0, d1, d2) {
+    for (var d3 = String(d0).split(" "), d4 = "", d5 = [], d6 = 0; d6 < d3.length && d5.length < d2; d6++) {
+      var d7 = d4 ? d4 + " " + d3[d6] : d3[d6];
+      cZ.measureText(d7).width > d1 && d4 ? (d5.push(d4), d4 = d3[d6]) : d4 = d7;
+    }
+    return d5.length < d2 && d4 ? d5.push(d4) : d4 && (d5[d5.length - 1] = bG(cZ, d5[d5.length - 1] + " " + d4, d1)), d5;
+  }
+  function bJ(cZ) {
+    return cZ >= 1000000 ? Math.round(cZ / 100000) / 10 + "M" : cZ >= 1000 ? Math.round(cZ / 100) / 10 + "K" : String(cZ);
+  }
+  var bK = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#$%*+,-.:;=?@[]^_{|}~",
+    bL = 12;
+  function bM(cZ, d0, d1) {
+    for (var d2 = 0, d3 = d0; d3 < d1; d3++) {
+      var d4 = bK.indexOf(cZ.charAt(d3));
+      if (d4 < 0) return -1;
+      d2 = d2 * 83 + d4;
+    }
+    return d2;
+  }
+  function bN(cZ) {
+    var d0 = cZ / 255;
+    return d0 <= 0.04045 ? d0 / 12.92 : Math.pow((d0 + 0.055) / 1.055, 2.4);
+  }
+  function bO(cZ) {
+    var d0 = cZ < 0 ? 0 : cZ > 1 ? 1 : cZ;
+    return Math.round((d0 <= 0.0031308 ? d0 * 12.92 : 1.055 * Math.pow(d0, 1 / 2.4) - 0.055) * 255);
+  }
+  function blur(cZ) {
+    if (!cZ || cZ.length < 6) return null;
+    var d0 = bM(cZ, 0, 1);
+    if (d0 < 0) return null;
+    var d1 = d0 % 9 + 1,
+      d2 = Math.floor(d0 / 9) + 1;
+    if (cZ.length !== 4 + 2 * d1 * d2) return null;
+    var d3 = bM(cZ, 1, 2),
+      d4 = bM(cZ, 2, 6);
+    if (d3 < 0 || d4 < 0) return null;
+    for (var d5 = (d3 + 1) / 166, d6 = [[bN(d4 >> 16 & 255), bN(d4 >> 8 & 255), bN(d4 & 255)]], d7 = 1; d7 < d1 * d2; d7++) {
+      var d8 = bM(cZ, 4 + d7 * 2, 6 + d7 * 2);
+      if (d8 < 0) return null;
+      for (var d9 = [Math.floor(d8 / 361), Math.floor(d8 / 19) % 19, d8 % 19], da = [], db = 0; db < 3; db++) {
+        var dc = (d9[db] - 9) / 9;
+        da.push(dc * dc * (dc < 0 ? -1 : 1) * d5);
+      }
+      d6.push(da);
+    }
+    for (var dd = bB(bL, bL), df = dd.getContext("2d"), dg = df.createImageData(bL, bL), dh = [], di = [], d7 = 0; d7 < d1; d7++) for (var dj = 0; dj < bL; dj++) dh[d7 * bL + dj] = Math.cos(Math.PI * dj * d7 / bL);
+    for (var db = 0; db < d2; db++) for (var dk = 0; dk < bL; dk++) di[db * bL + dk] = Math.cos(Math.PI * dk * db / bL);
+    for (var dl = [], dm = [], dp = [], dk = 0; dk < bL; dk++) {
+      for (var d7 = 0; d7 < d1; d7++) {
+        for (var dq = 0, ds = 0, du = 0, db = 0; db < d2; db++) {
+          var da = d6[db * d1 + d7],
+            dv = di[db * bL + dk];
+          dq += da[0] * dv, ds += da[1] * dv, du += da[2] * dv;
+        }
+        dl[d7] = dq, dm[d7] = ds, dp[d7] = du;
+      }
+      for (var dj = 0; dj < bL; dj++) {
+        for (var dw = 0, dx = 0, dy = 0, d7 = 0; d7 < d1; d7++) {
+          var dz = dh[d7 * bL + dj];
+          dw += dl[d7] * dz, dx += dm[d7] * dz, dy += dp[d7] * dz;
+        }
+        var dA = (dk * bL + dj) * 4;
+        dg.data[dA] = bO(dw), dg.data[dA + 1] = bO(dx), dg.data[dA + 2] = bO(dy), dg.data[dA + 3] = 255;
+      }
+    }
+    return df.putImageData(dg, 0, 0), dd;
+  }
+  var bQ = null,
+    bR = "Roboto,Arial,sans-serif";
+  function bS(cZ, d0, d1) {
+    var d2 = Math.round(d1 * 0.5),
+      d3 = cZ.createLinearGradient(0, d1 - d2, 0, d1);
+    d3.addColorStop(0, "rgba(0,0,0,0)"), d3.addColorStop(0.45, "rgba(0,0,0,.45)"), d3.addColorStop(1, "rgba(0,0,0,.8)"), cZ.fillStyle = d3, cZ.fillRect(0, d1 - d2, d0, d2);
+  }
+  function bT(cZ, d0) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(cZ)) return "#232323";
+    var d1 = parseInt(cZ.slice(1), 16);
+    return "rgba(" + (d1 >> 16 & 255) + "," + (d1 >> 8 & 255) + "," + (d1 & 255) + "," + d0 + ")";
+  }
+  var bU = {},
+    bV = {};
+  function badgeSrc(cZ) {
+    return /^((https?:)?\/\/|data:)/.test(cZ) ? cZ : serverBaseUrl() + cZ;
+  }
+  function bX(cZ, d0) {
+    var d1 = bU[cZ];
+    if (d1 !== void 0) {
+      if (d1 === null) {
+        var d2 = bV[cZ];
+        d2.indexOf(d0) < 0 && d2.push(d0);
+      }
+      return d1;
+    }
+    bU[cZ] = null, bV[cZ] = [d0];
+    var d3 = new Image(),
+      d4 = function (d5) {
+        bU[cZ] = d5, d3.onload = d3.onerror = null;
+        var d6 = bV[cZ];
+        bV[cZ] = [];
+        for (var d7 = 0; d7 < d6.length; d7++) d6[d7].onload();
+      };
+    return d3.onload = function () {
+      var d5 = function () {
+        d4(d3);
+      };
+      d3.decode ? d3.decode().then(d5, d5) : d5();
+    }, d3.onerror = function () {
+      d4(false);
+    }, d3.src = badgeSrc(cZ), null;
+  }
+  function bY(cZ) {
+    if (cZ) {
+      for (var d0 = 0; d0 < cZ.length; d0++) bC(cZ[d0].off), bC(cZ[d0].focus);
+    }
+  }
+  function bZ(cZ) {
+    cZ.bmp && (bC(cZ.bmp), cZ.bmp = null), cZ.meta && (bC(cZ.meta), cZ.meta = null), cZ.blurBmp && (bC(cZ.blurBmp), cZ.blurBmp = void 0);
+  }
+  var Renderer = function () {
+    function cZ(d0, d1, d2) {
+      this.geom = d1, this.art = d2, this.row = 0, this.col = 0, this.heroCol = -1, this.scrollY = 0, this.panX = 0, this.live = false, this.fadeBottom = true, this.showFocus = true, this.glass = false, this.stripStyle = "icons", this.sceneData = {
+        hero: null,
+        rows: [],
+        height: 0
+      }, this.heroBmp = null, this.hintBmp = null, this.ringBmp = null, this.openedAt = 0, this.cardArtStages = false, this.hideSynopsis = false, this.heroStage = "", this.now = 0, this.waiting = false, this.heroBlurBmp = null, this.heroBlurKey = "", this.heroKey = "", this.heroBtns = null, this.heroBtnKey = "", this.bottomFade = null, this.budget = 0, this.starved = false, this.hintSeen = false, this.ctx = d0.getContext("2d"), this.titleFont = "700 " + d1.titleSize + "px " + bR, this.metaFont = d1.metaSize + "px " + bR, this.yearFont = d1.metaYearSize + "px " + bR;
+    }
+    return cZ.prototype.heroCount = function () {
+      return this.sceneData.hero ? this.sceneData.hero.buttons.length : 0;
+    }, cZ.prototype.heroButton = function () {
+      var d0 = this.sceneData.hero;
+      return d0 && this.heroCol >= 0 && d0.buttons[this.heroCol] || null;
+    }, cZ.prototype.hitTest = function (d0, d1) {
+      var d2 = this.geom,
+        d3 = this.sceneData.hero;
+      if (d3 && d3.buttons.length) {
+        var d4 = Math.round(-this.scrollY) + d2.heroH - d2.heroBottom - d2.btnH;
+        {
+          for (var d5 = this.faces(d3.buttons), d6 = 0; d6 < d5.length; d6++) if (d1 >= d4 + d5[d6].y && d1 <= d4 + d5[d6].y + d2.btnH && d0 >= d5[d6].x && d0 <= d5[d6].x + d5[d6].w) return {
+            button: d6
+          };
+        }
+      }
+      var d7 = this.rowAt(d1);
+      if (d7 < 0) return null;
+      var d8 = this.sceneData.rows[d7],
+        d9 = Math.round(d8.y - this.scrollY) + rowTitleH(d8, d2);
+      if (d1 < d9) return null;
+      for (var da = d0 + (d7 === this.row ? this.panX : d8.pan), db = 0; db < d8.cards.length; db++) if (da >= d8.cards[db].x && da <= d8.cards[db].x + d8.cardW) return {
+        row: d7,
+        col: db
+      };
+      return null;
+    }, cZ.prototype.composed = function () {
+      for (var d0 = 0, d1 = this.sceneData.rows, d2 = 0; d2 < d1.length; d2++) for (var d3 = 0; d3 < d1[d2].cards.length; d3++) d1[d2].cards[d3].bmp && d0++;
+      return d0;
+    }, cZ.prototype.hud = function (d0, d1) {
+      var d2 = this.ctx,
+        d3 = this.geom,
+        d4 = Math.round(1.2 * d3.em),
+        d5 = Math.min(d3.w, Math.round((d1 ? 26 : 19) * d3.em)),
+        d6 = d3.narrow ? Math.round(d3.headH) : d3.h - d4;
+      if (d2.fillStyle = "rgba(0,0,0,0.65)", d2.fillRect(d3.w - d5, d6, d5, d4), d2.fillStyle = "#3f6", d2.font = Math.round(0.55 * d3.em) + "px monospace", d2.textAlign = "left", d2.textBaseline = "middle", d2.fillText(d0, d3.w - d5 + Math.round(0.4 * d3.em), d6 + Math.round(d4 / 2)), d1) {
+        var d7 = d3.narrow ? d6 + d4 : d6 - d4;
+        d2.fillStyle = "rgba(0,0,0,0.65)", d2.fillRect(d3.w - d5, d7, d5, d4), d2.fillStyle = "#fc3", d2.fillText(d1, d3.w - d5 + Math.round(0.4 * d3.em), d7 + Math.round(d4 / 2));
+      }
+      d2.textBaseline = "alphabetic";
+    }, cZ.prototype.rowAt = function (d0) {
+      for (var d1 = this.geom, d2 = this.sceneData.rows, d3 = 0; d3 < d2.length; d3++) {
+        var d4 = d2[d3];
+        if (!d4.skeleton) {
+          var d5 = Math.round(d4.y - this.scrollY);
+          if (d0 >= d5 && d0 <= d5 + rowTitleH(d4, d1) + d4.cardH + rowMetaH(d4, d1)) return d3;
+        }
+      }
+      return -1;
+    }, cZ.prototype.setScene = function (d0) {
+      this.sceneData = d0, this.heroBmp = bC(this.heroBmp), this.heroKey = "", this.hintBmp = bC(this.hintBmp), this.ringBmp = bC(this.ringBmp), this.openedAt = Date.now();
+    }, cZ.prototype.setLive = function (d0) {
+      this.live = !!d0;
+    }, cZ.prototype.scene = function () {
+      return this.sceneData;
+    }, cZ.prototype.setHero = function (d0) {
+      this.sceneData.hero = d0, this.heroBmp = bC(this.heroBmp), this.heroKey = "";
+    }, cZ.prototype.draw = function (d0, d1) {
+      var d2 = this.ctx,
+        d3 = this.geom,
+        d4 = this.sceneData;
+      this.budget = d0 === false ? 0 : d1 || 1, this.starved = false, this.waiting = false, this.now = Date.now(), d2.fillStyle = "#0d0d0d", d2.fillRect(0, 0, d3.w, d3.h), this.live && d4.hero && d2.clearRect(0, 0, d3.w, Math.max(0, (d3.narrow ? d3.bannerTop + d3.bannerH : d3.heroH) - Math.round(this.scrollY))), d4.hero && this.hero(d4.hero);
+      for (var d5 = 0; d5 < d4.rows.length; d5++) this.paintRow(d4.rows[d5], d5);
+      return this.stripHintBubble(), this.fadeOut(), this.starved || this.waiting;
+    }, cZ.prototype.late = function (d0, d1) {
+      var d2 = this.art.pendingSince(d0, d1);
+      return d2 < 0 || this.now - d2 >= LATE_MS ? true : (this.waiting = true, false);
+    }, cZ.prototype.fadeOut = function () {
+      var d0 = this.ctx,
+        d1 = this.geom,
+        d2 = this.sceneData;
+      if (!(!this.fadeBottom || d2.height - d1.h - this.scrollY < 1)) {
+        var d3 = d2.rows[1];
+        d3 && d3.y - this.scrollY >= d1.h || (this.bottomFade || (this.bottomFade = d0.createLinearGradient(0, d1.h - d1.fadeH, 0, d1.h), this.bottomFade.addColorStop(0, "rgba(13,13,13,0)"), this.bottomFade.addColorStop(1, "#0d0d0d")), d0.fillStyle = this.bottomFade, d0.fillRect(0, d1.h - d1.fadeH, d1.w, d1.fadeH));
+      }
+    }, cZ.prototype.hintBox = function () {
+      return stripHint(this.sceneData, this.geom, this.now - this.openedAt, this.hintSeen || this.showFocus && this.heroCol < 0 && this.row === 0);
+    }, cZ.prototype.hintBobbing = function () {
+      return !!this.hintBox() && this.now - this.openedAt < HINT_BOB_MS;
+    }, cZ.prototype.stripHintBubble = function () {
+      var d0 = this.hintBox();
+      if (d0) {
+        var d1 = this.ctx,
+          d2 = Math.round(d0.top - this.scrollY);
+        if (!(d2 + d0.h < 0)) {
+          if (d0.ring) {
+            this.ringBmp || (this.ringBmp = this.composeRing(d0.ring));
+            var d3 = this.ringBmp,
+              d4 = Math.round((d3.width - d0.ring.w) / 2);
+            d1.globalAlpha = 0.35 + 0.65 * d0.pulse, d1.drawImage(d3, d0.ring.x - d4, d2 - d4), d1.globalAlpha = 1;
+          }
+          this.hintBmp || (this.hintBmp = this.composeHint(d0));
+          var d5 = this.hintBmp,
+            d6 = 1 + 0.05 * d0.pulse,
+            d7 = Math.round(d5.width * d6),
+            d8 = Math.round(d5.height * d6);
+          d1.drawImage(d5, Math.round(d0.right) - d7, d2 + Math.round((d5.height - d8) / 2), d7, d8);
+        }
+      }
+    }, cZ.prototype.composeRing = function (d0) {
+      var d1 = this.em(0.25),
+        d2 = this.em(0.15),
+        d3 = d1 + d2,
+        d4 = bB(d0.w + 2 * d3, d0.h + 2 * d3),
+        d5 = d4.getContext("2d");
+      return bF(d5, d2 / 2, d2 / 2, d4.width - d2, d4.height - d2, this.em(0.3) + d1 + d2 / 2), d5.lineWidth = d2, d5.strokeStyle = "#34c759", d5.stroke(), d4;
+    }, cZ.prototype.composeHint = function (d0) {
+      var d1 = "700 " + this.em(0.85) + "px " + bR,
+        d2 = "800 " + this.em(0.7) + "px " + bR,
+        d3 = this.em(0.8),
+        d4 = this.em(0.35),
+        d5 = this.em(0.06),
+        d6 = this.em(0.5),
+        d7 = this.em(0.45),
+        d8 = this.em(0.3),
+        d9 = tr("nflx_new"),
+        da = this.ctx;
+      da.font = d1;
+      var db = Math.round(da.measureText(d0.text).width);
+      da.font = d2;
+      var dc = Math.round(da.measureText(d9).width + d5 * (d9.length - 1)),
+        dd = dc + 2 * d4,
+        df = this.em(0.7) + 2 * d4,
+        dg = d3 + dd + d6 + db + d3,
+        dh = bB(dg + d7, d0.h),
+        di = dh.getContext("2d"),
+        dj = Math.round(d0.h / 2);
+      bF(di, 0, 0, dg, d0.h, d8), di.moveTo(dg, dj - d7), di.lineTo(dg + d7, dj), di.lineTo(dg, dj + d7), di.closePath(), di.fillStyle = "rgba(255,255,255,0.94)", di.fill();
+      var dk = dj - Math.round(df / 2),
+        dl = di.createLinearGradient(d3, dk, d3 + dd, dk + df);
+      return dl.addColorStop(0, "#34c759"), dl.addColorStop(1, "#1db954"), bF(di, d3, dk, dd, df, Math.round(df / 2.6)), di.fillStyle = dl, di.fill(), di.textAlign = "left", di.textBaseline = "middle", di.font = d2, di.fillStyle = "#ffffff", bH(di, d9, d3 + d4, dj, d5), di.font = d1, di.fillStyle = "#0d0d0d", di.fillText(d0.text, d3 + dd + d6, dj), dh;
+    }, cZ.prototype.hero = function (d0) {
+      var d1 = this.ctx,
+        d2 = this.geom,
+        d3 = Math.round(-this.scrollY);
+      if (!(d3 + d2.heroH <= 0)) {
+        var d4 = this.art.get(d0.art, 0),
+          d5 = d0.focus,
+          d6 = false,
+          d7 = d0.data ? String(d0.data.netflix_id || d0.data.tmdb_id || "") : "";
+        !d4 && bQ && (bQ.url === d0.art || d7 && bQ.id === d7) ? (d4 = bQ.img, d5 = bQ.focus, d6 = true) : d4 && d0.art && (bQ = {
+          url: d0.art,
+          id: d7,
+          img: d4,
+          focus: d0.focus
+        });
+        var d8 = !d4 && !!d0.art && this.late(d0.art, 0),
+          d9 = d4 || !d8 ? null : this.art.get(d0.art, HERO_LOW, true),
+          da = d4 || d9 || !d8 ? null : this.heroBlur(d0);
+        this.heroStage = this.live ? "live" : d4 ? d6 ? "held" : "art" : d9 ? "standin" : da ? "hash" : "none";
+        var db = d0.logo ? this.art.get(d0.logo, heroLogoWidth(d2)) : null,
+          dc = !!d0.logo && !db && !this.art.failed(d0.logo, heroLogoWidth(d2)),
+          dd = (d4 ? "1" : "0") + (db ? "1" : "0") + (dc ? "1" : "0");
+        if (d0.reactions) for (var df = 0; df < d0.reactions.length; df++) {
+          var dg = d0.reactions[df];
+          dd += "|" + dg.type + ":" + dg.count + (dg.mine ? "*" : "") + (dg.icon ? "+" : "-");
+        }
+        (!this.heroBmp || this.heroKey !== dd) && (bC(this.heroBmp), this.heroBmp = this.composeHero(d0, db, dc), this.heroKey = dd);
+        var dh = Math.max(0, -d3),
+          di = Math.min(d2.heroH - dh, d2.h - Math.max(0, d3));
+        if (!(di <= 0)) {
+          if (!this.live) {
+            var dj = d4 || d9;
+            var picture = dj || da;
+            if (picture) this.containedHeroImage(d1, picture, d3);
+          }
+          d1.drawImage(this.heroBmp, 0, dh, d2.w, di, 0, d3 + dh, d2.w, di), this.heroButtons(d3, d0);
+        }
+      }
+    }, cZ.prototype.containedHeroImage = function (ctx, image, offset) {
+      var geom = this.geom, boxHeight = geom.narrow ? geom.bannerH : geom.heroH;
+      var top = geom.narrow ? geom.bannerTop : 0;
+      var scale = Math.min(geom.w / image.width, boxHeight / image.height);
+      var width = image.width * scale, height = image.height * scale;
+      ctx.drawImage(image, (geom.w - width) / 2, offset + top + (boxHeight - height) / 2, width, height);
+    }, cZ.prototype.wordmark = function (d0, d1, d2, d3) {
+      for (var d4 = Math.round(d2 * 0.7), d5 = Math.round(d3 * 0.34), d6 = Math.max(this.em(0.8), Math.round(d3 * 0.09)), d7 = Math.round(d3 * 0.17), d8 = [];;) {
+        d0.font = "900 " + d7 + "px " + bR, d8 = bI(d0, d1, d4, 2);
+        for (var d9 = d8.join(" ") === d1 && d8.length * d7 * 1.05 <= d5, da = 0; d9 && da < d8.length; da++) d9 = d0.measureText(d8[da]).width <= d4;
+        if (d9 || d7 <= d6) break;
+        d7 = Math.max(d6, Math.round(d7 * 0.9));
+      }
+      d0.fillStyle = "#fff", d0.textAlign = "left", d0.textBaseline = "alphabetic";
+      for (var db = Math.round(d7 * 1.05), dc = d3 - this.em(0.6), da = 0; da < d8.length; da++) d0.fillText(bG(d0, d8[da], d4), this.em(0.5), dc - (d8.length - 1 - da) * db);
+    }, cZ.prototype.cornerBadges = function (d0, d1, d2) {
+      var d3 = this.em(0.35),
+        d4 = this.em(1.15),
+        d5 = Math.round(d4 * 0.32),
+        d6 = Math.round(d4 * 0.46),
+        d7 = Math.round(d4 * 0.28),
+        d8 = {
+          tl: d3,
+          tr: d3
+        };
+      d0.font = "700 " + this.em(0.7) + "px " + bR, d0.textBaseline = "middle", d0.textAlign = "left";
+      for (var d9 = 0; d9 < d1.length; d9++) {
+        var da = d1[d9],
+          db = Math.round(d0.measureText(da.text).width),
+          dc = da.icon ? d6 + d7 : 0,
+          dd = d5 * 2 + dc + db,
+          df = d8[da.corner],
+          dg = da.corner === "tl" ? d3 : d2 - d3 - dd;
+        bF(d0, dg, df, dd, d4, Math.round(d4 / 2)), d0.fillStyle = da.bg, d0.fill();
+        var dh = dg + d5;
+        da.icon === "eye" && (this.eyeGlyph(d0, dh + d6 / 2, df + d4 / 2, d6), dh += dc), d0.fillStyle = "#fff", d0.fillText(da.text, dh, df + d4 / 2 + 1), d8[da.corner] = df + d4 + Math.round(0.3 * this.geom.em);
+      }
+    }, cZ.prototype.eyeGlyph = function (d0, d1, d2, d3) {
+      var d4 = d3 / 2,
+        d5 = d3 * 0.3;
+      d0.strokeStyle = "#fff", d0.lineWidth = Math.max(1, Math.round(d3 * 0.16)), d0.lineCap = "round", d0.beginPath(), d0.arc(d1, d2 + d5, d4, Math.PI * 1.2, Math.PI * 1.8), d0.stroke(), d0.beginPath(), d0.arc(d1, d2 - d5, d4, Math.PI * 0.2, Math.PI * 0.8), d0.stroke(), d0.fillStyle = "#fff", d0.beginPath(), d0.arc(d1, d2, Math.max(1, d3 * 0.15), 0, Math.PI * 2), d0.fill();
+    }, cZ.prototype.heroBlur = function (d0) {
+      var d1 = d0.data ? blurOf(d0.data, d0.art) : null;
+      return d1 ? (this.heroBlurKey !== d1 && (bC(this.heroBlurBmp), this.heroBlurBmp = blur(d1), this.heroBlurKey = d1), this.heroBlurBmp) : null;
+    }, cZ.prototype.heroButtons = function (d0, d1) {
+      var d2 = this.ctx,
+        d3 = this.geom,
+        d4 = this.faces(d1.buttons),
+        d5 = d0 + d3.heroH - d3.heroBottom - d3.btnH;
+      if (!(d5 + d3.btnH < 0 || d5 > d3.h)) for (var d6 = 0; d6 < d4.length; d6++) {
+        var d7 = d4[d6];
+        if (this.heroCol !== d6 || !this.showFocus) {
+          d2.drawImage(d7.off, d7.x, d5 + d7.y);
+          continue;
+        }
+        var d8 = Math.round(d7.w * 1.03),
+          d9 = Math.round(d3.btnH * 1.03);
+        d2.drawImage(d7.focus, d7.x - Math.round((d8 - d7.w) / 2), d5 + d7.y - Math.round((d9 - d3.btnH) / 2), d8, d9);
+        d2.strokeStyle = "#fff", d2.lineWidth = Math.max(2, Math.round(0.12 * d3.em));
+        bF(d2, d7.x - 4, d5 + d7.y - 4, d7.w + 8, d3.btnH + 8, d3.radius + 4), d2.stroke();
+      }
+    }, cZ.prototype.faces = function (d0) {
+      for (var d1 = this.glass ? "glass\n" : "", d2 = 0; d2 < d0.length; d2++) d1 += (d0[d2].icon || "") + d0[d2].text + "\n";
+      if (this.heroBtns && this.heroBtnKey === d1) return this.heroBtns;
+      bY(this.heroBtns);
+      var d3 = this.geom,
+        d4 = "700 " + d3.btnSize + "px " + bR;
+      this.ctx.font = d4;
+      var row = 0, available = d3.w - d3.heroLeft * 2;
+      for (var d5 = d3.heroLeft, d6 = [], d7 = 0; d7 < d0.length; d7++) {
+        var d8 = Math.min(available, d0[d7].icon ? d3.btnH : Math.round(this.ctx.measureText(d0[d7].text).width) + d3.btnPadX * 2);
+        if (d5 > d3.heroLeft && d5 + d8 > d3.w - d3.heroLeft) {
+          row++, d5 = d3.heroLeft;
+        }
+        d6.push({
+          x: d5,
+          y: row * (d3.btnH + d3.btnGap),
+          w: d8,
+          off: this.face(d0[d7], d8, d4, false),
+          focus: this.face(d0[d7], d8, d4, true)
+        }), d5 += d8 + d3.btnGap;
+      }
+      for (var index = 0; index < d6.length; index++) d6[index].y -= row * (d3.btnH + d3.btnGap);
+      return this.heroBtns = d6, this.heroBtnKey = d1, d6;
+    }, cZ.prototype.face = function (d0, d1, d2, d3) {
+      var d4 = this.geom,
+        d5 = bB(d1, d4.btnH),
+        d6 = d5.getContext("2d"),
+        d7 = d0.icon ? d4.btnH / 2 : this.glass ? Math.round(0.7 * d4.em) : d4.radius;
+      if (bF(d6, 0, 0, d1, d4.btnH, d7), d6.clip(), this.glass ? (d6.fillStyle = d3 ? "rgba(255,255,255,.9)" : "rgba(255,255,255,.16)", d6.fillRect(0, 0, d1, d4.btnH), bF(d6, 0.75, 0.75, d1 - 1.5, d4.btnH - 1.5, d7 - 0.75), d6.strokeStyle = d3 ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.28)", d6.lineWidth = 1.5, d6.stroke()) : (d6.fillStyle = d3 || d0.id === "play" ? "#f1f1f1" : "#242424", d6.fillRect(0, 0, d1, d4.btnH)), d6.fillStyle = d3 || d0.id === "play" ? "#0d0d0d" : "#f1f1f1", d6.textAlign = "center", d6.textBaseline = "middle", d0.icon) {
+        var d8 = d1 / 2,
+          d9 = d4.btnH / 2,
+          da = d4.btnH * 0.28;
+        if (d6.strokeStyle = d6.fillStyle, d6.lineWidth = Math.max(1.5, d4.btnH * 0.06), d0.icon === "info") return d6.beginPath(), d6.arc(d8, d9, da, 0, Math.PI * 2), d6.stroke(), d6.font = "800 " + Math.round(da * 1.5) + "px " + bR, d6.fillText("i", d8, d9 + da * 0.08), d5;
+        if (d0.icon === "check" || d0.icon === "checked") return d6.beginPath(), d6.arc(d8, d9, da, 0, Math.PI * 2), d0.icon === "checked" ? (d6.fill(), d6.strokeStyle = d3 || d0.id === "play" ? "#fff" : this.glass ? "rgba(0,0,0,.6)" : "#000") : d6.stroke(), d6.lineCap = "round", d6.lineJoin = "round", d6.lineWidth = Math.max(2, d4.btnH * 0.08), d6.beginPath(), d6.moveTo(d8 - da * 0.45, d9 + da * 0.02), d6.lineTo(d8 - da * 0.12, d9 + da * 0.38), d6.lineTo(d8 + da * 0.5, d9 - da * 0.35), d6.stroke(), d5;
+        if (d0.icon === "react") return d6.beginPath(), d6.arc(d8, d9, da, 0, Math.PI * 2), d6.stroke(), d6.beginPath(), d6.arc(d8 - da * 0.35, d9 - da * 0.25, da * 0.12, 0, Math.PI * 2), d6.arc(d8 + da * 0.35, d9 - da * 0.25, da * 0.12, 0, Math.PI * 2), d6.fill(), d6.beginPath(), d6.arc(d8, d9 + da * 0.05, da * 0.55, Math.PI * 0.15, Math.PI * 0.85), d6.stroke(), d5;
+        var db = da * 0.9;
+        return d6.beginPath(), d6.moveTo(d8 - db * 0.9, d9 - db * 0.35), d6.lineTo(d8 - db * 0.45, d9 - db * 0.35), d6.lineTo(d8 + db * 0.05, d9 - db * 0.8), d6.lineTo(d8 + db * 0.05, d9 + db * 0.8), d6.lineTo(d8 - db * 0.45, d9 + db * 0.35), d6.lineTo(d8 - db * 0.9, d9 + db * 0.35), d6.closePath(), d6.fill(), d6.lineCap = "round", d0.icon === "sound" ? (d6.beginPath(), d6.arc(d8 + db * 0.1, d9, db * 0.5, -Math.PI / 4, Math.PI / 4), d6.stroke(), d6.beginPath(), d6.arc(d8 + db * 0.1, d9, db * 0.9, -Math.PI / 4, Math.PI / 4), d6.stroke()) : (d6.beginPath(), d6.moveTo(d8 + db * 0.3, d9 - db * 0.4), d6.lineTo(d8 + db * 1, d9 + db * 0.4), d6.moveTo(d8 + db * 1, d9 - db * 0.4), d6.lineTo(d8 + db * 0.3, d9 + db * 0.4), d6.stroke()), d5;
+      }
+      return d6.font = d2, d6.fillText(bG(d6, d0.text, d1 - d4.btnPadX), Math.round(d1 / 2), Math.round(d4.btnH / 2)), d5;
+    }, cZ.prototype.scoreLine = function (d0, d1, d2, d3) {
+      var d4 = this.geom.em,
+        d5 = Math.round(1.1 * d4),
+        d6 = d3 - 0.36 * d4,
+        d7 = 0.95 * d4;
+      d0.font = "700 " + Math.round(1 * d4) + "px " + bR, d0.textBaseline = "alphabetic";
+      var d8 = function (du) {
+          d0.fillStyle = "#fff", d0.fillText(du, d2, d3), d2 += Math.round(d0.measureText(du).width) + d5;
+        },
+        d9 = function (du, dv, dw) {
+          d0.save(), d0.font = "800 " + Math.round(0.62 * d4) + "px " + bR;
+          var dx = Math.round(d0.measureText(du).width) + Math.round(0.5 * d4),
+            dy = Math.round(0.8 * d4),
+            dz = Math.round(d6 - dy / 2);
+          d0.fillStyle = dv, bF(d0, d2, dz, dx, dy, Math.round(0.15 * d4)), d0.fill(), d0.fillStyle = dw, d0.textAlign = "center", d0.textBaseline = "middle", d0.fillText(du, d2 + dx / 2, dz + dy / 2 + 1), d0.restore(), d0.font = "700 " + Math.round(1 * d4) + "px " + bR, d0.textAlign = "left", d0.textBaseline = "alphabetic", d2 += dx + Math.round(0.45 * d4);
+        };
+      if (d1.imdb !== null && (d9("IMDb", "#f5c518", "#000"), d8(d1.imdb.toFixed(1))), d1.tmdb !== null && (d9("TMDB", "#01b4e4", "#0d253f"), d8(d1.tmdb.toFixed(1))), d1.tomatometer !== null && !this.geom.narrow) {
+        var da = d1.tomatometer >= 60,
+          db = d7 * 0.48,
+          dc = d2 + d7 / 2,
+          dd = da ? d6 + db * 0.2 : d6;
+        if (d0.fillStyle = da ? "#fa320a" : "#0ac855", d0.beginPath(), da) d0.arc(dc, dd, db, 0, Math.PI * 2);else {
+          for (var df = 0; df < 12; df++) {
+            var dg = df / 12 * Math.PI * 2,
+              dh = db * (df % 2 ? 1.05 : 0.7),
+              di = dc + Math.cos(dg) * dh,
+              dj = dd + Math.sin(dg) * dh;
+            df ? d0.lineTo(di, dj) : d0.moveTo(di, dj);
+          }
+          d0.closePath();
+        }
+        d0.fill(), da && (d0.fillStyle = "#0ac855", d0.beginPath(), d0.ellipse(dc + db * 0.25, dd - db * 0.95, db * 0.55, db * 0.25, -0.5, 0, Math.PI * 2), d0.fill()), d2 += Math.round(d7) + Math.round(0.4 * d4), d8(d1.tomatometer + "%");
+      }
+      if (d1.audience !== null && !this.geom.narrow) {
+        var da = d1.audience >= 60,
+          dk = d7 * 0.8,
+          dl = d2 + (d7 - dk) / 2,
+          dm = d6 - d7 / 2,
+          dp = d7 * 0.62,
+          dq = d6 + d7 / 2 - dp;
+        d0.save(), d0.beginPath(), d0.moveTo(dl, dq), d0.lineTo(dl + dk, dq), d0.lineTo(dl + dk * 0.85, dq + dp), d0.lineTo(dl + dk * 0.15, dq + dp), d0.closePath(), d0.clip(), d0.fillStyle = "#fff", d0.fillRect(dl, dq, dk, dp), d0.fillStyle = da ? "#fa320a" : "#0ac855";
+        for (var ds = dk / 5, df = 0; df < 5; df += 2) d0.fillRect(dl + df * ds, dq, ds, dp);
+        d0.restore(), d0.fillStyle = da ? "#ffd166" : "#a7e9b8", d0.beginPath(), d0.arc(dl + dk * 0.28, dq, dk * 0.22, 0, Math.PI * 2), d0.arc(dl + dk * 0.5, dm + dk * 0.22, dk * 0.24, 0, Math.PI * 2), d0.arc(dl + dk * 0.74, dq, dk * 0.22, 0, Math.PI * 2), d0.fill(), d2 += Math.round(d7) + Math.round(0.4 * d4), d8(d1.audience + "%");
+      }
+      return d2;
+    }, cZ.prototype.reactionLine = function (d0, d1, d2, d3) {
+      var d4 = this.geom.em,
+        d5 = Math.round(1.5 * d4),
+        d6 = Math.round(d3 - 0.36 * d4 - d5 / 2),
+        d7 = Math.round(1.05 * d4);
+      d0.font = "600 " + Math.round(0.9 * d4) + "px " + bR, d0.textAlign = "left", d0.textBaseline = "alphabetic";
+      for (var d8 = 0; d8 < d1.length; d8++) {
+        var d9 = d1[d8],
+          da = bJ(d9.count),
+          db = Math.round(d0.measureText(da).width),
+          dc = Math.round(0.45 * d4) + d7 + Math.round(0.4 * d4) + db + Math.round(0.6 * d4);
+        if (d2 + dc > this.geom.w - this.geom.heroLeft) break;
+        d0.fillStyle = d9.mine ? "rgba(255,255,255,.3)" : "rgba(0,0,0,.35)", bF(d0, d2, d6, dc, d5, d5 / 2), d0.fill(), d9.icon && d0.drawImage(d9.icon, d2 + Math.round(0.45 * d4), d6 + Math.round((d5 - d7) / 2), d7, d7), d0.fillStyle = "#fff", d0.fillText(da, d2 + Math.round(0.45 * d4) + d7 + Math.round(0.4 * d4), d3), d2 += dc + Math.round(0.4 * d4);
+      }
+    }, cZ.prototype.composeHero = function (d0, d1, d2) {
+      if (this.geom.narrow) {
+        var mobile = bB(this.geom.w, this.geom.heroH), context = mobile.getContext("2d");
+        context.fillStyle = "#0d0d0d";
+        context.fillRect(0, this.geom.bannerTop + this.geom.bannerH, this.geom.w, this.geom.heroH);
+        this.mobileHeroStack(context, d0);
+        return mobile;
+      }
+      for (var d3 = this.geom, d4 = 0;; d4++) {
+        for (var d5 = bB(d3.w, d3.heroH), d6 = d5.getContext("2d"), d7 = this.sceneData.rows, d8 = d7.length > 0 && d7[0].style === "providers", d9 = [[d6.createLinearGradient(0, 0, 0, d3.heroH * (d8 ? 0.3 : 0.16)), d8 ? "rgba(0,0,0,.7)" : "rgba(0,0,0,.45)", "rgba(0,0,0,0)"], [d6.createLinearGradient(0, d3.heroH * 0.65, 0, d3.heroH), "rgba(13,13,13,0)", "#0d0d0d"], [d6.createLinearGradient(0, d0.detail ? 0 : d3.heroH, d3.w * (d0.detail ? 0.78 : 0.6), 0), d0.detail ? "rgba(13,13,13,.98)" : "rgba(13,13,13,.85)", "rgba(13,13,13,0)"]], da = 0; da < d9.length; da++) d9[da][0].addColorStop(0, d9[da][1]), d9[da][0].addColorStop(1, d9[da][2]), d6.fillStyle = d9[da][0], d6.fillRect(0, 0, d3.w, d3.heroH);
+        if (d0.detail && d3.narrow) {
+          var detailScrim = d6.createLinearGradient(0, 0, 0, d3.heroH);
+          detailScrim.addColorStop(0, "rgba(13,13,13,0)"), detailScrim.addColorStop(0.35, "rgba(13,13,13,.65)"), detailScrim.addColorStop(1, "rgba(13,13,13,.9)");
+          d6.fillStyle = detailScrim, d6.fillRect(0, 0, d3.w, d3.heroH);
+        }
+        var db = this.heroStack(d6, d0, d1, d2, d4);
+        if (db >= 0 || d4 >= 4) return d5;
+        bC(d5);
+      }
+    }, cZ.prototype.mobileHeroStack = function (ctx, hero) {
+      var geom = this.geom, em = geom.em, left = geom.heroLeft, width = geom.w - left * 2;
+      var cursor = geom.bannerTop + geom.bannerH + 1.8 * em;
+      ctx.textAlign = "left", ctx.textBaseline = "alphabetic", ctx.fillStyle = "#f1f1f1";
+      ctx.font = "700 " + Math.round(1.6 * em) + "px " + bR;
+      var titles = bI(ctx, hero.title, width, 2);
+      for (var index = 0; index < titles.length; index++) {
+        ctx.fillText(titles[index], left, cursor), cursor += Math.round(1.85 * em);
+      }
+      if (hero.meta) {
+        ctx.fillStyle = "#b3b3b3", ctx.font = Math.round(0.9 * em) + "px " + bR;
+        ctx.fillText(bG(ctx, hero.meta, width), left, cursor), cursor += Math.round(1.65 * em);
+      }
+      if (hero.scores) this.scoreLine(ctx, hero.scores, left, cursor), cursor += Math.round(1.65 * em);
+      var firstButton = this.faces(hero.buttons)[0] || { y: 0 };
+      var buttonTop = geom.heroH - geom.heroBottom - geom.btnH + firstButton.y;
+      var lineHeight = Math.round(1.4 * em), count = Math.max(0, Math.min(2, Math.floor((buttonTop - cursor - em * 0.4) / lineHeight)));
+      ctx.fillStyle = "#b3b3b3", ctx.font = Math.round(1 * em) + "px " + bR;
+      var lines = this.hideSynopsis || !count ? [] : bI(ctx, hero.overview, width, count);
+      for (var line = 0; line < lines.length; line++) ctx.fillText(lines[line], left, cursor + line * lineHeight);
+    }, cZ.prototype.detailStack = function (ctx, hero, logo, level) {
+      var geom = this.geom, em = geom.em, left = geom.heroLeft;
+      var width = geom.narrow ? geom.w - left * 2 : geom.w * (geom.short ? 0.62 : 0.44);
+      var firstButton = this.faces(hero.buttons)[0] || { y: 0 };
+      var bottom = geom.heroH - geom.heroBottom - geom.btnH + firstButton.y - em;
+      var lineHeight = Math.round(1.5 * em);
+      ctx.textAlign = "left", ctx.textBaseline = "alphabetic";
+      ctx.font = Math.round(1.05 * em) + "px " + bR;
+      var lines = this.hideSynopsis ? [] : bI(ctx, hero.overview, width, level > 1 ? 1 : geom.short ? 2 : 3);
+      ctx.fillStyle = "#e0e0e0";
+      for (var index = lines.length - 1; index >= 0; index--) {
+        ctx.fillText(lines[index], left, bottom), bottom -= lineHeight;
+      }
+      if (lines.length) bottom -= Math.round(0.35 * em);
+      // Detail summaries stay compact; all reaction actions remain available below.
+      if (hero.scores && level < 3) {
+        this.scoreLine(ctx, hero.scores, left, bottom), bottom -= Math.round(1.9 * em);
+      }
+      if (hero.meta) {
+        ctx.font = Math.round(0.95 * em) + "px " + bR, ctx.fillStyle = "#b3b3b3";
+        ctx.fillText(bG(ctx, hero.meta, width), left, bottom), bottom -= Math.round(1.5 * em);
+      }
+      if (logo && logo.width) {
+        var logoHeight = Math.min(4.5 * em, logo.height * Math.min(22 * em, width) / logo.width);
+        var logoWidth = logo.width * logoHeight / logo.height;
+        ctx.drawImage(logo, left, bottom - logoHeight, logoWidth, logoHeight);
+        return bottom - logoHeight - em;
+      }
+      ctx.fillStyle = "#f1f1f1", ctx.font = "700 " + Math.round((geom.narrow ? 2 : 2.6) * em) + "px " + bR;
+      var titleLines = bI(ctx, hero.title, width, 2), titleHeight = Math.round((geom.narrow ? 2.3 : 2.9) * em);
+      for (var titleIndex = titleLines.length - 1; titleIndex >= 0; titleIndex--) {
+        ctx.fillText(titleLines[titleIndex], left, bottom), bottom -= titleHeight;
+      }
+      return bottom;
+    }, cZ.prototype.heroStack = function (d0, d1, d2, d3, d4) {
+      if (d1.detail) return this.detailStack(d0, d1, d2, d4);
+      var d5 = this.geom,
+        d6 = d5.heroLeft,
+        d7 = d5.em,
+        d8 = d5.heroH - d5.heroBottom - d5.btnH - Math.round(1.2 * d7) + (this.faces(d1.buttons)[0] || { y: 0 }).y,
+        d9 = d5.narrow ? d5.w - d5.heroLeft * 2 : d5.w * (d5.short ? 0.6 : 0.4);
+      if (d0.textBaseline = "alphabetic", d4 < 1 && (d1.scores || d1.reactions && d1.reactions.length)) {
+        d8 -= Math.round(0.2 * d7);
+        var da = d6;
+        d1.scores && (da = this.scoreLine(d0, d1.scores, d6, d8)), d1.reactions && d1.reactions.length && this.reactionLine(d0, d1.reactions, da, d8), d8 -= Math.round(1.7 * d7);
+      }
+      if (d4 < 2 && d1.people.length && !this.hideSynopsis) {
+        var db = Math.round(1.3 * d7);
+        d0.font = Math.round(0.9 * d7) + "px " + bR;
+        for (var dc = d1.people.length - 1; dc >= 0; dc--) {
+          var dd = d1.people[dc].label,
+            df = d0.measureText(dd).width;
+          d0.fillStyle = "#777", d0.fillText(dd, d6, d8), d0.fillStyle = "#bcbcbc", d0.fillText(bG(d0, d1.people[dc].names, d9 - df), d6 + df, d8), d8 -= db;
+        }
+        d8 -= Math.round(0.4 * d7);
+      }
+      var dg = Math.round(1.54 * d7);
+      d0.font = Math.round(1.1 * d7) + "px " + bR;
+      var dh = this.hideSynopsis ? [] : bI(d0, d1.overview, d9, d4 >= 4 ? 1 : d4 >= 3 ? 2 : 3),
+        di = d8 - (dh.length - 1) * dg - Math.round(0.9 * d7);
+      d0.fillStyle = "#fff";
+      for (var dj = 0; dj < dh.length; dj++) d0.fillText(dh[dj], d6, d8 - (dh.length - 1 - dj) * dg);
+      dh.length || (di = d8 + Math.round(0.4 * d7));
+      var dk = di;
+      if (d1.rating || d1.tagline) {
+        var dl = di - Math.round(0.6 * d7),
+          dm = d6;
+        if (d0.font = "700 " + Math.round(0.85 * d7) + "px " + bR, d1.rating) {
+          var dp = Math.round(d0.measureText(d1.rating).width) + Math.round(0.8 * d7),
+            dq = Math.round(1.3 * d7);
+          d0.strokeStyle = "rgba(255,255,255,.7)", d0.lineWidth = Math.max(1, Math.round(0.08 * d7)), d0.strokeRect(dm + 0.5, dl - dq + Math.round(0.3 * d7) + 0.5, dp, dq), d0.fillStyle = "#fff", d0.fillText(d1.rating, dm + Math.round(0.4 * d7), dl), dm += dp + Math.round(0.8 * d7);
+        }
+        d1.tagline && (d0.fillStyle = "#e5e5e5", d0.font = Math.round(0.95 * d7) + "px " + bR, d0.fillText(bG(d0, d1.tagline, d9 - (dm - d6)), dm, dl)), dk = dl - Math.round(1.4 * d7);
+      }
+      if (d1.meta) {
+        var ds = dk - Math.round(0.4 * d7);
+        d0.font = Math.round(1 * d7) + "px " + bR, d0.fillStyle = "#bcbcbc", d0.fillText(bG(d0, d1.meta, d9), d6, ds), dk = ds - Math.round(1.4 * d7);
+      }
+      var du = Math.round(5 * d7),
+        dv = dk - Math.round(0.9 * d7),
+        dw = dv - du;
+      if (d2 && d2.width) {
+        var dx = Math.min(du, d2.height * Math.min(20 * d7, d9) / d2.width),
+          df = d2.width * dx / d2.height;
+        d0.drawImage(d2, d6, dv - dx, df, dx);
+      } else {
+        if (!d3) {
+          var dy = d5.narrow ? d9 : d5.w * 0.44;
+          d0.fillStyle = "#fff";
+          var dz = 3.2;
+          for (d0.font = "900 " + Math.round(dz * d7) + "px " + bR; dz > 2 && d0.measureText(d1.title).width > dy;) dz -= 0.2, d0.font = "900 " + Math.round(dz * d7) + "px " + bR;
+          for (var dA = bI(d0, d1.title, dy, 2), dx = Math.round(dz * d7 * 1.05), dB = 0; dB < dA.length; dB++) d0.fillText(dA[dB], d6, dv - (dA.length - 1 - dB) * dx);
+        }
+      }
+      if (!d1.type) return dw;
+      var dC = dw - Math.round(0.8 * d7),
+        dD = Math.round(1.5 * d7),
+        dE = Math.round(0.8 * d7);
+      d0.fillStyle = "#b9b9b9", d0.font = "700 " + dE + "px " + bR;
+      var dF = dC - Math.round((dD - dE) * 0.72 / 2);
+      return dC - dD;
+    }, cZ.prototype.paintRow = function (d0, d1) {
+      var d2 = this.ctx,
+        d3 = this.geom,
+        d4 = Math.round(d0.y - this.scrollY);
+      if (!(d4 + rowTitleH(d0, d3) + d0.cardH + d3.metaH < 0 || d4 > d3.h)) {
+        if (d0.skeleton) return this.skeleton(d0, d4);
+        d2.fillStyle = "#e5e5e5", d2.font = this.titleFont, d2.textBaseline = "alphabetic", d0.title && d2.fillText(d0.title, d3.pad, d4 + d3.titleSize);
+        for (var d5 = d4 + rowTitleH(d0, d3), d6 = d1 === this.row ? this.panX : d0.pan, d7 = -1, d8 = 0; d8 < d0.cards.length; d8++) {
+          if (this.showFocus && this.heroCol < 0 && d1 === this.row && d8 === this.col) {
+            d7 = d8;
+            continue;
+          }
+          this.card(d0, d0.cards[d8], d5, d6, false);
+        }
+        if (d7 >= 0 && this.card(d0, d0.cards[d7], d5, d6, true), d0.style !== "tile" && rowShowsText(d0, d3)) for (var d9 = 0; d9 < d0.cards.length; d9++) {
+          var da = Math.round(d0.cards[d9].x - d6);
+          if (!(da + d0.cardW < 0 || da > d3.w)) {
+            var db = this.meta(d0, d0.cards[d9]);
+            db && d2.drawImage(db, da + d3.metaX, d5 + d0.cardH);
+          }
+        }
+      }
+    }, cZ.prototype.skeleton = function (d0, d1) {
+      var d2 = this.ctx,
+        d3 = this.geom;
+      d2.fillStyle = "#5a5a5a", d2.font = this.titleFont, d2.textBaseline = "alphabetic", d2.fillText(d0.title, d3.pad, d1 + d3.titleSize);
+      for (var d4 = d1 + d3.titleH, d5 = d4 + d0.cardH + this.em(0.9), d6 = 0; d6 < d0.cards.length; d6++) {
+        var d7 = d0.cards[d6].x;
+        if (d7 > d3.w) break;
+        d2.fillStyle = "#2a2a2a", bF(d2, d7, d4, d0.cardW, d0.cardH, d3.radius), d2.fill(), rowShowsText(d0, d3) && (d2.fillStyle = "#242424", d2.fillRect(d7 + d3.metaX, d5, Math.round(d0.cardW * 0.55), Math.round(d3.metaSize * 0.8)), d2.fillRect(d7 + d3.metaX, d5 + d3.metaLine, Math.round(d0.cardW * 0.25), Math.round(d3.metaYearSize * 0.8)));
+      }
+    }, cZ.prototype.card = function (d0, d1, d2, d3, d4) {
+      var d5 = this.ctx,
+        d6 = this.geom,
+        d7 = Math.round(d1.x - d3);
+      if (!(d7 + d0.cardW < 0 || d7 > d6.w)) {
+        var d8 = this.bitmap(d0, d1);
+        if (!d4) {
+          d8 ? d5.drawImage(d8, d7, d2) : this.plate(d1, d7, d2, d0.cardW, d0.cardH, this.cardLate(d1, d0));
+          return;
+        }
+        var d9 = Math.round(d0.cardW * 1.035),
+          da = Math.round(d0.cardH * 1.035),
+          db = d7 - Math.round((d9 - d0.cardW) / 2),
+          dc = d2 - Math.round((da - d0.cardH) / 2);
+        d8 ? d5.drawImage(d8, db, dc, d9, da) : this.plate(d1, db, dc, d9, da, this.cardLate(d1, d0)), d5.strokeStyle = "#fff", d5.lineWidth = Math.max(2, Math.round(0.15 * d6.em)), bF(d5, db, dc, d9, da, d6.radius), d5.stroke();
+      }
+    }, cZ.prototype.cardLate = function (d0, d1) {
+      return this.cardArtStages && !!d0.art && this.late(d0.art, d1.cardW);
+    }, cZ.prototype.plate = function (d0, d1, d2, d3, d4, d5) {
+      var d6 = this.ctx;
+      if (d5) {
+        var d7 = d0.lowImg;
+        if (!d7 && d0.art && (d0.lowKey === void 0 && (d0.lowKey = this.art.keyFor(d0.art, o, true)), d7 = d0.lowImg = this.art.want(d0.lowKey, true)), d7) return bE(d6, d7, d3, d4, d0.focus, d1, d2);
+        if (d0.blur && d0.blurBmp === void 0 && (d0.blurBmp = blur(d0.blur)), d0.blurBmp) return void d6.drawImage(d0.blurBmp, d1, d2, d3, d4);
+      }
+      d6.fillStyle = "#2f2f2f", d6.fillRect(d1, d2, d3, d4);
+    }, cZ.prototype.bitmap = function (d0, d1) {
+      if (d1.bmp && d1.bmpW === d0.cardW) return d1.bmp;
+      var d2 = this.geom;
+      if (d0.style === "providers") {
+        var d3 = this.stripStyle,
+          d4 = null;
+        if (d3 === "icons" && d1.data.logo) {
+          var d5 = bX(d1.data.logo, this.art);
+          if (d5 === null) return null;
+          d5 && (d4 = d5);
+        }
+        if (this.budget <= 0) return this.starved = true, null;
+        this.budget--;
+        var d6 = bB(d0.cardW, d0.cardH),
+          d7 = d6.getContext("2d"),
+          d8 = d1.brand || "#fff",
+          d9 = d1.plate || d1.title;
+        if (d7.textAlign = "center", d7.textBaseline = "middle", d3 === "icons") {
+          var da = Math.round(0.45 * d2.em);
+          if (bF(d7, 0, 0, d0.cardW, d0.cardH, Math.round(0.3 * d2.em)), d7.fillStyle = d1.active ? "rgba(255,255,255,.18)" : "rgba(0,0,0,.35)", d7.fill(), d7.globalAlpha = d1.active ? 1 : 0.55, d4) d7.drawImage(d4, da, da, d0.cardW - 2 * da, d0.cardH - 2 * da);else {
+            var db = Math.round((d0.cardW - 2 * da) * 0.42),
+              dc = d0.cardW - 2 * da - 2 * db;
+            d7.fillStyle = "#fff";
+            for (var dd = 0; dd < 4; dd++) {
+              var df = da + dd % 2 * (db + dc),
+                dg = da + Math.floor(dd / 2) * (db + dc);
+              bF(d7, df, dg, db, db, Math.round(0.1 * d2.em)), d7.fill();
+            }
+          }
+          return d7.globalAlpha = 1, d1.bmp = d6, d1.bmpW = d0.cardW, d6;
+        }
+        d3 === "tiles" ? (bF(d7, 0, 0, d0.cardW, d0.cardH, d2.radius), d7.fillStyle = bT(d8, 0.22), d7.fill(), d7.strokeStyle = d1.active ? "#fff" : "rgba(255,255,255,.18)", d7.lineWidth = 1, bF(d7, 0.5, 0.5, d0.cardW - 1, d0.cardH - 1, d2.radius), d7.stroke(), d7.fillStyle = "#fff") : d3 === "pills" ? (bF(d7, 0, 0, d0.cardW, d0.cardH, Math.round(d0.cardH / 2)), d7.fillStyle = d1.active ? "#fff" : "rgba(255,255,255,.1)", d7.fill(), d7.fillStyle = d1.active ? "#111" : "rgba(255,255,255,.7)") : d1.active ? (d7.fillStyle = "#fff", d7.fillRect(Math.round(d0.cardW * 0.15), d0.cardH - Math.max(2, Math.round(0.12 * d2.em)), Math.round(d0.cardW * 0.7), Math.max(2, Math.round(0.12 * d2.em))), d7.fillStyle = d8) : d7.fillStyle = "rgba(255,255,255,.45)", d7.font = "800 " + this.em(1) + "px " + bR;
+        var dh = bG(d7, d9, d0.cardW - this.em(1));
+        return d3 === "wordmarks" && (d7.strokeStyle = "rgba(0,0,0,.6)", d7.lineWidth = Math.max(2, Math.round(0.15 * d2.em)), d7.lineJoin = "round", d7.strokeText(dh, Math.round(d0.cardW / 2), Math.round(d0.cardH / 2))), d7.fillText(dh, Math.round(d0.cardW / 2), Math.round(d0.cardH / 2)), d1.bmp = d6, d1.bmpW = d0.cardW, d6;
+      }
+      if (d1.plate) {
+        if (this.budget <= 0) return this.starved = true, null;
+        this.budget--;
+        var di = bB(d0.cardW, d0.cardH),
+          dj = di.getContext("2d");
+        return bF(dj, 0, 0, d0.cardW, d0.cardH, d2.radius), dj.fillStyle = d1.selected ? "#f1f1f1" : "#242424", dj.fill(), dj.strokeStyle = d1.selected ? "#f1f1f1" : "#3a3a3a", dj.lineWidth = 1, bF(dj, 0.5, 0.5, d0.cardW - 1, d0.cardH - 1, d2.radius), dj.stroke(), dj.fillStyle = d1.selected ? "#0d0d0d" : "#f1f1f1", dj.font = "700 " + this.em(d0.style === "season-tabs" ? 1 : 1.3) + "px " + bR, dj.textAlign = "center", dj.textBaseline = "middle", dj.fillText(bG(dj, d1.plate, d0.cardW - this.em(1.5)), Math.round(d0.cardW / 2), Math.round(d0.cardH / 2)), d1.bmp = di, d1.bmpW = d0.cardW, di;
+      }
+      if (d1.rank && (!d1.art || this.art.failed(d1.art, d0.cardW))) {
+        if (this.budget <= 0) return this.starved = true, null;
+        this.budget--;
+        var dk = bB(d0.cardW, d0.cardH),
+          dl = dk.getContext("2d");
+        return bF(dl, 0, 0, d0.cardW, d0.cardH, d2.radius), dl.fillStyle = "#232323", dl.fill(), dl.fillStyle = "rgba(255,255,255,.35)", dl.font = "900 " + Math.round(d0.cardH * 0.5) + "px " + bR, dl.textAlign = "center", dl.textBaseline = "middle", dl.fillText(String(d1.rank), Math.round(d0.cardW / 2), Math.round(d0.cardH / 2)), d1.bmp = dk, d1.bmpW = d0.cardW, dk;
+      }
+      var dm = d1.art ? this.art.get(d1.art, d0.cardW) : null;
+      if (!dm) return null;
+      if (this.budget <= 0) return this.starved = true, null;
+      var dp = null;
+      if (d1.logo && (dp = this.art.get(d1.logo, cardLogoWidth(d0.cardW, d0.style)), !dp && !this.art.failed(d1.logo, cardLogoWidth(d0.cardW, d0.style)))) return null;
+      var dq = null;
+      if (d1.badge) {
+        var ds = bX(d1.badge, this.art);
+        if (ds === null) return null;
+        ds && (dq = ds);
+      }
+      this.budget--;
+      var du = bB(d0.cardW, d0.cardH),
+        dv = du.getContext("2d");
+      bF(dv, 0, 0, d0.cardW, d0.cardH, d2.radius), dv.clip(), bE(dv, dm, d0.cardW, d0.cardH, d1.focus);
+      var dw = this.em(2.4);
+      if (d1.rank && !d0.noText) {
+        var dx = String(d1.rank);
+        dv.font = "900 " + this.em(1.8) + "px " + bR;
+        var dy = Math.round(dv.measureText(dx).width) + this.em(0.9);
+        dv.fillStyle = "rgba(0,0,0,.75)", bF(dv, 0, d0.cardH - dw, dy + d2.radius, dw + d2.radius, d2.radius), dv.fill(), dv.fillStyle = "#fff", dv.textBaseline = "alphabetic", dv.fillText(dx, this.em(0.45), d0.cardH - this.em(0.55));
+      }
+      if (dp && dp.width) {
+        if (bS(dv, d0.cardW, d0.cardH), d0.style === "top10") {
+          var dz = Math.min(Math.round(d0.cardH * 0.22), dp.height * Math.round(d0.cardW * 0.7) / dp.width),
+            dA = dp.width * dz / dp.height,
+            dB = d1.rank ? dw + this.em(0.4) : this.em(0.6);
+          dv.drawImage(dp, Math.round((d0.cardW - dA) / 2), d0.cardH - dB - dz, dA, dz);
+        } else {
+          var dz = Math.min(Math.round(d0.cardH * 0.3), dp.height * Math.round(d0.cardW * 0.55) / dp.width),
+            dA = dp.width * dz / dp.height;
+          dv.drawImage(dp, this.em(0.5), d0.cardH - this.em(0.5) - dz, dA, dz);
+        }
+      } else d0.style === "standard" && d1.title && bareArt(d1.art) && !d1.data.art_text && (bS(dv, d0.cardW, d0.cardH), this.wordmark(dv, d1.title, d0.cardW, d0.cardH));
+      if (d1.progress) {
+        var dC = Math.max(2, this.em(0.25));
+        dv.fillStyle = "rgba(255,255,255,.3)", dv.fillRect(0, d0.cardH - dC, d0.cardW, dC), dv.fillStyle = "#f1f1f1", dv.fillRect(0, d0.cardH - dC, Math.round(d0.cardW * d1.progress / 100), dC);
+      }
+      if (dq) {
+        var dD = Math.round(1.6 * d2.em),
+          dE = d0.cardW - dD - Math.round(0.4 * d2.em),
+          dF = d0.cardH - dD - Math.round(0.4 * d2.em);
+        dv.fillStyle = "rgba(0,0,0,.55)", bF(dv, dE, dF, dD, dD, Math.round(0.2 * d2.em)), dv.fill(), dv.drawImage(dq, dE, dF, dD, dD);
+      }
+      return d1.data.badges && d1.data.badges.length && this.cornerBadges(dv, d1.data.badges, d0.cardW), d1.bmp = du, d1.bmpW = d0.cardW, d1.art && this.art.done(d1.art, d0.cardW), d1.art && this.cardArtStages && (this.art.done(d1.art, o, true), d1.lowImg = null), d1.logo && this.art.done(d1.logo, cardLogoWidth(d0.cardW, d0.style)), du;
+    }, cZ.prototype.release = function () {
+      this.heroBmp = bC(this.heroBmp), this.heroKey = "", this.hintBmp = bC(this.hintBmp), this.ringBmp = bC(this.ringBmp), this.heroBlurBmp = bC(this.heroBlurBmp), this.heroBlurKey = "", bY(this.heroBtns), this.heroBtns = null, this.heroBtnKey = "";
+      for (var d0 = this.sceneData.rows, d1 = 0; d1 < d0.length; d1++) for (var d2 = d0[d1].cards, d3 = 0; d3 < d2.length; d3++) bZ(d2[d3]);
+    }, cZ.prototype.releaseRows = function (d0) {
+      for (var d1 = 0; d1 < d0.length; d1++) for (var d2 = d0[d1].cards, d3 = 0; d3 < d2.length; d3++) bZ(d2[d3]);
+    }, cZ.prototype.trim = function (d0) {
+      for (var d1 = this.sceneData.rows, d2 = this.heroCol >= 0 ? 0 : this.row, d3 = [], d4 = 0; d4 < d1.length; d4++) for (var d5 = d1[d4].cards, d6 = 0; d6 < d5.length; d6++) {
+        var d7 = d5[d6];
+        !d7.bmp && !d7.meta || d3.push({
+          c: d7,
+          d: Math.max(Math.abs(d4 - d2) * 3, Math.abs(d6 - this.col))
+        });
+      }
+      if (!(d3.length <= d0)) {
+        d3.sort(function (d8, d9) {
+          return d8.d - d9.d;
+        });
+        for (var d6 = d0; d6 < d3.length; d6++) bZ(d3[d6].c);
+      }
+    }, cZ.prototype.meta = function (d0, d1) {
+      if (d1.plate) return null;
+      if (d1.meta && d1.metaW === d0.cardW) return d1.meta;
+      if (this.budget <= 0) return this.starved = true, null;
+      this.budget--;
+      var d2 = this.ctx,
+        d3 = this.geom,
+        d4 = d0.cardW - d3.metaX,
+        d5;
+      d2.font = this.metaFont;
+      var d6 = bI(d2, d1.title, d4, d3.metaLines),
+        d7 = 0;
+      for (d5 = 0; d5 < d6.length; d5++) d7 = Math.max(d7, Math.round(d2.measureText(d6[d5]).width));
+      var d8 = d1.year ? String(d1.year) : "",
+        d9 = d1.progressLabel ? d1.progressLabel : [d1.rating, d1.genre].filter(Boolean).join(" \u2022 ");
+      d9 = d9 ? bG(d2, d9, d4) : "", d2.font = this.yearFont, d9 && (d7 = Math.max(d7, Math.round(d2.measureText(d9).width))), d8 && (d7 = Math.max(d7, Math.round(d2.measureText(d8).width)));
+      var da = bB(Math.max(1, d7), d3.metaH),
+        db = da.getContext("2d");
+      db.textBaseline = "alphabetic", db.font = this.metaFont, db.fillStyle = "#e5e5e5";
+      var dc = this.em(0.9) + d3.metaSize;
+      for (d5 = 0; d5 < d6.length; d5++) db.fillText(d6[d5], 0, dc + d5 * d3.metaLine);
+      return dc += (d6.length - 1) * d3.metaLine, db.font = this.yearFont, db.fillStyle = "#8c8c8c", d9 && (dc += d3.metaSubLine, db.fillText(d9, 0, dc)), d8 && db.fillText(d8, 0, dc + d3.metaSubLine), d1.meta = da, d1.metaW = d0.cardW, da;
+    }, cZ.prototype.em = function (d0) {
+      return Math.round(d0 * this.geom.em);
+    }, cZ;
+  }();
+  function c1(cZ, d0, d1) {
+    return cZ < d0 ? d0 : cZ > d1 ? d1 : cZ;
+  }
+  var c2 = true,
+    c3 = [],
+    c4 = 0,
+    c5 = 0,
+    c6 = 5000,
+    c7 = 36;
+  function c8(cZ) {
+    var d0 = c3.indexOf(cZ);
+    d0 >= 0 && c3.splice(d0, 1);
+  }
+  var c9 = function () {
+      function cZ(d0) {
+        var d1 = this;
+        this.resume = null, this.network = new Lampa.Reguest(), this.html = $("<div class=\"nflx-canvas\"></div>"), this.canvas = document.createElement("canvas"), this.dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 1920 / window.innerWidth)), this.em = Math.max(window.innerWidth < 1000 ? 16 : 0, parseFloat(window.getComputedStyle(document.body).fontSize) || 16) * this.dpr, this.geom = geometry(Math.round(window.innerWidth * this.dpr - (window.innerWidth >= 1000 ? 5 * this.em : 0)), Math.round(window.innerHeight * this.dpr), this.em, {
+          rowGap: parseFloat(Lampa.Storage.get("netflix_row_gap", "0.8")),
+          radius: parseFloat(Lampa.Storage.get("netflix_card_radius", "0.6")),
+          cardText: Lampa.Storage.get("netflix_card_text", "on") !== "off",
+          dpr: this.dpr
+        }), this.art = new Art(serverBaseUrl(), Lampa.Storage.get("netflix_webp", "on") === "on"), this.view = null, this.fadeBottom = true, this.cardArtStages = false, this.dirty = true, this.running = false, this.movingUntil = 0, this.wheelTimer = null, this.hudOn = false, this.hudAt = 0, this.hintAt = 0, this.hudFrames = 0, this.hudWorst = 0, this.hudLine = "", this.hudSub = "", this.lastFrame = 0, this.targetY = 0, this.targetX = 0, this.flingV = 0, this.flingRow = -1, this.resizeTimer = null, this.onResize = function () {
+          d1.resizeTimer && clearTimeout(d1.resizeTimer), d1.resizeTimer = setTimeout(function () {
+            d1.resizeTimer = null;
+            var d3 = Lampa.Activity.active();
+            d3 && d3.activity === d1.activity && d1.viewportStale() && d1.replaceSelf();
+          }, 300);
+        }, this.preview = new Preview({
+          mount: function (d3) {
+            if (d1.geom.narrow) d3.style.top = d1.geom.bannerTop / d1.dpr + "px";
+            d1.html.prepend(d3);
+          },
+          box: function () {
+            return {
+              w: d1.geom.w / d1.dpr,
+              h: (d1.geom.narrow ? d1.geom.bannerH : d1.geom.heroH) / d1.dpr,
+              top: d1.geom.narrow ? d1.geom.bannerTop / d1.dpr : 0,
+              contain: true
+            };
+          },
+          busy: function () {
+            return d1.art.pending() > 0;
+          },
+          onPlaying: function () {
+            d1.view && (d1.view.setLive(true), d1.dirty = true);
+          },
+          onStop: function () {
+            d1.view && d1.view.live && (d1.view.setLive(false), d1.dirty = true);
+          }
+        }), this.frame = function () {
+          if (d1.running) {
+            requestAnimationFrame(d1.frame);
+            var d3 = d1.view,
+              d4 = Date.now(),
+              d5 = d1.lastFrame ? d4 - d1.lastFrame : 16;
+            d1.lastFrame = d4;
+            var d6 = d5 < 24;
+            if (d1.flingV) {
+              var d7 = d1.flingRow >= 0 ? d3.scene().rows[d1.flingRow] : null;
+              d7 ? (d1.panRow(d1.flingRow, d7.pan + d1.flingV * d5), d1.flingRow === d3.row && (d3.panX = d1.targetX)) : (d1.targetY = c1(d1.targetY + d1.flingV * d5, 0, Math.max(0, d3.scene().height - d1.geom.h)), d3.scrollY = d1.targetY), d1.flingV *= Math.exp(-d5 / 325), d1.movingUntil = d4 + 150;
+              var d8 = d7 ? d7.pan <= 0 || d7.pan >= Math.max(0, d7.width - d1.geom.w) : d1.targetY <= 0 || d1.targetY >= Math.max(0, d3.scene().height - d1.geom.h);
+              if (d8 || Math.abs(d1.flingV) < 0.02) {
+                var d9 = d1.flingRow;
+                d1.flingV = 0, d1.flingRow = -1, d1.settleFocus(d9);
+              }
+              d1.dirty = true;
+            }
+            var da = false;
+            Math.abs(d1.targetY - d3.scrollY) > 0.5 ? (d3.scrollY += (d1.targetY - d3.scrollY) * 0.24, da = true) : d3.scrollY = d1.targetY, Math.abs(d1.targetX - d3.panX) > 0.5 ? (d3.panX += (d1.targetX - d3.panX) * 0.3, da = true) : d3.panX = d1.targetX, d1.art.tick(d4, d1.movingUntil, d6) && (d1.dirty = true);
+            var db = d1.geom.heroH - d3.scrollY;
+            if (db <= 0 ? d1.preview.active() && d1.stopPreview() : d3.live && d1.preview.strip(db / d1.dpr), d1.hudFrames++, d5 > d1.hudWorst && (d1.hudWorst = d5), d4 - d1.hudAt >= 1000) {
+              if (d1.hudOn = Lampa.Storage.get("netflix_debug", "off") === "on", d1.hudOn) {
+                var dc = performance.memory,
+                  dd = d1.canvas.getBoundingClientRect(),
+                  df = dd.width ? " s" + (dd.width * d1.dpr / d1.geom.w).toFixed(2) + "/" + (dd.height * d1.dpr / d1.geom.h).toFixed(2) : "";
+                d1.hudLine = d1.hudFrames + "fps " + Math.round(d1.hudWorst) + "ms art:" + d1.art.pending() + " cards:" + d3.composed() + " bb:" + d3.heroStage + (dc ? " " + Math.round(dc.usedJSHeapSize / 1048576) + "M" : "") + df + " e4ef5b2";
+                var dg = surfaceStats(),
+                  dh = d1.art.held(),
+                  di = bx(),
+                  dj = Lampa.Activity.all ? Lampa.Activity.all().length : 0;
+                d1.hudSub = "bmp:" + dg.n + "/" + dg.mb + "M img:" + dh.n + "/" + dh.mb + "M pool:" + di.n + "/" + di.mb + "M scr:" + c4 + " loop:" + c5 + " act:" + dj + " vid:" + document.getElementsByTagName("video").length, d1.dirty = true;
+              }
+              d1.hudFrames = 0, d1.hudWorst = 0, d1.hudAt = d4;
+            }
+            d3.hintBobbing() && d4 - d1.hintAt >= 66 && (d1.dirty = true, d1.hintAt = d4), !(!d1.dirty && !da) && (d1.dirty = false, d3.draw(d6, da || d4 < d1.movingUntil ? 1 : 4) && (d1.dirty = true), d1.hudOn && d1.hudLine && d3.hud(d1.hudLine, d1.hudSub));
+          }
+        }, this.prefetchTimer = null, this.prefetched = {}, this.pollTimer = null, this.polls = 0;
+        var d2 = d0;
+        this.resume = d2 && d2.netflix_resume || null, c4++;
+      }
+      return cZ.prototype.viewportStale = function () {
+        return Math.abs(window.innerWidth - (window.innerWidth >= 1000 ? 5 * this.em / this.dpr : 0) - this.geom.w / this.dpr) > 1 || Math.abs(window.innerHeight - this.geom.h / this.dpr) > 1;
+      }, cZ.prototype.replaceSelf = function () {
+        var d0 = Lampa.Activity.active();
+        if (!(!d0 || d0.activity !== this.activity)) {
+          var d1 = {};
+          for (var d2 in d0) d2 !== "activity" && (d1[d2] = d0[d2]);
+          var d3 = this.resumeState();
+          d3 && (d1.netflix_resume = d3), Lampa.Activity.replace(d1, true);
+        }
+      }, cZ.prototype.resumeState = function () {
+        var d0 = this.view;
+        if (!d0) return null;
+        for (var d1 = d0.scene().rows, d2 = d0.col, d3 = 0; d3 < d0.row && d3 < d1.length; d3++) d2 += d1[d3].cards.length;
+        var d4 = d1[d0.row];
+        return {
+          rowId: d4 && d4.id || null,
+          row: d0.row,
+          col: d0.col,
+          heroCol: d0.heroCol,
+          flat: d2
+        };
+      }, cZ.prototype.retryResume = function () {
+        var d0 = this.view,
+          d1 = this.resume;
+        if (!(!d0 || !d1)) {
+          if (d1.heroCol >= 0) {
+            this.resume = null, d0.heroCol = Math.min(d1.heroCol, Math.max(0, d0.heroCount() - 1)), this.moved();
+            return;
+          }
+          var d2 = d0.scene().rows,
+            d3 = -1;
+          if (d1.rowId) {
+            for (var d4 = 0; d4 < d2.length; d4++) if (d2[d4].id === d1.rowId) {
+              d3 = d4;
+              break;
+            }
+          }
+          if (d3 < 0) {
+            if (d1.rowId) return;
+            if (d2.length && d2[0].style === "grid") {
+              var d5 = Math.max(0, d1.flat);
+              for (d3 = 0; d3 < d2.length - 1 && d5 >= d2[d3].cards.length;) d5 -= d2[d3].cards.length, d3++;
+              d1.col = d5;
+            } else d3 = Math.min(Math.max(0, d1.row), d2.length - 1);
+          }
+          var d6 = d2[d3];
+          !d6 || d6.skeleton || !d6.cards.length || (this.resume = null, d0.heroCol = -1, d0.row = d3, d0.col = Math.min(Math.max(0, d1.col), d6.cards.length - 1), d6.focus = d0.col, this.moved());
+        }
+      }, cZ.prototype.onLong = function (d0, d1) {}, cZ.prototype.onFocus = function () {}, cZ.prototype.create = function () {
+        return this.canvas.width = this.geom.w, this.canvas.height = this.geom.h, this.canvas.style.width = Math.round(this.geom.w / this.dpr) + "px", this.canvas.style.height = Math.round(this.geom.h / this.dpr) + "px", this.html.append(this.canvas), this.bindPointer(), window.addEventListener("resize", this.onResize), this.load(), this.render();
+      }, cZ.prototype.activate = function () {
+        var d0 = this.view;
+        if (d0) {
+          var d1 = d0.heroButton();
+          if (d1) {
+            d1.id !== "mute" && d1.id !== "react" && this.stopPreview(), this.onButton(d1);
+            return;
+          }
+          if (!(d0.heroCol >= 0)) {
+            var d2 = d0.scene().rows[d0.row];
+            d2 && d2.cards[d0.col] && this.onCard(d2, d2.cards[d0.col]);
+          }
+        }
+      }, cZ.prototype.show = function (d0) {
+        var d1 = this;
+        this.view && this.view.release();
+        var d2 = new Renderer(this.canvas, this.geom, this.art);
+        this.view = d2, d2.setScene(d0), d2.fadeBottom = this.fadeBottom, d2.cardArtStages = this.cardArtStages, d2.showFocus = c2, d2.glass = Lampa.Storage.get("netflix_glass", "off") === "on", d2.hideSynopsis = Lampa.Storage.get("netflix_synopsis", "on") === "off", d2.stripStyle = providerStripStyle(), d2.hintSeen = Lampa.Storage.get("netflix_strip_hint", "") === "seen", this.art.onload = function () {
+          d1.dirty = true;
+        }, d2.heroCol = d2.heroCount() ? 0 : -1, this.moved(), this.retryResume(), this.armPreview(), this.activity.loader(false), this.activity.toggle(), this.running || (this.running = true, c5++, requestAnimationFrame(this.frame));
+      }, cZ.prototype.billboardShowing = function () {
+        var d0 = this.view;
+        return !!d0 && (d0.heroCol >= 0 || d0.row <= heroRowIndex(d0.scene())) && this.geom.heroH - d0.scrollY > 0;
+      }, cZ.prototype.armPreview = function () {
+        var d0 = this;
+        if (this.billboardShowing()) {
+          var d1 = this.view.scene().hero;
+          if (!(!d1 || !d1.data)) {
+            var d2 = d1.data;
+            this.preview.arm(d2, function () {
+              var d3 = d0.view && d0.view.scene().hero;
+              return d0.billboardShowing() && !!d3 && d3.data === d2;
+            });
+          }
+        }
+      }, cZ.prototype.stopPreview = function () {
+        this.preview.stop();
+      }, cZ.prototype.moved = function () {
+        var d0 = this.view,
+          d1 = this.geom,
+          d2 = d0.scene();
+        if (d0.heroCol >= 0) {
+          this.targetY = 0, this.movingUntil = Date.now() + 150, this.dirty = true;
+          return;
+        }
+        var d3 = d2.rows[d0.row];
+        if (d3) {
+          d0.col >= d3.cards.length && (d0.col = d3.cards.length - 1), d0.col < 0 && (d0.col = 0);
+          var d4 = rowTitleH(d3, d1) + d3.cardH + rowMetaH(d3, d1),
+            d5 = d0.row <= heroRowIndex(d2) ? Math.max(0, d3.y + d4 - d1.rowGap - d1.h) : d3.y - Math.round((d1.h - d4) / 2);
+          this.targetY = c1(d5, 0, Math.max(0, d2.height - d1.h));
+          var d6 = d3.cards[d0.col];
+          this.targetX = c1(d6.x + d3.cardW / 2 - d1.w / 2, 0, Math.max(0, d3.width - d1.w)), d3.pan = this.targetX, d3.focus = d0.col, this.movingUntil = Date.now() + 150, d0.trim(parseInt(Lampa.Storage.get("netflix_card_cache", "80"), 10) || 80), this.dirty = true, this.onFocus(), this.prefetch();
+        }
+      }, cZ.prototype.preparing = function (d0, d1, d2) {
+        return this.stopPolling(), !d0 || !d0.preparing ? (this.polls = 0, false) : (this.polls === 0 && Lampa.Noty.show(tr(d0.rows ? "nflx_standin" : "nflx_preparing")), ++this.polls > c7 ? (this.polls = 0, d2(), true) : (this.pollTimer = setTimeout(d1, c6), true));
+      }, cZ.prototype.stopPolling = function () {
+        this.pollTimer && (clearTimeout(this.pollTimer), this.pollTimer = null);
+      }, cZ.prototype.prefetch = function () {
+        var d0 = this;
+        this.prefetchTimer && (clearTimeout(this.prefetchTimer), this.prefetchTimer = null);
+        var d1 = this.view;
+        if (!(!d1 || d1.heroCol >= 0)) {
+          var d2 = d1.scene().rows[d1.row],
+            d3 = d2 && d2.cards[d1.col];
+          if (!(!d3 || d3.plate || d2.style === "person")) {
+            var d4 = d3.data;
+            if (!(!d4 || !d4.tmdb_id)) {
+              var d5 = (d4.media_type || "") + ":" + d4.tmdb_id;
+              this.prefetched[d5] || (this.prefetchTimer = setTimeout(function () {
+                d0.prefetchTimer = null, d0.prefetched[d5] = true, d0.network.native(titleUrl(d4), function () {}, function () {});
+              }, 350));
+            }
+          }
+        }
+      }, cZ.prototype.bindPointer = function () {
+        var d0 = this,
+          d1 = this.canvas,
+          d2 = Math.round(0.5 * this.em),
+          d3 = 0,
+          d4 = 0,
+          d5 = 0,
+          d6 = 0,
+          d7 = "",
+          d8 = -1,
+          d9 = 0,
+          da = 0,
+          db = 0,
+          dc = 0,
+          dd = 0,
+          df = function (dk) {
+            var dl = d1.getBoundingClientRect();
+            return {
+              x: (dk.clientX - dl.left) * (dl.width ? d1.width / dl.width : 1),
+              y: (dk.clientY - dl.top) * (dl.height ? d1.height / dl.height : 1)
+            };
+          },
+          dg = function (dk, dl) {
+            d7 = "", d8 = -1, d3 = d9 = dk, d4 = da = dl, db = Date.now(), dc = dd = 0, d0.flingV = 0, d0.flingRow = -1, d0.view && (d0.targetY = d0.view.scrollY), d5 = d0.targetY;
+          },
+          dh = function (dk, dl) {
+            var dm = d0.view;
+            if (!dm) return false;
+            if (!d7) {
+              var dp = dk - d3,
+                dq = dl - d4;
+              if (Math.abs(dp) < d2 && Math.abs(dq) < d2) return false;
+              if (Math.abs(dq) >= Math.abs(dp)) d7 = "v";else {
+                if (d4 < d0.geom.heroH - dm.scrollY) d7 = "hero";else {
+                  d7 = "h", d8 = dm.rowAt(d4);
+                  var ds = dm.scene().rows[d8];
+                  d8 === dm.row && (d0.targetX = dm.panX, ds.pan = dm.panX), d6 = d8 < 0 ? 0 : ds.pan;
+                }
+              }
+              dm.heroCol = -1;
+            }
+            var du = Date.now();
+            return du > db && (dc = (d9 - dk) / (du - db), dd = (da - dl) / (du - db)), d9 = dk, da = dl, db = du, d0.movingUntil = du + 150, d7 === "v" ? (d0.targetY = c1(d5 + (d4 - dl), 0, Math.max(0, dm.scene().height - d0.geom.h)), dm.scrollY = d0.targetY) : d8 >= 0 && (d0.panRow(d8, d6 + (d3 - dk)), d8 === dm.row && (dm.panX = d0.targetX)), d0.dirty = true, true;
+          },
+          di = function () {
+            var dk = d0.view;
+            if (dk && d7) {
+              if (Date.now() - db > 100 && (dc = dd = 0), d7 === "hero") {
+                var dl = d9 - d3;
+                swipeQualifies(dl, dc, d0.em) && d0.swipeHero(dl < 0 ? 1 : -1);
+              } else d7 === "v" && Math.abs(dd) > 0.05 ? (d0.flingV = dd, d0.flingRow = -1) : d7 === "h" && d8 >= 0 && Math.abs(dc) > 0.05 ? (d0.flingV = dc, d0.flingRow = d8) : d0.settleFocus(d7 === "h" ? d8 : -1);
+            }
+            d7 = "", d8 = -1;
+          };
+        d1.addEventListener("touchstart", function (dk) {
+          if (d0.pointerFocus(false), dk.touches[0]) {
+            var dl = df(dk.touches[0]);
+            dg(dl.x, dl.y);
+          }
+        }, {
+          passive: true
+        }), d1.addEventListener("touchmove", function (dk) {
+          if (dk.touches[0]) {
+            var dl = df(dk.touches[0]);
+            dh(dl.x, dl.y) && dk.preventDefault();
+          }
+        }, {
+          passive: false
+        }), d1.addEventListener("touchend", function (dk) {
+          if (dk.preventDefault(), d7) return di();
+          if (dk.changedTouches[0]) {
+            var dl = df(dk.changedTouches[0]);
+            d0.tap(dl.x, dl.y);
+          }
+        }), d1.addEventListener("touchcancel", function () {
+          d7 = "", d8 = -1;
+        }), d1.addEventListener("click", function (dk) {
+          var dl = df(dk);
+          d0.tap(dl.x, dl.y);
+        }), d1.addEventListener("mousemove", function (dk) {
+          var dl = df(dk);
+          d0.hover(dl.x, dl.y);
+        });
+        var dj = -1;
+        d1.addEventListener("wheel", function (dk) {
+          var dl = d0.view;
+          if (dl) {
+            if (dk.preventDefault(), Math.abs(dk.deltaX) > Math.abs(dk.deltaY)) {
+              var dm = dl.rowAt(df(dk).y);
+              if (dm < 0) return;
+              dj = dm, d0.panRow(dm, dl.scene().rows[dm].pan + dk.deltaX);
+            } else dj = -1, dl.heroCol = -1, d0.targetY = c1(d0.targetY + dk.deltaY, 0, Math.max(0, dl.scene().height - d0.geom.h));
+            d0.movingUntil = Date.now() + 150, d0.dirty = true, d0.wheelTimer && clearTimeout(d0.wheelTimer), d0.wheelTimer = setTimeout(function () {
+              d0.wheelTimer = null, d0.settleFocus(dj);
+            }, 200);
+          }
+        }, {
+          passive: false
+        });
+      }, cZ.prototype.panRow = function (d0, d1) {
+        var d2 = this.view,
+          d3 = d2.scene().rows[d0];
+        if (d3) {
+          var d4 = c1(d1, 0, Math.max(0, d3.width - this.geom.w));
+          d3.pan = d4, d0 === d2.row && (this.targetX = d4), this.dirty = true;
+        }
+      }, cZ.prototype.settleFocus = function (d0) {
+        var d1 = this.view;
+        if (d1) {
+          var d2 = d1.scene(),
+            d3 = d0;
+          if (d3 < 0) for (var d4 = this.targetY + this.geom.h / 2, d5 = 1 / 0, d6 = 0; d6 < d2.rows.length; d6++) {
+            var d7 = d2.rows[d6];
+            if (!d7.skeleton) {
+              var d8 = d7.y + (rowTitleH(d7, this.geom) + d7.cardH + rowMetaH(d7, this.geom)) / 2,
+                d9 = Math.abs(d8 - d4);
+              d9 < d5 && (d5 = d9, d3 = d6);
+            }
+          }
+          var da = d2.rows[d3];
+          if (da) {
+            for (var db = da.focus, dc = 0; dc < da.cards.length; dc++) if (da.cards[dc].x >= da.pan - 1) {
+              db = dc;
+              break;
+            }
+            da.focus = db, d1.row !== d3 && (d1.row = d3, d1.panX = da.pan, this.targetX = da.pan), d1.col = db, d1.trim(parseInt(Lampa.Storage.get("netflix_card_cache", "80"), 10) || 80), this.billboardShowing() ? this.armPreview() : this.stopPreview(), this.dirty = true;
+          }
+        }
+      }, cZ.prototype.hover = function (d0, d1) {
+        var d2 = this.view;
+        if (d2) {
+          this.pointerFocus(true);
+          var d3 = d2.hitTest(d0, d1);
+          if (d3 && "button" in d3) d2.heroCol !== d3.button && (d2.heroCol = d3.button, this.dirty = true);else {
+            if (d3 && (d2.heroCol >= 0 || d2.row !== d3.row || d2.col !== d3.col)) {
+              var d4 = d2.scene().rows[d3.row];
+              d2.heroCol = -1, d2.row !== d3.row && (d2.panX = d4.pan, this.targetX = d4.pan), d2.row = d3.row, d2.col = d3.col, d4.focus = d3.col, this.dirty = true, this.onFocus();
+            }
+          }
+          this.canvas.style.cursor = d3 ? "pointer" : "";
+        }
+      }, cZ.prototype.pointerFocus = function (d0) {
+        c2 = d0;
+        var d1 = this.view;
+        d1 && d1.showFocus !== d0 && (d1.showFocus = d0, this.dirty = true);
+      }, cZ.prototype.tap = function (d0, d1) {
+        var d2 = this.view;
+        if (d2) {
+          var d3 = d2.hitTest(d0, d1);
+          if (d3) {
+            if ("button" in d3) d2.heroCol = d3.button;else {
+              var d4 = d2.scene().rows[d3.row];
+              d2.heroCol = -1, d2.row = d3.row, d2.col = d3.col, d4.focus = d3.col, d2.panX = d4.pan, this.targetX = d4.pan;
+            }
+            this.dirty = true, this.activate();
+          }
+        }
+      }, cZ.prototype.stops = function () {
+        var d0 = this.view,
+          d1 = d0.scene(),
+          d2 = heroRowIndex(d1),
+          d3 = [];
+        d2 > 0 && d3.push(0), d0.heroCount() && d3.push(-1);
+        for (var d4 = d2; d4 < d1.rows.length; d4++) d1.rows[d4].skeleton || d3.push(d4);
+        return d3;
+      }, cZ.prototype.nextStop = function (d0) {
+        var d1 = this.view,
+          d2 = this.stops(),
+          d3 = d2.indexOf(d1.heroCol >= 0 ? -1 : d1.row);
+        if (d3 >= 0) return d2[d3 + d0];
+        var d4 = d2.filter(function (d5) {
+          return d0 > 0 ? d5 > d1.row : d5 >= 0 && d5 < d1.row;
+        });
+        return d4.length ? d0 > 0 ? d4[0] : d4[d4.length - 1] : d0 > 0 ? void 0 : d2[0];
+      }, cZ.prototype.toStop = function (d0) {
+        d0 < 0 ? this.toHero() : this.toRow(d0);
+      }, cZ.prototype.toRow = function (d0) {
+        var d1 = this.view,
+          d2 = d1.scene().rows,
+          d3 = d2[d0];
+        if (!(!d3 || d3.skeleton)) {
+          d0 > heroRowIndex(d1.scene()) && this.stopPreview();
+          var d4 = d1.heroCol < 0 ? d2[d1.row] : null;
+          d1.heroCol = -1, d1.row = d0;
+          var d5 = d4 && (d4.style === "grid" && d3.style === "grid" || d4.wrapped && d3.wrapped && d4.style === d3.style);
+          d1.col = d5 ? Math.min(d1.col, d3.cards.length - 1) : d3.focus, d1.panX = d3.pan, this.moved();
+        }
+      }, cZ.prototype.swipeHero = function (d0) {}, cZ.prototype.toHero = function () {
+        this.view.heroCol = 0, this.moved(), this.armPreview();
+      }, cZ.prototype.start = function () {
+        var d0 = this;
+        if (Lampa.Activity.active().activity === this.activity) {
+          if (this.viewportStale()) return this.replaceSelf();
+          if (c8(this), this.view && this.activity.loader(false), this.view) {
+            var d1 = Lampa.Storage.get("netflix_glass", "off") === "on";
+            d1 !== this.view.glass && (this.view.glass = d1);
+          }
+          this.dirty = true, Lampa.Controller.add("content", {
+            toggle: function () {
+              Lampa.Controller.collectionSet(d0.html), Lampa.Controller.collectionFocus(false, d0.html);
+            },
+            up: function () {
+              d0.pointerFocus(true);
+              var d2 = d0.nextStop(-1);
+              d2 === void 0 ? Lampa.Controller.toggle("head") : d0.toStop(d2);
+            },
+            down: function () {
+              d0.pointerFocus(true);
+              var d2 = d0.nextStop(1);
+              d2 !== void 0 && d0.toStop(d2);
+            },
+            left: function () {
+              d0.pointerFocus(true);
+              var d2 = d0.view;
+              d2 && d2.heroCol > 0 ? (d2.heroCol--, d0.dirty = true) : d2 && d2.heroCol < 0 && d2.col > 0 ? (d2.col--, d0.moved()) : Lampa.Controller.toggle("menu");
+            },
+            right: function () {
+              d0.pointerFocus(true);
+              var d2 = d0.view;
+              if (d2) {
+                if (d2.heroCol >= 0) {
+                  d2.heroCol < d2.heroCount() - 1 && (d2.heroCol++, d0.dirty = true);
+                  return;
+                }
+                var d3 = d2.scene().rows[d2.row];
+                d3 && d2.col < d3.cards.length - 1 && (d2.col++, d0.moved());
+              }
+            },
+            enter: function () {
+              d0.pointerFocus(true), d0.activate();
+            },
+            long: function () {
+              var d2 = d0.view;
+              if (!(!d2 || d2.heroCol >= 0)) {
+                var d3 = d2.scene().rows[d2.row];
+                d3 && d3.cards[d2.col] && d0.onLong(d3, d3.cards[d2.col]);
+              }
+            },
+            back: function () {
+              d0.stopPreview(), d0.onBack();
+            }
+          }), Lampa.Controller.toggle("content"), this.armPreview();
+        }
+      }, cZ.prototype.pause = function () {
+        this.stopPreview(), this.cover();
+      }, cZ.prototype.stop = function () {
+        this.stopPreview(), this.cover();
+      }, cZ.prototype.render = function () {
+        return this.html;
+      }, cZ.prototype.cover = function () {
+        for (c8(this), c3.push(this); c3.length > cZ.KEEP;) c3.shift().release();
+      }, cZ.prototype.release = function () {
+        this.view && this.view.release(), this.art.keep([]);
+      }, cZ.prototype.destroy = function () {
+        c8(this), window.removeEventListener("resize", this.onResize), this.resizeTimer && clearTimeout(this.resizeTimer), this.prefetchTimer && clearTimeout(this.prefetchTimer), this.stopPolling(), this.preview.destroy(), this.running && c5--, this.running = false, c4--, this.network.clear(), this.release(), this.html.remove(), this.canvas.width = 0, this.network = null, this.view = null;
+      }, cZ.KEEP = 1, cZ;
+    }(),
+    ca = ["fire", "nice", "think", "bore", "shit"];
+  function cb() {
+    var cZ = window.lampa_settings && window.lampa_settings.disable_features && window.lampa_settings.disable_features.reactions;
+    return !cZ && !!Lampa.Storage.field("card_interfice_reactions");
+  }
+  function cc(cZ) {
+    return serverBaseUrl() + "/img/reactions/" + cZ + ".svg";
+  }
+  var cd = {},
+    cf = function () {};
+  function cg() {
+    for (var cZ = function (d1) {
+        var d2 = ca[d1];
+        if (cd[d2] !== void 0) return "continue";
+        cd[d2] = null;
+        var d3 = new Image();
+        d3.onload = function () {
+          var d4 = function () {
+            cd[d2] = d3, cf();
+          };
+          d3.decode ? d3.decode().then(d4, d4) : d4();
+        }, d3.onerror = function () {
+          delete cd[d2];
+        }, d3.src = cc(d2);
+      }, d0 = 0; d0 < ca.length; d0++) cZ(d0);
+  }
+  function ch(cZ) {
+    cf = cZ;
+  }
+  function ci(cZ) {
+    return {
+      method: cZ.media_type === "tv" ? "tv" : "movie",
+      id: cZ.tmdb_id
+    };
+  }
+  function cj(cZ) {
+    var d0 = ci(cZ),
+      d1 = Lampa.Storage.get("mine_reactions", {}) || {};
+    return d1[d0.method + "_" + d0.id] || [];
+  }
+  function ck(cZ, d0) {
+    var d1 = ci(cZ),
+      d2 = Lampa.Storage.get("mine_reactions", {}) || {},
+      d3 = d1.method + "_" + d1.id;
+    d2[d3] || (d2[d3] = []), d2[d3].indexOf(d0) < 0 && d2[d3].push(d0), Lampa.Storage.set("mine_reactions", d2);
+  }
+  function cl(cZ, d0) {
+    var d1 = cj(cZ);
+    return d0.filter(function (d2) {
+      return d2 && d2.counter > 0;
+    }).sort(function (d2, d3) {
+      return d3.counter - d2.counter;
+    }).map(function (d2) {
+      return {
+        type: d2.type,
+        icon: cd[d2.type] || null,
+        count: d2.counter,
+        mine: d1.indexOf(d2.type) >= 0
+      };
+    });
+  }
+  function cm(cZ, d0) {
+    cg();
+    var d1 = function (d2) {
+      Lampa.Api.sources.cub.reactionsGet(ci(cZ), function (d3) {
+        var d4 = cl(cZ, d3 && d3.result || []);
+        if (!d4.length && d2) return d1(false);
+        d0(d4);
+      });
+    };
+    d1(true);
+  }
+  function co(cZ) {
+    return cZ.map(function (d0) {
+      return {
+        type: d0.type,
+        icon: cd[d0.type] || null,
+        count: d0.count,
+        mine: d0.mine
+      };
+    });
+  }
+  function cp(cZ, d0, d1) {
+    var d2 = cj(cZ),
+      d3 = ca.map(function (d4) {
+        return {
+          type: d4,
+          template: "selectbox_icon",
+          icon: "<img src=\"" + cc(d4) + "\" />",
+          ghost: d2.indexOf(d4) >= 0,
+          noenter: d2.indexOf(d4) >= 0,
+          title: Lampa.Lang.translate("reactions_" + d4)
+        };
+      });
+    Lampa.Select.show({
+      title: Lampa.Lang.translate("title_reactions"),
+      items: d3,
+      onSelect: function (d4) {
+        Lampa.Controller.toggle("content");
+        var d5 = ci(cZ);
+        Lampa.Api.sources.cub.reactionsAdd({
+          method: d5.method,
+          id: d5.id,
+          type: d4.type
+        }, function () {
+          ck(cZ, d4.type);
+          var d6 = d0.map(function (d8) {
+              return {
+                type: d8.type,
+                counter: d8.count
+              };
+            }),
+            d7 = d6.filter(function (d8) {
+              return d8.type === d4.type;
+            })[0];
+          d7 ? d7.counter++ : d6.push({
+            type: d4.type,
+            counter: 1
+          }), d1(cl(cZ, d6));
+        }, function () {
+          Lampa.Noty.show(Lampa.Lang.translate("reactions_ready"));
+        });
+      },
+      onBack: function () {
+        Lampa.Controller.toggle("content");
+      }
+    });
+  }
+  var cq = function () {
+      var cZ = function (d0, d1) {
+        return cZ = Object.setPrototypeOf || {
+          __proto__: []
+        } instanceof Array && function (d2, d3) {
+          d2.__proto__ = d3;
+        } || function (d2, d3) {
+          for (var d4 in d3) Object.prototype.hasOwnProperty.call(d3, d4) && (d2[d4] = d3[d4]);
+        }, cZ(d0, d1);
+      };
+      return function (d0, d1) {
+        if (typeof d1 != "function" && d1 !== null) throw new TypeError("Class extends value " + String(d1) + " is not a constructor or null");
+        cZ(d0, d1);
+        function d2() {
+          this.constructor = d0;
+        }
+        d0.prototype = d1 === null ? Object.create(d1) : (d2.prototype = d1.prototype, new d2());
+      };
+    }(),
+    cs = 1500,
+    cu = 4000,
+    cv = 5;
+  function cw(cZ) {
+    if (cZ.tmdb_id) {
+      var d0 = Lampa.Storage.get("netflix_season", {}) || {},
+        d1 = d0[cZ.tmdb_id];
+      return typeof d1 == "number" ? d1 : void 0;
+    }
+  }
+  function cx(cZ, d0) {
+    if (cZ.tmdb_id) {
+      var d1 = Lampa.Storage.get("netflix_season", {}) || {};
+      d1[cZ.tmdb_id] = d0, Lampa.Storage.set("netflix_season", d1);
+    }
+  }
+  var CanvasDetail = function (cZ) {
+      cq(d0, cZ);
+      function d0(d1) {
+        var d2 = cZ.call(this, d1) || this;
+        return d2.data = null, d2.fadeBottom = false, d2.cardArtStages = true, d2.pendingTimer = null, d2.pendingPolls = 0, d2.reactions = null, d2.eps = [], d2.tiles = {
+          title: "",
+          seasons: []
+        }, d2.levels = [], d2.original = "", d2.card = d1.card, !d2.card && d1.tmdb_id && (d2.card = {
+          tmdb_id: Number(d1.tmdb_id),
+          media_type: d1.media === "tv" ? "tv" : "movie",
+          title: d1.title || "",
+          netflix_id: d1.nid || void 0,
+          provider: d1.provider || "netflix",
+          source_id: d1.sid || d1.nid || void 0
+        }), d2;
+      }
+      return d0.prototype.load = function () {
+        var d1 = this,
+          d2 = this.card;
+        if (!d2 || !d2.tmdb_id) {
+          this.activity.loader(false), setTimeout(b8, 0);
+          return;
+        }
+        this.data = d2;
+        var d3 = buildDetailScene(d2, null, void 0, this.geom, {
+          episodes: d2.media_type === "tv",
+          similar: true
+        });
+        this.setButtons(d3, d2), this.show(d3), cb() && (cm(d2, function (d4) {
+          return d1.setReactions(d4);
+        }), ch(function () {
+          d1.reactions && d1.setReactions(co(d1.reactions));
+        })), this.network.native(titleUrl(d2), function (d4) {
+          return d1.fill(d4);
+        }, function () {
+          Lampa.Noty.show(tr("nflx_err_title"));
+          var d4 = d1.view;
+          if (d4) {
+            var d5 = d4.scene();
+            d5.rows = d5.rows.filter(function (d6) {
+              return !d6.skeleton;
+            }), layoutRows(d5, d1.geom), d1.dirty = true;
+          }
+        });
+      }, d0.prototype.refill = function (d1) {
+        var d2 = this;
+        if (!(!d1.pending || this.pendingPolls >= cv)) {
+          var d3 = this.pendingPolls === 0 ? cs : cu;
+          this.pendingPolls++, this.pendingTimer = setTimeout(function () {
+            d2.pendingTimer = null, !(d2.data !== d1 || !d2.view || !d2.network) && d2.network.native(titleUrl(d1), function (d4) {
+              d2.data === d1 && d2.fill(d4);
+            }, function () {});
+          }, d3);
+        }
+      }, d0.prototype.overCard = function (d1) {
+        var d2 = this.card;
+        if (!d1.pending || !d2) return d1;
+        var d3 = {},
+          d4 = d2,
+          d5 = d1;
+        for (var d6 in d4) Object.prototype.hasOwnProperty.call(d4, d6) && (d3[d6] = d4[d6]);
+        for (var d6 in d5) if (Object.prototype.hasOwnProperty.call(d5, d6)) {
+          var d7 = d5[d6];
+          d7 == null || d7 === "" || (d3[d6] = d7);
+        }
+        return d3;
+      }, d0.prototype.destroy = function () {
+        this.pendingTimer && (clearTimeout(this.pendingTimer), this.pendingTimer = null), cZ.prototype.destroy.call(this);
+      }, d0.prototype.fill = function (d1) {
+        var d2 = this,
+          d3 = this.view;
+        if (d3) {
+          d1 = this.overCard(d1), this.data = d1, this.original = d1.original_title || "", this.original || av(d1, function (db) {
+            d2.data === d1 && (d2.original = db, d2.refreshMarks());
+          }), this.refill(d1);
+          var d4 = !!(d1.media_type === "tv" && d1.seasons && d1.seasons.length),
+            d5 = buildDetailScene(d1, null, void 0, this.geom, {
+              episodes: d4
+            });
+          this.setButtons(d5, d1), d3.setHero(d5.hero);
+          var d6 = d3.scene();
+          if (d3.releaseRows(d6.rows), d6.rows = d5.rows, d6.height = d5.height, d3.heroCol = Math.max(0, d3.heroCol), this.moved(), this.armPreview(), this.levels = [], this.tiles = {
+            title: tr("nflx_seasons"),
+            seasons: d1.seasons || []
+          }, d4) {
+            var d7 = d1.seasons,
+              d8 = cw(d1),
+              d9 = d7.some(function (db) {
+                return db.season_number === d8;
+              }) ? d8 : defaultSeason(d1),
+              da = d1.first_season;
+            da && da.episodes && da.episodes.length && da.season_number === d9 ? this.setEpisodes(da.episodes, d9) : this.loadSeason(d9);
+          }
+        }
+      }, d0.prototype.loadSeason = function (d1) {
+        var d2 = this,
+          d3 = this.data,
+          request = this.seasonRequest = (this.seasonRequest || 0) + 1;
+        this.network.native(titleUrl(d3, "/season/" + d1), function (d4) {
+          d2.data === d3 && d2.seasonRequest === request && d2.setEpisodes(d4.episodes || [], d1, false, d4.name);
+        }, function () {
+          if (d2.data === d3 && d2.seasonRequest === request) Lampa.Noty.show(tr("nflx_err_season") + " " + d1);
+        });
+      }, d0.prototype.setEpisodes = function (d1, d2, d3, d4) {
+        var d5 = this.view;
+        if (d5) {
+          this.eps = d1;
+          for (var d6 = this.data, d7 = d5.scene(), d8 = d5.heroCol < 0 ? d7.rows[d5.row] : null, d9 = 0; d9 < d7.rows.length && (d7.rows[d9].style === "episode" || d7.rows[d9].style === "season-tabs");) d9++;
+          d9 && d5.releaseRows(d7.rows.slice(0, d9));
+          var da = d1.length ? episodeRows(d1, d6, this.geom, d2, d4) : [];
+          var tabs = seasonTabsRow(d6, d2, this.geom);
+          if (tabs) da.unshift(tabs);
+          d7.rows = da.concat(d7.rows.slice(d9));
+          for (var db = 0; db < da.length; db++) this.paintProgress(da[db]);
+          if (layoutRows(d7, this.geom), this.setButtons(d7, d6, d2), d3 && d1.length) d5.heroCol = -1, d5.row = tabs ? 1 : 0, d5.col = 0, d7.rows[d5.row].focus = 0, this.moved();else {
+            if (d8) {
+              var dc = d7.rows.indexOf(d8);
+              if (dc < 0 && d8.style === "season-tabs" && tabs) dc = 0;
+              dc < 0 && d8.style === "episode" && d1.length && (dc = tabs ? 1 : 0), dc < 0 ? d5.heroCol = 0 : d5.row = dc, this.moved();
+            } else this.dirty = true;
+          }
+        }
+      }, d0.prototype.paintProgress = function (d1) {
+        var d2 = this.view;
+        if (!(!d2 || !this.original)) {
+          for (var d3 = false, d4 = 0; d4 < d1.cards.length; d4++) {
+            var d5 = d1.cards[d4];
+            if (d5.watch) {
+              var d6 = ax(this.original, d5.watch.season, d5.watch.episode) || null;
+              d6 !== d5.progress && (d5.progress = d6, d5.bmp && d2.releaseRows([{
+                cards: [d5]
+              }]), d3 = true);
+            }
+          }
+          d3 && (this.dirty = true);
+        }
+      }, d0.prototype.start = function () {
+        cZ.prototype.start.call(this), this.refreshMarks();
+      }, d0.prototype.refreshMarks = function () {
+        var d1 = this.view;
+        if (!(!d1 || !this.data)) {
+          var d2 = d1.scene();
+          this.setButtons(d2, this.data, this.season);
+          for (var d3 = 0; d3 < d2.rows.length; d3++) if (d2.rows[d3].style === "episode") this.paintProgress(d2.rows[d3]);
+          this.dirty = true;
+        }
+      }, d0.prototype.onLong = function (d1, d2) {
+        var d3 = this;
+        if (!(d1.style !== "episode" || !d2.watch || !this.original)) {
+          var d4 = d2.watch,
+            d5 = this.original,
+            d6 = ax(d5, d4.season, d4.episode) > 0,
+            d7 = d4.episodes.map(function (d9) {
+              return d9.number;
+            }),
+            d8 = d7.every(function (d9) {
+              return ax(d5, d4.season, d9) > 0;
+            });
+          Lampa.Select.show({
+            title: d2.title,
+            items: [{
+              title: tr(d6 ? "nflx_mark_unwatched" : "nflx_mark_watched"),
+              season: false
+            }, {
+              title: tr(d8 ? "nflx_unmark_season" : "nflx_mark_season"),
+              season: true
+            }],
+            onSelect: function (d9) {
+              if (d9.season) {
+                for (var da = 0; da < d7.length; da++) ay(d5, d4.season, d7[da], !d8);
+              } else ay(d5, d4.season, d4.episode, !d6);
+              d3.refreshMarks(), Lampa.Controller.toggle("content");
+            },
+            onBack: function () {
+              Lampa.Controller.toggle("content");
+            }
+          });
+        }
+      }, d0.prototype.pickSeason = function () {
+        var d1 = this,
+          d2 = this.data,
+          d3 = (d2.seasons || []).filter(function (d4) {
+            return d4.season_number > 0;
+          });
+        Lampa.Select.show({
+          title: tr("nflx_season"),
+          items: d3.map(function (d4) {
+            return {
+              title: d4.name || tr("nflx_season") + " " + d4.season_number,
+              season_number: d4.season_number
+            };
+          }),
+          onSelect: function (d4) {
+            cx(d2, d4.season_number), d1.loadSeason(d4.season_number), Lampa.Controller.toggle("content");
+          },
+          onBack: function () {
+            Lampa.Controller.toggle("content");
+          }
+        });
+      }, d0.prototype.setButtons = function (d1, d2, d3) {
+        d1.hero && (this.season = d3, d1.hero.buttons = detailButtons(d2, d3, {
+          muted: this.preview.muted(),
+          reactions: cb(),
+          watched: aE(d2),
+          seen: this.original ? aA(this.original, d2) : void 0
+        }), d1.hero.reactions = this.reactions);
+      }, d0.prototype.setReactions = function (d1) {
+        this.reactions = d1;
+        var d2 = this.view;
+        if (d2) {
+          var d3 = d2.scene().hero;
+          d3 && (d3.reactions = d1), this.dirty = true;
+        }
+      }, d0.prototype.onButton = function (d1) {
+        var d2 = this,
+          d3 = this.data;
+        if (d3) {
+          if (d1.id === "mute") {
+            this.preview.setMuted(!this.preview.muted()), d1.icon = this.preview.muted() ? "mute" : "sound", this.dirty = true;
+            return;
+          }
+          if (d1.id === "watched") {
+            if (!this.original) return;
+            var d4 = this.original,
+              d5 = aA(d4, d3);
+            Lampa.Select.show({
+              title: (d3.title || "") + " \u2014 " + tr(d5 ? "nflx_unmark_title" : "nflx_mark_title"),
+              items: [{
+                title: tr("nflx_yes"),
+                yes: true
+              }, {
+                title: tr("nflx_no"),
+                yes: false
+              }],
+              onSelect: function (d6) {
+                d6.yes && (aB(d4, d3, !d5), d2.refreshMarks()), Lampa.Controller.toggle("content");
+              },
+              onBack: function () {
+                Lampa.Controller.toggle("content");
+              }
+            });
+            return;
+          }
+          if (d1.id === "react") return cp(d3, this.reactions || [], function (d6) {
+            return d2.setReactions(d6);
+          });
+          d1.id === "play" ? this.play(d3) : d1.id === "full" ? aZ(d3) : d1.id === "trailer" ? bb(d3, this.network) : d1.id === "season" && this.pickSeason();
+        }
+      }, d0.prototype.openTile = function (d1, d2) {
+        var d3 = this,
+          d4 = this.data;
+        this.network.native(titleUrl(d4, "/season/" + d1), function (d5) {
+          if (d3.data === d4) {
+            if (d5.seasons && d5.seasons.length) {
+              d3.levels.push(d3.tiles), d3.showTiles({
+                title: d5.name || d2,
+                seasons: d5.seasons
+              });
+              return;
+            }
+            cx(d4, d1), d3.setEpisodes(d5.episodes || [], d1, true, d5.name);
+          }
+        }, function () {
+          Lampa.Noty.show(tr("nflx_err_season") + " " + (d2 || d1));
+        });
+      }, d0.prototype.showTiles = function (d1) {
+        var d2 = this.view,
+          d3 = this.data;
+        if (!(!d2 || !d3 || !d3.seasons_grid)) {
+          this.tiles = d1;
+          for (var d4 = d2.scene(), d5 = -1, d6 = 0, d7 = 0; d7 < d4.rows.length; d7++) /^seasons(-\d+)?$/.test(d4.rows[d7].id || "") && (d5 < 0 && (d5 = d7), d6++);
+          if (!(d5 < 0)) {
+            d2.releaseRows(d4.rows.slice(d5, d5 + d6));
+            var d8 = seasonRows(d1.seasons, d3.seasons_grid, d1.title, this.geom);
+            d4.rows = d4.rows.slice(0, d5).concat(d8, d4.rows.slice(d5 + d6)), layoutRows(d4, this.geom), d2.heroCol = -1, d2.row = d5, d2.col = 0, d4.rows[d5].focus = 0, this.moved();
+          }
+        }
+      }, d0.prototype.onCard = function (d1, d2) {
+        if (d1.style === "season-tabs") {
+          if (d2.data.season_number !== this.season) { cx(this.data, d2.data.season_number); this.loadSeason(d2.data.season_number); }
+          return;
+        }
+        if (typeof d2.data.season_number == "number" && /^seasons(-\d+)?$/.test(d1.id || "")) return this.openTile(d2.data.season_number, d2.data.title || "");
+        d1.style === "episode" ? b0(d2.data, d2.watch) : d1.style === "person" && d2.data.person ? b7(d2.data.person) : b1(d2.data);
+      }, d0.prototype.play = function (d1) {
+        var d2 = this;
+        bd(d1, function () {
+          return d2.refreshMarks();
+        }, function (d3) {
+          return d3 !== d2.season ? [] : d2.eps.map(function (d4) {
+            return {
+              number: d4.episode_number,
+              name: d4.name || ""
+            };
+          });
+        }, this.season);
+      }, d0.prototype.onBack = function () {
+        var d1 = this.view,
+          d2 = d1 && d1.heroCol < 0 ? d1.scene().rows[d1.row] : null,
+          d3 = this.levels.length && d2 && /^seasons(-\d+)?$/.test(d2.id || "") ? this.levels.pop() : void 0;
+        if (d3) return this.showTiles(d3);
+        Lampa.Activity.backward();
+      }, d0;
+    }(c9),
+    cz = "https://frfx.adambh.dev/classics",
+    cA = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"6 6 52 52\"><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"#8C7B63\"/><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#0d0d0d\"/><g fill=\"#0d0d0d\"><circle cx=\"32\" cy=\"16\" r=\"5\"/><circle cx=\"32\" cy=\"48\" r=\"5\"/><circle cx=\"16\" cy=\"32\" r=\"5\"/><circle cx=\"48\" cy=\"32\" r=\"5\"/><circle cx=\"20.7\" cy=\"20.7\" r=\"4\"/><circle cx=\"43.3\" cy=\"20.7\" r=\"4\"/><circle cx=\"20.7\" cy=\"43.3\" r=\"4\"/><circle cx=\"43.3\" cy=\"43.3\" r=\"4\"/></g><circle cx=\"32\" cy=\"32\" r=\"3\" fill=\"#C9B79C\"/></svg>";
+  function cB() {
+    return Lampa.Storage.get("netflix_classics", "on") === "on";
+  }
+  function cC() {
+    try {
+      var cZ = window.netflix_providers = window.netflix_providers || [],
+        d0 = cZ.map(function (d1) {
+          return d1.id;
+        }).indexOf("classics");
+      return cB() ? (d0 >= 0 || cZ.push({
+        id: "classics",
+        name: tr("nflx_classics_name"),
+        color: "#C9B79C",
+        logo: "data:image/svg+xml," + encodeURIComponent(cA),
+        base: cz,
+        play: cJ
+      }), true) : (d0 >= 0 && cZ.splice(d0, 1), false);
+    } catch (d1) {
+      return console.error("netflix: cannot register the classics tab", d1), false;
+    }
+  }
+  var cD = "video.player-video__video",
+    cE = null;
+  function cF(cZ) {
+    if (cZ.hasAttribute("crossorigin") && (cZ.removeAttribute("crossorigin"), !!/^https?:/i.test(cZ.getAttribute("src") || ""))) {
+      cZ.load();
+      var d0 = cZ.play();
+      d0 && typeof d0["catch"] == "function" && d0["catch"](function () {});
+    }
+  }
+  function cG(cZ) {
+    if (!(!cZ || !cZ.querySelectorAll)) {
+      var d0 = cZ;
+      typeof d0.matches == "function" && d0.matches(cD) && cF(cZ);
+      for (var d1 = cZ.querySelectorAll(cD), d2 = 0; d2 < d1.length; d2++) cF(d1[d2]);
+    }
+  }
+  function cH() {
+    cG(document), !cE && (cE = new MutationObserver(function (cZ) {
+      for (var d0 = 0; d0 < cZ.length; d0++) for (var d1 = cZ[d0].addedNodes, d2 = 0; d2 < d1.length; d2++) {
+        var d3 = d1[d2];
+        d3.nodeType === 1 && cG(d3);
+      }
+    }), cE.observe(document.body, {
+      childList: true,
+      subtree: true
+    }));
+  }
+  function cI() {
+    cE && (cE.disconnect(), cE = null);
+  }
+  function cJ(cZ) {
+    var d0 = sourceIdOf(cZ);
+    if (!d0) return Lampa.Noty.show(tr("nflx_err_play"));
+    var d1 = new XMLHttpRequest();
+    d1.open("GET", withUsage(cz + "/play?item=" + encodeURIComponent(d0), "classics"), true), d1.timeout = 15000, d1.onload = function () {
+      var d2 = "";
+      try {
+        d2 = String(JSON.parse(d1.responseText).url || "");
+      } catch (d4) {
+        d2 = "";
+      }
+      if (d1.status !== 200 || !/^https?:/i.test(d2)) return console.error("netflix: classics play answered", d1.status), Lampa.Noty.show(tr("nflx_err_play"));
+      Lampa.Listener.follow("player", function (d5) {
+        return d5.type === "destroy" ? (cI(), false) : true;
+      }), cH();
+      var d3 = {
+        title: cZ.title || "",
+        url: d2,
+        type: "movie"
+      };
+      Lampa.Player.play(d3), Lampa.Player.playlist([d3]);
+    }, d1.onerror = d1.ontimeout = function () {
+      console.error("netflix: classics play fetch failed"), Lampa.Noty.show(tr("nflx_err_play"));
+    }, d1.send();
+  }
+  var cK = function () {
+    var cZ = function (d0, d1) {
+      return cZ = Object.setPrototypeOf || {
+        __proto__: []
+      } instanceof Array && function (d2, d3) {
+        d2.__proto__ = d3;
+      } || function (d2, d3) {
+        for (var d4 in d3) Object.prototype.hasOwnProperty.call(d3, d4) && (d2[d4] = d3[d4]);
+      }, cZ(d0, d1);
+    };
+    return function (d0, d1) {
+      if (typeof d1 != "function" && d1 !== null) throw new TypeError("Class extends value " + String(d1) + " is not a constructor or null");
+      cZ(d0, d1);
+      function d2() {
+        this.constructor = d0;
+      }
+      d0.prototype = d1 === null ? Object.create(d1) : (d2.prototype = d1.prototype, new d2());
+    };
+  }();
+  function openingTab() {
+    return cM() && ALL_TAB_SHOWN ? ALL_TAB : "netflix";
+  }
+  function cM() {
+    return Lampa.Storage.get("netflix_providers", "on") === "on";
+  }
+  var cN = {
+    id: "netflix",
+    name: "Netflix",
+    color: "#E50914",
+    logo: "/img/providers/netflix.svg"
+  };
+  function cO(cZ, d0) {
+    return !!(cZ && d0 && (cZ === d0 || cZ.netflix_id && cZ.netflix_id === d0.netflix_id));
+  }
+  var CanvasHome = function (cZ) {
+      cK(d0, cZ);
+      function d0(d1) {
+        var d2 = cZ.call(this, d1) || this;
+        return d2.heroTimer = null, d2.onSetting = function (d3) {
+          if (!(!d3 || !d2.view)) {
+            if (d3.name === "netflix_country" || d3.name === "language" || d3.name === "netflix_continue") return d2.load();
+            if (d3.name === "netflix_card_radius") {
+              var d4 = parseFloat(String(d3.value));
+              return d4 >= 0 ? (d2.geom.radius = Math.round(d4 * d2.em), d2.load()) : void 0;
+            }
+            if (d3.name === "netflix_strip") return d2.load();
+            if (d3.name === "netflix_providers") return d2.tab = openingTab(), d2.load();
+            if (d3.name === "netflix_classics") return cC(), d2.load();
+            if (d3.name === "netflix_card_text") return d2.geom.cardText = d3.value !== "off", layoutRows(d2.view.scene(), d2.geom), d2.moved();
+            if (d3.name === "netflix_row_gap") {
+              var d5 = parseFloat(String(d3.value));
+              d5 >= 0 && (d2.geom.rowGap = Math.round(d5 * d2.em), layoutRows(d2.view.scene(), d2.geom), d2.moved());
+            }
+          }
+        }, d2.standIn = false, d2.tab = openingTab(), d2.shown = d2.tab, d2.providers = [], d2.heads = {}, d2.headsTimer = null, d2.headsRun = 0, Lampa.Storage.listener.follow("change", d2.onSetting), d2;
+      }
+      return d0.prototype.swapHero = function (d1) {
+        var d2 = this.view,
+          d3 = d2.scene().hero;
+        if (!(d3 && cO(d3.data, d1))) {
+          var d4 = heroFrom(d1, this.buttons(d1));
+          d2.setHero(d4), d3 && (d3.art && d3.art !== d4.art && (this.art.done(d3.art, 0), this.art.done(d3.art, HERO_LOW, true)), d3.logo && d3.logo !== d4.logo && this.art.done(d3.logo, 0)), this.dirty = true, this.armPreview();
+        }
+      }, d0.prototype.swipeHero = function (d1) {
+        var d2 = this.view;
+        if (d2) {
+          var d3 = heroRowIndex(d2.scene()),
+            d4 = d2.scene().rows[d3];
+          if (!(!d4 || d4.skeleton)) {
+            var d5 = Math.max(0, Math.min(d4.cards.length - 1, (d2.row === d3 ? d2.col : 0) + d1));
+            if (!(d2.row === d3 && d2.heroCol < 0 && d5 === d2.col)) {
+              d2.heroCol = -1, d2.row = d3, d2.col = d5, this.moved(), this.heroTimer && (clearTimeout(this.heroTimer), this.heroTimer = null);
+              var d6 = d4.cards[d5];
+              d6 && d6.data && this.swapHero(d6.data);
+            }
+          }
+        }
+      }, d0.prototype.retireHint = function () {
+        var d1 = this.view;
+        if (!(!d1 || d1.hintSeen || d1.heroCol >= 0 || d1.row !== 0)) {
+          var d2 = d1.scene().rows[0];
+          !d2 || d2.style !== "providers" || (d1.hintSeen = true, Lampa.Storage.set("netflix_strip_hint", "seen"), this.dirty = true);
+        }
+      }, d0.prototype.onFocus = function () {
+        var d1 = this;
+        this.retireHint(), this.heroTimer && (clearTimeout(this.heroTimer), this.heroTimer = null);
+        var d2 = this.view;
+        if (!(!d2 || d2.heroCol >= 0)) {
+          var d3 = heroRowIndex(d2.scene());
+          if (d2.row === d3) {
+            var d4 = d2.scene().rows[d3],
+              d5 = d4 && d4.cards[d2.col];
+            !d5 || !d5.data || (this.heroTimer = setTimeout(function () {
+              d1.heroTimer = null;
+              var d6 = d1.view;
+              d6 && d6.heroCol < 0 && d6.row === d3 && d6.scene().rows[d3].cards[d6.col] === d5 && d1.swapHero(d5.data);
+            }, 350));
+          }
+        }
+      }, d0.prototype.load = function () {
+        var d1 = this;
+        if (this.activity.loader(true), this.network.clear(), this.stopPolling(), this.stopPrefetch(), this.standIn = false, this.heads = {}, !cM()) return this.providers = [], this.loadHead();
+        this.loadProviders(function () {
+          return d1.loadHead();
+        });
+      }, d0.prototype.strip = function () {
+        return cM() ? {
+          list: this.providers,
+          active: this.tab,
+          icons: providerStripStyle() === "icons"
+        } : void 0;
+      }, d0.prototype.loadProviders = function (d1) {
+        var d2 = this;
+        if (this.providers.length) return d1();
+        this.network.native(serverBaseUrl() + "/api/providers", function (d3) {
+          var d4 = d3 && d3.providers || [],
+            d5 = d4.length ? d4 : [cN];
+          setServerProviders(d5), d2.providers = mergeProviders(d5), d1();
+        }, function () {
+          setServerProviders([cN]), d2.providers = mergeProviders([cN]), d1();
+        });
+      }, d0.prototype.homeUrl = function (d1, d2) {
+        return withUsage(providerBaseUrl(d1) + "/home?" + countryLanguageQuery() + "&part=" + d2 + (d2 === "head" ? "&nowait=1" : ""), d1);
+      }, d0.prototype.loadHead = function () {
+        var d1 = this;
+        this.network.native(this.homeUrl(this.tab, "head"), function (d2) {
+          var d3 = d1.preparing(d2, function () {
+            return d1.loadHead();
+          }, function () {
+            d1.standIn || d1.error();
+          });
+          if (!(d3 && (!(d2.rows || []).length || d1.standIn))) {
+            d1.standIn && d1.network.clear(), d1.standIn = d3;
+            var d4 = buildScene(d2, d1.geom, d1.strip());
+            d4.hero && (d4.hero.buttons = d1.buttons(d4.hero.data)), d1.tab === ALL_TAB && d1.badgeCards(d4), d1.markGenreRows(d4, d2.rows || [], heroRowIndex(d4)), d1.shown = d1.tab, d1.nameTab(), d1.show(d4), d2.rest ? d1.loadRest() : d1.loadBrowse(), d1.loadContinue(), d1.prefetchHeads();
+          }
+        }, function () {
+          return d1.error();
+        });
+      }, d0.prototype.markGenreRows = function (d1, d2, d3) {
+        for (var d4 = 0; d4 < d2.length; d4++) if ((d2[d4].items || []).length) {
+          var d5 = (d2[d4].id || "").match(/^genre-(\d+)$/);
+          if (d5) {
+            for (var d6 = d3; d6 < d1.rows.length; d6++) d1.rows[d6].id === d2[d4].id && d1.rows[d6].style !== "grid" && seeAllCard(d1.rows[d6], d5[1], d2[d4].title || "", this.geom);
+          }
+        }
+      }, d0.prototype.loadRest = function () {
+        var d1 = this,
+          d2 = this.view;
+        this.network.native(this.homeUrl(this.tab, "rest"), function (d3) {
+          if (!(!d2 || d1.view !== d2)) {
+            for (var d4 = d2.scene(), d5 = d4.rows.length, d6 = 0, d7 = d3.rows || []; d6 < d7.length; d6++) {
+              var d8 = d7[d6];
+              if ((d8.items || []).length) for (var d9 = 0, da = payloadRows(d8, d1.geom); d9 < da.length; d9++) {
+                var db = da[d9];
+                insertRow(d4, d4.rows.length, db, d1.geom);
+              }
+            }
+            d1.markGenreRows(d4, d3.rows || [], d5), d1.dirty = true, d1.retryResume(), d1.loadBrowse();
+          }
+        }, function () {
+          return d1.loadBrowse();
+        });
+      }, d0.prototype.landRow = function (d1, d2) {
+        var d3 = d1.scene(),
+          d4 = insertAt(d3),
+          d5 = insertRow(d3, d4, d2, this.geom);
+        d1.heroCol < 0 && d1.row >= d4 && (d1.row++, d1.scrollY += d5, this.targetY += d5), this.dirty = true;
+      }, d0.prototype.loadBrowse = function () {
+        var d1 = this;
+        if (this.tab !== ALL_TAB) {
+          var d2 = this.view;
+          this.network.native(withUsage(providerBaseUrl(this.tab) + "/genres", this.tab), function (d3) {
+            var d4 = d3 && d3.genres || [];
+            if (!(!d4.length || !d2 || d1.view !== d2)) {
+              var d5 = d2.scene();
+              insertRow(d5, d5.rows.length, tileRow(d4, d1.geom), d1.geom), d1.dirty = true;
+            }
+          }, function () {});
+        }
+      }, d0.prototype.loadContinue = function () {
+        var d1 = this,
+          d2 = continueUrl(this.tab);
+        if (d2 && Lampa.Storage.get("netflix_continue", "on") !== "off") {
+          var d3 = continueQuery();
+          if (d3) {
+            var d4 = this.view;
+            this.network.native(withUsage(d2 + countryLanguageQuery() + "&items=" + d3, this.tab), function (d5) {
+              var d6 = d5 && d5.items || [];
+              !d6.length || !d4 || d1.view !== d4 || d1.landRow(d4, payloadRow("continue", tr("nflx_continue"), "standard", d6, d1.geom));
+            }, function () {});
+          }
+        }
+      }, d0.prototype.error = function () {
+        var d1 = this;
+        Lampa.Noty.show(tr("nflx_err_server"));
+        var d2 = Lampa.Template.get("nflx_error", {});
+        d2.find(".nflx-error__url").text(serverBaseUrl() || tr("nflx_no_url")), d2.find(".nflx-error__btn").on("hover:enter", function () {
+          d2.remove(), d1.load();
+        }), this.html.append(d2), this.activity.loader(false), this.activity.toggle();
+      }, d0.prototype.start = function () {
+        cZ.prototype.start.call(this);
+        var d1 = this.view && this.view.scene().hero;
+        d1 && (d1.buttons = this.buttons(d1.data), this.dirty = true);
+      }, d0.prototype.onButton = function (d1) {
+        var d2 = this,
+          d3 = this.view.scene().hero;
+        if (d3) {
+          if (d1.id === "play") {
+            if (openerOf(d3.data) || playerOf(d3.data)) return playCard(d3.data);
+            bd(d3.data, function () {
+              d3.buttons = d2.buttons(d3.data), d2.dirty = true;
+            });
+          } else d1.id === "info" ? openCard(d3.data) : d1.id === "mute" ? (this.preview.setMuted(!this.preview.muted()), d3.buttons = this.buttons(d3.data), this.dirty = true) : this.heroTrailer(d3.data);
+        }
+      }, d0.prototype.onCard = function (d1, d2) {
+        if (d2.data.provider_tab) return this.switchTab(d2.data.provider_tab);
+        if (d2.plate && d2.data.genre_id) return b9(d2.data.genre_id, d2.data.title || "", this.shown);
+        openCard(d2.data);
+      }, d0.prototype.switchTab = function (d1, d2) {
+        var d3 = this;
+        if (!(!d2 && d1 === this.tab)) {
+          this.tab = d1, this.network.clear(), this.stopPolling(), this.stopPrefetch(), this.stopPreview(), d2 || (this.polls = 0, this.standIn = false);
+          var d4 = this.heads[d1];
+          if (d4) return this.showTab(d4);
+          this.activity.loader(true), this.network.native(this.homeUrl(d1, "head"), function (d5) {
+            d3.tab === d1 && (d3.preparing(d5, function () {
+              return d3.switchTab(d1, true);
+            }, function () {
+              return d3.tabError();
+            }) || d3.showTab(d5));
+          }, function () {
+            return d3.tabError();
+          });
+        }
+      }, d0.prototype.tabError = function () {
+        this.tab = this.shown, Lampa.Noty.show(tr("nflx_err_server")), this.activity.loader(false);
+      }, d0.prototype.showTab = function (d1) {
+        var d2 = this.view,
+          d3 = buildScene(d1, this.geom, this.strip());
+        d3.hero && (d3.hero.buttons = this.buttons(d3.hero.data)), this.tab === ALL_TAB && this.badgeCards(d3), this.markGenreRows(d3, d1.rows || [], heroRowIndex(d3));
+        var d4 = d2 ? d2.col : 0;
+        this.shown = this.tab, this.nameTab(), this.show(d3);
+        var d5 = this.view;
+        d5.heroCol = -1, d5.row = 0, d5.col = Math.max(0, Math.min(d4, d3.rows[0].cards.length - 1)), this.moved(), d1.rest ? this.loadRest() : this.loadBrowse(), this.loadContinue(), this.prefetchHeads();
+      }, d0.prototype.buttons = function (d1) {
+        return homeButtons(this.preview.muted(), aE(d1), offersTrailer(d1));
+      }, d0.prototype.nameTab = function () {
+        var d1 = this,
+          d2 = this.providers.filter(function (d5) {
+            return d5.id === d1.tab;
+          })[0],
+          d3 = this.tab === ALL_TAB ? tr("nflx_all") : d2 ? d2.name : "Netflix",
+          d4 = Lampa.Activity.active();
+        d4 && d4.activity === this.activity && (d4.title = d3), Lampa.Head.title(d3);
+      }, d0.prototype.badgeCards = function (d1) {
+        for (var d2 = {}, d3 = 0, d4 = this.providers; d3 < d4.length; d3++) {
+          var d5 = d4[d3];
+          d2[d5.id] = d5.logo;
+        }
+        for (var d6 = heroRowIndex(d1); d6 < d1.rows.length; d6++) for (var d7 = 0, d8 = d1.rows[d6].cards; d7 < d8.length; d7++) {
+          var d9 = d8[d7];
+          d9.data.provider && d2[d9.data.provider] && (d9.badge = d2[d9.data.provider]);
+        }
+      }, d0.prototype.prefetchHeads = function () {
+        var d1 = this;
+        if (this.stopPrefetch(), !!cM()) {
+          var d2 = this.headsRun,
+            d3 = (ALL_TAB_SHOWN ? [ALL_TAB] : []).concat(this.providers.map(function (d5) {
+              return d5.id;
+            })).filter(function (d5) {
+              return d5 !== d1.tab && !d1.heads[d5];
+            }),
+            d4 = function () {
+              if (d1.headsTimer = null, !(d2 !== d1.headsRun || !d1.network)) {
+                var d5 = d3.shift();
+                if (d5) {
+                  var d6 = function () {
+                    d2 === d1.headsRun && (d1.headsTimer = setTimeout(d4, 500));
+                  };
+                  d1.network.native(d1.homeUrl(d5, "head"), function (d7) {
+                    d7 && !d7.preparing && (d7.rows || []).length && (d1.heads[d5] = d7), d6();
+                  }, d6);
+                }
+              }
+            };
+          this.headsTimer = setTimeout(d4, 1500);
+        }
+      }, d0.prototype.stopPrefetch = function () {
+        this.headsRun++, this.headsTimer && (clearTimeout(this.headsTimer), this.headsTimer = null);
+      }, d0.prototype.onBack = function () {
+        Lampa.Controller.toggle("menu");
+      }, d0.prototype.heroTrailer = function (d1) {
+        var d2 = this;
+        this.network.native(titleUrl(d1), function (d3) {
+          bb(d3, d2.network);
+        }, function () {
+          Lampa.Noty.show(tr("nflx_err_trailer"));
+        });
+      }, d0.prototype.destroy = function () {
+        this.heroTimer && clearTimeout(this.heroTimer), this.stopPrefetch(), Lampa.Storage.listener.remove("change", this.onSetting), cZ.prototype.destroy.call(this);
+      }, d0;
+    }(c9),
+    cQ = function () {
+      var cZ = function (d0, d1) {
+        return cZ = Object.setPrototypeOf || {
+          __proto__: []
+        } instanceof Array && function (d2, d3) {
+          d2.__proto__ = d3;
+        } || function (d2, d3) {
+          for (var d4 in d3) Object.prototype.hasOwnProperty.call(d3, d4) && (d2[d4] = d3[d4]);
+        }, cZ(d0, d1);
+      };
+      return function (d0, d1) {
+        if (typeof d1 != "function" && d1 !== null) throw new TypeError("Class extends value " + String(d1) + " is not a constructor or null");
+        cZ(d0, d1);
+        function d2() {
+          this.constructor = d0;
+        }
+        d0.prototype = d1 === null ? Object.create(d1) : (d2.prototype = d1.prototype, new d2());
+      };
+    }(),
+    CanvasGrid = function (cZ) {
+      cQ(d0, cZ);
+      function d0(d1) {
+        var d2 = cZ.call(this, d1) || this;
+        return d2.fadeBottom = false, d2.genreId = d1.genre_id, d2.provider = d1.provider || "netflix", d2;
+      }
+      return d0.prototype.load = function () {
+        var d1 = this;
+        if (!this.genreId) {
+          this.activity.loader(false), setTimeout(b8, 0);
+          return;
+        }
+        this.activity.loader(true), this.network.clear(), this.stopPolling(), this.network.native(withUsage(providerBaseUrl(this.provider) + "/genre/" + this.genreId + "?" + countryLanguageQuery() + "&nowait=1", this.provider), function (d2) {
+          d1.preparing(d2, function () {
+            return d1.load();
+          }, function () {
+            return d1.error();
+          }) || d1.show(buildGridScene("", d2 && d2.items || [], d1.geom, d2 && d2.aspect));
+        }, function () {
+          return d1.error();
+        });
+      }, d0.prototype.error = function () {
+        var d1 = this;
+        Lampa.Noty.show(tr("nflx_err_genre"));
+        var d2 = Lampa.Template.get("nflx_error", {});
+        d2.find(".nflx-error__url").text(serverBaseUrl()), d2.find(".nflx-error__btn").on("hover:enter", function () {
+          d2.remove(), d1.load();
+        }), this.html.append(d2), this.activity.loader(false), this.activity.toggle();
+      }, d0.prototype.onButton = function (d1) {}, d0.prototype.onCard = function (d1, d2) {
+        openCard(d2.data);
+      }, d0.prototype.onBack = function () {
+        Lampa.Activity.backward();
+      }, d0;
+    }(c9),
+    cS = {
+      nflx_on: {
+        en: "On",
+        uk: "\u0423\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043E",
+        ru: "\u0412\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+        fr: "Activ\xE9"
+      },
+      nflx_off: {
+        en: "Off",
+        uk: "\u0412\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+        ru: "\u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+        fr: "D\xE9sactiv\xE9"
+      },
+      nflx_muted: {
+        en: "Muted",
+        uk: "\u0411\u0435\u0437 \u0437\u0432\u0443\u043A\u0443",
+        ru: "\u0411\u0435\u0437 \u0437\u0432\u0443\u043A\u0430",
+        fr: "Sans le son"
+      },
+      nflx_auto: {
+        en: "Automatic",
+        uk: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u043E",
+        ru: "\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438",
+        fr: "Automatique"
+      },
+      nflx_country: {
+        en: "Country",
+        uk: "\u041A\u0440\u0430\u0457\u043D\u0430",
+        ru: "\u0421\u0442\u0440\u0430\u043D\u0430",
+        fr: "Pays"
+      },
+      nflx_country_d: {
+        en: "Whose Netflix the home shows: Top 10 charts, trending, titles. Automatic follows your location.",
+        uk: "\u0427\u0438\u0439 Netflix \u043F\u043E\u043A\u0430\u0437\u0443\u0454 \u0433\u043E\u043B\u043E\u0432\u043D\u0438\u0439 \u0435\u043A\u0440\u0430\u043D: \u0447\u0430\u0440\u0442\u0438 \u0422\u043E\u043F-10, \u043F\u043E\u043F\u0443\u043B\u044F\u0440\u043D\u0435, \u0442\u0430\u0439\u0442\u043B\u0438. \xAB\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u043E\xBB \u2014 \u0437\u0430 \u0432\u0430\u0448\u0438\u043C \u0440\u043E\u0437\u0442\u0430\u0448\u0443\u0432\u0430\u043D\u043D\u044F\u043C.",
+        ru: "\u0427\u0435\u0439 Netflix \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0433\u043B\u0430\u0432\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D: \u0447\u0430\u0440\u0442\u044B \u0422\u043E\u043F-10, \u043F\u043E\u043F\u0443\u043B\u044F\u0440\u043D\u043E\u0435, \u0442\u0430\u0439\u0442\u043B\u044B. \xAB\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\xBB \u2014 \u043F\u043E \u0432\u0430\u0448\u0435\u043C\u0443 \u043C\u0435\u0441\u0442\u043E\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u044E.",
+        fr: "Le Netflix de quel pays affiche l'accueil : classements Top 10, tendances, titres. Automatique suit votre position."
+      },
+      nflx_home: {
+        en: "Netflix as home",
+        uk: "Netflix \u044F\u043A \u0433\u043E\u043B\u043E\u0432\u043D\u0430",
+        ru: "Netflix \u043A\u0430\u043A \u0433\u043B\u0430\u0432\u043D\u0430\u044F",
+        fr: "Netflix comme accueil"
+      },
+      nflx_home_d: {
+        en: "Start Lampa on the Netflix home and make the Home button return to it. Off: open it from the menu.",
+        uk: "\u0417\u0430\u043F\u0443\u0441\u043A\u0430\u0442\u0438 Lampa \u0437 \u0433\u043E\u043B\u043E\u0432\u043D\u043E\u0457 Netflix; \u043A\u043D\u043E\u043F\u043A\u0430 Home \u043F\u043E\u0432\u0435\u0440\u0442\u0430\u0454 \u043D\u0430 \u043D\u0435\u0457. \u0412\u0438\u043C\u043A\u043D\u0435\u043D\u043E \u2014 \u0432\u0456\u0434\u043A\u0440\u0438\u0432\u0430\u0439\u0442\u0435 \u0437 \u043C\u0435\u043D\u044E.",
+        ru: "\u0417\u0430\u043F\u0443\u0441\u043A\u0430\u0442\u044C Lampa \u0441 \u0433\u043B\u0430\u0432\u043D\u043E\u0439 Netflix; \u043A\u043D\u043E\u043F\u043A\u0430 Home \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u043D\u0430 \u043D\u0435\u0451. \u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u2014 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0439\u0442\u0435 \u0438\u0437 \u043C\u0435\u043D\u044E.",
+        fr: "D\xE9marrer Lampa sur l'accueil Netflix ; le bouton Accueil y revient. D\xE9sactiv\xE9 : ouvrez-le depuis le menu."
+      },
+      nflx_server: {
+        en: "Server URL",
+        uk: "\u0410\u0434\u0440\u0435\u0441\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430",
+        ru: "\u0410\u0434\u0440\u0435\u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430",
+        fr: "URL du serveur"
+      },
+      nflx_server_d: {
+        en: "Companion server address. Empty = the built-in default.",
+        uk: "\u0410\u0434\u0440\u0435\u0441\u0430 \u0441\u0443\u043F\u0443\u0442\u043D\u044C\u043E\u0433\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u041F\u043E\u0440\u043E\u0436\u043D\u044C\u043E \u2014 \u0432\u0431\u0443\u0434\u043E\u0432\u0430\u043D\u0430 \u0437\u0430 \u0437\u0430\u043C\u043E\u0432\u0447\u0443\u0432\u0430\u043D\u043D\u044F\u043C.",
+        ru: "\u0410\u0434\u0440\u0435\u0441 \u0441\u043E\u043F\u0443\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0435\u0433\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u041F\u0443\u0441\u0442\u043E \u2014 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0439 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E.",
+        fr: "Adresse du serveur compagnon. Vide = celle int\xE9gr\xE9e par d\xE9faut."
+      },
+      nflx_default: {
+        en: "Default",
+        uk: "\u0417\u0430 \u0437\u0430\u043C\u043E\u0432\u0447\u0443\u0432\u0430\u043D\u043D\u044F\u043C",
+        ru: "\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+        fr: "Par d\xE9faut"
+      },
+      nflx_preview: {
+        en: "Billboard preview",
+        uk: "\u041F\u0440\u0435\u0432'\u044E \u043D\u0430 \u0431\u0456\u043B\u0431\u043E\u0440\u0434\u0456",
+        ru: "\u041F\u0440\u0435\u0432\u044C\u044E \u043D\u0430 \u0431\u0438\u043B\u0431\u043E\u0440\u0434\u0435",
+        fr: "Aper\xE7u sur la banni\xE8re"
+      },
+      nflx_preview_d: {
+        en: "Play the title's clips over the billboard while it has focus.",
+        uk: "\u041F\u0440\u043E\u0433\u0440\u0430\u0432\u0430\u0442\u0438 \u043A\u043B\u0456\u043F\u0438 \u0442\u0430\u0439\u0442\u043B\u0443 \u043F\u043E\u0432\u0435\u0440\u0445 \u0431\u0456\u043B\u0431\u043E\u0440\u0434\u0430, \u043F\u043E\u043A\u0438 \u0432\u0456\u043D \u0443 \u0444\u043E\u043A\u0443\u0441\u0456.",
+        ru: "\u041F\u0440\u043E\u0438\u0433\u0440\u044B\u0432\u0430\u0442\u044C \u043A\u043B\u0438\u043F\u044B \u0442\u0430\u0439\u0442\u043B\u0430 \u043F\u043E\u0432\u0435\u0440\u0445 \u0431\u0438\u043B\u0431\u043E\u0440\u0434\u0430, \u043F\u043E\u043A\u0430 \u043E\u043D \u0432 \u0444\u043E\u043A\u0443\u0441\u0435.",
+        fr: "Lire les extraits du titre sur la banni\xE8re tant qu'elle a le focus."
+      },
+      nflx_trailer_preview: {
+        en: "Trailer previews",
+        uk: "\u0422\u0440\u0435\u0439\u043B\u0435\u0440\u0438 \u043D\u0430 \u0431\u0456\u043B\u0431\u043E\u0440\u0434\u0456",
+        ru: "\u0422\u0440\u0435\u0439\u043B\u0435\u0440\u044B \u043D\u0430 \u0431\u0438\u043B\u0431\u043E\u0440\u0434\u0435",
+        fr: "Bandes-annonces sur la banni\xE8re"
+      },
+      nflx_trailer_preview_d: {
+        en: "For a title no service can preview, play its YouTube trailer on the billboard (beta).",
+        uk: "\u0414\u043B\u044F \u0442\u0430\u0439\u0442\u043B\u0443 \u0431\u0435\u0437 \u043F\u0440\u0435\u0432'\u044E \u0441\u0435\u0440\u0432\u0456\u0441\u0443 \u043F\u0440\u043E\u0433\u0440\u0430\u0432\u0430\u0442\u0438 \u0439\u043E\u0433\u043E \u0442\u0440\u0435\u0439\u043B\u0435\u0440 \u0437 YouTube \u043D\u0430 \u0431\u0456\u043B\u0431\u043E\u0440\u0434\u0456 (\u0431\u0435\u0442\u0430).",
+        ru: "\u0414\u043B\u044F \u0442\u0430\u0439\u0442\u043B\u0430 \u0431\u0435\u0437 \u043F\u0440\u0435\u0432\u044C\u044E \u0441\u0435\u0440\u0432\u0438\u0441\u0430 \u043F\u0440\u043E\u0438\u0433\u0440\u044B\u0432\u0430\u0442\u044C \u0435\u0433\u043E \u0442\u0440\u0435\u0439\u043B\u0435\u0440 \u0441 YouTube \u043D\u0430 \u0431\u0438\u043B\u0431\u043E\u0440\u0434\u0435 (\u0431\u0435\u0442\u0430).",
+        fr: "Pour un titre sans aper\xE7u d'un service, lire sa bande-annonce YouTube sur la banni\xE8re (b\xEAta)."
+      },
+      nflx_continue: {
+        en: "Continue Watching",
+        uk: "\u041F\u0440\u043E\u0434\u043E\u0432\u0436\u0438\u0442\u0438 \u043F\u0435\u0440\u0435\u0433\u043B\u044F\u0434",
+        ru: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440",
+        fr: "Reprendre la lecture"
+      },
+      nflx_continue_d: {
+        en: "A row of what you've started, from Lampa's history \u2014 Netflix titles only.",
+        uk: "\u0420\u044F\u0434 \u0440\u043E\u0437\u043F\u043E\u0447\u0430\u0442\u043E\u0433\u043E \u0437 \u0456\u0441\u0442\u043E\u0440\u0456\u0457 Lampa \u2014 \u043B\u0438\u0448\u0435 \u0442\u0430\u0439\u0442\u043B\u0438 Netflix.",
+        ru: "\u0420\u044F\u0434 \u043D\u0430\u0447\u0430\u0442\u043E\u0433\u043E \u0438\u0437 \u0438\u0441\u0442\u043E\u0440\u0438\u0438 Lampa \u2014 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u0430\u0439\u0442\u043B\u044B Netflix.",
+        fr: "Une rang\xE9e de ce que vous avez commenc\xE9, d'apr\xE8s l'historique de Lampa \u2014 titres Netflix uniquement."
+      },
+      nflx_glass: {
+        en: "Liquid glass buttons",
+        uk: "\u0421\u043A\u043B\u044F\u043D\u0456 \u043A\u043D\u043E\u043F\u043A\u0438",
+        ru: "\u0421\u0442\u0435\u043A\u043B\u044F\u043D\u043D\u044B\u0435 \u043A\u043D\u043E\u043F\u043A\u0438",
+        fr: "Boutons en verre"
+      },
+      nflx_glass_d: {
+        en: "Frosted, translucent billboard buttons \u2014 and the phone's navigation bar on Netflix screens. Applies when you return to a screen.",
+        uk: "\u041C\u0430\u0442\u043E\u0432\u0456 \u043D\u0430\u043F\u0456\u0432\u043F\u0440\u043E\u0437\u043E\u0440\u0456 \u043A\u043D\u043E\u043F\u043A\u0438 \u0431\u0456\u043B\u0431\u043E\u0440\u0434\u0430, \u0430 \u043D\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0456 \u0439 \u043F\u0430\u043D\u0435\u043B\u044C \u043D\u0430\u0432\u0456\u0433\u0430\u0446\u0456\u0457 \u043D\u0430 \u0435\u043A\u0440\u0430\u043D\u0430\u0445 Netflix. \u0414\u0456\u0454 \u043F\u0456\u0441\u043B\u044F \u043F\u043E\u0432\u0435\u0440\u043D\u0435\u043D\u043D\u044F \u043D\u0430 \u0435\u043A\u0440\u0430\u043D.",
+        ru: "\u041C\u0430\u0442\u043E\u0432\u044B\u0435 \u043F\u043E\u043B\u0443\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u044B\u0435 \u043A\u043D\u043E\u043F\u043A\u0438 \u0431\u0438\u043B\u0431\u043E\u0440\u0434\u0430, \u0430 \u043D\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0435 \u0438 \u043F\u0430\u043D\u0435\u043B\u044C \u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438 \u043D\u0430 \u044D\u043A\u0440\u0430\u043D\u0430\u0445 Netflix. \u0414\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043F\u043E\u0441\u043B\u0435 \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430 \u043D\u0430 \u044D\u043A\u0440\u0430\u043D.",
+        fr: "Boutons de banni\xE8re givr\xE9s et translucides, et la barre de navigation du t\xE9l\xE9phone sur les \xE9crans Netflix. S'applique au retour sur un \xE9cran."
+      },
+      nflx_row_gap: {
+        en: "Row spacing",
+        uk: "\u0412\u0456\u0434\u0441\u0442\u0430\u043D\u044C \u043C\u0456\u0436 \u0440\u044F\u0434\u0430\u043C\u0438",
+        ru: "\u0420\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043C\u0435\u0436\u0434\u0443 \u0440\u044F\u0434\u0430\u043C\u0438",
+        fr: "Espacement des rang\xE9es"
+      },
+      nflx_row_gap_d: {
+        en: "Vertical space between rows on the home screen.",
+        uk: "\u0412\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0438\u0439 \u043F\u0440\u043E\u0441\u0442\u0456\u0440 \u043C\u0456\u0436 \u0440\u044F\u0434\u0430\u043C\u0438 \u043D\u0430 \u0433\u043E\u043B\u043E\u0432\u043D\u043E\u043C\u0443 \u0435\u043A\u0440\u0430\u043D\u0456.",
+        ru: "\u0412\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0435 \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043C\u0435\u0436\u0434\u0443 \u0440\u044F\u0434\u0430\u043C\u0438 \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u043E\u043C \u044D\u043A\u0440\u0430\u043D\u0435.",
+        fr: "Espace vertical entre les rang\xE9es de l'accueil."
+      },
+      nflx_compact: {
+        en: "Compact",
+        uk: "\u0429\u0456\u043B\u044C\u043D\u043E",
+        ru: "\u041F\u043B\u043E\u0442\u043D\u043E",
+        fr: "Serr\xE9"
+      },
+      nflx_normal: {
+        en: "Normal",
+        uk: "\u0417\u0432\u0438\u0447\u0430\u0439\u043D\u043E",
+        ru: "\u041E\u0431\u044B\u0447\u043D\u043E",
+        fr: "Normal"
+      },
+      nflx_roomy: {
+        en: "Roomy",
+        uk: "\u041F\u0440\u043E\u0441\u0442\u043E\u0440\u043E",
+        ru: "\u041F\u0440\u043E\u0441\u0442\u043E\u0440\u043D\u043E",
+        fr: "A\xE9r\xE9"
+      },
+      nflx_corners: {
+        en: "Card corners",
+        uk: "\u041A\u0443\u0442\u0438 \u043A\u0430\u0440\u0442\u043E\u043A",
+        ru: "\u0423\u0433\u043B\u044B \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A",
+        fr: "Coins des cartes"
+      },
+      nflx_corners_d: {
+        en: "How rounded the cards are.",
+        uk: "\u041D\u0430\u0441\u043A\u0456\u043B\u044C\u043A\u0438 \u0437\u0430\u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0456 \u043A\u0430\u0440\u0442\u043A\u0438.",
+        ru: "\u041D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0441\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u044B \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438.",
+        fr: "L'arrondi des cartes."
+      },
+      nflx_rounded: {
+        en: "Rounded",
+        uk: "\u0417\u0430\u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0456",
+        ru: "\u0421\u043A\u0440\u0443\u0433\u043B\u0451\u043D\u043D\u044B\u0435",
+        fr: "Arrondis"
+      },
+      nflx_round: {
+        en: "Round",
+        uk: "\u041A\u0440\u0443\u0433\u043B\u0456",
+        ru: "\u041A\u0440\u0443\u0433\u043B\u044B\u0435",
+        fr: "Ronds"
+      },
+      nflx_synopsis: {
+        en: "Synopsis",
+        uk: "\u041E\u043F\u0438\u0441",
+        ru: "\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435",
+        fr: "Synopsis"
+      },
+      nflx_synopsis_d: {
+        en: "The description under the title, and the cast and maker lines on the detail page. Off leaves the name, the year and genres, the rating and netflix's own tagline.",
+        uk: "\u041E\u043F\u0438\u0441 \u043F\u0456\u0434 \u043D\u0430\u0437\u0432\u043E\u044E, \u0430 \u043D\u0430 \u0441\u0442\u043E\u0440\u0456\u043D\u0446\u0456 \u0444\u0456\u043B\u044C\u043C\u0443 \u2014 \u0440\u044F\u0434\u043A\u0438 \u0430\u043A\u0442\u043E\u0440\u0456\u0432 \u0456 \u0442\u0432\u043E\u0440\u0446\u0456\u0432. \u0412\u0438\u043C\u043A\u043D\u0435\u043D\u043E \u2014 \u043B\u0438\u0448\u0430\u044E\u0442\u044C\u0441\u044F \u043D\u0430\u0437\u0432\u0430, \u0440\u0456\u043A \u0456 \u0436\u0430\u043D\u0440\u0438, \u0440\u0435\u0439\u0442\u0438\u043D\u0433 \u0442\u0430 \u0432\u043B\u0430\u0441\u043D\u0438\u0439 \u043F\u0456\u0434\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A netflix.",
+        ru: "\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435 \u043F\u043E\u0434 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u043C, \u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0444\u0438\u043B\u044C\u043C\u0430 \u2014 \u0441\u0442\u0440\u043E\u043A\u0438 \u0430\u043A\u0442\u0451\u0440\u043E\u0432 \u0438 \u0441\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0435\u0439. \u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u2014 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435, \u0433\u043E\u0434 \u0438 \u0436\u0430\u043D\u0440\u044B, \u0440\u0435\u0439\u0442\u0438\u043D\u0433 \u0438 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439 \u043F\u043E\u0434\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A netflix.",
+        fr: "La description sous le titre, et les lignes de la distribution et des cr\xE9ateurs sur la page du titre. D\xE9sactiv\xE9 : restent le nom, l'ann\xE9e et les genres, la note et l'accroche de netflix."
+      },
+      nflx_card_text: {
+        en: "Text under cards",
+        uk: "\u0422\u0435\u043A\u0441\u0442 \u043F\u0456\u0434 \u043A\u0430\u0440\u0442\u043A\u0430\u043C\u0438",
+        ru: "\u0422\u0435\u043A\u0441\u0442 \u043F\u043E\u0434 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438",
+        fr: "Texte sous les cartes"
+      },
+      nflx_card_text_d: {
+        en: "The name, genre and year under each card. Off shows artwork only; episode and cast names stay.",
+        uk: "\u041D\u0430\u0437\u0432\u0430, \u0436\u0430\u043D\u0440 \u0456 \u0440\u0456\u043A \u043F\u0456\u0434 \u043A\u043E\u0436\u043D\u043E\u044E \u043A\u0430\u0440\u0442\u043A\u043E\u044E. \u0412\u0438\u043C\u043A\u043D\u0435\u043D\u043E \u2014 \u043B\u0438\u0448\u0435 \u043E\u0431\u043A\u043B\u0430\u0434\u0438\u043D\u043A\u0438; \u043D\u0430\u0437\u0432\u0438 \u0435\u043F\u0456\u0437\u043E\u0434\u0456\u0432 \u0442\u0430 \u0430\u043A\u0442\u043E\u0440\u0456\u0432 \u043B\u0438\u0448\u0430\u044E\u0442\u044C\u0441\u044F.",
+        ru: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435, \u0436\u0430\u043D\u0440 \u0438 \u0433\u043E\u0434 \u043F\u043E\u0434 \u043A\u0430\u0436\u0434\u043E\u0439 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u043E\u0439. \u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u2014 \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u043B\u043E\u0436\u043A\u0438; \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u044D\u043F\u0438\u0437\u043E\u0434\u043E\u0432 \u0438 \u0430\u043A\u0442\u0451\u0440\u043E\u0432 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F.",
+        fr: "Le nom, le genre et l'ann\xE9e sous chaque carte. D\xE9sactiv\xE9 : visuels seuls ; les noms des \xE9pisodes et des acteurs restent."
+      },
+      nflx_providers: {
+        en: "Provider tabs (beta)",
+        uk: "\u0412\u043A\u043B\u0430\u0434\u043A\u0438 \u0441\u0435\u0440\u0432\u0456\u0441\u0456\u0432 (\u0431\u0435\u0442\u0430)",
+        ru: "\u0412\u043A\u043B\u0430\u0434\u043A\u0438 \u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0432 (\u0431\u0435\u0442\u0430)",
+        fr: "Onglets des services (b\xEAta)"
+      },
+      nflx_providers_d: {
+        en: "A row of streaming services at the top of the home \u2014 All, Netflix and the others the server offers. Off: the Netflix home alone.",
+        uk: "\u0420\u044F\u0434 \u0441\u0442\u0440\u0456\u043C\u0456\u043D\u0433\u043E\u0432\u0438\u0445 \u0441\u0435\u0440\u0432\u0456\u0441\u0456\u0432 \u0443\u0433\u043E\u0440\u0456 \u0433\u043E\u043B\u043E\u0432\u043D\u043E\u0457 \u2014 \u0423\u0441\u0456, Netflix \u0442\u0430 \u0456\u043D\u0448\u0456, \u0449\u043E \u043F\u0440\u043E\u043F\u043E\u043D\u0443\u0454 \u0441\u0435\u0440\u0432\u0435\u0440. \u0412\u0438\u043C\u043A\u043D\u0435\u043D\u043E: \u043B\u0438\u0448\u0435 \u0433\u043E\u043B\u043E\u0432\u043D\u0430 Netflix.",
+        ru: "\u0420\u044F\u0434 \u0441\u0442\u0440\u0438\u043C\u0438\u043D\u0433\u043E\u0432\u044B\u0445 \u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0432 \u0432\u0432\u0435\u0440\u0445\u0443 \u0433\u043B\u0430\u0432\u043D\u043E\u0439 \u2014 \u0412\u0441\u0435, Netflix \u0438 \u0434\u0440\u0443\u0433\u0438\u0435, \u0447\u0442\u043E \u043F\u0440\u0435\u0434\u043B\u0430\u0433\u0430\u0435\u0442 \u0441\u0435\u0440\u0432\u0435\u0440. \u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E: \u0442\u043E\u043B\u044C\u043A\u043E \u0433\u043B\u0430\u0432\u043D\u0430\u044F Netflix.",
+        fr: "Une rang\xE9e de services en haut de l'accueil \u2014 Tous, Netflix et les autres propos\xE9s par le serveur. D\xE9sactiv\xE9 : l'accueil Netflix seul."
+      },
+      nflx_classics: {
+        en: "Classics tab",
+        uk: "\u0412\u043A\u043B\u0430\u0434\u043A\u0430 \xAB\u041A\u043B\u0430\u0441\u0438\u043A\u0430\xBB",
+        ru: "\u0412\u043A\u043B\u0430\u0434\u043A\u0430 \xAB\u041A\u043B\u0430\u0441\u0441\u0438\u043A\u0430\xBB",
+        fr: "Onglet Classiques"
+      },
+      nflx_classics_name: {
+        en: "Classics",
+        uk: "\u041A\u043B\u0430\u0441\u0438\u043A\u0430",
+        ru: "\u041A\u043B\u0430\u0441\u0441\u0438\u043A\u0430",
+        fr: "Classiques"
+      },
+      nflx_classics_d: {
+        en: "Public-domain films from archive.org as a tab on the provider strip \u2014 silent classics, noir, horror, sci-fi, comedy and westerns; they play from archive.org itself.",
+        uk: "\u0424\u0456\u043B\u044C\u043C\u0438 \u0437 \u0432\u0456\u0434\u043A\u0440\u0438\u0442\u043E\u0433\u043E \u0444\u043E\u043D\u0434\u0443 archive.org \u0432\u043A\u043B\u0430\u0434\u043A\u043E\u044E \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u0456 \u0441\u0435\u0440\u0432\u0456\u0441\u0456\u0432 \u2014 \u043D\u0456\u043C\u0435 \u043A\u0456\u043D\u043E, \u043D\u0443\u0430\u0440, \u0436\u0430\u0445\u0438, \u0444\u0430\u043D\u0442\u0430\u0441\u0442\u0438\u043A\u0430, \u043A\u043E\u043C\u0435\u0434\u0456\u0457 \u0442\u0430 \u0432\u0435\u0441\u0442\u0435\u0440\u043D\u0438; \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u044E\u044E\u0442\u044C\u0441\u044F \u0431\u0435\u0437\u043F\u043E\u0441\u0435\u0440\u0435\u0434\u043D\u044C\u043E \u0437 archive.org.",
+        ru: "\u0424\u0438\u043B\u044C\u043C\u044B \u0438\u0437 \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u0433\u043E \u0444\u043E\u043D\u0434\u0430 archive.org \u0432\u043A\u043B\u0430\u0434\u043A\u043E\u0439 \u043D\u0430 \u043F\u0430\u043D\u0435\u043B\u0438 \u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0432 \u2014 \u043D\u0435\u043C\u043E\u0435 \u043A\u0438\u043D\u043E, \u043D\u0443\u0430\u0440, \u0443\u0436\u0430\u0441\u044B, \u0444\u0430\u043D\u0442\u0430\u0441\u0442\u0438\u043A\u0430, \u043A\u043E\u043C\u0435\u0434\u0438\u0438 \u0438 \u0432\u0435\u0441\u0442\u0435\u0440\u043D\u044B; \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u044F\u0442\u0441\u044F \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E \u0441 archive.org.",
+        fr: "Les films du domaine public d'archive.org dans un onglet de la barre des services \u2014 muets, noir, horreur, science-fiction, com\xE9die et westerns ; lus directement depuis archive.org."
+      },
+      nflx_strip: {
+        en: "Provider strip",
+        uk: "\u041F\u0430\u043D\u0435\u043B\u044C \u0441\u0435\u0440\u0432\u0456\u0441\u0456\u0432",
+        ru: "\u041F\u0430\u043D\u0435\u043B\u044C \u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0432",
+        fr: "Barre des services"
+      },
+      nflx_strip_d: {
+        en: "How the row of streaming services at the top of the home is drawn",
+        uk: "\u042F\u043A \u043C\u0430\u043B\u044E\u0454\u0442\u044C\u0441\u044F \u0440\u044F\u0434 \u0441\u0442\u0440\u0456\u043C\u0456\u043D\u0433\u043E\u0432\u0438\u0445 \u0441\u0435\u0440\u0432\u0456\u0441\u0456\u0432 \u0443\u0433\u043E\u0440\u0456 \u0433\u043E\u043B\u043E\u0432\u043D\u043E\u0457",
+        ru: "\u041A\u0430\u043A \u0440\u0438\u0441\u0443\u0435\u0442\u0441\u044F \u0440\u044F\u0434 \u0441\u0442\u0440\u0438\u043C\u0438\u043D\u0433\u043E\u0432\u044B\u0445 \u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0432 \u0432\u0432\u0435\u0440\u0445\u0443 \u0433\u043B\u0430\u0432\u043D\u043E\u0439",
+        fr: "Comment la rang\xE9e des services est dessin\xE9e en haut de l'accueil"
+      },
+      nflx_strip_icons: {
+        en: "Icons",
+        uk: "\u0406\u043A\u043E\u043D\u043A\u0438",
+        ru: "\u0418\u043A\u043E\u043D\u043A\u0438",
+        fr: "Ic\xF4nes"
+      },
+      nflx_strip_wordmarks: {
+        en: "Wordmarks",
+        uk: "\u041D\u0430\u0437\u0432\u0438",
+        ru: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u044F",
+        fr: "Noms"
+      },
+      nflx_strip_pills: {
+        en: "Pills",
+        uk: "\u041F\u0456\u0433\u0443\u043B\u043A\u0438",
+        ru: "\u041A\u0430\u043F\u0441\u0443\u043B\u044B",
+        fr: "Pastilles"
+      },
+      nflx_strip_tiles: {
+        en: "Tiles",
+        uk: "\u041F\u043B\u0438\u0442\u043A\u0438",
+        ru: "\u041F\u043B\u0438\u0442\u043A\u0438",
+        fr: "Tuiles"
+      },
+      nflx_cache: {
+        en: "Card cache",
+        uk: "\u041A\u0435\u0448 \u043A\u0430\u0440\u0442\u043E\u043A",
+        ru: "\u041A\u0435\u0448 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A",
+        fr: "Cache des cartes"
+      },
+      nflx_cache_d: {
+        en: "How many drawn cards stay in memory. Smaller if the app restarts itself while browsing; larger for smoother scrolling back.",
+        uk: "\u0421\u043A\u0456\u043B\u044C\u043A\u0438 \u043D\u0430\u043C\u0430\u043B\u044C\u043E\u0432\u0430\u043D\u0438\u0445 \u043A\u0430\u0440\u0442\u043E\u043A \u043B\u0438\u0448\u0430\u0454\u0442\u044C\u0441\u044F \u0432 \u043F\u0430\u043C'\u044F\u0442\u0456. \u041C\u0435\u043D\u0448\u0435 \u2014 \u044F\u043A\u0449\u043E \u0437\u0430\u0441\u0442\u043E\u0441\u0443\u043D\u043E\u043A \u0441\u0430\u043C \u043F\u0435\u0440\u0435\u0437\u0430\u043F\u0443\u0441\u043A\u0430\u0454\u0442\u044C\u0441\u044F \u043F\u0456\u0434 \u0447\u0430\u0441 \u043F\u0435\u0440\u0435\u0433\u043B\u044F\u0434\u0443; \u0431\u0456\u043B\u044C\u0448\u0435 \u2014 \u043F\u043B\u0430\u0432\u043D\u0456\u0448\u0435 \u0433\u043E\u0440\u0442\u0430\u0442\u0438 \u043D\u0430\u0437\u0430\u0434.",
+        ru: "\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043E\u0442\u0440\u0438\u0441\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0432 \u043F\u0430\u043C\u044F\u0442\u0438. \u041C\u0435\u043D\u044C\u0448\u0435 \u2014 \u0435\u0441\u043B\u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0441\u0430\u043C\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u043F\u0443\u0441\u043A\u0430\u0435\u0442\u0441\u044F \u043F\u0440\u0438 \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435; \u0431\u043E\u043B\u044C\u0448\u0435 \u2014 \u043F\u043B\u0430\u0432\u043D\u0435\u0435 \u043B\u0438\u0441\u0442\u0430\u0442\u044C \u043D\u0430\u0437\u0430\u0434.",
+        fr: "Combien de cartes dessin\xE9es restent en m\xE9moire. Moins si l'application red\xE9marre seule en naviguant ; plus pour un retour arri\xE8re plus fluide."
+      },
+      nflx_size_tiny: {
+        en: "Tiny",
+        uk: "\u041A\u0440\u0438\u0445\u0456\u0442\u043D\u0438\u0439",
+        ru: "\u041A\u0440\u043E\u0448\u0435\u0447\u043D\u044B\u0439",
+        fr: "Minuscule"
+      },
+      nflx_size_small: {
+        en: "Small",
+        uk: "\u041C\u0430\u043B\u0438\u0439",
+        ru: "\u041C\u0430\u043B\u0435\u043D\u044C\u043A\u0438\u0439",
+        fr: "Petit"
+      },
+      nflx_size_normal: {
+        en: "Normal",
+        uk: "\u0417\u0432\u0438\u0447\u0430\u0439\u043D\u0438\u0439",
+        ru: "\u041E\u0431\u044B\u0447\u043D\u044B\u0439",
+        fr: "Normal"
+      },
+      nflx_size_large: {
+        en: "Large",
+        uk: "\u0412\u0435\u043B\u0438\u043A\u0438\u0439",
+        ru: "\u0411\u043E\u043B\u044C\u0448\u043E\u0439",
+        fr: "Grand"
+      },
+      nflx_webp: {
+        en: "WebP images",
+        uk: "\u0417\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u043D\u044F WebP",
+        ru: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F WebP",
+        fr: "Images WebP"
+      },
+      nflx_webp_d: {
+        en: "Smaller image downloads, same quality. Turn off for JPEG if your device shows no artwork; applies to newly opened screens.",
+        uk: "\u041C\u0435\u043D\u0448\u0456 \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F, \u0442\u0430 \u0441\u0430\u043C\u0430 \u044F\u043A\u0456\u0441\u0442\u044C. \u0412\u0438\u043C\u043A\u043D\u0456\u0442\u044C \u0434\u043B\u044F JPEG, \u044F\u043A\u0449\u043E \u043F\u0440\u0438\u0441\u0442\u0440\u0456\u0439 \u043D\u0435 \u043F\u043E\u043A\u0430\u0437\u0443\u0454 \u043E\u0431\u043A\u043B\u0430\u0434\u0438\u043D\u043A\u0438; \u0434\u0456\u0454 \u0434\u043B\u044F \u043D\u043E\u0432\u0438\u0445 \u0435\u043A\u0440\u0430\u043D\u0456\u0432.",
+        ru: "\u041C\u0435\u043D\u044C\u0448\u0435 \u0442\u0440\u0430\u0444\u0438\u043A\u0430, \u0442\u043E \u0436\u0435 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0434\u043B\u044F JPEG, \u0435\u0441\u043B\u0438 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u043E \u043D\u0435 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u043E\u0431\u043B\u043E\u0436\u043A\u0438; \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u0434\u043B\u044F \u043D\u043E\u0432\u044B\u0445 \u044D\u043A\u0440\u0430\u043D\u043E\u0432.",
+        fr: "Images plus l\xE9g\xE8res, m\xEAme qualit\xE9. D\xE9sactivez pour du JPEG si l'appareil n'affiche aucun visuel ; s'applique aux \xE9crans ouverts ensuite."
+      },
+      nflx_debug: {
+        en: "Debug overlay",
+        uk: "\u0414\u0456\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u043D\u0438\u0439 \u043E\u0432\u0435\u0440\u043B\u0435\u0439",
+        ru: "\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u043E\u0432\u0435\u0440\u043B\u0435\u0439",
+        fr: "Superposition de d\xE9bogage"
+      },
+      nflx_debug_d: {
+        en: "FPS, worst frame time, image queue, drawn cards and memory in the corner \u2014 for hunting stutters on the device.",
+        uk: "FPS, \u043D\u0430\u0439\u0433\u0456\u0440\u0448\u0438\u0439 \u043A\u0430\u0434\u0440, \u0447\u0435\u0440\u0433\u0430 \u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u044C, \u043A\u0430\u0440\u0442\u043A\u0438 \u0442\u0430 \u043F\u0430\u043C'\u044F\u0442\u044C \u0443 \u043A\u0443\u0442\u043A\u0443 \u2014 \u0434\u043B\u044F \u043F\u043E\u0448\u0443\u043A\u0443 \u043F\u0456\u0434\u043B\u0430\u0433\u0443\u0432\u0430\u043D\u044C \u043D\u0430 \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0457.",
+        ru: "FPS, \u0445\u0443\u0434\u0448\u0438\u0439 \u043A\u0430\u0434\u0440, \u043E\u0447\u0435\u0440\u0435\u0434\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439, \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0438 \u043F\u0430\u043C\u044F\u0442\u044C \u0432 \u0443\u0433\u043B\u0443 \u2014 \u0434\u043B\u044F \u043F\u043E\u0438\u0441\u043A\u0430 \u043F\u043E\u0434\u0442\u043E\u0440\u043C\u0430\u0436\u0438\u0432\u0430\u043D\u0438\u0439 \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.",
+        fr: "FPS, pire dur\xE9e d'image, file d'images, cartes dessin\xE9es et m\xE9moire dans le coin \u2014 pour traquer les saccades sur l'appareil."
+      },
+      nflx_play: {
+        en: "Play",
+        uk: "\u0414\u0438\u0432\u0438\u0442\u0438\u0441\u044F",
+        ru: "\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C",
+        fr: "Regarder"
+      },
+      nflx_mark_watched: {
+        en: "Mark as watched",
+        uk: "\u041F\u043E\u0437\u043D\u0430\u0447\u0438\u0442\u0438 \u044F\u043A \u043F\u0435\u0440\u0435\u0433\u043B\u044F\u043D\u0443\u0442\u0435",
+        ru: "\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u044B\u043C",
+        fr: "Marquer comme vu"
+      },
+      nflx_mark_unwatched: {
+        en: "Mark as unwatched",
+        uk: "\u041F\u043E\u0437\u043D\u0430\u0447\u0438\u0442\u0438 \u044F\u043A \u043D\u0435\u043F\u0435\u0440\u0435\u0433\u043B\u044F\u043D\u0443\u0442\u0435",
+        ru: "\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u043D\u0435\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u044B\u043C",
+        fr: "Marquer comme non vu"
+      },
+      nflx_mark_title: {
+        en: "Mark as watched?",
+        uk: "\u041F\u043E\u0437\u043D\u0430\u0447\u0438\u0442\u0438 \u044F\u043A \u043F\u0435\u0440\u0435\u0433\u043B\u044F\u043D\u0443\u0442\u0435?",
+        ru: "\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u044B\u043C?",
+        fr: "Marquer comme vu ?"
+      },
+      nflx_unmark_title: {
+        en: "Mark as unwatched?",
+        uk: "\u041F\u043E\u0437\u043D\u0430\u0447\u0438\u0442\u0438 \u044F\u043A \u043D\u0435\u043F\u0435\u0440\u0435\u0433\u043B\u044F\u043D\u0443\u0442\u0435?",
+        ru: "\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u043D\u0435\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u044B\u043C?",
+        fr: "Marquer comme non vu ?"
+      },
+      nflx_yes: {
+        en: "Yes",
+        uk: "\u0422\u0430\u043A",
+        ru: "\u0414\u0430",
+        fr: "Oui"
+      },
+      nflx_no: {
+        en: "No",
+        uk: "\u041D\u0456",
+        ru: "\u041D\u0435\u0442",
+        fr: "Non"
+      },
+      nflx_mark_season: {
+        en: "Mark season as watched",
+        uk: "\u041F\u043E\u0437\u043D\u0430\u0447\u0438\u0442\u0438 \u0441\u0435\u0437\u043E\u043D \u044F\u043A \u043F\u0435\u0440\u0435\u0433\u043B\u044F\u043D\u0443\u0442\u0438\u0439",
+        ru: "\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u0441\u0435\u0437\u043E\u043D \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u044B\u043C",
+        fr: "Marquer la saison comme vue"
+      },
+      nflx_unmark_season: {
+        en: "Mark season as unwatched",
+        uk: "\u041F\u043E\u0437\u043D\u0430\u0447\u0438\u0442\u0438 \u0441\u0435\u0437\u043E\u043D \u044F\u043A \u043D\u0435\u043F\u0435\u0440\u0435\u0433\u043B\u044F\u043D\u0443\u0442\u0438\u0439",
+        ru: "\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u0441\u0435\u0437\u043E\u043D \u043D\u0435\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u044B\u043C",
+        fr: "Marquer la saison comme non vue"
+      },
+      nflx_play_start: {
+        en: "Play from start",
+        uk: "\u0414\u0438\u0432\u0438\u0442\u0438\u0441\u044F \u0441\u043F\u043E\u0447\u0430\u0442\u043A\u0443",
+        ru: "\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u043D\u0430\u0447\u0430\u043B\u0430",
+        fr: "Lire depuis le d\xE9but"
+      },
+      nflx_more_info: {
+        en: "More Info",
+        uk: "\u0414\u043E\u043A\u043B\u0430\u0434\u043D\u0456\u0448\u0435",
+        ru: "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435",
+        fr: "Plus d'infos"
+      },
+      nflx_trailer: {
+        en: "Trailer",
+        uk: "\u0422\u0440\u0435\u0439\u043B\u0435\u0440",
+        ru: "\u0422\u0440\u0435\u0439\u043B\u0435\u0440",
+        fr: "Bande-annonce"
+      },
+      nflx_clips: {
+        en: "Clips",
+        uk: "\u041A\u043B\u0456\u043F\u0438",
+        ru: "\u041A\u043B\u0438\u043F\u044B",
+        fr: "Extraits"
+      },
+      nflx_season: {
+        en: "Season",
+        uk: "\u0421\u0435\u0437\u043E\u043D",
+        ru: "\u0421\u0435\u0437\u043E\u043D",
+        fr: "Saison"
+      },
+      nflx_seasons: {
+        en: "Seasons",
+        uk: "\u0421\u0435\u0437\u043E\u043D\u0438",
+        ru: "\u0421\u0435\u0437\u043E\u043D\u044B",
+        fr: "Saisons"
+      },
+      nflx_season_one: {
+        en: "Season",
+        uk: "\u0441\u0435\u0437\u043E\u043D",
+        ru: "\u0441\u0435\u0437\u043E\u043D",
+        fr: "saison"
+      },
+      nflx_season_many: {
+        en: "Seasons",
+        uk: "\u0441\u0435\u0437\u043E\u043D\u0456\u0432",
+        ru: "\u0441\u0435\u0437\u043E\u043D\u043E\u0432",
+        fr: "saisons"
+      },
+      nflx_min: {
+        en: "min",
+        uk: "\u0445\u0432",
+        ru: "\u043C\u0438\u043D",
+        fr: "min"
+      },
+      nflx_episodes: {
+        en: "Episodes",
+        uk: "\u0415\u043F\u0456\u0437\u043E\u0434\u0438",
+        ru: "\u042D\u043F\u0438\u0437\u043E\u0434\u044B",
+        fr: "\xC9pisodes"
+      },
+      nflx_more_like: {
+        en: "More Like This",
+        uk: "\u0421\u0445\u043E\u0436\u0456",
+        ru: "\u041F\u043E\u0445\u043E\u0436\u0438\u0435",
+        fr: "Titres similaires"
+      },
+      nflx_cast: {
+        en: "Cast",
+        uk: "\u0410\u043A\u0442\u043E\u0440\u0438",
+        ru: "\u0410\u043A\u0442\u0451\u0440\u044B",
+        fr: "Distribution"
+      },
+      nflx_browse: {
+        en: "Browse",
+        uk: "\u041E\u0433\u043B\u044F\u0434",
+        ru: "\u041E\u0431\u0437\u043E\u0440",
+        fr: "Parcourir"
+      },
+      nflx_all: {
+        en: "All",
+        uk: "\u0423\u0441\u0456",
+        ru: "\u0412\u0441\u0435",
+        fr: "Tout"
+      },
+      nflx_tabs_hint: {
+        en: "Apple TV+ was added",
+        uk: "\u0414\u043E\u0434\u0430\u043D\u043E Apple TV+",
+        ru: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D Apple TV+",
+        fr: "Apple TV+ a \xE9t\xE9 ajout\xE9"
+      },
+      nflx_new: {
+        en: "NEW",
+        uk: "\u041D\u041E\u0412\u0415",
+        ru: "\u041D\u041E\u0412\u041E\u0415",
+        fr: "NOUVEAU"
+      },
+      nflx_see_all: {
+        en: "See all",
+        uk: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0438 \u0432\u0441\u0456",
+        ru: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0432\u0441\u0435",
+        fr: "Tout voir"
+      },
+      nflx_produced: {
+        en: "Produced by",
+        uk: "\u041F\u0440\u043E\u0434\u044E\u0441\u0435\u0440\u0438",
+        ru: "\u041F\u0440\u043E\u0434\u044E\u0441\u0435\u0440\u044B",
+        fr: "Production"
+      },
+      nflx_starring: {
+        en: "Starring",
+        uk: "\u0423 \u0440\u043E\u043B\u044F\u0445",
+        ru: "\u0412 \u0440\u043E\u043B\u044F\u0445",
+        fr: "Avec"
+      },
+      nflx_created: {
+        en: "Created by",
+        uk: "\u0422\u0432\u043E\u0440\u0446\u0456",
+        ru: "\u0421\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0438",
+        fr: "Cr\xE9ation"
+      },
+      nflx_directed: {
+        en: "Directed by",
+        uk: "\u0420\u0435\u0436\u0438\u0441\u0435\u0440",
+        ru: "\u0420\u0435\u0436\u0438\u0441\u0441\u0451\u0440",
+        fr: "R\xE9alisation"
+      },
+      nflx_show_is: {
+        en: "This show is",
+        uk: "\u0426\u0435\u0439 \u0441\u0435\u0440\u0456\u0430\u043B",
+        ru: "\u042D\u0442\u043E\u0442 \u0441\u0435\u0440\u0438\u0430\u043B",
+        fr: "Cette s\xE9rie est"
+      },
+      nflx_film_is: {
+        en: "This film is",
+        uk: "\u0426\u0435\u0439 \u0444\u0456\u043B\u044C\u043C",
+        ru: "\u042D\u0442\u043E\u0442 \u0444\u0438\u043B\u044C\u043C",
+        fr: "Ce film est"
+      },
+      nflx_kind_series: {
+        en: "SERIES",
+        uk: "\u0421\u0415\u0420\u0406\u0410\u041B",
+        ru: "\u0421\u0415\u0420\u0418\u0410\u041B",
+        fr: "S\xC9RIE"
+      },
+      nflx_kind_limited: {
+        en: "LIMITED SERIES",
+        uk: "\u041C\u0406\u041D\u0406\u0421\u0415\u0420\u0406\u0410\u041B",
+        ru: "\u041C\u0418\u041D\u0418\u0421\u0415\u0420\u0418\u0410\u041B",
+        fr: "MINI-S\xC9RIE"
+      },
+      nflx_kind_film: {
+        en: "FILM",
+        uk: "\u0424\u0406\u041B\u042C\u041C",
+        ru: "\u0424\u0418\u041B\u042C\u041C",
+        fr: "FILM"
+      },
+      nflx_kind_doc: {
+        en: "DOCUMENTARY",
+        uk: "\u0414\u041E\u041A\u0423\u041C\u0415\u041D\u0422\u0410\u041B\u042C\u041D\u0418\u0419",
+        ru: "\u0414\u041E\u041A\u0423\u041C\u0415\u041D\u0422\u0410\u041B\u042C\u041D\u042B\u0419",
+        fr: "DOCUMENTAIRE"
+      },
+      nflx_time_left: {
+        en: "{time} left",
+        uk: "\u0437\u0430\u043B\u0438\u0448\u0438\u043B\u043E\u0441\u044C {time}",
+        ru: "\u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C {time}",
+        fr: "il reste {time}"
+      },
+      nflx_hour_short: {
+        en: "h",
+        uk: " \u0433\u043E\u0434",
+        ru: " \u0447",
+        fr: " h"
+      },
+      nflx_min_short: {
+        en: "m",
+        uk: " \u0445\u0432",
+        ru: " \u043C\u0438\u043D",
+        fr: " min"
+      },
+      nflx_no_sources: {
+        en: "Netflix: no sources installed",
+        uk: "Netflix: \u0434\u0436\u0435\u0440\u0435\u043B \u043D\u0435 \u0432\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E",
+        ru: "Netflix: \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438 \u043D\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u044B",
+        fr: "Netflix : aucune source install\xE9e"
+      },
+      nflx_err_title: {
+        en: "Netflix: could not load the title",
+        uk: "Netflix: \u043D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0442\u0430\u0439\u0442\u043B",
+        ru: "Netflix: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0442\u0430\u0439\u0442\u043B",
+        fr: "Netflix : impossible de charger le titre"
+      },
+      nflx_err_play: {
+        en: "Netflix: nothing to play for this title",
+        uk: "Netflix: \u043D\u0435\u043C\u0430\u0454 \u0449\u043E \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u0434\u043B\u044F \u0446\u044C\u043E\u0433\u043E \u0442\u0430\u0439\u0442\u043B\u0443",
+        ru: "Netflix: \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0442\u0430\u0439\u0442\u043B\u0430 \u043D\u0435\u0447\u0435\u0433\u043E \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438",
+        fr: "Netflix : rien \xE0 lire pour ce titre"
+      },
+      nflx_err_trailer: {
+        en: "Netflix: could not load the trailer",
+        uk: "Netflix: \u043D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0442\u0440\u0435\u0439\u043B\u0435\u0440",
+        ru: "Netflix: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0442\u0440\u0435\u0439\u043B\u0435\u0440",
+        fr: "Netflix : impossible de charger la bande-annonce"
+      },
+      nflx_err_genre: {
+        en: "Netflix: could not load the genre",
+        uk: "Netflix: \u043D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0436\u0430\u043D\u0440",
+        ru: "Netflix: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0436\u0430\u043D\u0440",
+        fr: "Netflix : impossible de charger le genre"
+      },
+      nflx_err_season: {
+        en: "Netflix: could not load season",
+        uk: "Netflix: \u043D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0441\u0435\u0437\u043E\u043D",
+        ru: "Netflix: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0441\u0435\u0437\u043E\u043D",
+        fr: "Netflix : impossible de charger la saison"
+      },
+      nflx_preparing: {
+        en: "Netflix: building this country's home for the first time, about a minute\u2026",
+        uk: "Netflix: \u0433\u043E\u043B\u043E\u0432\u043D\u0430 \u0434\u043B\u044F \u0446\u0456\u0454\u0457 \u043A\u0440\u0430\u0457\u043D\u0438 \u0437\u0431\u0438\u0440\u0430\u0454\u0442\u044C\u0441\u044F \u0432\u043F\u0435\u0440\u0448\u0435, \u0431\u043B\u0438\u0437\u044C\u043A\u043E \u0445\u0432\u0438\u043B\u0438\u043D\u0438\u2026",
+        ru: "Netflix: \u0433\u043B\u0430\u0432\u043D\u0430\u044F \u0434\u043B\u044F \u044D\u0442\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u044B \u0441\u043E\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u0432\u043F\u0435\u0440\u0432\u044B\u0435, \u043E\u043A\u043E\u043B\u043E \u043C\u0438\u043D\u0443\u0442\u044B\u2026",
+        fr: "Netflix : l'accueil de ce pays se construit pour la premi\xE8re fois, environ une minute\u2026"
+      },
+      nflx_standin: {
+        en: "Netflix: showing the US home while this country's is built for the first time, about a minute\u2026",
+        uk: "Netflix: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E \u0433\u043E\u043B\u043E\u0432\u043D\u0443 \u0421\u0428\u0410, \u043F\u043E\u043A\u0438 \u0434\u043B\u044F \u0446\u0456\u0454\u0457 \u043A\u0440\u0430\u0457\u043D\u0438 \u0437\u0431\u0438\u0440\u0430\u0454\u0442\u044C\u0441\u044F \u043F\u0435\u0440\u0448\u0430, \u0431\u043B\u0438\u0437\u044C\u043A\u043E \u0445\u0432\u0438\u043B\u0438\u043D\u0438\u2026",
+        ru: "Netflix: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u0430\u044F \u0421\u0428\u0410, \u043F\u043E\u043A\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u044B \u0441\u043E\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u043F\u0435\u0440\u0432\u0430\u044F, \u043E\u043A\u043E\u043B\u043E \u043C\u0438\u043D\u0443\u0442\u044B\u2026",
+        fr: "Netflix : accueil des \xC9tats-Unis affich\xE9 pendant que celui de ce pays se construit pour la premi\xE8re fois, environ une minute\u2026"
+      },
+      nflx_err_server: {
+        en: "Netflix: server unreachable",
+        uk: "Netflix: \u0441\u0435\u0440\u0432\u0435\u0440 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0438\u0439",
+        ru: "Netflix: \u0441\u0435\u0440\u0432\u0435\u0440 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D",
+        fr: "Netflix : serveur injoignable"
+      },
+      nflx_err_reach: {
+        en: "Could not reach the Netflix companion server",
+        uk: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437'\u0454\u0434\u043D\u0430\u0442\u0438\u0441\u044F \u0456\u0437 \u0441\u0435\u0440\u0432\u0435\u0440\u043E\u043C Netflix",
+        ru: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F \u043A \u0441\u0435\u0440\u0432\u0435\u0440\u0443 Netflix",
+        fr: "Impossible de joindre le serveur compagnon Netflix"
+      },
+      nflx_retry: {
+        en: "Try again",
+        uk: "\u0421\u043F\u0440\u043E\u0431\u0443\u0432\u0430\u0442\u0438 \u0449\u0435 \u0440\u0430\u0437",
+        ru: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C",
+        fr: "R\xE9essayer"
+      },
+      nflx_no_url: {
+        en: "no server url",
+        uk: "\u0430\u0434\u0440\u0435\u0441\u0443 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043D\u0435 \u0437\u0430\u0434\u0430\u043D\u043E",
+        ru: "\u0430\u0434\u0440\u0435\u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043D\u0435 \u0437\u0430\u0434\u0430\u043D",
+        fr: "aucune URL de serveur"
+      }
+    };
+  function cT() {
+    var cZ = function (d0) {
+      Lampa.SettingsApi.addParam({
+        component: "netflix",
+        param: {
+          name: "netflix_country",
+          type: "select",
+          values: d0,
+          "default": "auto"
+        },
+        field: {
+          name: tr("nflx_country"),
+          description: tr("nflx_country_d")
+        }
+      });
+    };
+    new Lampa.Reguest().native(serverBaseUrl() + "/api/countries", function (d0) {
+      for (var d1 = {
+          auto: tr("nflx_auto")
+        }, d2 = 0, d3 = d0 && d0.countries || []; d2 < d3.length; d2++) {
+        var d4 = d3[d2];
+        d1[d4.code] = d4.name;
+      }
+      cZ(d1);
+    }, function () {
+      return cZ({
+        auto: tr("nflx_auto")
+      });
+    });
+  }
+  function registerSettings() {
+    Lampa.Lang.add(cS), Lampa.SettingsApi.addComponent({
+      component: "netflix",
+      name: "Netflix",
+      icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 3h16v18H4zM7 6v12h10V6z\"/></svg>"
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_home",
+        type: "select",
+        values: {
+          off: tr("nflx_off"),
+          on: tr("nflx_on")
+        },
+        "default": "off"
+      },
+      field: {
+        name: tr("nflx_home"),
+        description: tr("nflx_home_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_server",
+        type: "input",
+        values: "",
+        "default": "",
+        placeholder: tr("nflx_default")
+      },
+      field: {
+        name: tr("nflx_server"),
+        description: tr("nflx_server_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_preview",
+        type: "select",
+        values: {
+          on: tr("nflx_on"),
+          muted: tr("nflx_muted"),
+          off: tr("nflx_off")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_preview"),
+        description: tr("nflx_preview_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_trailer_preview",
+        type: "select",
+        values: {
+          on: tr("nflx_on"),
+          off: tr("nflx_off")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_trailer_preview"),
+        description: tr("nflx_trailer_preview_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_continue",
+        type: "select",
+        values: {
+          on: tr("nflx_on"),
+          off: tr("nflx_off")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_continue"),
+        description: tr("nflx_continue_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_glass",
+        type: "select",
+        values: {
+          off: tr("nflx_off"),
+          on: tr("nflx_on")
+        },
+        "default": "off"
+      },
+      field: {
+        name: tr("nflx_glass"),
+        description: tr("nflx_glass_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_row_gap",
+        type: "select",
+        values: {
+          "0.4": tr("nflx_compact"),
+          "0.8": tr("nflx_normal"),
+          "1.6": tr("nflx_roomy")
+        },
+        "default": "0.8"
+      },
+      field: {
+        name: tr("nflx_row_gap"),
+        description: tr("nflx_row_gap_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_card_radius",
+        type: "select",
+        values: {
+          "0.25": tr("nflx_default"),
+          "0.6": tr("nflx_rounded"),
+          "1.2": tr("nflx_round")
+        },
+        "default": "0.25"
+      },
+      field: {
+        name: tr("nflx_corners"),
+        description: tr("nflx_corners_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_synopsis",
+        type: "select",
+        values: {
+          on: tr("nflx_on"),
+          off: tr("nflx_off")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_synopsis"),
+        description: tr("nflx_synopsis_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_card_text",
+        type: "select",
+        values: {
+          on: tr("nflx_on"),
+          off: tr("nflx_off")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_card_text"),
+        description: tr("nflx_card_text_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_providers",
+        type: "select",
+        values: {
+          off: tr("nflx_off"),
+          on: tr("nflx_on")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_providers"),
+        description: tr("nflx_providers_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_classics",
+        type: "select",
+        values: {
+          off: tr("nflx_off"),
+          on: tr("nflx_on")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_classics"),
+        description: tr("nflx_classics_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_strip",
+        type: "select",
+        values: {
+          icons: tr("nflx_strip_icons"),
+          wordmarks: tr("nflx_strip_wordmarks"),
+          pills: tr("nflx_strip_pills"),
+          tiles: tr("nflx_strip_tiles")
+        },
+        "default": "icons"
+      },
+      field: {
+        name: tr("nflx_strip"),
+        description: tr("nflx_strip_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_card_cache",
+        type: "select",
+        values: {
+          24: tr("nflx_size_tiny"),
+          40: tr("nflx_size_small"),
+          80: tr("nflx_size_normal"),
+          160: tr("nflx_size_large")
+        },
+        "default": "80"
+      },
+      field: {
+        name: tr("nflx_cache"),
+        description: tr("nflx_cache_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_webp",
+        type: "select",
+        values: {
+          on: tr("nflx_on"),
+          off: tr("nflx_off")
+        },
+        "default": "on"
+      },
+      field: {
+        name: tr("nflx_webp"),
+        description: tr("nflx_webp_d")
+      }
+    }), Lampa.SettingsApi.addParam({
+      component: "netflix",
+      param: {
+        name: "netflix_debug",
+        type: "select",
+        values: {
+          off: tr("nflx_off"),
+          on: tr("nflx_on")
+        },
+        "default": "off"
+      },
+      field: {
+        name: tr("nflx_debug"),
+        description: tr("nflx_debug_d")
+      }
+    });
+  }
+  function registerTemplates() {
+    Lampa.Template.add("nflx_error", "<div class=\"nflx-error\"><div class=\"nflx-error__text\">" + tr("nflx_err_reach") + "</div><div class=\"nflx-error__url\"></div><div class=\"selector nflx-btn nflx-error__btn\">" + tr("nflx_retry") + "</div></div>"), Lampa.Template.add("nflx_style", "<style>" + [
+      ".nflx-canvas { position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; background:#0d0d0d; font-family:Roboto,Arial,sans-serif; }",
+      ".nflx-canvas canvas { position:relative; display:block; width:100%; height:100%; touch-action:none; }",
+      ".nflx-preview { position:absolute; top:0; left:0; width:100%; max-width:none; object-fit:cover; background:#000; display:none; }",
+      ".nflx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.6em 1.5em; border-radius:.6em; background:#242424; color:#f1f1f1; font-weight:700; }",
+      ".nflx-btn.focus, .nflx-btn:focus-visible { background:#f1f1f1; color:#0d0d0d; outline:3px solid #fff; outline-offset:3px; }",
+      ".nflx-error { position:relative; padding:6em 1.5em; text-align:center; }",
+      ".nflx-error__text { font-size:1.4em; margin-bottom:.75em; }",
+      ".nflx-error__url { color:#b3b3b3; margin-bottom:1.5em; overflow-wrap:anywhere; }",
+      "body.nflx--active { background:#0d0d0d; color:#f1f1f1; }",
+      "body.nflx--active .wrap__content { padding-top:0; }",
+      "body.nflx--active .wrap__content .activity.layer--width { width:100% !important; }",
+      "body.nflx--active .head { background:linear-gradient(to bottom,rgba(13,13,13,.9),rgba(13,13,13,0)); }",
+      "body.nflx--active .menu__item { border-radius:.6em; }",
+      "body.nflx--active .menu__text { font-size:1.15em; font-weight:500; line-height:1.3; }",
+      "body.nflx--active .menu__item.focus { outline:2px solid #fff; outline-offset:2px; }",
+      ".nflx-headnav { display:none; }",
+      "body.true--mobile.nflx--headnav .navigation-bar { display:none; }",
+      "body.true--mobile.nflx--headnav .head__action.open--search, body.true--mobile.nflx--headnav .head__action.open--settings, body.true--mobile.nflx--headnav .nflx-headnav { display:flex; }",
+      "body.true--mobile.nflx--headnav .nflx-headnav { margin-left:0; margin-right:.6em; }",
+      "body.nflx--active ::selection { background:#f1f1f1; color:#0d0d0d; }",
+      "@media (min-width:1000px) {",
+      "  body.nflx--active .wrap__left { width:5em; margin-left:0; visibility:visible; background:#0d0d0d; }",
+      "  body.nflx--active .wrap__content { width:calc(100% - 5em) !important; }",
+      "  body.nflx--active:not(.menu--open) .wrap__left .menu__text { display:none; }",
+      "  body.nflx--active.menu--open .wrap__left { transform:translate3d(0,0,0); }",
+      "  body.nflx--active.menu--open .wrap__left > .scroll { width:15em; background:#0d0d0d; }",
+      "  body.nflx--active.menu--open .wrap__content { transform:translate3d(10em,0,0); }",
+      "}",
+      "@media (max-width:999px) {",
+      "  body.nflx--active .nflx-canvas { padding-bottom:env(safe-area-inset-bottom,0px); box-sizing:border-box; }",
+      "  body.nflx--active .head__body { padding-top:env(safe-area-inset-top,0px); }",
+      "}",
+      "body.nflx--detail .background, body.nflx--detail .full-start__background { display:none; }",
+      "body.nflx--detail .wrap__content { padding-top:4em; }",
+      "body.nflx--detail .head { background:#0d0d0d; }",
+      "body.nflx--detail .nflx-detail-scroll { -webkit-mask-image:none; mask-image:none; }",
+      "body.nflx--detail .nflx-detail-scroll > .scroll__content { padding-top:0; }",
+      "body.nflx--detail .full-start-new__tagline { font-size:1.05em; line-height:1.4; color:#b3b3b3; }",
+      "body.nflx--detail .full-start-new__tagline:empty { display:none; }",
+      "body.nflx--detail .full-start-new__reactions { display:none; }",
+      "body.nflx--detail .full-start-new__buttons > .button--play span { display:inline; }",
+      "body.nflx--detail .nflx-native-root { background:#0d0d0d; }",
+      "body.nflx--detail .full-start-new { position:relative; isolation:isolate; padding:3vh 2.5em 2.5em; min-height:58vh; box-sizing:border-box; }",
+      "body.nflx--detail .full-start-new__left { display:none; }",
+      "body.nflx--detail .full-start-new__right { min-width:0; max-width:58em; }",
+      "body.nflx--detail .full-start-new__head { font-size:.95em; line-height:1.4; margin:0 0 .4em; }",
+      "body.nflx--detail .full-start-new__tagline { margin:.4em 0; }",
+      "body.nflx--detail .full-start-new__rate-line { margin:.75em 0; min-height:0; }",
+      "body.nflx--detail .full-start-new__details { margin:.6em 0; }",
+      "body.nflx--detail .full-start-new__reactions { margin:.75em 0; min-height:0; font-size:.9em; }",
+      "body.nflx--detail .full-start-new__buttons { margin-top:.75em; font-size:.9em; }",
+      "body.nflx--detail .full-start-new__buttons > .full-start__button > svg { width:1.4em; height:1.4em; }",
+      "body.nflx--detail .full-descr { background:#0d0d0d; }",
+      "body.nflx--detail .full-start-new__title { font-family:Roboto,Arial,sans-serif; font-size:2.6em; line-height:1.12; font-weight:700; margin-bottom:.35em; }",
+      "body.nflx--detail .full-start-new__rate-line { flex-wrap:wrap; gap:.5em; }",
+      "body.nflx--detail .full-start-new__details { color:#b3b3b3; line-height:1.5; }",
+      "body.nflx--detail .full-start-new__buttons { display:flex; flex-wrap:wrap; gap:.6em; height:auto; overflow:visible; }",
+      "body.nflx--detail .full-start-new__buttons > .full-start__button { margin:0; min-height:48px; min-width:48px; max-width:100%; white-space:normal; box-sizing:border-box; padding:.75em 1.2em; border-radius:.6em; background:#242424; color:#f1f1f1; }",
+      "body.nflx--detail .full-start-new__buttons > .full-start__button.focus { background:#f1f1f1; color:#0d0d0d; outline:2px solid #fff; outline-offset:3px; }",
+      "body.nflx--detail .full-start-new__buttons .full-start__button span { white-space:normal; overflow-wrap:anywhere; line-height:1.3; }",
+      "body.nflx--detail .full-start-new__buttons > .button--play { background:#f1f1f1; color:#0d0d0d; }",
+      "body.nflx--detail .nflx-detail-banner { display:block; position:absolute; inset:0; width:100%; max-width:none; height:100%; object-fit:contain; object-position:center; opacity:1; z-index:-1; }",
+      "@media (min-width:701px) {",
+      "  body.nflx--detail .nflx-detail-banner { grid-area:1 / 1; position:static; inset:auto; width:100%; height:auto; aspect-ratio:auto; align-self:start; margin:0; }",
+      "  body.nflx--detail .full-start-new { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); padding:0; height:calc(100vh - 4em); height:calc(100dvh - 4em); min-height:0; overflow:hidden; }",
+      "  body.nflx--detail .full-start-new__body { grid-area:1 / 1; align-self:end; position:relative; z-index:1; min-height:0; width:100%; box-sizing:border-box; padding:3vh 2.5em 1.25em; align-items:flex-end; }",
+      "  body.nflx--detail .full-start-new::after { content:\"\"; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,rgba(13,13,13,1) 0%,rgba(13,13,13,0.95) 7.8%,rgba(13,13,13,0.84) 17.16%,rgba(13,13,13,0.7) 28.08%,rgba(13,13,13,0.52) 40.56%,rgba(13,13,13,0.34) 51.48%,rgba(13,13,13,0.18) 60.84%,rgba(13,13,13,0.07) 70.2%,rgba(13,13,13,0) 78%),linear-gradient(180deg,rgba(13,13,13,0) 38%,rgba(13,13,13,0.05) 44.2%,rgba(13,13,13,0.18) 51.64%,rgba(13,13,13,0.38) 60.32%,rgba(13,13,13,0.6) 70.24%,rgba(13,13,13,0.78) 78.92%,rgba(13,13,13,0.91) 86.36%,rgba(13,13,13,0.97) 93.8%,rgba(13,13,13,1) 100%); }",
+      "  body.nflx--detail .full-start-new { background:linear-gradient(90deg,rgba(13,13,13,.92),rgba(13,13,13,.55) 60%,transparent); }",
+      "}",
+      "@media (max-width:700px) {",
+      "  body.nflx--detail .full-start-new { padding:0 16px 24px; min-height:0; font-size:16px; background:#0d0d0d; }",
+      "  body.nflx--detail .nflx-detail-banner { display:block; position:static; inset:auto; opacity:1; z-index:auto; width:calc(100% + 32px); max-width:none; height:auto; aspect-ratio:auto; object-fit:contain; object-position:center; margin:0 -16px 18px; background:#0d0d0d; }",
+      "  body.nflx--detail .background, body.nflx--detail .full-start__background { display:none; }",
+      "  body.nflx--detail .full-start-new__body { display:block; }",
+      "  body.nflx--detail .full-start-new__right { margin:0; padding:0; background:none; border-radius:0; overflow:visible; }",
+      "  body.nflx--detail .full-start-new__title { font-size:1.65em; }",
+      "  body.nflx--detail .full-start-new__details, body.nflx--detail .full-start-new__rate-line { font-size:.9em; }",
+      "  body.nflx--detail .full-start-new__reactions { margin-top:.75em; }",
+      "  body.nflx--detail .full-start-new__buttons > .full-start__button { flex-shrink:0; }",
+      "}",
+      "@media (max-width:700px) {",
+      "  body.nflx--detail .full-start-new { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) min-content min-content min-content; }",
+      "  body.nflx--detail .full-start-new__body, body.nflx--detail .full-start-new__right { display:contents; }",
+      "  body.nflx--detail .nflx-detail-banner { grid-column:1; grid-row:1 / 5; margin:0 -16px; filter:none; align-self:start; }",
+      "  body.nflx--detail .full-start-new::after { content:\"\"; grid-column:1; grid-row:1 / 5; margin:0 -16px; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(13,13,13,1) 0%,rgba(13,13,13,0.95) 7.8%,rgba(13,13,13,0.84) 17.16%,rgba(13,13,13,0.7) 28.08%,rgba(13,13,13,0.52) 40.56%,rgba(13,13,13,0.34) 51.48%,rgba(13,13,13,0.18) 60.84%,rgba(13,13,13,0.07) 70.2%,rgba(13,13,13,0) 78%),linear-gradient(180deg,rgba(13,13,13,0) 38%,rgba(13,13,13,0.05) 44.2%,rgba(13,13,13,0.18) 51.64%,rgba(13,13,13,0.38) 60.32%,rgba(13,13,13,0.6) 70.24%,rgba(13,13,13,0.78) 78.92%,rgba(13,13,13,0.91) 86.36%,rgba(13,13,13,0.97) 93.8%,rgba(13,13,13,1) 100%); }",
+      "  body.nflx--detail .full-start-new__head, body.nflx--detail .full-start-new__title, body.nflx--detail .full-start-new__tagline { position:relative; z-index:2; grid-column:1; margin:0; color:#f1f1f1; }",
+      "  body.nflx--detail .full-start-new__head { grid-row:2; font-size:.85em; padding-bottom:.3em; }",
+      "  body.nflx--detail .full-start-new__title { grid-row:3; padding-bottom:.2em; }",
+      "  body.nflx--detail .full-start-new__tagline { grid-row:4; font-size:.95em; padding-bottom:8px; }",
+      "  body.nflx--detail .full-start-new__title img { max-width:100%; max-height:72px !important; object-fit:contain; object-position:left center; }",
+      "}",
+      "@media (prefers-reduced-motion:reduce) {",
+      "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
+      "}"
+    ].join("\n") + "</style>");
+  }
+  function addMenuEntry() {
+    var cZ = $("<li class=\"menu__item selector\" data-action=\"netflix\"><div class=\"menu__ico\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 3h16v18H4zM7 6v12h10V6z\"/></svg></div><div class=\"menu__text\">Lampa</div></li>");
+    cZ.on("hover:enter", b8), $(".menu .menu__list").eq(0).prepend(cZ);
+  }
+  function addHeaderNavigation() {
+    var cZ = function (d2, d3) {
+        var d4 = $("<div class=\"head__action selector nflx-headnav\"><svg width=\"100%\" height=\"100%\"><use xlink:href=\"#sprite-" + d2 + "\"></use></svg></div>");
+        return d4.on("hover:enter", d3), d4;
+      },
+      d0 = cZ("backward", function () {
+        Lampa.Controller.back();
+      }),
+      d1 = cZ("home", function () {
+        Lampa.Activity.push({
+          url: "",
+          title: Lampa.Lang.translate("title_main") + " - " + Lampa.Storage.field("source").toUpperCase(),
+          component: "main",
+          source: Lampa.Storage.field("source")
+        });
+      });
+    Lampa.Head.render().find(".head__menu-icon").after(d0, d1);
+  }
+  // Keep the real full component, DOM nodes, lifecycle and addon handlers intact.
+  function decorateNativeDetail(event) {
+    if (event.type !== "complite" && event.type !== "archive") return;
+    if (!event.data || !event.data.movie || !event.object || !event.object.activity) return;
+    var root = event.object.activity.render(), section = root.find(".full-start-new").first();
+    if (!section.length) return;
+    root.addClass("nflx-native-root");
+    root.find(".scroll--mask").first().addClass("nflx-detail-scroll");
+    var movie = event.data.movie;
+    if (!section.find(".nflx-detail-banner").length) {
+      var source = movie.backdrop_path ? Lampa.Api.img(movie.backdrop_path, "w1280") : movie.background_image;
+      if (source) section.prepend($("<img class=\"nflx-detail-banner\" alt=\"\" />").attr("src", source));
+    }
+    section.find(".nflx-detail-overview").remove();
+  }
+  function initializePlugin() {
+    Lampa.Listener.follow("full", decorateNativeDetail);
+    Lampa.Component.add("netflix", CanvasHome), Lampa.Component.add("netflix_detail", CanvasDetail), Lampa.Component.add("netflix_genre", CanvasGrid), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
+      d0.type === "ready" && ($("body").append(Lampa.Template.get("nflx_style", {}, true)), addMenuEntry(), addHeaderNavigation(), cT(), cC(), cb() && cg());
+    }), Lampa.Listener.follow("activity", function (d0) {
+      if (d0.type === "start") {
+        var nativeDetail = d0.component === "full";
+        $("body").toggleClass("nflx--detail", nativeDetail);
+        var d1 = nativeDetail || d0.component === "netflix" || d0.component === "netflix_detail" || d0.component === "netflix_genre";
+        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on"), $("body").toggleClass("nflx--headnav", d1 && Lampa.Platform.screen("mobile") && window.innerWidth > 580);
+      }
+    });
+    var cZ = false;
+    !window.start_deep_link && Lampa.Storage.get("netflix_home", "off") === "on" && Lampa.Storage.field("start_page") === "main" && !/[?&](component|card)=/.test(window.location.search) && (window.start_deep_link = {
+      url: "",
+      title: "Netflix",
+      component: "netflix"
+    }), Lampa.Listener.follow("activity", function (d0) {
+      if (d0.type === "start") {
+        var d1 = !cZ;
+        if (cZ = true, Lampa.Storage.get("netflix_home", "off") === "on") {
+          var d2 = d0.component === "netflix" || d0.component === "netflix_detail" && d0.object && (d0.object.card || d0.object.tmdb_id) || d0.component === "netflix_genre" && d0.object && d0.object.genre_id;
+          d2 || d0.component === "main" && setTimeout(d1 ? b8 : function () {
+            Lampa.Activity.replace({
+              url: "",
+              title: "Netflix",
+              component: "netflix",
+              page: 1
+            }, true);
+          }, 0);
+        }
+      }
+    });
+  }
+  window.nflx_canvas = {
+    geometry: geometry,
+    insertAt: insertAt,
+    bareArt: bareArt,
+    openingTab: openingTab,
+    buildScene: buildScene,
+    buildDetailScene: buildDetailScene,
+    detailHero: detailHero,
+    detailButtons: detailButtons,
+    episodeRow: episodeRow,
+    personRow: personRow,
+    skeletonRow: skeletonRow,
+    layoutRows: layoutRows,
+    insertRow: insertRow,
+    payloadRow: payloadRow,
+    payloadRows: payloadRows,
+    seasonRows: seasonRows,
+    defaultSeason: defaultSeason,
+    episodeRows: episodeRows,
+    seasonTitle: seasonTitle,
+    wrapRow: wrapRow,
+    buildGridScene: buildGridScene,
+    tileRow: tileRow,
+    providerRow: providerRow,
+    heroRowIndex: heroRowIndex,
+    homeButtons: homeButtons,
+    ALL_TAB: ALL_TAB,
+    ALL_TAB_SHOWN: ALL_TAB_SHOWN,
+    stripHint: stripHint,
+    STRIP_HINT: STRIP_HINT,
+    HINT_BOB_MS: HINT_BOB_MS,
+    seeAllCard: seeAllCard,
+    rowTitleH: rowTitleH,
+    rowMetaH: rowMetaH,
+    rowPitch: rowPitch,
+    rowShowsText: rowShowsText,
+    heroLogoWidth: heroLogoWidth,
+    cardLogoWidth: cardLogoWidth,
+    HERO_LOW: HERO_LOW,
+    blur: blur,
+    blurOf: blurOf,
+    continueQuery: continueQuery,
+    continueUrl: continueUrl,
+    providerOf: providerOf,
+    registeredProviders: registeredProviders,
+    registeredTab: registeredTab,
+    offersTrailer: offersTrailer,
+    firstEpisode: firstEpisode,
+    openerOf: openerOf,
+    openCard: openCard,
+    mergeProviders: mergeProviders,
+    setServerProviders: setServerProviders,
+    badgeSrc: badgeSrc,
+    sourceIdOf: sourceIdOf,
+    titleUrl: titleUrl,
+    withUsage: withUsage,
+    pingUsage: pingUsage,
+    previewUrl: previewUrl,
+    heroFrom: heroFrom,
+    swipeQualifies: swipeQualifies,
+    tr: tr,
+    Art: Art,
+    Renderer: Renderer,
+    LATE_MS: LATE_MS,
+    surfaceStats: surfaceStats,
+    CanvasHome: CanvasHome,
+    CanvasDetail: CanvasDetail,
+    CanvasGrid: CanvasGrid,
+    Preview: Preview,
+    playCard: playCard,
+    playerOf: playerOf,
+    useHls: useHls
+  }, window.plugin_netflix_ready || (window.plugin_netflix_ready = true, initializePlugin());
+})();
