@@ -325,3 +325,41 @@ test('native episodes screen is enhanced rather than replaced', () => {
   assert.equal(instance.object,object);
   assert.equal(received,object);
 });
+
+
+test('native layout and CSS share responsive metrics and navigation contract', () => {
+  const source = fs.readFileSync(path.join(root, 'netflix.js'), 'utf8');
+  const ast = require('@babel/parser').parse(source);
+  const generate = require('@babel/generator').default;
+  const declarations = [], functions = [];
+  const vars = new Set(['designMetrics', 'designMedia']);
+  const names = new Set(['designScaleCss', 'designNavigationIsSide', 'catalogLogicalScale', 'designViewport', 'designSystemTokens', 'designSystemPrimitives']);
+  require('@babel/traverse').default(ast, {
+    VariableDeclarator(p) {
+      if (vars.has(p.node.id.name)) declarations.push('var ' + generate(p.node).code + ';');
+    },
+    FunctionDeclaration(p) {
+      if (names.has(p.node.id.name)) functions.push(generate(p.node).code);
+    }
+  });
+  const context = vm.createContext({});
+  vm.runInContext(declarations.concat(functions).join('\n'), context);
+  assert.equal(context.designScaleCss(), 'max(.85px,min(.104166667vw,.185185185vh))');
+  const css = context.designSystemTokens().concat(context.designSystemPrimitives()).join('');
+  assert.ok(css.includes(context.designMedia.phone + '{'));
+  assert.ok(css.includes(context.designMedia.landscape + '{'));
+  for (const [width, height, scale, side, available] of [
+    [1920, 1080, 2, false, 970], [3840, 2160, 4, false, 2050],
+    [390, 844, 1, false, 734], [844, 390, 1, true, 330],
+    [760, 800, 1, false, 690], [761, 800, .85, false, 690],
+    [1000, 500, 1, true, 440], [1001, 500, 500/540, true, 440],
+    [1200, 767, 1.25, true, 707], [1200, 768, 1.25, false, 658]
+  ]) {
+    const view = context.designViewport(width, height, 60, 50);
+    assert.ok(Math.abs(view.dp - scale) < 1e-10);
+    assert.equal(context.designNavigationIsSide(width, height), side);
+    assert.equal(view.bottom, side ? 0 : 50);
+    assert.equal(view.available, available);
+  }
+  assert.equal(context.designViewport(390, 20, 60, 50).available, 1);
+});
