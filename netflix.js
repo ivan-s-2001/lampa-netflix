@@ -4790,7 +4790,7 @@
       ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-meta {max-height:none}",
       ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-meta .feed-item__descr {max-height:none}",
       ".nflx-feed.nflx-feed--mobile > .feed-head.nflx-feed-masthead {background:linear-gradient(to bottom,#0d0d0d 75%,rgba(13,13,13,.9) 90%,transparent)}",
-      "body.nflx--catalog {--nflx-catalog-dp:clamp(.85px,.104167vw,2px);--nflx-poster-width:calc(126 * var(--nflx-catalog-dp));--nflx-poster-radius:calc(12 * var(--nflx-catalog-dp));--nflx-card-gap:calc(12 * var(--nflx-catalog-dp));--nflx-rail-gap:calc(16 * var(--nflx-catalog-dp));--nflx-screen-inset:calc(48 * var(--nflx-catalog-dp));--nflx-focus-width:calc(2 * var(--nflx-catalog-dp));--nflx-card-bg:#202020;background:#000000;color:#f1f1f1}",
+      "body.nflx--catalog {--nflx-catalog-dp:max(.85px,min(.104166667vw,.185185185vh));--nflx-poster-width:calc(126 * var(--nflx-catalog-dp));--nflx-poster-radius:calc(12 * var(--nflx-catalog-dp));--nflx-card-gap:calc(12 * var(--nflx-catalog-dp));--nflx-rail-gap:calc(16 * var(--nflx-catalog-dp));--nflx-screen-inset:calc(48 * var(--nflx-catalog-dp));--nflx-focus-width:calc(2 * var(--nflx-catalog-dp));--nflx-card-bg:#202020;background:#000000;color:#f1f1f1}",
       "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__view {margin-bottom:calc(8 * var(--nflx-catalog-dp));border-radius:var(--nflx-poster-radius);background:var(--nflx-card-bg);transition:transform 180ms cubic-bezier(.4,0,.2,1)}",
       "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__img {border-radius:var(--nflx-poster-radius);object-fit:cover}",
       "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__filter,body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__textbox {border-radius:var(--nflx-poster-radius)}",
@@ -4938,7 +4938,7 @@
       "}",
       "/* Shared row geometry: dimensions belong to the card, not the scroll clipping box. */",
       "body.nflx--catalog:not(.nflx--catalog-grid) {--nflx-rail-title-height:calc(20 * var(--nflx-catalog-dp));--nflx-rail-meta-height:calc(16 * var(--nflx-catalog-dp));--nflx-rail-header-height:calc(32 * var(--nflx-catalog-dp));--nflx-rail-header-gap:calc(4 * var(--nflx-catalog-dp));--nflx-rail-focus-gutter:calc(4 * var(--nflx-catalog-dp));--nflx-rail-row-gap:calc(24 * var(--nflx-catalog-dp));--nflx-rail-poster-height:calc(var(--nflx-poster-width) * 1.5)}",
-      "body.nflx--catalog:not(.nflx--catalog-grid) .nflx-catalog-scene > .nflx-catalog-hero + .scroll {--nflx-rail-poster-height:min(calc(var(--nflx-poster-width) * 1.5),max(40px,calc(var(--nflx-catalog-rows-height,52vh) - 120 * var(--nflx-catalog-dp))))}",
+      "body.nflx--catalog:not(.nflx--catalog-grid) .nflx-catalog-scene > .nflx-catalog-hero + .scroll {--nflx-rail-poster-height:min(calc(var(--nflx-poster-width) * 1.5),max(calc(40 * var(--nflx-catalog-dp)),calc(var(--nflx-catalog-rows-height,52vh) - 120 * var(--nflx-catalog-dp))))}",
       "body.nflx--catalog .nflx-uniform-rail {--nflx-rail-card-height:calc(var(--nflx-rail-poster-height) + var(--nflx-rail-title-height) + var(--nflx-rail-meta-height) + 10 * var(--nflx-catalog-dp));box-sizing:border-box;height:auto;min-height:calc(var(--nflx-rail-header-height) + var(--nflx-rail-header-gap) + var(--nflx-rail-card-height) + var(--nflx-rail-focus-gutter) * 2 + var(--nflx-rail-row-gap));padding:0 0 var(--nflx-rail-row-gap);overflow:visible}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__head {box-sizing:border-box;height:auto;min-height:var(--nflx-rail-header-height);margin:0 0 var(--nflx-rail-header-gap);display:flex;align-items:center;gap:calc(12 * var(--nflx-catalog-dp));flex-wrap:nowrap;overflow:visible}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__title {flex:1 1 auto;min-width:0;max-width:100%;white-space:normal;overflow:visible;line-height:1.5;overflow-wrap:break-word}",
@@ -5608,6 +5608,12 @@
   }
   // Nuvio Modern Home: top-end aligned crop viewport.
   // A fractional line is never a valid visible description.
+  // Scale against a 960x540 logical TV viewport, preserving proportions
+  // on 1080p, 1440p and 2160p without multiplying CSS pixels by devicePixelRatio.
+  function catalogLogicalScale(width,height) {
+    if (width <= 760 || (width <= 1000 && height <= 500 && width > height)) return 1;
+    return Math.max(.85,Math.min(width / 960,height / 540));
+  }
   function catalogWholeLines(remaining, lineHeight, maxLines) {
     if (!isFinite(remaining) || !isFinite(lineHeight) || lineHeight <= 0) return 0;
     return Math.max(0,Math.min(maxLines,Math.floor((remaining - 1) / lineHeight)));
@@ -5840,7 +5846,8 @@
           var touch = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
           hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= 760));
           var head = document.querySelector(".head"), nav = document.querySelector(".navigation-bar");
-          var available = window.innerHeight - (head ? head.getBoundingClientRect().height : 0) - (nav && window.innerHeight >= window.innerWidth ? nav.getBoundingClientRect().height : 0);
+          var landscape = window.innerWidth > window.innerHeight && window.innerHeight < 768;
+          var available = window.innerHeight - (head ? head.getBoundingClientRect().height : 0) - (nav && !landscape ? nav.getBoundingClientRect().height : 0);
           root.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
           // The screen-coordinate backdrop and the catalog reservation are
           // deliberately separate. Nuvio adds title line height + 14 dp.
@@ -5863,11 +5870,8 @@
           }
           // The bottom fade spans the actual metadata/row boundary even
           // when plugin metadata changes the reserved hero height.
-          var dp = parseFloat(window.getComputedStyle(hero).getPropertyValue("--nflx-catalog-dp"));
-          // Custom properties may retain clamp() expressions. Resolve the
-          // existing inset in CSS pixels instead of parsing those expressions.
-          var inset = parseFloat(window.getComputedStyle(hero.querySelector(".full-start-new") || hero).paddingLeft) || 0;
-          dp = inset > 0 && window.innerWidth > 760 ? inset / 52 : (window.innerWidth <= 760 ? 1 : Math.max(.85,Math.min(2,window.innerWidth / 960)));
+          // Match the CSS logical scale even on 4K and ultrawide viewports.
+          var dp = catalogLogicalScale(window.innerWidth,window.innerHeight);
           var boundary = Math.max(0,root.getBoundingClientRect().top) + hero.getBoundingClientRect().height;
           var overlap = 38 * dp;
           var mediaHeight = Math.ceil(boundary + overlap);
