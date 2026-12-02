@@ -60,7 +60,11 @@ for (const args of [
   const a = before.geometry(...args);
   const b = after.geometry(...args);
   if (a.narrow) {
-    assert.deepEqual(plain(b), plain(a), 'narrow geometry parity');
+    assert.ok(b.nuvioUnit>0);
+    assert.ok(b.topW>0 && b.topH>b.topW);
+    assert.ok(b.heroH<=b.h);
+    assert.ok(b.btnH>=32*(args[3].dpr||1)*0.75);
+    assert.ok(after.heroLayout(b,false,false).width>=b.w*0.8);
   } else {
     const unit = Math.min(args[0] / 960, args[1] / 540);
     assert.equal(b.pad, Math.round(52 * unit));
@@ -80,13 +84,13 @@ for (const args of [
   }
 }
 // Exercise the real Canvas composition against a recording context (no browser).
-for (const [w,h] of [[1280,720],[1920,1080],[3840,2160]]) {
-  const geometry = after.geometry(w,h,24,{dpr:1});
+for (const [w,h,dpr=1] of [[1280,720],[1920,1080],[3840,2160],[390,844],[780,1688,2],[1080,2400,3]]) {
+  const geometry = after.geometry(w,h,24,{dpr});
   for (const detail of [false,true]) {
-    const geom = after.geometry(w,h,24,{dpr:1});
+    const geom = after.geometry(w,h,24,{dpr});
     if (detail) {
-      geom.heroH = Math.min(h, Math.round(540*geom.nuvioUnit));
-      geom.heroLeft = Math.round(48*geom.nuvioUnit);
+      geom.heroH = geom.narrow?Math.min(h,Math.max(Math.round(h*0.86),Math.round(540*geom.nuvioUnit))):Math.min(h, Math.round(540*geom.nuvioUnit));
+      geom.heroLeft = Math.round((geom.narrow?16:48)*geom.nuvioUnit);
     }
     const hero = {
       title:'Название очень длинного фильма', overview:'Описание фильма. '.repeat(60),
@@ -122,4 +126,4 @@ assert.equal(after.designTokens.color.background, '#0D0D0D');
 assert.equal(after.designTokens.type.family, 'Inter, Arial, sans-serif');
 assert.equal(after.designTokens.motion.scale, 1.02);
 assert.equal(after.designTokens.stroke.focus, 2);
-console.log('Original exports, narrow layout, Nuvio geometry and progress data checks passed.');
+console.log('Original exports, adaptive phone and TV geometry, hero and progress data checks passed.');
