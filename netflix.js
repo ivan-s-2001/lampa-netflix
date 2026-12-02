@@ -6134,6 +6134,12 @@
     var right=section.find(".full-start-new__right")[0], buttons=section.find(".full-start-new__buttons")[0];
     if(!right || !buttons || right.nflxDetailEnriched)return;
     right.nflxDetailEnriched=true;
+    if(localCollectionCardKey(movie) && !buttons.querySelector(".nflx-named-collection-button")){
+      var collectionButton=document.createElement("div");collectionButton.className="full-start__button selector nflx-named-collection-button";
+      var label=document.createElement("span");label.textContent=namedCollectionRu()?"Коллекции":"Collections";collectionButton.appendChild(label);
+      $(collectionButton).on("hover:enter",function(){namedCollectionPicker(movie);});
+      buttons.appendChild(collectionButton);
+    }
     var heading=right.querySelector(".full-start-new__title");
     var head=right.querySelector(".full-start-new__head");
     if(heading && head && heading.previousElementSibling===head)right.insertBefore(heading,head);
@@ -7196,6 +7202,7 @@
   function libraryCollectionPreview(card,ru){
     var data=card && card.data;
     if(!data || !data.nflx_collection || !data.title || data.id)return null;
+    if(data.nflx_collection==="nflx-create")return {title:ru?"Создать коллекцию":"Create collection",caption:ru?"Мои коллекции":"My collections",count:null,movies:null,tv:null,best:[]};
     var stats=data.nflx_collection_stats;
     var count=stats?stats.total:Number(data.count);
     return {title:String(data.title),count:Number.isFinite(count) && count>=0?Math.floor(count):null,
@@ -7795,18 +7802,144 @@
   // Native favorite = paginated contents. Keep both original component trees.
   // Keep the native registers and media-card factories, but show only the
   // selected collection, split into two independently paginated shelves.
+  // Named local collections, inspired by Custom Favorites (levende).
+  // Own storage and IDs; never change the user's native Favorite records.
+  function localCollectionStore(){
+    var saved=Lampa.Storage.get("nflx_named_collections_v1",[]);
+    if(typeof saved==="string")try{saved=JSON.parse(saved);}catch(error){saved=[];}
+    return Array.isArray(saved)?saved.filter(function(entry){return entry && typeof entry.id==="string" && entry.id.indexOf("nflx-local-")===0 && typeof entry.name==="string" && Array.isArray(entry.cards);}):[];
+  }
+  function saveLocalCollections(list){Lampa.Storage.set("nflx_named_collections_v1",list);}
+  function localCollectionCardKey(card){
+    if(!card || !card.id)return "";
+    return String(card.source || "tmdb")+":"+(card.media_type==="tv" || card.first_air_date || card.original_name || card.name && !card.title?"tv":"movie")+":"+String(card.id);
+  }
+  function localCollectionToggle(list,id,card){
+    var entry=list.find(function(item){return item.id===id;}),key=localCollectionCardKey(card);
+    if(!entry || !key)return false;
+    var index=entry.cards.findIndex(function(item){return localCollectionCardKey(item)===key;});
+    if(index>=0){entry.cards.splice(index,1);return false;}
+    // Save only media metadata, not handlers, account data or playback URLs.
+    var clean={};
+    ["id","source","media_type","title","name","original_title","original_name","release_date","first_air_date","poster_path","backdrop_path","vote_average","vote_count","genre_ids","genres","overview","original_language","number_of_seasons","number_of_episodes"].forEach(function(field){if(card[field]!=null)clean[field]=card[field];});
+    clean.source=clean.source || "tmdb";
+    entry.cards.unshift(clean);return true;
+  }
+  function localCollectionPage(list,params){
+    var entry=list.find(function(item){return item.id===params.type;});
+    if(!entry)return null;
+    var all=entry.cards.filter(function(card){return !params.filter || (params.filter==="tv"?!!card.name:!card.name);});
+    var page=Math.max(1,Math.floor(Number(params.page)||1)),total=Math.ceil(all.length/20);
+    return {results:all.slice((page-1)*20,page*20).map(function(card){return Object.assign({},card);}),page:page,total_pages:total};
+  }
+  function namedCollectionRu(){return String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;}
+  function namedCollectionInput(initial,done){
+    if(!Lampa.Input || !Lampa.Input.edit)return;
+    Lampa.Input.edit({title:namedCollectionRu()?"Название коллекции":"Collection name",value:initial || "",free:true,nosave:true},function(value){
+      var name=String(value || "").trim().slice(0,80);
+      if(!name){Lampa.Controller.toggle("content");return;}
+      done(name);
+    });
+  }
+  function createNamedCollection(name,card){
+    var list=localCollectionStore();
+    if(list.some(function(item){return item.name.toLowerCase()===name.toLowerCase();})){
+      if(Lampa.Noty)Lampa.Noty.show(namedCollectionRu()?"Коллекция уже существует":"Collection already exists");return null;
+    }
+    var id="nflx-local-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+    list.push({id:id,name:name,cards:[]});
+    if(card)localCollectionToggle(list,id,card);
+    saveLocalCollections(list);return id;
+  }
+  function namedCollectionPicker(card){
+    if(!localCollectionCardKey(card))return;
+    var ru=namedCollectionRu(),list=localCollectionStore(),enabled=Lampa.Controller.enabled().name;
+    var items=list.map(function(entry){return {title:entry.name,subtitle:entry.cards.length+"",collection:entry.id,selected:entry.cards.some(function(item){return localCollectionCardKey(item)===localCollectionCardKey(card);})};});
+    items.push({title:ru?"+ Создать коллекцию":"+ New collection",create:true});
+    Lampa.Select.show({title:ru?"Мои коллекции":"My collections",items:items,onBack:function(){Lampa.Controller.toggle(enabled);},onSelect:function(item){
+      if(item.create){namedCollectionInput("",function(name){createNamedCollection(name,card);Lampa.Controller.toggle(enabled);});return;}
+      var current=localCollectionStore(),added=localCollectionToggle(current,item.collection,card);saveLocalCollections(current);
+      if(Lampa.Noty)Lampa.Noty.show(added?(ru?"Добавлено в коллекцию":"Added to collection"):(ru?"Удалено из коллекции":"Removed from collection"));
+      Lampa.Controller.toggle(enabled);
+    }});
+  }
+  function namedCollectionManage(id){
+    var list=localCollectionStore(),entry=list.find(function(item){return item.id===id;});
+    if(!entry)return;
+    var ru=namedCollectionRu();
+    Lampa.Select.show({title:entry.name,items:[{title:ru?"Переименовать":"Rename",action:"rename"},{title:ru?"Удалить коллекцию":"Delete collection",action:"delete"}],onBack:function(){Lampa.Controller.toggle("content");},onSelect:function(item){
+      if(item.action==="rename"){namedCollectionInput(entry.name,function(name){
+        var all=localCollectionStore(),target=all.find(function(e){return e.id===id;});
+        if(target && !all.some(function(e){return e.id!==id && e.name.toLowerCase()===name.toLowerCase();})){target.name=name;saveLocalCollections(all);}
+        Lampa.Activity.replace({nflx_collection:id});
+      });return;}
+      Lampa.Select.show({title:ru?"Удалить коллекцию?":"Delete collection?",items:[{title:ru?"Отмена":"Cancel",cancel:true},{title:ru?"Удалить":"Delete"}],onBack:function(){Lampa.Controller.toggle("content");},onSelect:function(option){
+        if(!option.cancel){saveLocalCollections(localCollectionStore().filter(function(e){return e.id!==id;}));Lampa.Activity.replace({nflx_collection:"book"});}
+        else Lampa.Controller.toggle("content");
+      }});
+    }});
+  }
+  function installNamedCollections(){
+    var api=Lampa.Api;
+    if(api && typeof api.favorite==="function" && !api.favorite.nflxLocalCollections){
+      var original=api.favorite;
+      function favorite(params,done,fail){
+        if(!params || String(params.type || "").indexOf("nflx-local-")!==0)return original.apply(this,arguments);
+        var page=localCollectionPage(localCollectionStore(),params);
+        if(page && page.results.length)done(page);else if(fail)fail();
+      }
+      favorite.nflxLocalCollections=true;api.favorite=favorite;
+    }
+    if(Lampa.Maker && Lampa.Maker.map){
+      var menu=Lampa.Maker.map("Card").Menu;
+      if(menu && typeof menu.onCreate==="function" && !menu.onCreate.nflxLocalCollections){
+        var originalMenu=menu.onCreate;
+        function create(){
+          var self=this;
+          if(localCollectionCardKey(self.data) && !self.data.profile_path && !self.data.known_for_department && Array.isArray(self.menu_list)){
+            self.menu_list.push({title:namedCollectionRu()?"Мои коллекции":"My collections",menu:function(){return [{title:namedCollectionRu()?"Добавить в коллекцию":"Add to collection",onSelect:function(){namedCollectionPicker(self.data);}}];}});
+          }
+          return originalMenu.apply(this,arguments);
+        }
+        create.nflxLocalCollections=true;menu.onCreate=create;
+      }
+    }
+  }
+  function injectNamedCollectionRows(lines){
+    if(!Lampa.Maker || !Lampa.Maker.module || !Lampa.Maker.get)return lines;
+    var lineModule=Lampa.Maker.module("Line"),registerModule=Lampa.Maker.module("Register");
+    lines=Array.isArray(lines)?lines.slice():[];
+    var rows=localCollectionStore(),ru=namedCollectionRu();
+    var index=lines.findIndex(function(row){return row && Array.isArray(row.results) && row.results.some(function(item){return item && item.count!=null && !item.id && typeof item.title==="string";});});
+    var register=index>=0?Object.assign({},lines[index],{results:lines[index].results.slice()}):{results:[],params:{module:lineModule.toggle(lineModule.MASK.base,"More","Event"),items:{view:20}}};
+    function tile(title,count,id,enter,manage){
+      var emit={onEnter:enter};if(manage)emit.onLong=manage;
+      return {title:title,count:count,nflx_collection:id,params:{module:registerModule.only("Line","Callback"),createInstance:function(data){return new (Lampa.Maker.get("Register",data))(data);},emit:emit}};
+    }
+    rows.forEach(function(entry){
+      register.results.push(tile(entry.name,entry.cards.length,entry.id,function(){Lampa.Activity.replace({nflx_collection:entry.id});},function(){namedCollectionManage(entry.id);}));
+      lines.push({type:entry.id,title:entry.name,results:[],params:{module:lineModule.toggle(lineModule.MASK.base,"Event")}});
+    });
+    register.results.push(tile(ru?"+ Создать":"+ Create",0,"nflx-create",function(){
+      namedCollectionInput("",function(name){var id=createNamedCollection(name);if(id)Lampa.Activity.replace({nflx_collection:id});else Lampa.Controller.toggle("content");});
+    }));
+    if(index>=0)lines[index]=register;else lines.unshift(register);
+    return lines;
+  }
   function libraryCollectionRows(lines,object,services) {
     if(!Array.isArray(lines) || !lines.length)return lines;
     var keys=["look","scheduled","book","like","wath","viewed","continued","thrown"];
-    var originals=lines.filter(function(row){return row && keys.indexOf(row.type)>=0 && Array.isArray(row.results);});
+    var originals=lines.filter(function(row){return row && (keys.indexOf(row.type)>=0 || String(row.type || "").indexOf("nflx-local-")===0) && Array.isArray(row.results);});
     var registers=lines.find(function(row){return row && Array.isArray(row.results) && row.results.some(function(item){return item && item.count!=null && !item.id && typeof item.title==="string";});});
-    if(!registers || !originals.length)return lines;
+    if(!registers)return lines;
+    if(!originals.length)return [Object.assign({},registers,{title:services.heading})].concat(lines.filter(function(row){return row!==registers;}));
     var available=originals.map(function(row){return row.type;});
     var selected=available.indexOf(object.nflx_collection)>=0?object.nflx_collection:(available.indexOf("book")>=0?"book":available[0]);
     object.nflx_collection=selected;
     var original=originals.find(function(row){return row.type===selected;});
     var selectedRegisters=registers.results.map(function(item){
-      var type=available.find(function(key){return services.label("title_"+key)===item.title;});
+      var type=item.nflx_collection || available.find(function(key){return services.label("title_"+key)===item.title;});
+      if(type==="nflx-create")return item;
       if(!type)return item;
       var params=Object.assign({},item.params || {});
       params.emit=Object.assign({},params.emit || {},{onEnter:function(){if(object.nflx_collection!==type)services.switchCollection(type);}});
@@ -7833,14 +7966,15 @@
       // pages exist. Let it open the complete category, starting at page 1.
       shelves.push(Object.assign({},original,{title:services.label("menu_"+media),results:items,total_pages:Math.max(1,Number(page.total_pages)||1),params:params,nflx_collection_media:media}));
     });
-    if(!shelves.length)return lines;
+    // An empty custom list remains selected; do not reveal other collections.
     // Preserve rows injected through the native ContentRows extension API.
     var extras=lines.filter(function(row){return row!==registers && originals.indexOf(row)<0;});
     return [first].concat(shelves,extras);
   }
   function configureLibraryCollections(comp) {
     if(!comp || typeof comp.build!=="function" || !comp.object)return;
-    var build=comp.build,object=comp.object;
+    var build=comp.build,empty=comp.empty,object=comp.object;
+    if(typeof empty==="function" && Lampa.Maker && Lampa.Maker.get)comp.empty=function(status){if(!status)return this.build([]);return empty.apply(this,arguments);};
     function label(key){return Lampa.Lang.translate(key);}
     function route(card){
       var data={component:"full",id:card.id,method:card.original_name || card.name?"tv":"movie",card:card,source:card.source || object.source || Lampa.Storage.field("source"),url:card.url || "",page:1};
@@ -7849,10 +7983,11 @@
     }
     comp.build=function(lines){
       try{
-        lines=libraryCollectionRows(lines,object,{
+        lines=libraryCollectionRows(injectNamedCollectionRows(lines),object,{
           label:label,
           heading:String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0?"Мои коллекции":"My collections",
           stats:function(type){
+            if(String(type).indexOf("nflx-local-")===0){var entry=localCollectionStore().find(function(e){return e.id===type;});return entry?libraryCollectionStats(entry.cards):null;}
             var native=Lampa.Favorite;
             if(native && typeof native.get==="function")return libraryCollectionStats(native.get({type:type}));
             if(native && typeof native.all==="function"){
@@ -7873,7 +8008,7 @@
             if(Lampa.Background && Lampa.Utils && typeof Lampa.Utils.cardImgBackground==="function")Lampa.Background.change(Lampa.Utils.cardImgBackground(card));
           },
           openAll:function(type,filter){
-            Lampa.Activity.push({component:"favorite",type:type,filter:filter,page:1,url:"",source:object.source || Lampa.Storage.field("source"),title:label("title_"+type)+" — "+label("menu_"+filter)});
+            Lampa.Activity.push({component:"favorite",type:type,filter:filter,page:1,url:"",source:object.source || Lampa.Storage.field("source"),title:(String(type).indexOf("nflx-local-")===0?(localCollectionStore().find(function(e){return e.id===type;}) || {}).name || type:label("title_"+type))+" — "+label("menu_"+filter)});
           }
         });
       }catch(error){console.warn("Netflix library collections: native fallback",error);}
@@ -8507,6 +8642,7 @@
     });
   }
   function initializePlugin() {
+    installNamedCollections();
     installNativeEditorialScreens();
     installNativeTimetable();
     installNativeTorrentScreen();
