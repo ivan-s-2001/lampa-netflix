@@ -4842,7 +4842,7 @@
       "body.nflx--catalog .nflx-catalog-hero .full-start-new {height:100%;min-height:0;max-height:none;display:flex;align-items:flex-end;box-sizing:border-box;padding:0 0 calc(16 * var(--nflx-catalog-dp)) var(--nflx-screen-inset);background:transparent}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__body {display:block;width:42%;max-height:100%;margin:0;padding:0}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {width:100%;max-width:none;min-width:0;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:calc(8 * var(--nflx-catalog-dp))}",
-      "body.nflx--catalog .nflx-catalog-hero .full-start-new__left,body.nflx--catalog .nflx-catalog-hero .full-start-new__buttons,body.nflx--catalog .nflx-catalog-hero .buttons--container,body.nflx--catalog .nflx-catalog-hero .full-start-new__reactions,body.nflx--catalog .nflx-catalog-hero .full-start-new__tagline {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__left,body.nflx--catalog .nflx-catalog-hero .full-start-new__buttons,body.nflx--catalog .nflx-catalog-hero .buttons--container {display:none!important}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:calc(28 * var(--nflx-catalog-dp));font-weight:600;line-height:1.28;margin:0;max-height:2.56em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title img {display:block;width:auto;height:auto;max-width:min(100%,calc(220 * var(--nflx-catalog-dp)));max-height:min(17vh,calc(100 * var(--nflx-catalog-dp)));object-fit:contain;object-position:left center}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title.nflx-catalog-hero__logo {max-height:none;display:block}",
@@ -4920,6 +4920,11 @@
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title img {width:auto;height:auto;max-height:42px}",
       "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__details {min-height:44px}",
       "}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > * {max-width:100%;min-width:0}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > :not(.nflx-catalog-hero__details) {pointer-events:none}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right button:not(.nflx-catalog-hero__details),body.nflx--catalog .nflx-catalog-hero .full-start-new__right [role=button],body.nflx--catalog .nflx-catalog-hero .full-start-new__right .full-start__button,body.nflx--catalog .nflx-catalog-hero .full-start-new__right .simple-button {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__tagline,body.nflx--catalog .nflx-catalog-hero .full-start-new__reactions {font-size:calc(12 * var(--nflx-catalog-dp));line-height:1.33333;margin:0;color:#b3b3b3}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > .full-start-new__title {order:-2}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5350,9 +5355,12 @@
     var type = card.media_type === "tv" || card.first_air_date || card.name && !card.release_date ? "tv" : "movie";
     return source + ":" + type + ":" + String(card.id);
   }
+  // Match controls by semantics, not by an allowlist of rating plugin names.
+  var catalogActionSelector = "button,input,select,textarea,iframe,video,audio,script,style,object,embed,[role=button],.full-start__button,.simple-button,.full-start-new__buttons,.buttons--container";
   function cloneCatalogMetadata(node) {
+    if (!node || node.nodeType !== 1 || node.matches(catalogActionSelector)) return null;
     var copy = node.cloneNode(true);
-    Array.from(copy.querySelectorAll("button,input,select,textarea,iframe,video,audio,script,style,.selector,.full-start__button")).forEach(function (el) { el.remove(); });
+    Array.from(copy.querySelectorAll(catalogActionSelector)).forEach(function (el) { el.remove(); });
     [copy].concat(Array.from(copy.querySelectorAll("*"))).forEach(function (el) {
       Array.from(el.attributes).forEach(function (attr) {
         if (/^on/i.test(attr.name) || /^(id|tabindex|autofocus|contenteditable)$/i.test(attr.name)) el.removeAttribute(attr.name);
@@ -5361,6 +5369,11 @@
       if (el.tagName.toLowerCase() === "a") el.removeAttribute("href");
     });
     return copy;
+  }
+  function catalogVisualNodes(root) {
+    // All passive children in the metadata column, including unknown plugin
+    // wrappers, replacements and custom classes. The original order is retained.
+    return Array.from(root.children).map(cloneCatalogMetadata).filter(Boolean);
   }
   function stopCatalogFullObservation() {
     if (catalogFullObserver) catalogFullObserver.disconnect();
@@ -5377,15 +5390,21 @@
     if (!root) return;
     stopCatalogFullObservation();
     function capture() {
-      var rate = root.querySelector(".full-start-new__rate-line");
-      var head = root.querySelector(".full-start-new__head");
-      var details = root.querySelector(".full-start-new__details");
-      var extra = Array.from(root.children).filter(function (node) {
-        return !node.matches(".full-start-new__rate-line,.full-start-new__head,.full-start-new__details,.full-start-new__title,.full-start-new__buttons,.full-start-new__tagline,.full-start-new__reactions,.nflx-detail-overview,.hide") &&
-          /rating|rate|badge|label|award|quality|certificat|meta/i.test(node.className || "") &&
-          !node.matches("button,a,.selector");
-      });
-      catalogFullMetadata.set(key,{time:Date.now(),rate:rate && cloneCatalogMetadata(rate),head:head && cloneCatalogMetadata(head),details:details && cloneCatalogMetadata(details),extra:extra.map(cloneCatalogMetadata)});
+      var visual = catalogVisualNodes(root);
+      // Some extensions append a badge alongside the body rather than
+      // inside the metadata column. Retain these too, excluding native art.
+      var section = root.closest(".full-start-new"), outside = [];
+      if (section) {
+        var body = section.querySelector(".full-start-new__body");
+        if (body) outside = outside.concat(Array.from(body.children).filter(function (node) {
+          return !node.matches(".full-start-new__left,.full-start-new__right");
+        }));
+        outside = outside.concat(Array.from(section.children).filter(function (node) {
+          return !node.matches(".full-start-new__body,.nflx-detail-banner,.full-start__background,.full-start-new__left,.full-start-new__poster,img");
+        }));
+      }
+      var extra = outside.map(cloneCatalogMetadata).filter(Boolean);
+      catalogFullMetadata.set(key,{time:Date.now(),visual:visual,extra:extra});
       if (catalogFullMetadata.size > 80) catalogFullMetadata.delete(catalogFullMetadata.keys().next().value);
     }
     catalogFullCapture = capture;
@@ -5405,12 +5424,23 @@
   function applyCatalogFullMetadata(tpl, key) {
     var snapshot = catalogFullMetadata.get(key);
     if (!snapshot || Date.now() - snapshot.time > 600000) return;
-    [["rate", ".full-start-new__rate-line"],["head",".full-start-new__head"],["details",".full-start-new__details"]].forEach(function (pair) {
-      var target = tpl.querySelector(pair[1]), source = snapshot[pair[0]];
-      if (target && source && !source.classList.contains("hide")) target.replaceWith(cloneCatalogMetadata(source));
+    var right = tpl.querySelector(".full-start-new__right");
+    if (!right || !snapshot.visual) return;
+    var kept = Array.from(right.children).filter(function (node) {
+      return node.matches(".nflx-catalog-hero__addon-meta,.nflx-catalog-hero__overview,.nflx-catalog-hero__details");
     });
+    Array.from(right.children).forEach(function (node) { if (kept.indexOf(node) < 0) node.remove(); });
+    var reference = kept[0] || null;
+    snapshot.visual.map(cloneCatalogMetadata).filter(Boolean).forEach(function (node) {
+      right.insertBefore(node,reference);
+    });
+    var title = right.querySelector(".full-start-new__title");
+    if (title && title.querySelector("img,svg")) title.classList.add("nflx-catalog-hero__logo");
     var extra = tpl.querySelector(".nflx-catalog-hero__snapshot");
-    if (extra) extra.replaceChildren.apply(extra,snapshot.extra.map(cloneCatalogMetadata));
+    if (extra) {
+      extra.textContent = "";
+      snapshot.extra.map(cloneCatalogMetadata).filter(Boolean).forEach(function (node) { extra.appendChild(node); });
+    }
     refreshCatalogMetadataVisibility(tpl);
   }
   function installCatalogHeroes() {
@@ -5488,6 +5518,8 @@
             if (el && Number(pair[1]) > 0) { el.classList.remove("hide"); if(el.firstElementChild) el.firstElementChild.textContent = String(pair[1]); }
           });
           var right = tpl.querySelector(".full-start-new__right");
+          // Unpopulated template placeholders are not useful in a catalog.
+          Array.from(right.querySelectorAll(".full-start-new__tagline,.full-start-new__reactions")).forEach(function (node) { node.remove(); });
           var metadata = document.createElement("div"), snapshot = document.createElement("div"), addons = document.createElement("div");
           metadata.className = "nflx-catalog-hero__addon-meta";
           metadata.hidden = true;
@@ -5502,7 +5534,10 @@
           function addMetadata(value) {
             if (dead || paused || serial !== version || value == null) return;
             var element = value.jquery ? value[0] : value;
-            if (element && element.nodeType === 1) addons.appendChild(cloneCatalogMetadata(element));
+            if (element && element.nodeType === 1) {
+              var copy = cloneCatalogMetadata(element);
+              if (copy) addons.appendChild(copy);
+            }
             else if (typeof value === "string" || typeof value === "number") {
               var label = document.createElement("span");
               label.textContent = String(value);
@@ -5535,11 +5570,11 @@
             if (identity) getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
               if (!url || dead || serial !== version || !feedLogosEnabled()) return;
               var heading = tpl.querySelector(".full-start-new__title");
-              if (!heading) return;
+              if (!heading || heading.querySelector("img,svg") || heading.classList.contains("hide")) return;
               var logo = document.createElement("img");
               logo.alt = title;
               logo.onload = function () {
-                if (dead || serial !== version || !feedLogosEnabled()) return;
+                if (dead || serial !== version || !feedLogosEnabled() || heading.querySelector("img,svg") || !tpl.contains(heading)) return;
                 heading.replaceChildren(logo);
                 heading.classList.add("nflx-catalog-hero__logo");
               };
