@@ -4793,6 +4793,34 @@
       ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-meta {max-height:none}",
       ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-meta .feed-item__descr {max-height:none}",
       ".nflx-feed.nflx-feed--mobile > .feed-head.nflx-feed-masthead {background:linear-gradient(to bottom,#0d0d0d 75%,rgba(13,13,13,.9) 90%,transparent)}",
+      "body.nflx--catalog {background:#0d0d0d;color:#f1f1f1}",
+      "body.nflx--catalog .head {background:linear-gradient(to bottom,#0d0d0d,rgba(13,13,13,.92))}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__view {margin-bottom:.55em;border-radius:.65em;background:#202020}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__img {border-radius:.65em;object-fit:cover}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__filter,body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__textbox {border-radius:.65em}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__title {font-size:1.12em;font-weight:600;line-height:1.25;-webkit-line-clamp:2;line-clamp:2;max-height:2.5em;color:#f1f1f1}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__age {color:#b3b3b3;font-size:.88em;margin-top:.3em;line-height:1.25}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__vote {font-size:.92em;right:.45em;bottom:.45em;border-radius:.4em;background:rgba(13,13,13,.85);padding:.25em .5em}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__quality {left:.5em;bottom:3em;border-radius:.35em;padding:.25em .45em}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__type {left:.5em;top:.5em;border-radius:.35em;padding:.25em .45em}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection).focus .card__view::after,body.nflx--catalog .card:not(.card--wide):not(.card--collection).hover .card__view::after {top:-.25em;left:-.25em;right:-.25em;bottom:-.25em;border-width:.2em;border-radius:.9em}",
+      "body.nflx--catalog .items-line__head {align-items:center}",
+      "body.nflx--catalog .items-line__more {font-size:.95em;color:#ddd;border:1px solid rgba(255,255,255,.2);border-radius:.5em;padding:.35em .7em;line-height:1.25}",
+      "body.nflx--catalog .items-line__more.focus {background:#f1f1f1;color:#0d0d0d}",
+      "body.nflx--catalog-grid .mapping--grid > .card:not(.card--wide):not(.card--collection) {padding-bottom:1.3em}",
+      "@media(max-width:600px){",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__title {font-size:clamp(13px,3.8vw,16px);line-height:1.3;max-height:2.6em}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__age {font-size:12px}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) .card__vote {font-size:12px}",
+      "body.nflx--catalog .mapping--line > .card:not(.card--wide):not(.card--collection) {width:clamp(112px,36vw,170px)}",
+      "body.nflx--catalog-grid .mapping--grid > .card:not(.card--wide):not(.card--collection) {width:50%;padding:0 6px 16px}",
+      "body.nflx--catalog-grid .mapping--grid {padding-left:6px;padding-right:6px}",
+      "}",
+      "@media(min-width:601px) and (max-width:850px) and (orientation:portrait){",
+      "body.nflx--catalog-grid .mapping--grid > .card:not(.card--wide):not(.card--collection) {width:33.3333%}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__title {font-size:16px}",
+      "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__age {font-size:13px}",
+      "}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5222,6 +5250,8 @@
         var nativeDetail = d0.component === "full";
         $("body").toggleClass("nflx--detail", nativeDetail);
         $("body").toggleClass("nflx--feed", d0.component === "feed");
+        $("body").toggleClass("nflx--catalog", d0.component === "category" || d0.component === "category_full");
+        $("body").toggleClass("nflx--catalog-grid", d0.component === "category_full");
         var d1 = nativeDetail || d0.component === "netflix_detail";
         $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on"), $("body").toggleClass("nflx--headnav", d1 && Lampa.Platform.screen("mobile") && window.innerWidth > 580);
       }
