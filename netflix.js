@@ -4930,9 +4930,9 @@
       "@media(max-width:760px){body.nflx--detail .nflx-native-root .full-start-new {--nflx-detail-dp:1px;display:block;min-height:0;padding:0;background:#000000}body.nflx--detail .nflx-native-root .nflx-detail-banner {position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center;margin:0;z-index:0}body.nflx--detail .nflx-native-root .full-start-new::after {inset:0 0 auto;height:56.25vw;margin:0;z-index:1;background:linear-gradient(to bottom,transparent 30%,#000000 100%)}body.nflx--detail .nflx-native-root .full-start-new__body {padding:35vw 16px 20px}body.nflx--detail .nflx-native-root .full-start-new__right {width:100%;font-size:14px;gap:8px}body.nflx--detail .nflx-native-root .full-start-new__title {font-size:26px}body.nflx--detail .nflx-native-root .full-start-new__title img {height:clamp(72px,23vw,110px)!important;width:min(100%,360px)!important}body.nflx--detail .nflx-native-root .full-start-new__buttons > .full-start__button {min-height:44px;padding:.65em .8em}body.nflx--detail .nflx-native-root .nflx-detail-tag-row > .tag-count {padding:.22em .28em .22em .48em}}",
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .full-start-new {--nflx-detail-dp:1px;min-height:0}body.nflx--detail .nflx-native-root .full-start-new__body {padding:22px 24px}body.nflx--detail .nflx-native-root .full-start-new__right {width:76%;gap:6px}body.nflx--detail .nflx-native-root .full-start-new__title img {height:76px!important}}",
       "body.nflx--detail .nflx-native-root .nflx-detail-banner--poster {object-fit:contain;object-position:top right}",
-      "body.nflx-unified-shell .full-descr__text.nflx-expandable-descr {position:relative;box-sizing:border-box;cursor:pointer;border-radius:.35em;max-height:41vh;overflow:hidden;mask-image:none;-webkit-mask-image:none;outline:2px solid transparent;outline-offset:4px}",
+      "body.nflx-unified-shell .full-descr__text.nflx-expandable-descr {position:relative;box-sizing:border-box;cursor:pointer;border-radius:.35em;max-height:41vh;overflow:hidden;mask-image:none;-webkit-mask-image:none;outline:2px solid transparent;outline-offset:-2px;padding:.45em .55em}",
       "body.nflx-unified-shell .full-descr__text.nflx-expandable-descr.nflx-descr-clipped {mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}",
-      "body.nflx-unified-shell .full-descr__text.nflx-expandable-descr.focus,body.nflx-unified-shell .full-descr__text.nflx-expandable-descr:focus-visible {outline-color:#fff;mask-image:none;-webkit-mask-image:none}",
+      "body.nflx-unified-shell .full-descr__text.nflx-expandable-descr.focus,body.nflx-unified-shell .full-descr__text.nflx-expandable-descr:focus-visible {outline-color:#fff;background:rgba(255,255,255,.07);mask-image:none;-webkit-mask-image:none}",
       "body.nflx-unified-shell .full-descr__text.nflx-expandable-descr.nflx-descr-expanded {max-height:none;overflow:visible;mask-image:none;-webkit-mask-image:none}",
       "body.nflx-unified-shell .nflx-descr-hint {font-size:.9em;color:#b5b5b5;margin:.5em 0 1em;line-height:1.3}",
       "body.nflx-unified-shell .nflx-descr-hint[hidden] {display:none!important}",
@@ -5015,12 +5015,23 @@
   }
   // Preserve the native Description controller and its existing text selector.
   // Expanding never replaces the focused element or adds a competing selector.
+  function descriptionFocusTarget(root,text,last) {
+    // Native last may point to a tag moved into the hero, or a child of
+    // a selector. A row controller must never focus outside its own row.
+    var target=last && (last.nodeType===1 ? last : last[0]);
+    if(target && root.contains(target)) {
+      var selector=target.closest(".selector");
+      if(selector && root.contains(selector) && !selector.hidden && !selector.classList.contains("hide") && selector.offsetParent!==null)return selector;
+    }
+    return text;
+  }
   function installDescriptionExpansion(item) {
     var root=item && typeof item.render==="function" && item.render(true);
     var text=root && root.querySelector(".full-descr__text");
     if(!text || text.nflxExpansionInstalled)return;
     text.nflxExpansionInstalled=true;
     text.classList.add("selector","nflx-expandable-descr");
+    text.setAttribute("role","button");
     var hint=document.createElement("div");
     hint.className="nflx-descr-hint";hint.hidden=true;
     text.insertAdjacentElement("afterend",hint);
@@ -5030,7 +5041,7 @@
       return ru?(open?"OK — свернуть":"OK — раскрыть полностью"):(open?"OK — Collapse":"OK — Read more");
     }
     function refresh(){
-      frame=null;if(disposed || !text.isConnected || !text.clientWidth)return;
+      if(disposed || !text.isConnected || !text.clientWidth)return;
       if(!expanded)clipped=text.scrollHeight>text.clientHeight+2;
       text.classList.toggle("nflx-descr-clipped",clipped && !expanded);
       text.classList.toggle("nflx-descr-expanded",expanded);
@@ -5040,7 +5051,7 @@
         text.setAttribute("aria-expanded",String(expanded));
       }else text.removeAttribute("aria-expanded");
     }
-    function schedule(){if(!disposed && frame===null)frame=requestAnimationFrame(refresh);}
+    function schedule(){if(!disposed && frame===null)frame=requestAnimationFrame(function(){frame=null;refresh();});}
     function toggle(){
       // Recheck synchronously before OK; a resize or late font load may
       // have changed whether the description actually overflows.
@@ -5052,12 +5063,25 @@
       if(Lampa.Layer && Lampa.Layer.visible)Lampa.Layer.visible(root);
     }
     $(text).on("hover:enter.nflxDescription",toggle);
-    $(text).on("hover:focus.nflxDescription",schedule);
+    $(text).on("hover:focus.nflxDescription",function(){item.last=text;schedule();});
     var observer=typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;
     if(observer)observer.observe(text);
     window.addEventListener("resize",schedule);
     if(typeof item.use==="function")item.use({
-      onToggle:schedule,
+      onController:function(controller){
+        if(!controller || typeof controller.toggle!=="function")return;
+        var nativeToggle=controller.toggle;
+        controller.toggle=function(){
+          item.last=descriptionFocusTarget(root,text,item.last);
+          refresh();
+          return nativeToggle.apply(this,arguments);
+        };
+      },
+      onToggle:function(){
+        // Refresh on each re-entry, including DPAD down from the hero and
+        // DPAD up from the next row. Do not intercept native directional keys.
+        schedule();
+      },
       onDestroy:function(){
         disposed=true;if(frame!==null)cancelAnimationFrame(frame);
         if(observer)observer.disconnect();
