@@ -14,7 +14,6 @@
       styleEditorialSocial(),
       styleDetailRelatedReader(),
       styleShellLayers(),
-      styleFeedFinal(),
       styleAccessibility()
     ),catalogRules).join("\n") + "</style>");
   }
