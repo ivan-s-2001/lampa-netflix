@@ -378,3 +378,23 @@ test('legacy telemetry remains inert even with a saved upstream opt-in', () => {
   assert.equal(api.withUsage('https://example.test/path?x=1', 'classics'), 'https://example.test/path?x=1');
   api.pingUsage();
 });
+
+test('ambient palette uses hero artwork and never a fallback poster', () => {
+  const ast = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'netflix.js'), 'utf8'));
+  const names = new Set(['ambientHeroImage','heroArtworkCandidates']);
+  const functions = [];
+  require('@babel/traverse').default(ast, {
+    FunctionDeclaration(p) {
+      if (names.has(p.node.id.name)) functions.push(require('@babel/generator').default(p.node).code);
+    }
+  });
+  const context = vm.createContext({Lampa:{Api:{img:(p,size)=>size+p}}});
+  vm.runInContext(functions.join('\n'), context);
+  const backdrop = {src:'hero.jpg'}, poster = {src:'poster.jpg'};
+  assert.equal(context.ambientHeroImage(backdrop,false), backdrop);
+  assert.equal(context.ambientHeroImage(poster,true), null);
+  assert.equal(context.ambientHeroImage(null,false), null);
+  const candidates = context.heroArtworkCandidates({backdrop_path:'/hero.jpg',poster_path:'/poster.jpg'});
+  assert.equal(candidates[0].poster,false);
+  assert.equal(candidates.at(-1).poster,true);
+});
