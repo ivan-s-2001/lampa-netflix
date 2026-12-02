@@ -5086,7 +5086,6 @@
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.activity--load > .nflx-detail-fixed-art,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.nflx-detail-preparing > .nflx-detail-fixed-art {visibility:hidden}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll.nflx-detail-under-head,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll > .scroll__content,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll > .scroll__content > .scroll__body {background:transparent!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page:not(.nflx-related-scope):not(.nflx-detail-page--cards) {background:rgba(0,0,0,.90)!important}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-related-scope.nflx-detail-page,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page--cards {background:#000!important}",
       "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity:not(.activity--active) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
@@ -5537,7 +5536,6 @@
     if(!root || root.nflxDetailPage)return;
     root.nflxDetailPage=true;
     root.classList.add("nflx-detail-page","nflx-detail-page--"+kind);
-    if(event.link && event.link.activity){var slide=event.link.activity.render(true);if(slide && slide.classList.contains("nflx-fixed-art-ready"))root.style.setProperty("background-color",kind==="cards"?"#000":detailDimColor(DETAIL_DIM_ALPHA),"important");}
     if(kind!=="cards")decorateDetailSectionHeading(root,relatedOwnerTitle(event));
     if(kind==="description"){var movie=descriptionMovie(event,item);installDescriptionExpansion(item,movie);enrichDescriptionDetails(item,root,movie);moveNativeDetailTags(event.link,item);return;}
     if(kind==="cards"){installRelatedCatalog(root,item,event);return;}
@@ -5743,15 +5741,10 @@
   var DETAIL_DIM_ALPHA=.90;
   function detailDimColor(alpha){return "rgba(0,0,0,"+alpha+")";}
   function shadeDetailRows(root) {
-    Array.from(root.querySelectorAll(".nflx-detail-page")).forEach(function(row){
-      var related=row.classList.contains("nflx-detail-page--cards")||row.classList.contains("nflx-related-scope");
-      // Inline important declarations prevent generated catalog/detail
-      // styles and older Lampa skins from making the page transparent.
-      row.style.setProperty("background-color",related?"#000":detailDimColor(DETAIL_DIM_ALPHA),"important");
-      if(!related){
-        var descr=row.querySelector(".full-descr");
-        if(descr)descr.style.setProperty("background","transparent","important");
-      }
+    Array.from(root.querySelectorAll(".nflx-detail-page:not(.nflx-detail-page--cards):not(.nflx-related-scope)")).forEach(function(row){
+      row.style.setProperty("background-color",detailDimColor(DETAIL_DIM_ALPHA),"important");
+      var descr=row.querySelector(".full-descr");
+      if(descr)descr.style.setProperty("background","transparent","important");
     });
   }
   function mountFixedDetailArt(root,scroll,hero,image,poster) {
@@ -7101,7 +7094,8 @@
             onVisible:function(){if(!selected)resume();},
             onDestroy:function(){dead=true;serial++;clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
           });
-          var first=(comp.items || []).find(valid);if(first)show(first);
+          var first=(comp.items || []).find(valid);
+          if(first)requestAnimationFrame(function(){if(!dead && root.isConnected && !selected)try{show(first);layout();}catch(error){console.warn("Netflix related initial preview",error);}});
           return comp;
         }
         comp.use({
@@ -7171,7 +7165,21 @@
     installFeedHeroes();
     installCatalogHeroes();
     Lampa.Listener.follow("full",function(event){if(event.type==="complite" && event.data && event.data.movie)beginDetailGate(event);});
-    Lampa.Listener.follow("full",function(event){if(event.type==="build")installDetailSection(event);});
+    Lampa.Listener.follow("full",function(event){
+      if(event.type!=="build")return;
+      try{installDetailSection(event);}catch(error){
+        console.warn("Netflix detail section: native fallback",event.name,error);
+        if(event.name==="cards"){
+          var node=nativeDetailItemNode(event.item);
+          if(node){
+            Array.from(node.children).forEach(function(child){
+              if(child.classList.contains("nflx-catalog-hero") || child.classList.contains("nflx-catalog-hero__art"))child.remove();
+            });
+            node.classList.remove("nflx-related-scope","nflx-detail-page","nflx-detail-page--cards","nflx-uniform-rail");
+          }
+        }
+      }
+    });
     Lampa.Listener.follow("full", decorateNativeDetail);
     Lampa.Listener.follow("full", observeCatalogFullMetadata);
     Lampa.Listener.follow("full", nativeFullLogo);
@@ -7183,7 +7191,7 @@
         if(event.type==="start" && root){
           if(root.nflxHeaderRefresh)root.nflxHeaderRefresh();
           if(root.nflxFixedArtRefresh)root.nflxFixedArtRefresh();
-          requestAnimationFrame(function(){if(!slide.classList.contains("activity--active"))return;Array.from(root.querySelectorAll(".nflx-related-scope")).forEach(function(row){if(row.nflxCatalogResume)row.nflxCatalogResume();});});
+          requestAnimationFrame(function(){if(!slide.classList.contains("activity--active"))return;Array.from(root.querySelectorAll(".nflx-related-scope")).forEach(function(row){if(row.nflxCatalogResume)try{row.nflxCatalogResume();}catch(error){console.warn("Netflix related preview",error);}});});
         }
         if(event.type==="destroy"){if(gate)gate.finish(true);var cleanupRoot=root || gate && gate.root;if(cleanupRoot && cleanupRoot.nflxHeaderCleanup)cleanupRoot.nflxHeaderCleanup();if(cleanupRoot && cleanupRoot.nflxFixedArtCleanup)cleanupRoot.nflxFixedArtCleanup();}
       }
