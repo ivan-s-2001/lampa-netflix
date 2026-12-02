@@ -563,7 +563,8 @@
       function decorateEpisodes(){(item.items || []).forEach(decorateEpisode);}
       item.use({onAppend:decorateEpisode,onVisible:decorateEpisodes,onToggle:decorateEpisodes});decorateEpisodes();
     }
-    if(["cards","episodes","persons","discuss"].indexOf(kind)<0)return;
+    // Other kinds returned above; only episode rows own this preview.
+    if(kind!=="episodes")return;
     var body=root.querySelector(".items-line__body");
     if(!body)return;
     var preview=document.createElement("div"),art=document.createElement("div"),title=document.createElement("div"),meta=document.createElement("div"),text=document.createElement("div");
@@ -571,43 +572,36 @@
     art.className="nflx-section-preview__art";art.setAttribute("aria-hidden","true");art.hidden=true;
     title.className="nflx-section-preview__title";meta.className="nflx-section-preview__meta";text.className="nflx-section-preview__text";
     [art,title,meta,text].forEach(function(node){preview.appendChild(node);});root.insertBefore(preview,body);
-    var serial=0,last=null,dead=false;
+    var serial=0,last=null,dead=false,cancelPreview=null;
+    function stopPreview(){if(cancelPreview)cancelPreview();cancelPreview=null;}
     function show(data){
       if(dead || data===last)return;
-      last=data;var model=detailSectionPreviewData(kind,data),version=++serial;
-      art.hidden=true;art.textContent="";
+      last=data;var model=detailSectionPreviewData("episodes",data),version=++serial;
+      stopPreview();art.hidden=true;art.replaceChildren();
       if(!model){
         preview.hidden=true;
-        if(kind==="discuss"){preview.hidden=false;title.textContent=String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Оставить комментарий":"Add a comment";meta.hidden=true;text.hidden=true;}
         return;
       }
       preview.hidden=false;
       title.textContent=model.title;meta.textContent=model.meta;text.textContent=model.text;
       meta.hidden=!model.meta;text.hidden=!model.text;
       if(model.path && Lampa.Api && Lampa.Api.img){
-        var url;try{url=Lampa.Api.img(model.path,kind==="episodes"?"w780":kind==="persons"?"w500":"w1280");}catch(error){}
+        var url;try{url=Lampa.Api.img(model.path,"w780");}catch(error){}
         if(url){
-          var image=document.createElement("img");image.alt="";
-          image.onload=function(){if(!dead && version===serial){art.replaceChildren(image);art.hidden=false;}};
-          image.src=url;
+          cancelPreview=loadHeroImage([url],function(image){
+            if(image && !dead && version===serial){image.alt="";art.replaceChildren(image);art.hidden=false;}
+          },2500);
         }
       }
     }
     function initial(){
-      if(kind==="episodes"){
-        var focused=(item.items || []).find(function(card){var node=nativeDetailItemNode(card);return node && node.classList.contains("focus");});
-        if(focused)show(focused.data);
-        return;
-      }
-      if(last)return;
-      var results=item.data && item.data.results || event.data && event.data.results || [];
-      var first=results.find(function(data){return detailSectionPreviewData(kind,data)!==null;});
-      if(first)show(first);
+      var focused=(item.items || []).find(function(card){var node=nativeDetailItemNode(card);return node && node.classList.contains("focus");});
+      if(focused)show(focused.data);
     }
     if(typeof item.use==="function")item.use({
       onActive:function(active,data){try{show(data || active && active.data);}catch(error){console.warn("Netflix native section preview",kind,error);}},
       onToggle:function(){try{initial();}catch(error){console.warn("Netflix native section initial",kind,error);}},
-      onDestroy:function(){dead=true;serial++;last=null;}
+      onDestroy:function(){dead=true;serial++;stopPreview();last=null;}
     });
     initial();
   }

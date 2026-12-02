@@ -2,20 +2,20 @@
   // Both upstream feed templates use different parents for title and info.
   // Move the existing nodes, especially the interactive button container.
   function normalizeFeedMetadata(item, card) {
-    var meta = document.createElement("div");
-    meta.className = "nflx-feed-meta";
+    var meta=item.querySelector(".nflx-feed-meta");
+    if(!meta){meta=document.createElement("div");meta.className="nflx-feed-meta";}
     var poster = card && card.poster_path && item.querySelector(".feed-item__poster-box");
     if (poster) {
       // Reuse the native image and its existing loading/error handlers.
       poster.classList.add("nflx-feed-poster");
       meta.classList.add("nflx-feed-meta--poster");
       item.classList.add("nflx-feed-hero--has-poster");
-      meta.appendChild(poster);
+      if(poster.parentNode!==meta)meta.insertBefore(poster,meta.firstChild);
     }
     ["label", "title", "info", "tags", "descr", "buttons"].forEach(function (name) {
       var node = item.querySelector(".feed-item__" + name);
-      if (node) meta.appendChild(node);
+      if (node && node.parentNode!==meta) meta.appendChild(node);
     });
-    item.appendChild(meta);
+    if(meta.parentNode!==item)item.appendChild(meta);
     return meta;
   }

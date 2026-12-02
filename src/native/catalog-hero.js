@@ -23,6 +23,7 @@
             if (el && Number(pair[1]) > 0) { el.classList.remove("hide"); if(el.firstElementChild) el.firstElementChild.textContent = String(pair[1]); }
           });
           var right = tpl.querySelector(".full-start-new__right");
+          pruneCatalogTemplate(tpl);
           // Unpopulated template placeholders are not useful in a catalog.
           Array.from(right.querySelectorAll(".full-start-new__tagline,.full-start-new__reactions")).forEach(function (node) { node.remove(); });
           var metadata = document.createElement("div"), snapshot = document.createElement("div"), addons = document.createElement("div"), labels = document.createElement("div");
@@ -188,8 +189,7 @@
           if (!selected || dead || paused) return;
           var target = hero.querySelector(".nflx-catalog-hero__card-labels");
           if (!target) return;
-          target.textContent = "";
-          catalogCardLabels(selected.render(true),previewData(selected)).forEach(function(el){target.appendChild(el);});
+          updateCatalogLabels(target,catalogCardLabels(selected.render(true),previewData(selected)));
           refreshCatalogMetadataVisibility(hero);
         }
         function observeLabels() {

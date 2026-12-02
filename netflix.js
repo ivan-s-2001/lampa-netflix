@@ -6066,7 +6066,8 @@
       function decorateEpisodes(){(item.items || []).forEach(decorateEpisode);}
       item.use({onAppend:decorateEpisode,onVisible:decorateEpisodes,onToggle:decorateEpisodes});decorateEpisodes();
     }
-    if(["cards","episodes","persons","discuss"].indexOf(kind)<0)return;
+    // Other kinds returned above; only episode rows own this preview.
+    if(kind!=="episodes")return;
     var body=root.querySelector(".items-line__body");
     if(!body)return;
     var preview=document.createElement("div"),art=document.createElement("div"),title=document.createElement("div"),meta=document.createElement("div"),text=document.createElement("div");
@@ -6074,43 +6075,36 @@
     art.className="nflx-section-preview__art";art.setAttribute("aria-hidden","true");art.hidden=true;
     title.className="nflx-section-preview__title";meta.className="nflx-section-preview__meta";text.className="nflx-section-preview__text";
     [art,title,meta,text].forEach(function(node){preview.appendChild(node);});root.insertBefore(preview,body);
-    var serial=0,last=null,dead=false;
+    var serial=0,last=null,dead=false,cancelPreview=null;
+    function stopPreview(){if(cancelPreview)cancelPreview();cancelPreview=null;}
     function show(data){
       if(dead || data===last)return;
-      last=data;var model=detailSectionPreviewData(kind,data),version=++serial;
-      art.hidden=true;art.textContent="";
+      last=data;var model=detailSectionPreviewData("episodes",data),version=++serial;
+      stopPreview();art.hidden=true;art.replaceChildren();
       if(!model){
         preview.hidden=true;
-        if(kind==="discuss"){preview.hidden=false;title.textContent=String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Оставить комментарий":"Add a comment";meta.hidden=true;text.hidden=true;}
         return;
       }
       preview.hidden=false;
       title.textContent=model.title;meta.textContent=model.meta;text.textContent=model.text;
       meta.hidden=!model.meta;text.hidden=!model.text;
       if(model.path && Lampa.Api && Lampa.Api.img){
-        var url;try{url=Lampa.Api.img(model.path,kind==="episodes"?"w780":kind==="persons"?"w500":"w1280");}catch(error){}
+        var url;try{url=Lampa.Api.img(model.path,"w780");}catch(error){}
         if(url){
-          var image=document.createElement("img");image.alt="";
-          image.onload=function(){if(!dead && version===serial){art.replaceChildren(image);art.hidden=false;}};
-          image.src=url;
+          cancelPreview=loadHeroImage([url],function(image){
+            if(image && !dead && version===serial){image.alt="";art.replaceChildren(image);art.hidden=false;}
+          },2500);
         }
       }
     }
     function initial(){
-      if(kind==="episodes"){
-        var focused=(item.items || []).find(function(card){var node=nativeDetailItemNode(card);return node && node.classList.contains("focus");});
-        if(focused)show(focused.data);
-        return;
-      }
-      if(last)return;
-      var results=item.data && item.data.results || event.data && event.data.results || [];
-      var first=results.find(function(data){return detailSectionPreviewData(kind,data)!==null;});
-      if(first)show(first);
+      var focused=(item.items || []).find(function(card){var node=nativeDetailItemNode(card);return node && node.classList.contains("focus");});
+      if(focused)show(focused.data);
     }
     if(typeof item.use==="function")item.use({
       onActive:function(active,data){try{show(data || active && active.data);}catch(error){console.warn("Netflix native section preview",kind,error);}},
       onToggle:function(){try{initial();}catch(error){console.warn("Netflix native section initial",kind,error);}},
-      onDestroy:function(){dead=true;serial++;last=null;}
+      onDestroy:function(){dead=true;serial++;stopPreview();last=null;}
     });
     initial();
   }
@@ -6363,21 +6357,21 @@
   // Both upstream feed templates use different parents for title and info.
   // Move the existing nodes, especially the interactive button container.
   function normalizeFeedMetadata(item, card) {
-    var meta = document.createElement("div");
-    meta.className = "nflx-feed-meta";
+    var meta=item.querySelector(".nflx-feed-meta");
+    if(!meta){meta=document.createElement("div");meta.className="nflx-feed-meta";}
     var poster = card && card.poster_path && item.querySelector(".feed-item__poster-box");
     if (poster) {
       // Reuse the native image and its existing loading/error handlers.
       poster.classList.add("nflx-feed-poster");
       meta.classList.add("nflx-feed-meta--poster");
       item.classList.add("nflx-feed-hero--has-poster");
-      meta.appendChild(poster);
+      if(poster.parentNode!==meta)meta.insertBefore(poster,meta.firstChild);
     }
     ["label", "title", "info", "tags", "descr", "buttons"].forEach(function (name) {
       var node = item.querySelector(".feed-item__" + name);
-      if (node) meta.appendChild(node);
+      if (node && node.parentNode!==meta) meta.appendChild(node);
     });
-    item.appendChild(meta);
+    if(meta.parentNode!==item)item.appendChild(meta);
     return meta;
   }
   // Compatibility with lampaplugins/store/logo.js. That plugin has no public
@@ -6822,6 +6816,22 @@
   // Match controls by semantics, not by an allowlist of rating plugin names.
   var catalogActionSelector = "button,input,select,textarea,iframe,video,audio,script,style,object,embed,[role=button],.full-start__button,.simple-button,.full-start-new__buttons,.buttons--container";
   var catalogDecorationSelector = ".nflx-hero-gradient,.nflx-detail-fixed-art,.nflx-detail-banner";
+  function pruneCatalogTemplate(tpl){
+    Array.from(tpl.querySelectorAll(".full-start-new__left,.full-start-new__buttons,.buttons--container")).forEach(function(node){node.remove();});
+  }
+  // Comparing passive copies is safe: handlers are deliberately not copied.
+  // Never replace live Lampa controls or their ancestors using this helper.
+  function sameCatalogNodes(a,b){
+    if(a.length!==b.length)return false;
+    for(var i=0;i<a.length;i++)if(a[i].outerHTML!==b[i].outerHTML)return false;
+    return true;
+  }
+  function updateCatalogLabels(target,nodes){
+    if(sameCatalogNodes(Array.from(target.children),nodes))return false;
+    target.replaceChildren();
+    nodes.forEach(function(node){target.appendChild(node);});
+    return true;
+  }
   function cloneCatalogMetadata(node) {
     if (!node || node.nodeType !== 1 || node.matches(catalogActionSelector+","+catalogDecorationSelector)) return null;
     var copy = node.cloneNode(true);
@@ -6830,7 +6840,7 @@
       Array.from(el.attributes).forEach(function (attr) {
         if (/^on/i.test(attr.name) || /^(id|tabindex|autofocus|contenteditable)$/i.test(attr.name)) el.removeAttribute(attr.name);
       });
-      el.classList.remove("focus","hover","selector");
+      el.classList.remove("focus","hover","selector","layer--visible");
       if (el.tagName.toLowerCase() === "a") el.removeAttribute("href");
     });
     return copy;
@@ -6869,6 +6879,11 @@
         }));
       }
       var extra = outside.map(cloneCatalogMetadata).filter(Boolean);
+      var previous=catalogFullMetadata.get(key);
+      if(previous && sameCatalogNodes(previous.visual,visual) && sameCatalogNodes(previous.extra,extra)){
+        previous.time=Date.now();
+        return;
+      }
       catalogFullMetadata.set(key,{time:Date.now(),visual:visual,extra:extra});
       if (catalogFullMetadata.size > 80) catalogFullMetadata.delete(catalogFullMetadata.keys().next().value);
     }
@@ -6884,7 +6899,7 @@
   }
   function catalogHasVisibleContent(node) {
     return !!node && !node.hidden && !node.classList.contains("hide") &&
-      (!!String(node.textContent || "").trim() || !!node.querySelector("img,svg"));
+      (!!String(node.textContent || "").trim() || node.matches("img,svg") || !!node.querySelector("img,svg"));
   }
   function refreshCatalogMetadataVisibility(tpl) {
     var meta = tpl.querySelector(".nflx-catalog-hero__addon-meta");
@@ -7161,6 +7176,7 @@
             if (el && Number(pair[1]) > 0) { el.classList.remove("hide"); if(el.firstElementChild) el.firstElementChild.textContent = String(pair[1]); }
           });
           var right = tpl.querySelector(".full-start-new__right");
+          pruneCatalogTemplate(tpl);
           // Unpopulated template placeholders are not useful in a catalog.
           Array.from(right.querySelectorAll(".full-start-new__tagline,.full-start-new__reactions")).forEach(function (node) { node.remove(); });
           var metadata = document.createElement("div"), snapshot = document.createElement("div"), addons = document.createElement("div"), labels = document.createElement("div");
@@ -7326,8 +7342,7 @@
           if (!selected || dead || paused) return;
           var target = hero.querySelector(".nflx-catalog-hero__card-labels");
           if (!target) return;
-          target.textContent = "";
-          catalogCardLabels(selected.render(true),previewData(selected)).forEach(function(el){target.appendChild(el);});
+          updateCatalogLabels(target,catalogCardLabels(selected.render(true),previewData(selected)));
           refreshCatalogMetadataVisibility(hero);
         }
         function observeLabels() {
