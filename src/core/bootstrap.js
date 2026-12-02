@@ -46,6 +46,7 @@
     Lampa.Listener.follow("full", nativeFullLogo);
     Lampa.Listener.follow("activity",function(event){
       if(event.type === "start"){
+        stopCatalogWarm();
         suspendInactiveCatalogRows(document);
         if(event.component !== "full"){stopNativeLogo();stopCatalogFullObservation();}
       }
@@ -64,7 +65,7 @@
     });
     Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopNativeLogo();stopCatalogFullObservation();catalogFullMetadata.clear();}});
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
-      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
+      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
     }), Lampa.Listener.follow("activity", function (d0) {
       if (d0.type === "start") {
         var nativeDetail = d0.component === "full";

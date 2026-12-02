@@ -94,9 +94,10 @@
         art.className = "nflx-catalog-hero__art";
         art.setAttribute("aria-hidden","true");
         art.hidden = true;
-        var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
+        var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet(), cardOwners=new WeakMap();
         var labelObserver = null, labelTimer = null, labelTarget=null, cancelArtwork=null, retryArtwork=false;
         function stopArtwork(){
+          stopCatalogWarm(hero);
           var cancelled=cancelArtwork && cancelArtwork();
           cancelArtwork=null;
           return !!cancelled;
@@ -458,6 +459,21 @@
           if(initialGate){initialGate.baseReady=true;initialGate.assets=0;maybeFinishInitial();}
           if(!embedded && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(comp.render(true));
         }
+        function warmNeighbor(card,version){
+          if(dead || paused || initialGate || pending && pending!==card || !isDesignScreenActive(hero))return;
+          var owner=embedded?comp:cardOwners.get(card),node=card.render(true);
+          if(!owner || !Array.isArray(owner.items) || !node || !node.classList.contains("focus"))return;
+          var next=nextCatalogWarmCard(owner.items,card,function(candidate){
+            var data=previewData(candidate),el=candidate && candidate.render && candidate.render(true);
+            return !!(el && el.isConnected && data && data.id && (data.title || data.name) && !data.blocked && !data.adult && !data.lgbt && !collectionPreview(candidate));
+          });
+          if(!next)return;
+          var paths=heroArtworkCandidates(previewData(next));
+          if(!paths.length)return;
+          queueCatalogWarm(hero,paths[0].url,function(){
+            return !dead && !paused && serial===version && selected===card && pending===card && isDesignScreenActive(hero) && node.isConnected && node.classList.contains("focus");
+          });
+        }
         function show(card) {
           if (dead || paused || !card || !hero.parentNode) return;
           var collection=collectionPreview(card);
@@ -497,6 +513,7 @@
                 if(index>=0)ready.slice(0,index).forEach(function(old){old.remove();});
               },450);
               backdropReady();
+              warmNeighbor(card,version);
             },3000);
           } else {
             clearTimeout(artworkTimer);art.textContent="";art.hidden=true;
@@ -556,6 +573,7 @@
         }
         function schedule(card,delay) {
           if (!card || dead) return;
+          stopCatalogWarm(hero);
           clearTimeout(timer);
           pending = card;
           if (paused) return;
@@ -567,8 +585,9 @@
             }
           },initialGate ? 0 : delay);
         }
-        function bind(card) {
+        function bind(card,owner) {
           if (!card || !card.use || !card.data || bound.has(card)) return;
+          if(owner)cardOwners.set(card,owner);
           var collection=collectionPreview(card);
           if(collection){
             bound.add(card);
@@ -587,11 +606,11 @@
           card.use({
             onFocus:function () { schedule(card,450); },
             onTouch:function () { schedule(card,450); },
-            onEnter:function () { clearTimeout(timer); pending = card; },
+            onEnter:function () { stopCatalogWarm(hero);clearTimeout(timer); pending = card; },
             onCreate:function () {
               if (!pending && !selected) schedule(card,0);
             },
-            onDestroy:function () { if (pending === card) { clearTimeout(timer); pending = null; } }
+            onDestroy:function () { if (pending === card) { stopCatalogWarm(hero);clearTimeout(timer); pending = null; } }
           });
         }
         if(embedded){
@@ -658,9 +677,9 @@
             if(comp.scroll && comp.scroll.minus)comp.scroll.minus(hero);
           },
           onInstance:function (item) {
-            if (isCatalogGridScreen(name)) bind(item);
+            if (isCatalogGridScreen(name)) bind(item,comp);
             else if (item && item.use) item.use({
-              onInstance:bind,
+              onInstance:function(card){bind(card,item);},
               onActive:function(card){
                 if(collectionPreview(card)){
                   clearTimeout(timer);pending=card;

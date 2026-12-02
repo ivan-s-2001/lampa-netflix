@@ -76,7 +76,7 @@
       function complete(ok){
         if(finished || current!==img)return;
         release(!ok);
-        if(ok){finished=true;done(img,src);}else next();
+        if(ok){finished=true;rememberArtwork(src);done(img,src);}else next();
       }
       timer=setTimeout(function(){complete(false);},timeout || 2500);
       img.onload=function(){complete(img.naturalWidth>0 && img.naturalHeight>0);};
@@ -170,4 +170,51 @@
     Array.from(container.querySelectorAll(".nflx-related-scope")).forEach(function(row){
       if(row.nflxCatalogSuspend && !isDesignScreenActive(row))row.nflxCatalogSuspend();
     });
+  }
+  // TV-first policy: do not infer weakness from screen resolution or UA.
+  function lightweightTV(environment){
+    environment=environment || {};
+    return (Number(environment.deviceMemory)>0 && Number(environment.deviceMemory)<=2) ||
+      (Number(environment.hardwareConcurrency)>0 && Number(environment.hardwareConcurrency)<=2);
+  }
+  function allowCatalogWarm(environment){
+    return !lightweightTV(environment) && !(environment && environment.connection && environment.connection.saveData);
+  }
+  // URL/time only: no retained decoded Image objects in this cache.
+  var recentArtwork=new Map(),catalogWarmJob=null;
+  function rememberArtwork(url){
+    recentArtwork.delete(url);recentArtwork.set(url,Date.now());
+    if(recentArtwork.size>120)recentArtwork.delete(recentArtwork.keys().next().value);
+  }
+  function artworkRecentlyLoaded(url){
+    var time=recentArtwork.get(url);
+    return time!==undefined && Date.now()-time<120000;
+  }
+  function stopCatalogWarm(owner){
+    var job=catalogWarmJob;
+    if(!job || (owner && job.owner!==owner))return;
+    catalogWarmJob=null;
+    clearTimeout(job.timer);
+    if(job.cancel)job.cancel();
+  }
+  function queueCatalogWarm(owner,url,isCurrent){
+    if(!url || artworkRecentlyLoaded(url) || !allowCatalogWarm(typeof navigator==="undefined"?null:navigator))return false;
+    stopCatalogWarm();
+    var job={owner:owner,timer:null,cancel:null};
+    catalogWarmJob=job;
+    job.timer=setTimeout(function(){
+      if(catalogWarmJob!==job)return;
+      if(!isCurrent() || artworkRecentlyLoaded(url)){catalogWarmJob=null;return;}
+      job.cancel=loadHeroImage([url],function(){
+        if(catalogWarmJob===job)catalogWarmJob=null;
+      },2000);
+    },800);
+    return true;
+  }
+  function nextCatalogWarmCard(items,current,eligible){
+    var index=items.indexOf(current);
+    if(index<0)return null;
+    // Do not jump across folders or More cards into unrelated results.
+    var next=items[index+1];
+    return next && eligible(next)?next:null;
   }
