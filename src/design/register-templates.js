@@ -12,6 +12,7 @@
       styleCalendar(),
       styleEditorialSocial(),
       styleDetailRelatedReader(),
+      styleShellLayers(),
       styleFeedFinal(),
       styleAccessibility()
     )).join("\n") + "</style>");

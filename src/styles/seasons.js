@@ -19,14 +19,14 @@
       "body.nflx--seasons .nflx-season-screen {width:100%!important;min-width:0!important}",
       "body.nflx-unified-shell .nflx-season-screen .explorer__left {display:none!important}",
       "body.nflx-unified-shell .nflx-season-screen .explorer__files {width:100%!important;min-width:0;flex:1 1 100%}",
-      "body.nflx-unified-shell .nflx-season-screen .explorer__files-head {padding:0!important;line-height:normal;position:relative;z-index:3;flex:none}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files-head {padding:0!important;line-height:normal;position:relative;z-index:auto;isolation:auto;flex:none}",
       "body.nflx-unified-shell .nflx-season-screen .explorer__files-body > .scroll {mask-image:none!important;-webkit-mask-image:none!important;background:var(--nflx-color-bg,#000)}",
       "body.nflx-unified-shell .nflx-season-screen .explorer__files-body > .scroll > .scroll__content {padding:0!important}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene.nflx-catalog-scene {position:relative;isolation:isolate;overflow:visible;margin:0;background:var(--nflx-color-bg,#000)}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__right {max-height:none;overflow:visible}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-hero__overview {display:none!important}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-primary {gap:calc(8 * var(--nflx-catalog-dp));flex-wrap:wrap;font-size:var(--nflx-meta-size);color:var(--nflx-color-muted,#b3b3b3)}",
-      "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info {position:relative;z-index:3;display:flex;align-items:center;gap:calc(10 * var(--nflx-catalog-dp));flex-wrap:wrap;width:fit-content;max-width:100%;box-sizing:border-box;margin:0;pointer-events:auto!important;padding:calc(7 * var(--nflx-catalog-dp)) calc(12 * var(--nflx-catalog-dp));background:#202020!important;border-radius:calc(8 * var(--nflx-catalog-dp));cursor:pointer;color:var(--nflx-color-text,#fff)}",
+      "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info {position:relative;z-index:var(--nflx-layer-control);display:flex;align-items:center;gap:calc(10 * var(--nflx-catalog-dp));flex-wrap:wrap;width:fit-content;max-width:100%;box-sizing:border-box;margin:0;pointer-events:auto!important;padding:calc(7 * var(--nflx-catalog-dp)) calc(12 * var(--nflx-catalog-dp));background:#202020!important;border-radius:calc(8 * var(--nflx-catalog-dp));cursor:pointer;color:var(--nflx-color-text,#fff)}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info.focus,body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info.hover {background:var(--nflx-color-text,#fff)!important;color:#111;outline:var(--nflx-focus-width) solid #fff}",
       ".nflx-season-screen .nflx-season-scene .season-info__head {margin:0;color:inherit;font-size:var(--nflx-meta-size);font-weight:400}",
       ".nflx-season-screen .nflx-season-scene .season-info__overview {display:none!important}",
@@ -39,8 +39,7 @@
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {display:block;pointer-events:none}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info {pointer-events:auto!important;flex:none;align-self:flex-start}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info * {pointer-events:auto}",
-      "body.nflx-unified-shell .nflx-season-screen .explorer__files-head {z-index:auto;isolation:auto}",
-      "body.nflx-unified-shell .nflx-season-screen .explorer__files-body > .scroll {position:relative;z-index:2;background:transparent!important}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files-body > .scroll {position:relative;z-index:var(--nflx-layer-content);background:transparent!important}",
       "body.nflx-unified-shell .nflx-season-screen .mapping--list {background:transparent!important}"
     ];
   }

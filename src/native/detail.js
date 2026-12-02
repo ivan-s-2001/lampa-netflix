@@ -798,16 +798,15 @@
     hero.style.setProperty("background","transparent","important");
     gradient.className="nflx-hero-gradient";
     gradient.setAttribute("aria-hidden","true");
-    gradient.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;";
-    side.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;";
+    // Position, hit testing and depth belong to the CSS layer contract.
     function configureGradient(){
       // The old left-to-right shading stays at the upper part of the hero.
       // Fade its contribution out before the bottom edge so the entire
       // bottom line has exactly the same 90% black alpha as the next row.
-      gradient.style.background=window.innerWidth<=760
+      gradient.style.background=window.innerWidth<=designMetrics.phoneWidth
         ?"linear-gradient(to bottom,transparent 0%,transparent 24%,rgba(0,0,0,.55) 60%,"+detailDimColor(DETAIL_DIM_ALPHA)+" 100%)"
         :"linear-gradient(to bottom,transparent 0%,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,"+detailDimColor(DETAIL_DIM_ALPHA)+" 100%)";
-      side.style.background=window.innerWidth<=760?"none":"linear-gradient(to right,#000 0%,rgba(0,0,0,.92) 23%,rgba(0,0,0,.48) 56%,transparent 100%)";
+      side.style.background=window.innerWidth<=designMetrics.phoneWidth?"none":"linear-gradient(to right,#000 0%,rgba(0,0,0,.92) 23%,rgba(0,0,0,.48) 56%,transparent 100%)";
       var mask="linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)";
       side.style.maskImage=mask;side.style.webkitMaskImage=mask;
     }
