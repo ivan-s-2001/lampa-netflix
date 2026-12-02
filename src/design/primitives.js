@@ -29,38 +29,63 @@
       designMedia.landscape+"{body.nflx--catalog-grid {--nflx-screen-inset:16px;--nflx-poster-width:112px}}"
     ];
   }
-  function catalogScopedStyles(rules) {
+  // Split lists without splitting commas inside functions or attributes.
+  function splitCatalogSelectors(value){
+    var out=[],start=0,depth=0,quote="",escaped=false;
+    for(var i=0;i<value.length;i++){
+      var ch=value[i];
+      if(escaped){escaped=false;continue;}
+      if(ch==="\\"){escaped=true;continue;}
+      if(quote){if(ch===quote)quote="";continue;}
+      if(ch==="'" || ch==='"'){quote=ch;continue;}
+      if(ch==="(" || ch==="[")depth++;
+      else if(ch===")" || ch==="]")depth--;
+      else if(ch==="," && depth===0){out.push(value.slice(start,i).trim());start=i+1;}
+    }
+    out.push(value.slice(start).trim());
+    return out.filter(Boolean);
+  }
+  function catalogScopedStyles(rules,catalogRules) {
     var related="body.nflx--detail .nflx-native-root .nflx-related-scope";
     var person="body.nflx-unified-shell .nflx-person-screen";
     var season="body.nflx-unified-shell .nflx-season-screen";
     var torrent="body.nflx-unified-shell .nflx-torrent-screen";
     var prefix="body.nflx--catalog ";
     var groups={related:[],person:[],explorer:[]};
-    function scoped(rule,scope,scene,rail){
-      return rule.split(prefix+".nflx-catalog-scene").join(scene || scope+" .nflx-catalog-scene")
-        .split(prefix+".nflx-uniform-rail").join(rail || scope+" .nflx-uniform-rail")
-        .split(prefix).join(scope+" ");
+    function scoped(selector,scope,scene,rail){
+      var tail=selector.slice(prefix.length);
+      if(tail.indexOf(".nflx-catalog-scene")===0)return (scene || scope+" .nflx-catalog-scene")+tail.slice(".nflx-catalog-scene".length);
+      if(tail.indexOf(".nflx-uniform-rail")===0)return (rail || scope+" .nflx-uniform-rail")+tail.slice(".nflx-uniform-rail".length);
+      return scope+" "+tail;
     }
     function variants(rule){
-      if(rule.indexOf(prefix)!==0 || rule.indexOf(prefix+"{")===0 || rule.indexOf(".nflx-catalog-preparing")>=0)return {};
-      var hero=/\.nflx-catalog-hero(?:\b|__)|\.nflx-catalog-scene\b/.test(rule);
-      var rail=/\.nflx-uniform-rail\b|\.card \.card__|\.card\.focus|\.card\.hover/.test(rule);
-      var adjacent=rule.indexOf(" + .scroll")>=0;
-      var out={};
-      if((hero || rail) && (rule.indexOf(".nflx-catalog-scene")<0 || rule.indexOf(".nflx-catalog-scene > .nflx-catalog-hero__art")>=0)){
-        out.related=scoped(rule,related,related,related+".nflx-uniform-rail");
-      }
-      if(!adjacent && rule.indexOf(".items-line__more")<0 && /\.items-line__|\.nflx-uniform-rail\b|\.card(?:\b|__)|\.nflx-catalog-hero(?:\b|__)|\.nflx-catalog-scene\b/.test(rule)){
-        out.person=scoped(rule,person,person+" .nflx-person-credits");
-      }
-      if(hero && !adjacent){
-        var at=rule.indexOf("{"),selector=rule.slice(0,at),declarations=rule.slice(at);
-        // Share the declarations; do not generate a second complete CSS rule.
-        out.explorer=selector.split(prefix).join(season+" ")+","+selector.split(prefix).join(torrent+" ")+declarations;
-      }
+      var at=rule.indexOf("{"),out={},mapped={related:[],person:[],explorer:[]};
+      if(at<0 || !rule.endsWith("}"))return out;
+      var declarations=rule.slice(at);
+      splitCatalogSelectors(rule.slice(0,at)).forEach(function(selector){
+        if(selector.indexOf(prefix)!==0)return;
+        var tail=selector.slice(prefix.length);
+        // Only shared component roots are eligible. Screen-specific styles,
+        // grid, loaders and neighboring scrolls remain with their owners.
+        if(!/^\.(?:nflx-catalog-hero(?:__[\w-]+)?|nflx-catalog-scene|nflx-uniform-rail(?:--[\w-]+)?|items-line(?:__[\w-]+)?|card(?:-more)?)(?=$|[\s.:[>+~])/.test(tail) ||
+           tail.indexOf(".nflx-catalog-preparing")>=0 || /\+\s*\.scroll\b/.test(tail))return;
+        var hero=/\.nflx-catalog-hero(?:\b|__)|\.nflx-catalog-scene\b/.test(tail);
+        var rail=/\.nflx-uniform-rail\b|\.card \.card__|\.card\.focus|\.card\.hover|\.card-more\b/.test(tail);
+        if((hero || rail) && (tail.indexOf(".nflx-catalog-scene")<0 || tail.indexOf(".nflx-catalog-scene > .nflx-catalog-hero__art")===0)){
+          mapped.related.push(scoped(selector,related,related,related+".nflx-uniform-rail"));
+        }
+        if(tail.indexOf(".items-line__more")<0 && /\.items-line__|\.nflx-uniform-rail\b|\.card(?:\b|__)|\.nflx-catalog-hero(?:\b|__)|\.nflx-catalog-scene\b/.test(tail)){
+          mapped.person.push(scoped(selector,person,person+" .nflx-person-credits"));
+        }
+        if(hero)mapped.explorer.push(scoped(selector,season),scoped(selector,torrent));
+      });
+      Object.keys(mapped).forEach(function(key){
+        if(mapped[key].length)out[key]=mapped[key].filter(function(selector,index,all){return all.indexOf(selector)===index;}).join(",")+declarations;
+      });
       return out;
     }
-    rules.forEach(function(rule){
+    // Never derive from the complete screen stylesheet.
+    catalogRules.forEach(function(rule){
       if(rule.indexOf("@media")===0 && rule.endsWith("}")){
         var at=rule.indexOf("{"),inner=rule.slice(at+1,-1),variantsByScope={related:[],person:[],explorer:[]};
         (inner.match(/[^{}]+\{[^{}]*\}/g)||[]).forEach(function(part){var v=variants(part);Object.keys(v).forEach(function(key){variantsByScope[key].push(v[key]);});});
@@ -69,7 +94,12 @@
         var v=variants(rule);Object.keys(v).forEach(function(key){groups[key].push(v[key]);});
       }
     });
-    function insert(marker,styles,remove){var at=rules.indexOf(marker);if(at>=0)rules.splice.apply(rules,[at,remove?1:0].concat(styles));}
+    function insert(marker,styles,remove){
+      var at=rules.indexOf(marker);
+      if(at<0 || rules.lastIndexOf(marker)!==at)throw new Error("Missing or repeated catalog scope marker: "+marker);
+      rules.splice.apply(rules,[at,remove?1:0].concat(styles));
+    }
+    rules=rules.slice();
     insert("/* NFLX_NATIVE_SEASON_SCREEN */",groups.explorer,false);
     insert("/* NFLX_NATIVE_PERSON_SCREEN */",groups.person,false);
     insert("/* NFLX_SHARED_CATALOG_SCOPE */",groups.related,true);

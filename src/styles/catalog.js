@@ -1,3 +1,5 @@
+  // Explicit shared artwork geometry for embedded variants.
+  function catalogArtworkDeclarations(){return "{position:absolute;top:calc(-1 * var(--nflx-catalog-top-inset,0px));right:calc(-56 * var(--nflx-catalog-dp));width:72%;height:var(--nflx-catalog-art-height,0px);overflow:hidden;clip-path:inset(0 calc(56 * var(--nflx-catalog-dp)) 0 0);pointer-events:none;z-index:var(--nflx-layer-art);background:var(--nflx-color-bg,#000);isolation:isolate}";}
   function styleCatalog(){
     return [
       "/* Nuvio Modern Home reference: 9481456ad08ba3c64dfcd1346cd766e7b66b287e.",
@@ -9,7 +11,7 @@
       "body.nflx--catalog .nflx-catalog-scene {position:relative;isolation:isolate;background:var(--nflx-color-bg,#000);overflow:visible}",
       "body.nflx--catalog .nflx-catalog-hero {position:relative;z-index:var(--nflx-layer-scrim);width:100%;height:max(0px,calc(var(--nflx-catalog-available,100vh) - var(--nflx-catalog-screen-height,100vh) * .52));box-sizing:border-box;overflow:visible;background:transparent!important;cursor:default}",
       "body.nflx--catalog .nflx-catalog-hero[hidden],body.nflx--catalog .nflx-catalog-hero__art[hidden] {display:none!important}",
-      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero__art {position:absolute;top:calc(-1 * var(--nflx-catalog-top-inset,0px));right:calc(-56 * var(--nflx-catalog-dp));width:72%;height:var(--nflx-catalog-art-height,0px);overflow:hidden;clip-path:inset(0 calc(56 * var(--nflx-catalog-dp)) 0 0);pointer-events:none;z-index:var(--nflx-layer-art);background:var(--nflx-color-bg,#000);isolation:isolate}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero__art "+catalogArtworkDeclarations(),
       "body.nflx--catalog .nflx-catalog-hero__art img {position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top right;opacity:0;z-index:var(--nflx-layer-art);transition:opacity 400ms cubic-bezier(.4,0,.2,1)}",
       "body.nflx--catalog .nflx-catalog-hero__art img.nflx-art-ready {opacity:1}",
       "body.nflx--catalog .nflx-catalog-hero__art img.nflx-catalog-hero__poster {object-fit:contain;object-position:top right}",
