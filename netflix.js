@@ -4999,6 +4999,35 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:calc(146 * var(--nflx-page-dp))}",
       "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page {--nflx-page-dp:1px;--nflx-page-inset:16px;padding-top:calc(var(--nflx-detail-top-inset,4em) + 16px)}body.nflx--detail .nflx-native-root .nflx-detail-page > .items-line__head .items-line__title {font-size:23px}body.nflx--detail .nflx-native-root .nflx-section-preview > *:not(.nflx-section-preview__art) {max-width:100%}body.nflx--detail .nflx-native-root .nflx-section-preview__art {opacity:.35;width:75%}body.nflx--detail .nflx-native-root .nflx-section-preview__title {font-size:20px}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode--small {width:clamp(164px,54vw,250px)}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person {width:clamp(100px,29vw,140px)}}",
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page {--nflx-page-dp:.85px;--nflx-page-inset:20px}body.nflx--detail .nflx-native-root .nflx-section-preview {min-height:90px;padding-top:6px;padding-bottom:6px}body.nflx--detail .nflx-native-root .nflx-section-preview__text {-webkit-line-clamp:2}}",
+      "/* NFLX_NATIVE_SEASON_SCREEN */",
+      "body.nflx-unified-shell .nflx-season-screen {--nflx-catalog-dp:max(.85px,min(.104166667vw,.185185185vh));--nflx-screen-inset:calc(52 * var(--nflx-catalog-dp));--nflx-poster-radius:calc(12 * var(--nflx-catalog-dp));--nflx-card-gap:calc(12 * var(--nflx-catalog-dp));--nflx-focus-width:calc(2 * var(--nflx-catalog-dp));--nflx-wide-width:calc(126 * 1.24 * 1.34 * var(--nflx-catalog-dp));font-size:calc(14 * var(--nflx-catalog-dp));color:#fff;background:#000;min-height:100%}",
+      ".nflx-season-screen .mapping--list {position:relative;box-sizing:border-box;padding:0 var(--nflx-screen-inset) calc(24 * var(--nflx-catalog-dp));gap:var(--nflx-card-gap);background:#000}",
+      ".nflx-season-screen .nflx-season-hero {position:relative;isolation:isolate;min-height:calc(156 * var(--nflx-catalog-dp));display:flex;align-items:flex-end;box-sizing:border-box;margin:0 calc(-1 * var(--nflx-screen-inset)) calc(12 * var(--nflx-catalog-dp));padding:calc(18 * var(--nflx-catalog-dp)) var(--nflx-screen-inset);overflow:hidden;background:#000;pointer-events:none}",
+      ".nflx-season-screen .nflx-season-hero__art {position:absolute;inset:0 0 0 auto;width:72%;z-index:-1;overflow:hidden}",
+      ".nflx-season-screen .nflx-season-hero__art img {width:100%;height:100%;object-fit:cover;object-position:top right;display:block;opacity:0}",
+      ".nflx-season-screen .nflx-season-hero__art img.nflx-art-ready {opacity:1}",
+      ".nflx-season-screen .nflx-season-hero__art::after {content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 58%,rgba(0,0,0,.4) 79%,#000 100%),linear-gradient(to right,#000 0%,rgba(0,0,0,.86) 10%,rgba(0,0,0,.56) 21%,rgba(0,0,0,.16) 34%,transparent 55%)}",
+      ".nflx-season-screen .nflx-season-hero__body {width:65%;display:flex;flex-direction:column;gap:calc(6 * var(--nflx-catalog-dp));z-index:1;min-width:0}",
+      ".nflx-season-screen .nflx-season-hero__title {font-size:calc(30 * var(--nflx-catalog-dp));font-weight:650;line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}",
+      ".nflx-season-screen .nflx-season-hero__meta {font-size:calc(12 * var(--nflx-catalog-dp));color:#c6c6c6;line-height:1.4}",
+      ".nflx-season-screen .nflx-season-hero__overview {font-size:calc(13 * var(--nflx-catalog-dp));color:#e1e1e1;line-height:1.45;overflow-wrap:anywhere}",
+      ".nflx-season-screen .season-info {position:relative;isolation:isolate;background:#151515;border-radius:var(--nflx-poster-radius);padding:calc(12 * var(--nflx-catalog-dp));margin:0 0 var(--nflx-card-gap);color:#fff;line-height:1.4}",
+      ".nflx-season-screen .season-info__title {font-size:calc(18 * var(--nflx-catalog-dp));font-weight:650;display:flex;align-items:center;gap:.6em;flex-wrap:wrap}",
+      ".nflx-season-screen .nflx-season-choice {font-size:.72em;color:#d0d0d0;font-weight:400;border-radius:.4em;background:#303030;padding:.28em .55em}",
+      ".nflx-season-screen .season-info__head {font-size:calc(12 * var(--nflx-catalog-dp));font-weight:400;color:#ccc}",
+      ".nflx-season-screen .season-info__overview {font-size:calc(13 * var(--nflx-catalog-dp));color:#ddd}",
+      ".nflx-season-screen .season-episode {position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--nflx-card-gap);padding:calc(6 * var(--nflx-catalog-dp));border-radius:var(--nflx-poster-radius);background:#151515;margin:0 0 var(--nflx-card-gap);box-sizing:border-box;color:#fff;will-change:auto}",
+      ".nflx-season-screen .season-episode__img {width:var(--nflx-wide-width);min-height:0;aspect-ratio:16/9;border-radius:calc(8 * var(--nflx-catalog-dp));overflow:hidden;background:#202020}",
+      ".nflx-season-screen .season-episode__img > img {border-radius:inherit;object-fit:cover}",
+      ".nflx-season-screen .season-episode__episode-number {inset:auto auto calc(5 * var(--nflx-catalog-dp)) calc(5 * var(--nflx-catalog-dp));font-size:calc(12 * var(--nflx-catalog-dp));font-weight:650;background:rgba(0,0,0,.78);padding:.25em .45em;border-radius:.3em}",
+      ".nflx-season-screen .season-episode__viewed {top:calc(5 * var(--nflx-catalog-dp));left:auto;right:calc(5 * var(--nflx-catalog-dp))}",
+      ".nflx-season-screen .season-episode__body {padding:calc(8 * var(--nflx-catalog-dp)) calc(6 * var(--nflx-catalog-dp)) calc(8 * var(--nflx-catalog-dp)) 0;min-width:0;flex:1}",
+      ".nflx-season-screen .season-episode__title {font-size:calc(17 * var(--nflx-catalog-dp));font-weight:600;line-height:1.3;-webkit-line-clamp:2;white-space:normal}",
+      ".nflx-season-screen .season-episode__info,.nflx-season-screen .season-episode__time,.nflx-season-screen .season-episode__quality {font-size:calc(12 * var(--nflx-catalog-dp));color:#c6c6c6}",
+      ".nflx-season-screen .season-episode__timeline {margin:calc(8 * var(--nflx-catalog-dp)) 0}",
+      ".nflx-season-screen .season-info.focus,.nflx-season-screen .season-info.hover,.nflx-season-screen .season-episode.focus,.nflx-season-screen .season-episode.hover {background:#292929;outline:var(--nflx-focus-width) solid #fff;outline-offset:0}",
+      ".nflx-season-screen .season-info.focus::after,.nflx-season-screen .season-info.hover::after,.nflx-season-screen .season-episode.focus::after {display:none}",
+      "@media(max-width:760px){body.nflx-unified-shell .nflx-season-screen {--nflx-catalog-dp:1px;--nflx-screen-inset:16px;--nflx-poster-radius:8px;--nflx-wide-width:clamp(96px,34vw,180px);--nflx-card-gap:8px}.nflx-season-screen .nflx-season-hero {padding-top:32vw;min-height:0}.nflx-season-screen .nflx-season-hero__art {width:100%;height:52vw}.nflx-season-screen .nflx-season-hero__art::after {background:linear-gradient(to bottom,transparent 25%,#000 100%)}.nflx-season-screen .nflx-season-hero__body {width:100%}.nflx-season-screen .nflx-season-hero__title {font-size:24px}.nflx-season-screen .season-episode__title {font-size:14px}.nflx-season-screen .season-episode__head,.nflx-season-screen .season-episode__footer {flex-wrap:wrap;gap:4px}.nflx-season-screen .season-episode__time,.nflx-season-screen .season-episode__quality {padding-left:0}.nflx-season-screen .season-episode__info {flex-wrap:wrap}.nflx-season-screen .season-episode__body {padding:5px 3px 5px 0}}",
       "/* NFLX_SHARED_CATALOG_SCOPE */",
       "body.nflx--detail .nflx-native-root .nflx-related-scope.nflx-detail-page {min-height:var(--nflx-page-height);padding-top:calc(var(--nflx-detail-top-inset,4em) + 10 * var(--nflx-catalog-dp));overflow:hidden;background:#000!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
@@ -7382,7 +7411,65 @@
       Lampa.Component.add(name,Catalog);
     });
   }
+  // Style the actual Router 'episodes' component without replacing its selection,
+  // timeline, lazy episode rendering or native EpisodeMenu handlers.
+  function seasonScreenModel(card) {
+    card=card || {};
+    var date=String(card.first_air_date || card.release_date || "");
+    var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+    var meta=[],rating=Number(card.vote_average),count=Number(card.number_of_seasons || (card.seasons || []).filter(function(season){return season.season_number>0;}).length);
+    if(date)meta.push(date.slice(0,4));
+    if(Number.isFinite(rating) && rating>0)meta.push("TMDB "+rating.toFixed(1));
+    if(count>0)meta.push((ru?"Сезонов: ":"Seasons: ")+count);
+    var genres=(card.genres || []).map(function(genre){return typeof genre==="string"?genre:genre.name;}).filter(Boolean);
+    if(genres.length)meta.push(genres.slice(0,3).join(", "));
+    return {title:card.name || card.title || card.original_name || card.original_title || "",meta:meta.join(" · "),overview:card.overview || "",backdrop:card.backdrop_path || "",ru:ru};
+  }
+  function decorateNativeSeasonScreen(comp, object) {
+    var root=comp.render(true),hero=null;
+    if(!root || !root.classList || typeof comp.use!=="function")return comp;
+    root.classList.add("nflx-season-screen");
+    function build(){
+      try{
+        var season=root.querySelector(".season-info");
+        if(!season || !season.parentNode)return;
+        var model=seasonScreenModel(object.card);
+        var title=season.querySelector(".season-info__title");
+        if(title && !title.querySelector(".nflx-season-choice")){
+          var hint=document.createElement("span");hint.className="nflx-season-choice";
+          hint.textContent=model.ru?"Выбрать сезон ▾":"Choose season ▾";title.appendChild(hint);
+        }
+        if(hero || !model.title)return;
+        hero=document.createElement("div");hero.className="nflx-season-hero";
+        var body=document.createElement("div");body.className="nflx-season-hero__body";
+        [["title",model.title],["meta",model.meta],["overview",model.overview]].forEach(function(entry){
+          if(!entry[1])return;
+          var node=document.createElement("div");node.className="nflx-season-hero__"+entry[0];node.textContent=entry[1];body.appendChild(node);
+        });
+        if(model.backdrop && Lampa.Api && typeof Lampa.Api.img==="function"){
+          var art=document.createElement("div"),img=document.createElement("img");
+          art.className="nflx-season-hero__art";art.setAttribute("aria-hidden","true");img.alt="";
+          img.onload=function(){img.classList.add("nflx-art-ready");};img.onerror=function(){art.remove();};
+          var url;try{url=Lampa.Api.img(model.backdrop,"w1280");}catch(error){}
+          if(url){art.appendChild(img);hero.appendChild(art);img.src=url;}
+        }
+        hero.appendChild(body);
+        season.parentNode.insertBefore(hero,season);
+      }catch(error){console.warn("Netflix native season styling",error);}
+    }
+    comp.use({onBuild:build,onStart:build,onDestroy:function(){if(hero)hero.remove();hero=null;}});
+    return comp;
+  }
+  function installNativeSeasonScreen() {
+    if(!Lampa.Component.get)return;
+    var Native=Lampa.Component.get("episodes");
+    if(typeof Native!=="function" || Native.nflxSeasonScreen)return;
+    function Episodes(object){return decorateNativeSeasonScreen(new Native(object),object);}
+    Episodes.nflxSeasonScreen=true;
+    Lampa.Component.add("episodes",Episodes);
+  }
   function initializePlugin() {
+    installNativeSeasonScreen();
     installFeedHeroes();
     installCatalogHeroes();
     Lampa.Listener.follow("full",function(event){
