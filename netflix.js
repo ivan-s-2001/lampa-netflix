@@ -5528,6 +5528,66 @@
     Object.keys(nativeNodes).forEach(function(key){var node=nativeNodes[key];if(node && !keep.has(node))node.remove();});
     if(root.nflxDescriptionRefresh)root.nflxDescriptionRefresh();
   }
+  // The upstream full component owns the list of rows, including all
+  // availability, profile, provider and content restrictions. Do not
+  // reconstruct that list or let fullscreen geometry starve its lazy build.
+  function ensureNativeDetailRows(link) {
+    if(!link || link.destroyed || link.nflxEnsuringRows || !Array.isArray(link.rows) || !Array.isArray(link.items) || typeof link.emit!=="function")return null;
+    var expected=link.rows.length,previous=link.view,port=link.scroll && link.scroll.render(true);
+    if(!port || !port.isConnected)return null;
+    link.nflxEnsuringRows=true;
+    try{
+      if(link.items.length<expected){
+        // Native onScroll creates and appends exactly rows.slice(items.length,
+        // size). Temporarily expand the window without replacing any data,
+        // constructors, focus, scroll controller or TV mode.
+        link.view=Math.max(Number(previous)||0,expected);
+        var position=link.scroll && typeof link.scroll.position==="function"?Math.abs(Number(link.scroll.position())||0):0;
+        link.emit("scroll",position);
+      }
+    }catch(error){
+      console.warn("Netflix native full row creation",error);
+      // A failure in a native or third-party callback must not leave the
+      // successfully created rows trapped in a detached fragment.
+      if(link.fragment && link.fragment.nodeType===11 && link.fragment.childNodes.length && link.scroll && typeof link.scroll.append==="function"){
+        try{link.scroll.append(link.fragment);}catch(appendError){console.warn("Netflix native row append",appendError);}
+      }
+    }finally{
+      link.view=previous;
+      link.nflxEnsuringRows=false;
+    }
+    var body=link.scroll && typeof link.scroll.body==="function"?link.scroll.body(true):port;
+    var attached=link.items.filter(function(item){var el=nativeDetailItemNode(item);return el && body && body.contains(el);}).length;
+    var report={expected:expected,created:link.items.length,attached:attached,sections:link.rows.map(function(row){return Array.isArray(row)?{type:row[0],title:row[1] && row[1].title || ""}:{type:row,title:""};})};
+    link.nflxRowsReport=report;
+    if(attached!==expected || report.created!==expected)console.warn("Netflix detail rows: incomplete",report);
+    else if(!link.nflxRowsReported){link.nflxRowsReported=true;console.info("Netflix detail rows: complete",report);}
+    return report;
+  }
+  function queueNativeDetailRows(event){
+    var link=event.link,activity=event.object && event.object.activity || link && link.activity;
+    if(!link || !activity || typeof activity.render!=="function")return;
+    var slide=activity.render(true);
+    if(!slide)return;
+    var frame=null,stopped=false;
+    function run(){
+      if(stopped || link.destroyed || frame!==null)return;
+      frame=requestAnimationFrame(function(){
+        frame=null;
+        if(!stopped && slide.isConnected && !link.destroyed){
+          ensureNativeDetailRows(link);
+          if(slide.nflxFixedArtRefresh)slide.nflxFixedArtRefresh();
+        }
+      });
+    }
+    if(slide.nflxEnsureDetailRows)return slide.nflxEnsureDetailRows();
+    slide.nflxEnsureDetailRows=run;
+    slide.nflxEnsureDetailRowsCleanup=function(){
+      stopped=true;if(frame!==null)cancelAnimationFrame(frame);
+      delete slide.nflxEnsureDetailRows;delete slide.nflxEnsureDetailRowsCleanup;
+    };
+    run();
+  }
   function installDetailSection(event) {
     var kind=event.name,item=event.item;
     if(!item || typeof item.render!=="function" || kind==="start")return;
@@ -5575,8 +5635,8 @@
       if(first)show(first);
     }
     if(typeof item.use==="function")item.use({
-      onActive:function(active,data){show(data || active && active.data);},
-      onToggle:initial,
+      onActive:function(active,data){try{show(data || active && active.data);}catch(error){console.warn("Netflix native section preview",kind,error);}},
+      onToggle:function(){try{initial();}catch(error){console.warn("Netflix native section initial",kind,error);}},
       onDestroy:function(){dead=true;serial++;last=null;}
     });
     initial();
@@ -7059,7 +7119,7 @@
           clearTimeout(timer);
           pending = card;
           if (paused) return;
-          timer = setTimeout(function () { if (!dead && !paused && pending === card) { if(initialGate) prepareInitial(); else show(card); } },initialGate ? 0 : delay);
+          timer = setTimeout(function () { if (!dead && !paused && pending === card) { if(initialGate) prepareInitial(); else if(embedded)try{show(card);}catch(error){console.warn("Netflix related focus preview",error);}else show(card); } },initialGate ? 0 : delay);
         }
         function bind(card) {
           if (!card || !card.use || !card.data || bound.has(card)) return;
@@ -7087,11 +7147,12 @@
             layout();
           }
           var root=comp.render(true);
-          root.nflxCatalogResume=resume;
+          function safeResume(){try{resume();}catch(error){console.warn("Netflix related preview",error);}}
+          root.nflxCatalogResume=safeResume;
           comp.use({
             onActive:function(card){if(valid(card))schedule(card,450);},
-            onToggle:resume,
-            onVisible:function(){if(!selected)resume();},
+            onToggle:safeResume,
+            onVisible:function(){if(!selected)safeResume();},
             onDestroy:function(){dead=true;serial++;clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
           });
           var first=(comp.items || []).find(valid);
@@ -7164,7 +7225,14 @@
   function initializePlugin() {
     installFeedHeroes();
     installCatalogHeroes();
-    Lampa.Listener.follow("full",function(event){if(event.type==="complite" && event.data && event.data.movie)beginDetailGate(event);});
+    Lampa.Listener.follow("full",function(event){
+      if(event.type==="complite" && event.data && event.data.movie){
+        // Queue before optional styling so even a failed hero enhancement
+        // cannot prevent native population.
+        try{queueNativeDetailRows(event);}catch(error){console.warn("Netflix full rows",error);}
+        try{beginDetailGate(event);}catch(error){console.warn("Netflix full loader",error);}
+      }
+    });
     Lampa.Listener.follow("full",function(event){
       if(event.type!=="build")return;
       try{installDetailSection(event);}catch(error){
@@ -7180,7 +7248,7 @@
         }
       }
     });
-    Lampa.Listener.follow("full", decorateNativeDetail);
+    Lampa.Listener.follow("full",function(event){try{decorateNativeDetail(event);}catch(error){console.warn("Netflix detail styling",error);}});
     Lampa.Listener.follow("full", observeCatalogFullMetadata);
     Lampa.Listener.follow("full", nativeFullLogo);
     Lampa.Listener.follow("activity",function(event){
@@ -7188,6 +7256,8 @@
       var activity=event.object && event.object.activity;
       if(event.component==="full" && activity){
         var slide=activity.render(true),root=slide && (slide.classList.contains("nflx-native-root")?slide:slide.querySelector(".nflx-native-root")),gate=detailGates.get(activity);
+        if(event.type==="start" && slide && slide.nflxEnsureDetailRows)slide.nflxEnsureDetailRows();
+        if(event.type==="destroy" && slide && slide.nflxEnsureDetailRowsCleanup)slide.nflxEnsureDetailRowsCleanup();
         if(event.type==="start" && root){
           if(root.nflxHeaderRefresh)root.nflxHeaderRefresh();
           if(root.nflxFixedArtRefresh)root.nflxFixedArtRefresh();
