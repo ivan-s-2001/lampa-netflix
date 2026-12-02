@@ -4983,14 +4983,14 @@
     return String(value || "").toLowerCase().split(/[-_]/)[0];
   }
   function rankedFeedLogos(logos, language, originalLanguage) {
-    var preferred = [logoLanguage(language),logoLanguage(originalLanguage),"en",""].filter(function(value,index,all){return all.indexOf(value) === index;});
+    var preferred = [logoLanguage(language),logoLanguage(originalLanguage),"en"].filter(function(value,index,all){return value && all.indexOf(value) === index;}).concat([""]);
     if (!preferred[0]) preferred = ["en",""];
     function rank(entry) {
       var index = preferred.indexOf(logoLanguage(entry.iso_639_1));
       return index < 0 ? preferred.length : index;
     }
     return (Array.isArray(logos) ? logos : []).filter(function(entry) {
-      return entry && typeof entry.file_path === "string" && /^\\/[^/?#]+\\.(png|svg|webp|jpg|jpeg)$/i.test(entry.file_path);
+      return entry && typeof entry.file_path === "string" && /^\/[^/?#]+\.(png|svg|webp|jpg|jpeg)$/i.test(entry.file_path);
     }).sort(function(a,b) {
       return rank(a)-rank(b) || (Number(b.vote_average)||0)-(Number(a.vote_average)||0) ||
         (Number(b.vote_count)||0)-(Number(a.vote_count)||0) || (Number(b.width)||0)-(Number(a.width)||0);
