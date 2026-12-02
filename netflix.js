@@ -4708,6 +4708,34 @@
       "}",
       ".nflx-feed.nflx-feed--compact .nflx-feed-meta.nflx-feed-meta--poster {grid-template-columns:clamp(3em,9vh,6em) minmax(0,1fr)}",
       ".nflx-feed.nflx-feed--compact .nflx-feed-hero--right .nflx-feed-meta.nflx-feed-meta--poster {grid-template-columns:minmax(0,1fr) clamp(3em,9vh,6em)}",
+      ".nflx-feed.nflx-feed--mobile > .scroll {overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}",
+      ".nflx-feed.nflx-feed--mobile > .scroll::-webkit-scrollbar {display:none}",
+      ".nflx-feed.nflx-feed--mobile .feed-item.nflx-feed-hero {display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:left;height:var(--nflx-feed-height);min-height:var(--nflx-feed-height);max-height:var(--nflx-feed-height);padding:3em 0 0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-art {inset:0 0 auto;height:56%;z-index:-1}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-art img {width:100%;height:100%;margin:0;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,#000 38%,rgba(0,0,0,.92) 53%,rgba(0,0,0,.65) 69%,rgba(0,0,0,.26) 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 38%,rgba(0,0,0,.92) 53%,rgba(0,0,0,.65) 69%,rgba(0,0,0,.26) 86%,transparent 100%)}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-art::after {background:linear-gradient(to bottom,rgba(13,13,13,.22),transparent 30%,transparent 70%,#0d0d0d 100%)}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-nav {display:none!important}",
+      ".nflx-feed.nflx-feed--mobile > .feed-head.nflx-feed-masthead {padding:8px 12px 10px}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-masthead .feed-head__title {font-size:1em}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-masthead .feed-head__info {font-size:.72em}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta {display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;width:100%;max-width:none;min-height:0;max-height:100%;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,#0d0d0d 2em);box-sizing:border-box}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta.nflx-feed-meta--poster {display:grid;grid-template-columns:clamp(64px,19vw,90px) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,auto) auto;align-content:end;align-items:start;gap:6px 12px;width:100%;max-width:none}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta > * {justify-self:start;max-width:100%;min-width:0}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta > .nflx-feed-poster {grid-column:1;grid-row:1 / 4;align-self:start;width:100%;border-radius:8px}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta--poster > .feed-item__label,.nflx-feed.nflx-feed--mobile .nflx-feed-meta--poster > .feed-item__title,.nflx-feed.nflx-feed--mobile .nflx-feed-meta--poster > .feed-item__info {grid-column:2}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta--poster > .feed-item__tags,.nflx-feed.nflx-feed--mobile .nflx-feed-meta--poster > .feed-item__descr,.nflx-feed.nflx-feed--mobile .nflx-feed-meta--poster > .feed-item__buttons {grid-column:1 / -1}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta .feed-item__title {font-size:clamp(1.25em,5vw,1.8em);line-height:1.15;-webkit-line-clamp:2}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta .feed-item__info,.nflx-feed.nflx-feed--mobile .nflx-feed-meta .feed-item__tags {font-size:.88em}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta .feed-item__descr {font-size:.95em;line-height:1.45;-webkit-line-clamp:4;min-height:0}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta .feed-item__buttons {width:100%;justify-content:flex-start;margin-top:4px}",
+      ".nflx-feed.nflx-feed--mobile .nflx-feed-meta .feed-item__buttons .simple-button {width:100%;justify-content:center;min-height:48px}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--compact .nflx-feed-art {height:48%}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--compact .nflx-feed-meta.nflx-feed-meta--poster {grid-template-columns:clamp(40px,11vh,64px) minmax(0,1fr);gap:3px 10px}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--compact .nflx-feed-meta {gap:3px;padding:4px 16px 8px}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--compact .nflx-feed-meta .feed-item__title {font-size:1.25em}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--compact .nflx-feed-meta .feed-item__descr {-webkit-line-clamp:2;font-size:.85em}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--tiny .nflx-feed-meta .feed-item__descr,.nflx-feed.nflx-feed--mobile.nflx-feed--tiny .nflx-feed-meta .feed-item__tags {display:none}",
+      ".nflx-feed.nflx-feed--mobile.nflx-feed--tiny .nflx-feed-meta .feed-item__buttons .simple-button {min-height:40px}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -4776,6 +4804,8 @@
       var originalAppend = this.append, originalStart = this.start, originalDestroy = this.destroy;
       if (typeof originalAppend !== "function") return;
       var self = this, current = null, observer = null, timer = null, destroyed = false;
+      // Match the native Scroll mode selected at construction. Do not change it on rotation.
+      var mobile = !!Lampa.Platform.screen("mobile");
       function rootNode() { return $(self.render())[0]; }
       function slides() { return Array.from(rootNode().querySelectorAll(".nflx-feed-hero")); }
       function viewport() { return rootNode().querySelector(".scroll"); }
@@ -4783,6 +4813,7 @@
         var port = viewport();
         if (port && port.clientHeight > 0) {
           var root = rootNode(), height = port.clientHeight;
+          root.classList.toggle("nflx-feed--mobile", mobile);
           root.style.setProperty("--nflx-feed-height", height + "px");
           root.classList.toggle("nflx-feed--compact", height < 460);
           root.classList.toggle("nflx-feed--tiny", height < 300);
@@ -4813,9 +4844,9 @@
       function refreshArrows() {
         var items = slides();
         items.forEach(function (item, i) {
-          item.classList.toggle("nflx-feed-hero--right", i % 2 === 1);
-          item.querySelector(".nflx-feed-up").hidden = i === 0;
-          item.querySelector(".nflx-feed-down").hidden = i === items.length - 1;
+          item.classList.toggle("nflx-feed-hero--right", !mobile && i % 2 === 1);
+          item.querySelector(".nflx-feed-up").hidden = mobile || i === 0;
+          item.querySelector(".nflx-feed-down").hidden = mobile || i === items.length - 1;
         });
       }
       function mountHeader() {
@@ -4845,7 +4876,7 @@
           }
         }
         measure();
-        if (port && port.Scroll) port.Scroll.onWheel = function (amount) { step(amount > 0 ? 1 : -1); };
+        if (port && port.Scroll) port.Scroll.onWheel = mobile ? function () {} : function (amount) { step(amount > 0 ? 1 : -1); };
         if (port && !observer && typeof ResizeObserver === "function") {
           observer = new ResizeObserver(measure);
           observer.observe(port);
@@ -4855,6 +4886,7 @@
         var root = rootNode(), before = root.querySelectorAll(".feed-item").length;
         var result = originalAppend.apply(this, arguments);
         root.classList.add("nflx-feed");
+        root.classList.toggle("nflx-feed--mobile", mobile);
         function decorate() {
           if (destroyed) return;
           Array.from(root.querySelectorAll(".feed-item")).slice(before).forEach(function (item, index) {
@@ -4912,7 +4944,7 @@
       this.start = function () {
         var result = originalStart.apply(this, arguments);
         var active = Lampa.Controller.enabled && Lampa.Controller.enabled();
-        if (active && active.name === "content" && active.controller) {
+        if (!mobile && active && active.name === "content" && active.controller) {
           active.controller.up = function () { if (!step(-1, current)) Lampa.Controller.toggle("head"); };
           active.controller.down = function () { step(1, current); };
         }
