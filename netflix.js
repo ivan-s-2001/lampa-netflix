@@ -7452,8 +7452,15 @@
         }
         comp.use({
           onCreate:mount,
+          onEmpty:function(){
+            if(name!=="favorite")return;
+            clearTimeout(timer);clearTimeout(artworkTimer);pending=null;selected=null;serial++;
+            stopLabels();stopMetadataFit();hero.hidden=true;art.hidden=true;
+            hero.replaceChildren();art.replaceChildren();
+            if(comp.scroll && comp.scroll.minus)comp.scroll.minus();
+          },
           onInstance:function (item) {
-            if (name === "category_full") bind(item);
+            if (isCatalogGridScreen(name)) bind(item);
             else if (item && item.use) item.use({
               onInstance:bind,
               onVisible:function() {
@@ -7501,9 +7508,15 @@
         });
     return comp;
   }
+  function isCatalogGridScreen(name) {
+    return name === "category_full" || name === "favorite";
+  }
+  function isCatalogScreen(name) {
+    return name === "main" || name === "category" || isCatalogGridScreen(name);
+  }
   function installCatalogHeroes() {
     if (!Lampa.Component.get || !Lampa.Template.js) return;
-    ["main","category","category_full"].forEach(function (name) {
+    ["main","category","category_full","favorite"].forEach(function (name) {
       var Native = Lampa.Component.get(name);
       if (typeof Native !== "function" || Native.nflxCatalogHero) return;
       function Catalog(object) {
@@ -7921,8 +7934,9 @@
         $("body").toggleClass("nflx--seasons", d0.component==="episodes" || d0.object && d0.object.component==="episodes");
         if(wasSeason || document.body.classList.contains("nflx--seasons")){if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update();}
         $("body").toggleClass("nflx--feed", d0.component === "feed");
-        $("body").toggleClass("nflx--catalog", d0.component === "main" || d0.component === "category" || d0.component === "category_full");
-        $("body").toggleClass("nflx--catalog-grid", d0.component === "category_full");
+        var catalogComponent=d0.component || d0.object && d0.object.component;
+        $("body").toggleClass("nflx--catalog", isCatalogScreen(catalogComponent));
+        $("body").toggleClass("nflx--catalog-grid", isCatalogGridScreen(catalogComponent));
         var d1 = nativeDetail || d0.component === "netflix_detail";
         $("body").toggleClass("nflx--canvas-detail",d0.component === "netflix_detail");
         $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on"), $("body").toggleClass("nflx--headnav", d1 && Lampa.Platform.screen("mobile") && window.innerWidth > 580);
