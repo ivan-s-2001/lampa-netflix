@@ -10,6 +10,9 @@
       "body.nflx-unified-shell,body.nflx-unified-shell #app {background:var(--nflx-color-bg,#000)!important}",
       "body.nflx-unified-shell #app > .background {display:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity {background:transparent!important}",
-      "body.nflx-unified-shell .settings__content,body.nflx-unified-shell .modal__content,body.nflx-unified-shell .selectbox__content {background-color:var(--nflx-color-bg,#000)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
+      "body.nflx-unified-shell .settings__content,body.nflx-unified-shell .modal__content,body.nflx-unified-shell .selectbox__content {background-color:var(--nflx-color-bg,#000)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      "body.nflx-unified-shell .modal:not(.nflx-description-reader) .modal__content,body.nflx-unified-shell .selectbox__content {color:var(--nflx-color-text);border-radius:var(--nflx-radius-panel);box-sizing:border-box}",
+      "body.nflx-unified-shell .modal:not(.nflx-description-reader) .modal__title {font-weight:600;line-height:1.3;color:var(--nflx-color-text)}",
+      "body.nflx-unified-shell .selectbox__content .selector.focus,body.nflx-unified-shell .selectbox__content .selector.hover {outline:var(--nflx-focus-width) solid var(--nflx-color-selected);outline-offset:calc(-1 * var(--nflx-focus-width));border-radius:var(--nflx-radius-control)}"
     ];
   }

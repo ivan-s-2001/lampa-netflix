@@ -29,3 +29,14 @@ test('spacing and type tokens are declared before consumers',()=>{
   for(const m of text.matchAll(/var\((--nflx-(?:space-\d+|font-[\w-]+|radius-[\w-]+|action-[\w-]+|focus-offset))\)/g))assert.ok(declarations.has(m[1]),m[1]);
   assert.ok(text.indexOf('--nflx-space-48:')<text.indexOf('padding:var(--nflx-action-padding)'));
 });
+
+test('native controls, badges and progress use shared design tokens',()=>{
+  const text=css();
+  for(const name of ['color-control','color-badge','color-quality','color-quality-text','color-progress-track','color-progress-fill','progress-height','badge-padding','badge-radius']){
+    assert.ok(text.includes('--nflx-'+name+':'),name);
+    assert.ok(text.includes('var(--nflx-'+name+')'),name);
+  }
+  assert.ok(text.includes('.nflx-watch-progress__track {height:var(--nflx-progress-height)'));
+  assert.ok(text.includes('.card__quality {background:var(--nflx-color-quality);color:var(--nflx-color-quality-text)'));
+  assert.ok(text.includes('.selectbox__content .selector.focus'));
+});
