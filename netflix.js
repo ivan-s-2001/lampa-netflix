@@ -5174,6 +5174,13 @@
       "body.nflx--catalog .nflx-library-overview .nflx-collection-preview .full-start-new__title {order:0}",
       "body.nflx--catalog .nflx-library-overview .nflx-collection-preview .nflx-library-preview-caption {order:-1;color:#b3b3b3;font-size:var(--nflx-meta-size);font-weight:500}",
       "body.nflx--catalog .nflx-library-overview .nflx-collection-preview .nflx-catalog-primary {order:1}",
+      "body.nflx--catalog .nflx-library-overview .nflx-collection-preview .nflx-library-preview-stats {display:flex;flex-wrap:wrap;gap:calc(10 * var(--nflx-catalog-dp)) calc(24 * var(--nflx-catalog-dp));margin-top:calc(6 * var(--nflx-catalog-dp))}",
+      "body.nflx--catalog .nflx-library-overview .nflx-library-preview-stat {display:flex;flex-direction:column;gap:calc(3 * var(--nflx-catalog-dp));font-size:var(--nflx-meta-size);color:#b3b3b3;line-height:1.3}",
+      "body.nflx--catalog .nflx-library-overview .nflx-library-preview-stat strong {font-size:calc(23 * var(--nflx-catalog-dp));font-weight:600;line-height:1.1;color:#fff}",
+      "body.nflx--catalog .nflx-library-overview .nflx-library-preview-best {margin-top:calc(6 * var(--nflx-catalog-dp));font-size:var(--nflx-meta-size);line-height:1.4;max-width:100%}",
+      "body.nflx--catalog .nflx-library-overview .nflx-library-preview-best-label {color:#b3b3b3;margin-bottom:calc(3 * var(--nflx-catalog-dp))}",
+      "body.nflx--catalog .nflx-library-overview .nflx-library-preview-best-titles {color:#e5e5e5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--catalog .nflx-library-overview .nflx-library-preview-stat strong {font-size:18px}body.nflx--catalog .nflx-library-overview .nflx-library-preview-best-titles {-webkit-line-clamp:1}}",
       "/* NFLX_SHARED_CATALOG_SCOPE */",
       "body.nflx--detail .nflx-native-root .nflx-related-scope.nflx-detail-page {min-height:var(--nflx-page-height);padding-top:calc(var(--nflx-detail-top-inset,4em) + 10 * var(--nflx-catalog-dp));overflow:hidden;background:#000!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
@@ -7054,11 +7061,27 @@
   }
   // Shared catalog hero controller; embedded rows preserve their native
   // horizontal Scroll and do not reserve height on the parent activity.
+  // Summarize the entire native collection rather than its first shelf page.
+  // Match Api.favorite's media filter; animation stays in its movie/TV group.
+  function libraryCollectionStats(cards){
+    if(!Array.isArray(cards))return null;
+    var list=cards.filter(function(card){return card && typeof card==="object";});
+    var tv=list.filter(function(card){return !!card.name;}).length;
+    var best=list.map(function(card,index){
+      var title=String(card.title || card.name || "").trim();
+      var score=Number(card.vote_average);
+      return {title:title,score:score,index:index};
+    }).filter(function(entry){return entry.title && Number.isFinite(entry.score) && entry.score>0 && entry.score<=10;})
+      .sort(function(a,b){return b.score-a.score || a.index-b.index;});
+    return {total:list.length,movies:list.length-tv,tv:tv,best:best.slice(0,3).map(function(entry){return {title:entry.title,score:entry.score};})};
+  }
   function libraryCollectionPreview(card,ru){
     var data=card && card.data;
     if(!data || !data.nflx_collection || !data.title || data.id)return null;
-    var count=Number(data.count);
+    var stats=data.nflx_collection_stats;
+    var count=stats?stats.total:Number(data.count);
     return {title:String(data.title),count:Number.isFinite(count) && count>=0?Math.floor(count):null,
+      movies:stats?stats.movies:null,tv:stats?stats.tv:null,best:stats?stats.best:[],
       caption:ru?"Мои коллекции":"My collections"};
   }
   function attachCatalogHero(comp,object,name,embedded) {
@@ -7380,12 +7403,24 @@
           var heading=document.createElement("div");heading.className="full-start-new__title";heading.textContent=model.title;
           var caption=document.createElement("div");caption.className="nflx-library-preview-caption";caption.textContent=model.caption;
           right.appendChild(caption);right.appendChild(heading);
-          if(model.count!==null){
-            var details=document.createElement("div");details.className="full-start-new__details";
-            var count=document.createElement("span");
-            var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
-            count.textContent=(ru?"Произведений: ":"Titles: ")+model.count;
-            details.appendChild(count);right.appendChild(details);
+          var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+          var fields=[[ru?"Всего":"Total",model.count],[ru?"Фильмы":"Movies",model.movies],[ru?"Сериалы":"TV series",model.tv]];
+          var details=document.createElement("div");details.className="nflx-library-preview-stats";
+          fields.forEach(function(field){
+            if(field[1]===null || field[1]===undefined)return;
+            var entry=document.createElement("span");entry.className="nflx-library-preview-stat";
+            var value=document.createElement("strong");value.textContent=String(field[1]);
+            var label=document.createElement("span");label.textContent=field[0];
+            entry.appendChild(value);entry.appendChild(label);details.appendChild(entry);
+          });
+          if(details.childElementCount)right.appendChild(details);
+          if(model.best && model.best.length){
+            var best=document.createElement("div");best.className="nflx-library-preview-best";
+            var label=document.createElement("div");label.className="nflx-library-preview-best-label";
+            label.textContent=ru?"Лучшие по оценкам TMDB":"Top rated on TMDB";best.appendChild(label);
+            var titles=document.createElement("div");titles.className="nflx-library-preview-best-titles";
+            titles.textContent=model.best.map(function(entry){return entry.title+" ("+entry.score.toFixed(1)+")";}).join(" · ");
+            best.appendChild(titles);right.appendChild(best);
           }
           body.appendChild(right);tpl.appendChild(body);
           hero.classList.add("nflx-collection-preview");hero.replaceChildren(tpl);hero.hidden=false;
@@ -7626,7 +7661,8 @@
       if(!type)return item;
       var params=Object.assign({},item.params || {});
       params.emit=Object.assign({},params.emit || {},{onEnter:function(){if(object.nflx_collection!==type)services.switchCollection(type);}});
-      return Object.assign({},item,{nflx_collection:type,params:params});
+      var stats=typeof services.stats==="function"?services.stats(type):null;
+      return Object.assign({},item,{nflx_collection:type,nflx_collection_stats:stats,params:params});
     });
     var first=Object.assign({},registers,{title:services.heading,results:selectedRegisters});
     var shelves=[];
@@ -7667,6 +7703,15 @@
         lines=libraryCollectionRows(lines,object,{
           label:label,
           heading:String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0?"Мои коллекции":"My collections",
+          stats:function(type){
+            var native=Lampa.Favorite;
+            if(native && typeof native.get==="function")return libraryCollectionStats(native.get({type:type}));
+            if(native && typeof native.all==="function"){
+              var all=native.all();
+              if(all && Array.isArray(all[type]))return libraryCollectionStats(all[type]);
+            }
+            return null;
+          },
           page:function(type,filter){
             var page=null;
             // Native Api.favorite is synchronous and owns filtering/order.
