@@ -5053,12 +5053,12 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review__footer {margin-top:auto}",
       "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__left {display:flex;flex-direction:column;gap:12px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details {width:100%}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview {height:auto;display:flex;flex-direction:column;gap:8px}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview__art {height:auto;aspect-ratio:16/9}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview__text {-webkit-line-clamp:3}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview {grid-template-columns:108px minmax(0,1fr);height:170px}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview__title {font-size:21px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:200px;max-height:none}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add {width:clamp(210px,70vw,280px)}}",
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview,body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview {height:120px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:110px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview__text {-webkit-line-clamp:3}}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head .items-line__title.nflx-detail-section-heading {display:flex;flex-direction:column;align-items:flex-start;gap:calc(5 * var(--nflx-page-dp));min-width:0;max-width:100%;margin:0;white-space:normal;overflow:visible}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head > .nflx-detail-section-heading {display:flex!important;flex-direction:column;align-items:flex-start;gap:calc(5 * var(--nflx-page-dp));min-width:0;max-width:100%;height:auto;max-height:none;flex:1 1 auto;margin:0;white-space:normal;overflow:visible!important}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-owner {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:100%;font-size:calc(25.76 * var(--nflx-page-dp));font-weight:600;line-height:1.24;color:#fff;letter-spacing:-.02em}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-label {display:block;max-width:100%;font-size:calc(16 * var(--nflx-page-dp));line-height:1.4;font-weight:500;letter-spacing:normal;color:#a6a6a6}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head {align-items:flex-start;margin-bottom:calc(18 * var(--nflx-page-dp))}",
-      "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-owner {font-size:clamp(20px,5.4vw,25px)}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-label {font-size:15px}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head {margin-bottom:16px}}",
-      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-owner {font-size:20px}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-label {font-size:13px}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head {margin-bottom:8px}}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .items-line__title.nflx-detail-section-label {display:block!important;visibility:visible!important;opacity:1!important;flex:none;width:auto;height:auto;min-height:1.4em;max-height:none;max-width:100%;margin:0;padding:0;overflow:visible!important;white-space:normal;font-size:calc(16 * var(--nflx-page-dp));line-height:1.4;font-weight:500;letter-spacing:normal;color:#b5b5b5}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head {align-items:flex-start;height:auto;min-height:0;max-height:none;overflow:visible!important;flex-shrink:0;margin-bottom:calc(18 * var(--nflx-page-dp))}",
+      "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-owner {font-size:clamp(20px,5.4vw,25px)}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .items-line__title.nflx-detail-section-label {font-size:15px}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head {margin-bottom:16px}}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-owner {font-size:20px}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .items-line__title.nflx-detail-section-label {font-size:13px}body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head {margin-bottom:8px}}",
       "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity:not(.activity--active) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
@@ -5255,20 +5255,45 @@
     if(!movie && link && link.object)movie=link.object.card;
     return String(movie && (movie.title || movie.name || movie.original_title || movie.original_name) || "").trim();
   }
+  function detailSectionLabel(root,heading) {
+    var nativeLabel=heading && heading.textContent.trim();
+    if(nativeLabel)return nativeLabel;
+    var labels=[
+      ["description","full_detail","Подробно","Details"],
+      ["metadata_chart","title_metadata","Метаданные","Metadata"],
+      ["metadata_tags","title_moods","Настроение","Mood"],
+      ["episodes","full_series_release","Серии","Episodes"],
+      ["persons","title_actors","Актёры","Cast"],
+      ["discuss","title_comments","Комментарии","Comments"]
+    ];
+    var ru=String(Lampa.Storage.get("language","ru")).indexOf("ru")===0;
+    for(var i=0;i<labels.length;i++){
+      var row=labels[i];
+      if(root.classList.contains("nflx-detail-page--"+row[0])){
+        var translated=Lampa.Lang && Lampa.Lang.translate(row[1]);
+        return translated && translated!==row[1]?translated:row[ru?2:3];
+      }
+    }
+    return "";
+  }
   function decorateDetailSectionHeading(root,owner) {
     if(!root || !owner || root.classList.contains("nflx-related-scope"))return;
-    var heading=root.querySelector(".items-line__head .items-line__title");
-    if(!heading)return;
-    var current=heading.querySelector(".nflx-detail-section-owner");
+    var head=root.querySelector(".items-line__head"),heading=head && head.querySelector(".items-line__title");
+    if(!head || !heading)return;
+    var current=head.querySelector(".nflx-detail-section-owner");
     if(current){current.textContent=owner;current.title=owner;return;}
-    if(!heading.textContent.trim())return;
-    var name=document.createElement("span"),section=document.createElement("span");
+    // Save the native title as plain text BEFORE any DOM changes. Keep
+    // the native title node itself as the visible second line.
+    var label=detailSectionLabel(root,heading);
+    if(!label)return;
+    var name=document.createElement("div"),stack=document.createElement("div");
     name.className="nflx-detail-section-owner";name.textContent=owner;name.title=owner;
-    section.className="nflx-detail-section-label";
-    // Preserve native title nodes, including translated labels and icons.
-    while(heading.firstChild)section.appendChild(heading.firstChild);
-    heading.classList.add("nflx-detail-section-heading");
-    heading.append(name,section);
+    stack.className="nflx-detail-section-heading";
+    heading.textContent=label;
+    heading.classList.add("nflx-detail-section-label");
+    head.insertBefore(stack,heading);
+    stack.appendChild(name);
+    stack.appendChild(heading);
   }
   function decorateRelatedHeading(root,owner) {
     if(!root || !owner)return;
