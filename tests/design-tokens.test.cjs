@@ -40,3 +40,12 @@ test('native controls, badges and progress use shared design tokens',()=>{
   assert.ok(text.includes('.card__quality {background:var(--nflx-color-quality);color:var(--nflx-color-quality-text)'));
   assert.ok(text.includes('.selectbox__content .selector.focus'));
 });
+
+test('native explorer surfaces reuse common panel and badge tokens',()=>{
+  const text=css();
+  for(const name of ['color-panel','color-hover','color-control'])assert.ok(text.includes('var(--nflx-'+name+')'),name);
+  for(const selector of ['.season-episode__episode-number','.torrent-item__size']){
+    const rule=text.split('\n').find(line=>line.includes(selector+' {'));
+    assert.ok(rule && rule.includes('var(--nflx-badge-padding)'),selector);
+  }
+});
