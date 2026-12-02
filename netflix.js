@@ -4619,7 +4619,6 @@
       ".nflx-error__url { color:#b3b3b3; margin-bottom:1.5em; overflow-wrap:anywhere; }",
       "body.nflx--active { background:#000000; color:#f1f1f1; }",
       "body.nflx--canvas-detail .wrap__content { padding-top:0; }",
-      "body.nflx--active .head { background:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0)); }",
       ".nflx-headnav { display:none; }",
       "body.true--mobile.nflx--headnav .navigation-bar { display:none; }",
       "body.true--mobile.nflx--headnav .head__action.open--search, body.true--mobile.nflx--headnav .head__action.open--settings, body.true--mobile.nflx--headnav .nflx-headnav { display:flex; }",
@@ -4630,7 +4629,6 @@
       "  body.nflx--active .head__body { padding-top:env(safe-area-inset-top,0px); }",
       "}",
       "body.nflx--detail .nflx-native-root .background, body.nflx--detail .nflx-native-root .full-start__background { display:none; }",
-      "body.nflx--detail .head { background:#000000; }",
       "body.nflx--detail .nflx-native-root .nflx-detail-scroll { -webkit-mask-image:none; mask-image:none; }",
       "body.nflx--detail .nflx-native-root .nflx-detail-scroll > .scroll__content { padding-top:0; }",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__tagline { font-size:1.05em; line-height:1.4; color:#b3b3b3; }",
@@ -4690,7 +4688,6 @@
       "}",
       "body.nflx--feed {background:#000000;color:#f1f1f1}",
       "body.nflx--feed .background {display:none}",
-      "body.nflx--feed .head {background:#000000}",
       "body.nflx--feed .feed.nflx-feed {position:relative;padding:0;background:#000000;color:#f1f1f1;font-family:Roboto,Arial,sans-serif;--nflx-feed-height:calc(100vh - 4em)}",
       ".nflx-feed > .scroll {mask-image:none;-webkit-mask-image:none;scroll-snap-type:y mandatory}",
       ".nflx-feed > .scroll > .scroll__body {width:100%}",
@@ -4863,7 +4860,6 @@
       "body.nflx--catalog {--nflx-catalog-dp:max(.85px,min(.104166667vw,.185185185vh));--nflx-screen-inset:calc(52 * var(--nflx-catalog-dp));--nflx-poster-width:calc(126 * .84 * 1.08 * var(--nflx-catalog-dp));--nflx-wide-width:calc(126 * 1.24 * 1.34 * var(--nflx-catalog-dp));--nflx-poster-radius:calc(12 * var(--nflx-catalog-dp));--nflx-card-gap:calc(12 * var(--nflx-catalog-dp));--nflx-row-gap:calc(24 * var(--nflx-catalog-dp));--nflx-focus-width:calc(2 * var(--nflx-catalog-dp));--nflx-header-gap:calc(4 * var(--nflx-catalog-dp));--nflx-logo-max:calc(100 * var(--nflx-catalog-dp));--nflx-meta-size:calc(12 * var(--nflx-catalog-dp));background:#000!important;color:#fff}",
       "body.nflx--catalog-grid {--nflx-screen-inset:calc(48 * var(--nflx-catalog-dp));--nflx-poster-width:calc(126 * var(--nflx-catalog-dp))}",
       "body.nflx--catalog .background {display:none!important}",
-      "body.nflx--catalog .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;z-index:15}",
       "/* Three independent layers, as in ModernHeroScene. */",
       "body.nflx--catalog .nflx-catalog-scene {position:relative;isolation:isolate;background:#000;overflow:visible}",
       "body.nflx--catalog .nflx-catalog-hero {position:relative;z-index:1;width:100%;height:max(0px,calc(var(--nflx-catalog-available,100vh) - var(--nflx-catalog-screen-height,100vh) * .52));box-sizing:border-box;overflow:visible;background:transparent!important;cursor:default}",
@@ -5100,11 +5096,11 @@
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-label {flex:0 0 auto;color:#fff;font-weight:600;white-space:nowrap}",
       "@media(max-width:760px){body.nflx-unified-shell .nflx-person-screen .nflx-person-credits {min-height:0;margin-bottom:var(--nflx-row-gap)}}",
       "/* Person profile hero: a stable two-column composition, not a cropped movie backdrop. */",
-      "body.nflx-unified-shell .nflx-person-screen .person-start {position:relative;isolation:isolate;box-sizing:border-box;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:max(calc(192 * var(--nflx-catalog-dp)),calc(var(--nflx-person-available,100vh) - 52vh));padding:calc(16 * var(--nflx-catalog-dp)) var(--nflx-screen-inset) calc(24 * var(--nflx-catalog-dp));background:#000;overflow:visible}",
-      "body.nflx-unified-shell .nflx-person-screen .person-start__body {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);grid-template-areas:'info photo';align-items:center;gap:calc(32 * var(--nflx-catalog-dp));width:100%;min-width:0;position:relative}",
+      "body.nflx-unified-shell .nflx-person-screen .person-start {position:relative;isolation:isolate;box-sizing:border-box;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:var(--nflx-person-viewport,100vh);padding:calc(var(--nflx-person-top-inset,0px) + 16 * var(--nflx-catalog-dp)) var(--nflx-screen-inset) calc(24 * var(--nflx-catalog-dp));background:#000;overflow:hidden}",
+      "body.nflx-unified-shell .nflx-person-screen .person-start__body {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);grid-template-areas:'info photo';align-items:center;gap:calc(32 * var(--nflx-catalog-dp));width:100%;min-width:0;position:relative;z-index:1}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__left {grid-area:info;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;width:100%;max-width:100%;padding:0;gap:calc(8 * var(--nflx-catalog-dp));z-index:1}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__right {grid-area:photo;position:relative;inset:auto;width:100%;max-width:100%;display:flex;justify-content:flex-end;align-items:center;min-width:0}",
-      "body.nflx-unified-shell .nflx-person-screen .person-start__poster {position:relative;width:min(100%,calc(148 * var(--nflx-catalog-dp)));aspect-ratio:2/3;max-height:calc(222 * var(--nflx-catalog-dp));display:block;overflow:hidden;border-radius:var(--nflx-poster-radius);background:#181818}",
+      "body.nflx-unified-shell .nflx-person-screen .person-start__poster {position:relative;width:min(100%,calc((var(--nflx-person-available,80vh) - 56 * var(--nflx-catalog-dp)) * .6666667));aspect-ratio:2/3;max-height:none;display:block;overflow:hidden;border-radius:var(--nflx-poster-radius);background:#181818}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__poster::after {display:none}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__img {display:block;width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;border-radius:inherit}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__name {order:-3;margin:0;width:100%;max-width:100%;font-size:calc(34 * var(--nflx-catalog-dp));font-weight:600;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}",
@@ -5120,8 +5116,18 @@
       "body.nflx-unified-shell .nflx-person-screen .person-start__bottom .full-start__button {margin:0;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:calc(28 * var(--nflx-catalog-dp));padding:calc(8 * var(--nflx-catalog-dp)) calc(12 * var(--nflx-catalog-dp));border-radius:calc(6 * var(--nflx-catalog-dp));background:#292929;color:#fff;font-size:var(--nflx-meta-size);box-sizing:border-box}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__bottom .full-start__button.focus,body.nflx-unified-shell .nflx-person-screen .person-start__bottom .full-start__button.hover {background:#fff;color:#111;outline:var(--nflx-focus-width) solid #fff;outline-offset:0}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__bottom svg {width:1.2em!important;height:1.2em!important;flex:none}",
-      "@media(max-width:760px){body.nflx-unified-shell .nflx-person-screen .person-start {min-height:0;padding:20px var(--nflx-screen-inset) 24px}body.nflx-unified-shell .nflx-person-screen .person-start__body {grid-template-columns:minmax(0,1fr) minmax(84px,34%);gap:12px;align-items:start}body.nflx-unified-shell .nflx-person-screen .person-start__name {font-size:clamp(22px,6vw,32px)}body.nflx-unified-shell .nflx-person-screen .nflx-person-facts {font-size:13px;gap:5px}body.nflx-unified-shell .nflx-person-screen .nflx-person-bio-preview {-webkit-line-clamp:3;font-size:13px}body.nflx-unified-shell .nflx-person-screen .person-start__bottom .full-start__button {min-height:44px}}",
-      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx-unified-shell .nflx-person-screen .person-start {min-height:48vh;padding-top:12px;padding-bottom:12px}body.nflx-unified-shell .nflx-person-screen .person-start__poster {width:min(100%,calc(25vh * 2/3 + 50px));max-height:36vh}body.nflx-unified-shell .nflx-person-screen .person-start__name {font-size:clamp(20px,5vh,28px)}body.nflx-unified-shell .nflx-person-screen .nflx-person-bio-preview {-webkit-line-clamp:2}}",
+      "@media(max-width:760px){body.nflx-unified-shell .nflx-person-screen .person-start {min-height:var(--nflx-person-viewport,100vh);padding:calc(var(--nflx-person-top-inset,0px) + 20px) var(--nflx-screen-inset) 24px}body.nflx-unified-shell .nflx-person-screen .person-start__body {grid-template-columns:minmax(0,1fr);grid-template-areas:'photo' 'info';gap:20px;align-items:center}body.nflx-unified-shell .nflx-person-screen .person-start__name {font-size:clamp(22px,6vw,32px)}body.nflx-unified-shell .nflx-person-screen .nflx-person-facts {font-size:13px;gap:5px}body.nflx-unified-shell .nflx-person-screen .nflx-person-bio-preview {-webkit-line-clamp:3;font-size:13px}body.nflx-unified-shell .nflx-person-screen .person-start__bottom .full-start__button {min-height:44px}}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx-unified-shell .nflx-person-screen .person-start {min-height:var(--nflx-person-viewport,100vh);padding-top:calc(var(--nflx-person-top-inset,0px) + 12px);padding-bottom:12px}body.nflx-unified-shell .nflx-person-screen .person-start__poster {width:min(100%,calc((var(--nflx-person-available,80vh) - 36px) * .6666667));max-height:none}body.nflx-unified-shell .nflx-person-screen .person-start__name {font-size:clamp(20px,5vh,28px)}body.nflx-unified-shell .nflx-person-screen .nflx-person-bio-preview {-webkit-line-clamp:2}}",
+      "body.nflx-unified-shell .head {position:fixed;top:0;left:0;right:0;width:100%;z-index:15;isolation:isolate;background:transparent!important;background-color:transparent!important;box-shadow:none!important;border-bottom:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      "body.nflx-unified-shell .head::before {content:'';position:absolute;inset:0 0 calc(-1.6em) 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.22) 70%,rgba(0,0,0,0) 100%)}",
+      "body.nflx-unified-shell .head > .head__body {position:relative;background:transparent!important;background-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      "body.nflx-unified-shell .nflx-person-screen > .scroll.nflx-person-under-head {position:relative;top:calc(-1 * var(--nflx-person-top-inset,0px));height:var(--nflx-person-viewport,100vh)!important;max-height:none!important}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-intro {margin-bottom:0}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#171717}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient img {position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;object-position:center 30%;filter:blur(calc(18 * var(--nflx-catalog-dp)));opacity:.75}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient::after {content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.75),rgba(0,0,0,.48) 45%,rgba(0,0,0,.22)),linear-gradient(to bottom,rgba(0,0,0,.12),transparent 65%,#000 100%)}",
+      "@media(max-width:760px){body.nflx-unified-shell .nflx-person-screen .person-start__right {justify-content:center}body.nflx-unified-shell .nflx-person-screen .person-start__poster {width:min(52vw,calc(var(--nflx-person-available,80vh) * .31));max-height:none}body.nflx-unified-shell .nflx-person-screen .nflx-person-ambient::after {background:linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,.74) 55%,#000 100%)}}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx-unified-shell .nflx-person-screen .person-start__body {grid-template-columns:minmax(0,1fr) minmax(0,35%);grid-template-areas:'info photo';gap:16px}}",
       "/* NFLX_SHARED_CATALOG_SCOPE */",
       "body.nflx--detail .nflx-native-root .nflx-related-scope.nflx-detail-page {min-height:var(--nflx-page-height);padding-top:calc(var(--nflx-detail-top-inset,4em) + 10 * var(--nflx-catalog-dp));overflow:hidden;background:#000!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
@@ -5260,7 +5266,6 @@
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.activity--load > .nflx-detail-fixed-art,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.nflx-detail-preparing > .nflx-detail-fixed-art {visibility:hidden}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll.nflx-detail-under-head,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll > .scroll__content,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll > .scroll__content > .scroll__body {background:transparent!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page:not(.nflx-related-scope):not(.nflx-detail-page--cards) {background:rgba(0,0,0,.90)!important}",
-      "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity:not(.activity--active) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity.activity--active {visibility:visible}",
@@ -7727,6 +7732,12 @@
       var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar"),landscape=window.innerWidth>window.innerHeight && window.innerHeight<768;
       var available=Math.max(1,window.innerHeight-(head?head.getBoundingClientRect().height:0)-(nav && !landscape?nav.getBoundingClientRect().height:0));
       root.style.setProperty("--nflx-person-available",available+"px");
+      var inset=detailHeaderInset(root.getBoundingClientRect().top,head?head.getBoundingClientRect().bottom:0);
+      var port=comp.scroll && comp.scroll.render(true);
+      var viewport=Math.max(1,available+inset);
+      root.style.setProperty("--nflx-person-top-inset",inset+"px");
+      root.style.setProperty("--nflx-person-viewport",viewport+"px");
+      if(port)port.classList.add("nflx-person-under-head");
     }
     function decorate(){
       if(dead)return;
@@ -7763,6 +7774,16 @@
         var portrait=intro && intro.querySelector(".person-start__img");
         var owner=personName && personName.textContent.trim();
         var profileUrl=portrait && (portrait.currentSrc || portrait.getAttribute("src"));
+        if(intro && profileUrl && !/img_broken|no_photo/i.test(profileUrl)){
+          var ambient=intro.querySelector(".nflx-person-ambient");
+          if(!ambient){
+            ambient=document.createElement("div");ambient.className="nflx-person-ambient";ambient.setAttribute("aria-hidden","true");
+            var backdrop=document.createElement("img");backdrop.alt="";ambient.appendChild(backdrop);intro.insertBefore(ambient,intro.firstChild);
+            backdrop.onerror=function(){backdrop.style.visibility="hidden";};
+          }
+          var image=ambient.querySelector("img");
+          if(image && image.getAttribute("src")!==profileUrl){image.style.visibility="";image.src=profileUrl;}
+        }
         if(intro){
           var person=(comp.items || []).map(function(item){return item.person;}).find(Boolean);
           var bio=person && person.data && person.data.biography;
