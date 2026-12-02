@@ -5075,14 +5075,17 @@
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art {position:absolute;top:calc(-1 * var(--nflx-detail-top-inset,0px));left:0;right:0;height:var(--nflx-detail-hero-height,100vh);overflow:hidden;background:#000;pointer-events:none;z-index:0;isolation:isolate;opacity:var(--nflx-art-visible,1)}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > img {position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top right;display:block;z-index:0;filter:none;transform:none;animation:none}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art.nflx-fixed-art--poster > img {object-fit:contain;object-position:top right}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__dim {position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;background:rgba(0,0,0,.90)!important;opacity:1!important;pointer-events:none}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero {background:#000!important}",
       "@media(max-width:760px){body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > img {object-position:center top}}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-descr {background:transparent!important}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero {background:transparent!important;isolation:isolate}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero::after {display:none!important}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient {position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:-1}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient > div {position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__body {position:relative;z-index:1;background:transparent!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__loader {z-index:2}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.activity--load > .nflx-detail-fixed-art,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.nflx-detail-preparing > .nflx-detail-fixed-art {visibility:hidden}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll.nflx-detail-under-head,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll > .scroll__content,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-scroll > .scroll__content > .scroll__body {background:transparent!important}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page:not(.nflx-related-scope):not(.nflx-detail-page--cards),body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-descr {background:transparent!important}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page:not(.nflx-related-scope):not(.nflx-detail-page--cards) {background:rgba(0,0,0,.90)!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-related-scope.nflx-detail-page,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page--cards {background:#000!important}",
       "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
@@ -5534,6 +5537,7 @@
     if(!root || root.nflxDetailPage)return;
     root.nflxDetailPage=true;
     root.classList.add("nflx-detail-page","nflx-detail-page--"+kind);
+    if(event.link && event.link.activity){var slide=event.link.activity.render(true);if(slide && slide.classList.contains("nflx-fixed-art-ready"))root.style.setProperty("background-color",kind==="cards"?"#000":detailDimColor(DETAIL_DIM_ALPHA),"important");}
     if(kind!=="cards")decorateDetailSectionHeading(root,relatedOwnerTitle(event));
     if(kind==="description"){var movie=descriptionMovie(event,item);installDescriptionExpansion(item,movie);enrichDescriptionDetails(item,root,movie);moveNativeDetailTags(event.link,item);return;}
     if(kind==="cards"){installRelatedCatalog(root,item,event);return;}
@@ -5736,19 +5740,49 @@
     var range=Math.max(1,viewportHeight*.25);
     return Math.max(0,Math.min(1,(firstRelatedTop-viewportTop)/range));
   }
+  var DETAIL_DIM_ALPHA=.90;
+  function detailDimColor(alpha){return "rgba(0,0,0,"+alpha+")";}
+  function shadeDetailRows(root) {
+    Array.from(root.querySelectorAll(".nflx-detail-page")).forEach(function(row){
+      var related=row.classList.contains("nflx-detail-page--cards")||row.classList.contains("nflx-related-scope");
+      // Inline important declarations prevent generated catalog/detail
+      // styles and older Lampa skins from making the page transparent.
+      row.style.setProperty("background-color",related?"#000":detailDimColor(DETAIL_DIM_ALPHA),"important");
+      if(!related){
+        var descr=row.querySelector(".full-descr");
+        if(descr)descr.style.setProperty("background","transparent","important");
+      }
+    });
+  }
   function mountFixedDetailArt(root,scroll,hero,image,poster) {
     if(!root || !scroll || !hero || !image)return false;
     if(root.nflxFixedArtCleanup)root.nflxFixedArtCleanup();
-    var layer=document.createElement("div"),dim=document.createElement("div"),background=image.cloneNode(false);
+    var layer=document.createElement("div"),gradient=document.createElement("div"),side=document.createElement("div");
     layer.className="nflx-detail-fixed-art";
     if(poster)layer.classList.add("nflx-fixed-art--poster");
-    layer.setAttribute("aria-hidden","true");background.className="nflx-fixed-art__image";background.alt="";
-    // This independent backdrop is always at 10% brightness. The original
-    // hero image and its existing masks are not replaced or restyled.
-    dim.className="nflx-fixed-art__dim";
-    dim.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;background:rgba(0,0,0,.9);opacity:1;pointer-events:none";
-    layer.append(background,dim);root.insertBefore(layer,root.firstChild);
+    layer.setAttribute("aria-hidden","true");image.className="nflx-fixed-art__image";image.alt="";
+    // One stationary source image. Both gradient and uniform darkening
+    // are painted above this same image in the scrolling section surfaces.
+    layer.appendChild(image);root.insertBefore(layer,root.firstChild);
     root.classList.add("nflx-fixed-art-ready");
+    hero.style.setProperty("background","transparent","important");
+    gradient.className="nflx-hero-gradient";
+    gradient.setAttribute("aria-hidden","true");
+    gradient.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;";
+    side.style.cssText="position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;";
+    function configureGradient(){
+      // The old left-to-right shading stays at the upper part of the hero.
+      // Fade its contribution out before the bottom edge so the entire
+      // bottom line has exactly the same 90% black alpha as the next row.
+      gradient.style.background=window.innerWidth<=760
+        ?"linear-gradient(to bottom,transparent 0%,transparent 24%,rgba(0,0,0,.55) 60%,"+detailDimColor(DETAIL_DIM_ALPHA)+" 100%)"
+        :"linear-gradient(to bottom,transparent 0%,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,"+detailDimColor(DETAIL_DIM_ALPHA)+" 100%)";
+      side.style.background=window.innerWidth<=760?"none":"linear-gradient(to right,#000 0%,rgba(0,0,0,.92) 23%,rgba(0,0,0,.48) 56%,transparent 100%)";
+      var mask="linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)";
+      side.style.maskImage=mask;side.style.webkitMaskImage=mask;
+    }
+    gradient.appendChild(side);hero.insertBefore(gradient,hero.firstChild);
+    configureGradient();shadeDetailRows(root);
     var moving=scroll.querySelector(".scroll__body"),observer=null,frame=null,until=0,dead=false,last="";
     function tick(now){
       frame=null;
@@ -5762,21 +5796,22 @@
       if(now<until)frame=requestAnimationFrame(tick);
     }
     function refresh(){if(dead)return;until=performance.now()+380;if(frame===null)frame=requestAnimationFrame(tick);}
+    function resize(){configureGradient();refresh();}
     if(moving && typeof MutationObserver==="function"){
-      observer=new MutationObserver(refresh);observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
+      observer=new MutationObserver(function(records){if(records.some(function(record){return record.type==="childList";}))shadeDetailRows(root);refresh();});observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
     }
     scroll.addEventListener("scroll",refresh,{passive:true});
     scroll.addEventListener("touchmove",refresh,{passive:true});
     if(moving){moving.addEventListener("transitionend",refresh);moving.addEventListener("webkitTransitionEnd",refresh);}
-    window.addEventListener("resize",refresh);
-    root.nflxFixedArtRefresh=refresh;
+    window.addEventListener("resize",resize);
+    root.nflxFixedArtRefresh=function(){shadeDetailRows(root);resize();};
     root.nflxFixedArtCleanup=function(){
       dead=true;if(frame!==null)cancelAnimationFrame(frame);
       if(observer)observer.disconnect();
       scroll.removeEventListener("scroll",refresh);scroll.removeEventListener("touchmove",refresh);
       if(moving){moving.removeEventListener("transitionend",refresh);moving.removeEventListener("webkitTransitionEnd",refresh);}
-      window.removeEventListener("resize",refresh);
-      layer.remove();root.classList.remove("nflx-fixed-art-ready");
+      window.removeEventListener("resize",resize);
+      gradient.remove();layer.remove();hero.style.removeProperty("background");root.classList.remove("nflx-fixed-art-ready");
       delete root.nflxFixedArtCleanup;delete root.nflxFixedArtRefresh;
     };
     refresh();return true;
@@ -5803,10 +5838,11 @@
           target.nflxArtworkPending=false;
           if(!image || !target.isConnected || root[0].classList.contains("nflx-fixed-art-ready") || target.querySelector(".nflx-detail-banner")){artReady();return;}
           var chosen=paths.find(function(entry){return entry.url===url;});
-          image.className="nflx-detail-banner";image.alt="";
-          if(chosen && chosen.poster)image.classList.add("nflx-detail-banner--poster");
-          target.prepend(image);
-          mountFixedDetailArt(root[0],scroll,target,image,chosen && chosen.poster);
+          if(!mountFixedDetailArt(root[0],scroll,target,image,chosen && chosen.poster)){
+            image.className="nflx-detail-banner";image.alt="";
+            if(chosen && chosen.poster)image.classList.add("nflx-detail-banner--poster");
+            target.prepend(image);
+          }
           artReady();
         },3000);
       }
