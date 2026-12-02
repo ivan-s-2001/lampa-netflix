@@ -4934,9 +4934,9 @@
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__head {order:-2;font-size:1em}",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__tagline {font-size:1em}",
       "body.nflx--detail .nflx-native-root .nflx-detail-redundant {display:none!important}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-facts {display:flex;flex-wrap:wrap;column-gap:1.6em;row-gap:.4em;font-size:1em;line-height:1.4;color:#fff}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-fact {display:flex;flex-wrap:wrap;gap:.45em}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-fact-label {color:#b3b3b3}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(16 * var(--nflx-detail-dp));width:100%;max-width:100%;font-size:calc(12 * var(--nflx-detail-dp));line-height:1.4;color:#fff;align-items:start}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-fact {display:flex;flex-direction:column;align-items:flex-start;gap:.22em;min-width:0;overflow-wrap:anywhere}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-fact-label {color:#a6a6a6;font-size:.86em;font-weight:400}",
       "body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero > .nflx-detail-reactions {display:none!important}",
       "body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero > .nflx-detail-reactions.nflx-reactions-ready {display:inline-flex!important;position:absolute;top:calc(20 * var(--nflx-detail-dp));right:calc(32 * var(--nflx-detail-dp));z-index:3;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.45em;width:max-content;max-width:48%;min-height:0;margin:0;padding:.48em .65em;box-sizing:border-box;border:1px solid rgba(255,255,255,.09);border-radius:.6em;background:rgba(0,0,0,.75);color:#e0e0e0;font-size:calc(10.5 * var(--nflx-detail-dp));line-height:1.2;pointer-events:none}",
       "body.nflx--detail .nflx-native-root .nflx-detail-reactions > div {margin:0!important;padding:0;flex:0 0 auto}",
@@ -5059,8 +5059,15 @@
       "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page--description {--nflx-descr-body-size:16px;--nflx-description-height:149px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info-name {font-size:12px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info-body {font-size:14px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__text.nflx-expandable-descr {outline-offset:4px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .nflx-descr-hint {font-size:12px}}",
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page--description {--nflx-descr-body-size:14px;--nflx-description-height:87px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details {gap:10px 16px;margin-top:12px;padding-top:10px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info-body {font-size:12px}}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .nflx-descr-hint[hidden] {display:flex!important;visibility:hidden;pointer-events:none}",
-      "body.nflx-unified-shell .nflx-description-modal {color:#eee;font-size:clamp(16px,1.65vw,32px);line-height:1.6;font-weight:400;white-space:pre-wrap;overflow-wrap:break-word;padding:.25em .15em 1em}",
+      "body.nflx-unified-shell .nflx-description-modal {color:#e3e3e3;font-size:var(--nflx-reader-font,16px);line-height:var(--nflx-reader-line,1.55);font-weight:400;text-align:left;white-space:pre-wrap;overflow-wrap:break-word;box-sizing:border-box;width:100%;max-width:calc(860 * var(--nflx-reader-dp,1px));margin:0 auto;padding:0 0 1.4em}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__text.nflx-expandable-descr.nflx-descr-clipped.focus {mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}",
+      "body.nflx-unified-shell .modal.nflx-description-reader {background:#000;padding:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;--nflx-reader-dp:max(.85px,min(.104166667vw,.185185185vh));--nflx-reader-inset:calc(52 * var(--nflx-reader-dp))}",
+      "body.nflx-unified-shell .modal.nflx-description-reader .modal__content {position:relative;width:100%;max-width:100%;height:100%;max-height:100%;box-sizing:border-box;border-radius:0;padding:0;text-align:left;background:#000!important}",
+      "body.nflx-unified-shell .modal.nflx-description-reader .modal__head {margin:0;padding:calc(24 * var(--nflx-reader-dp)) var(--nflx-reader-inset) calc(16 * var(--nflx-reader-dp));border-bottom:1px solid #252525}",
+      "body.nflx-unified-shell .modal.nflx-description-reader .modal__title {font-size:calc(25.76 * var(--nflx-reader-dp));font-weight:600;line-height:1.24;letter-spacing:-.02em;color:#fff;white-space:normal;overflow-wrap:anywhere}",
+      "body.nflx-unified-shell .modal.nflx-description-reader .nflx-reader-subtitle {font-size:calc(16 * var(--nflx-reader-dp));font-weight:500;line-height:1.4;color:#b5b5b5;margin-top:calc(5 * var(--nflx-reader-dp))}",
+      "body.nflx-unified-shell .modal.nflx-description-reader .modal__body .scroll__content {padding:calc(18 * var(--nflx-reader-dp)) var(--nflx-reader-inset) 0;box-sizing:border-box;text-align:left}",
+      "@media(max-width:760px){body.nflx-unified-shell .modal.nflx-description-reader {--nflx-reader-dp:1px;--nflx-reader-inset:16px}body.nflx-unified-shell .modal.nflx-description-reader .modal__head {padding:16px 16px 12px}body.nflx-unified-shell .modal.nflx-description-reader .modal__title {font-size:22px}body.nflx-unified-shell .modal.nflx-description-reader .modal__body .scroll__content {padding-top:16px}body.nflx--detail .nflx-native-root .nflx-detail-facts {font-size:12px;gap:10px}}",
       "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity:not(.activity--active) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
@@ -5194,16 +5201,37 @@
       // Lampa's own Modal.roll scrolls the content using DPAD up/down.
       var content=document.createElement("div");content.className="nflx-description-modal";
       content.textContent=String(text.innerText || text.textContent || "").trim();
+      var sourceStyle=window.getComputedStyle(text);
+      content.style.setProperty("--nflx-reader-font",sourceStyle.fontSize);
+      content.style.setProperty("--nflx-reader-line",sourceStyle.lineHeight);
       var controller=Lampa.Controller && Lampa.Controller.enabled && Lampa.Controller.enabled().name || "full_descr";
       opened=true;
       try{Lampa.Modal.open({
         title:String(data.title || data.name || (String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Подробно":"Details")),
-        html:$(content),size:"large",align:"center",scroll:{mask:false},
+        html:$(content),size:"full",scroll:{mask:false},
         onBack:function(){
           Lampa.Modal.close();opened=false;
           if(!disposed && root.isConnected){item.last=text;Lampa.Controller.toggle(controller);}
         }
-      });}catch(error){opened=false;throw error;}
+      });
+        var modal=Lampa.Modal.render && Lampa.Modal.render(),modalNode=modal && (modal.nodeType===1?modal:modal[0]);
+        if(modalNode){
+          modalNode.classList.add("nflx-description-reader");
+          var modalHead=modalNode.querySelector(".modal__head"),title=modalHead && modalHead.querySelector(".modal__title");
+          if(title){
+            var sub=document.createElement("div");sub.className="nflx-reader-subtitle";
+            sub.textContent=String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Подробно":"Details";
+            title.insertAdjacentElement("afterend",sub);
+          }
+          // Native max() runs before our reader skin is applied. Recompute
+          // only this modal's scroll area using its actual final geometry.
+          var scrollContent=modalNode.querySelector(".modal__body .scroll__content");
+          if(scrollContent){
+            var available=Math.max(1,window.innerHeight-scrollContent.getBoundingClientRect().top);
+            scrollContent.style.maxHeight=Math.floor(available)+"px";
+          }
+        }
+      }catch(error){opened=false;throw error;}
     }
     $(text).on("hover:enter.nflxDescription",open);
     $(text).on("hover:focus.nflxDescription",function(){item.last=text;schedule();});
@@ -5355,13 +5383,12 @@
     var ru=String(Lampa.Storage.get("language","ru")).indexOf("ru")===0;
     var original=data.original_title || data.original_name || data.originalTitle || data.originalName;
     fact("original",ru?"Оригинальное название":"Original title",original);
-    var genres=descriptionFactNames(data.genres || data.genre);
-    if(!genres && Array.isArray(data.genre_ids)){
-      var tmdb=Lampa.Api && Lampa.Api.sources && Lampa.Api.sources.tmdb;
-      try{if(tmdb && tmdb.getGenresNameFromIds)genres=descriptionFactNames(tmdb.getGenresNameFromIds(catalogMediaType(data),data.genre_ids));}catch(error){}
-    }
-    fact("genres",ru?"Жанры":"Genres",genres);
-    fact("production",ru?"Производство":"Production",descriptionFactNames(data.production_companies || data.productionCompanies || data.companies));
+    // Genres and companies are represented by their native interactive
+    // tags in the hero. Do not duplicate them as passive text here.
+    ["genres","production"].forEach(function(id){
+      var duplicate=details.querySelector('[data-nflx-fact="'+id+'"]');
+      if(duplicate)duplicate.remove();
+    });
   }
   function installDetailSection(event) {
     var kind=event.name,item=event.item;
@@ -5372,7 +5399,7 @@
     root.nflxDetailPage=true;
     root.classList.add("nflx-detail-page","nflx-detail-page--"+kind);
     if(kind!=="cards")decorateDetailSectionHeading(root,relatedOwnerTitle(event));
-    if(kind==="description"){var movie=descriptionMovie(event,item);installDescriptionExpansion(item,movie);enrichDescriptionDetails(item,root,movie);return;}
+    if(kind==="description"){var movie=descriptionMovie(event,item);installDescriptionExpansion(item,movie);enrichDescriptionDetails(item,root,movie);moveNativeDetailTags(event.link,item);return;}
     if(kind==="cards"){installRelatedCatalog(root,item,event);return;}
     if(["cards","episodes","persons","discuss"].indexOf(kind)<0)return;
     var body=root.querySelector(".items-line__body");
@@ -5416,6 +5443,38 @@
     });
     initial();
   }
+  function nativeDetailItemNode(item) {
+    var node=item && typeof item.render==="function" && item.render(true);
+    return node && (node.nodeType===1?node:node[0]) || null;
+  }
+  function moveNativeDetailTags(link,description) {
+    if(!link || !Array.isArray(link.items))return false;
+    var desc=nativeDetailItemNode(description);
+    var tags=desc && desc.querySelector(".full-descr__tags");
+    if(!tags || !tags.childElementCount)return false;
+    var start=link.items.find(function(item){
+      var node=nativeDetailItemNode(item);
+      return node && (node.matches(".full-start-new") || node.querySelector(".full-start-new"));
+    });
+    var node=nativeDetailItemNode(start),buttons=node && node.querySelector(".full-start-new__buttons");
+    if(!buttons || typeof start.toggle!=="function" || typeof description.toggle!=="function")return false;
+    if(!tags.nflxHeroDocked){
+      tags.nflxHeroDocked=true;
+      var originalToggle=description.toggle,fromHero=false;
+      description.toggle=function(){
+        if(fromHero){fromHero=false;return start.toggle();}
+        return originalToggle.apply(this,arguments);
+      };
+      $(tags).find(".selector").on("hover:focus hover:hover hover:touch",function(){start.last=this;}).on("hover:enter",function(){fromHero=true;start.last=this;});
+    }
+    tags.classList.add("nflx-detail-tag-row");
+    buttons.insertAdjacentElement("afterend",tags);
+    return true;
+  }
+  function formatDetailBudget(value) {
+    var number=Number(value);
+    return isFinite(number) && number>0?"$ "+Math.round(number).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "):"";
+  }
   function enrichNativeDetail(event,section,movie) {
     var right=section.find(".full-start-new__right")[0], buttons=section.find(".full-start-new__buttons")[0];
     if(!right || !buttons || right.nflxDetailEnriched)return;
@@ -5437,6 +5496,8 @@
     if(!countries.length) countries=(movie.production_countries || []).map(function(c){return c.name || c.iso_3166_1 || c;}).filter(Boolean);
     fact(lang("full_date_of_release","Дата релиза"),release);
     fact(lang("full_countries","Страны"),countries.join(", "));
+    var budget=formatDetailBudget(movie.budget);
+    fact(lang("full_budget","Бюджет"),budget);
     if(facts.childElementCount)right.insertBefore(facts,buttons);
     // Keep the native details (runtime, seasons, quality, status, addon badges).
     // Remove duplicated year/countries from the original short header only.
@@ -5447,30 +5508,20 @@
     }
     var items=event.link && event.link.items;
     if(!Array.isArray(items))return;
-    var start=items.find(function(item){return item && typeof item.render==="function" && item.render(true)===section[0];});
-    var description=items.find(function(item){var el=item && typeof item.render==="function" && item.render(true);return el && el.querySelector && el.querySelector(".full-descr__tags");});
-    if(!start || !description || typeof start.toggle!=="function" || typeof description.toggle!=="function")return;
+    var description=items.find(function(item){var el=nativeDetailItemNode(item);return el && el.querySelector(".full-descr__text");});
+    if(!description)return;
     installDescriptionExpansion(description,movie);
-    var desc=description.render(true), tags=desc.querySelector(".full-descr__tags");
+    var desc=nativeDetailItemNode(description);
     enrichDescriptionDetails(description,desc,movie);
-    if(tags && tags.childElementCount) {
-      var originalToggle=description.toggle, fromHero=false;
-      description.toggle=function(){
-        if(fromHero){fromHero=false;return start.toggle();}
-        return originalToggle.apply(this,arguments);
-      };
-      $(tags).find(".selector").on("hover:focus hover:hover hover:touch",function(){start.last=this;}).on("hover:enter",function(){fromHero=true;start.last=this;});
-      tags.classList.add("nflx-detail-tag-row");
-      buttons.insertAdjacentElement("afterend",tags);
-    }
-    // Move release/country details out of the lower block without disturbing
-    // the description, budget, or age-confirmation controls.
+    moveNativeDetailTags(event.link,description);
+    // Keep only facts not already displayed in the main hero.
     var oldFacts=desc.querySelector(".full-descr__details");
     if(oldFacts){
       var first=oldFacts.querySelector(".full-descr__info:not(.full--budget):not(.full--countries):not(.nflx-descr-fact)");
-      var country=oldFacts.querySelector(".full--countries");
+      var country=oldFacts.querySelector(".full--countries"),oldBudget=oldFacts.querySelector(".full--budget");
       if(release && first)first.remove();
       if(countries.length && country)country.remove();
+      if(budget && oldBudget)oldBudget.remove();
     }
   }
   // A bounded gate reuses the activity's loader; only the initial full
