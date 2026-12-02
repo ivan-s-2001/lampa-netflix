@@ -66,10 +66,7 @@
         // edge that otherwise targets the deliberately hidden Explorer card.
         var enabled=Lampa.Controller && Lampa.Controller.enabled && Lampa.Controller.enabled();
         if(enabled && enabled.name==="content" && enabled.controller && root.querySelector(".torrent-filter")){
-          enabled.controller.left=function(){
-            if(typeof Navigator!=="undefined" && typeof Navigator.canmove==="function" && Navigator.canmove("left"))Navigator.move("left");
-            else Lampa.Controller.toggle("menu");
-          };
+          enabled.controller.left=nativeLeftOrMenu;
         }
         return result;
       };

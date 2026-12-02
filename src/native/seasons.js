@@ -40,9 +40,7 @@
       if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(root);
     }
     function focusSeason(){
-      if(!seasonControl)return;
-      Lampa.Controller.collectionSet(root);
-      Lampa.Controller.collectionFocus(seasonControl,root);
+      return focusNativeTarget(root,seasonControl,true);
     }
     function build(){
       try{
@@ -145,29 +143,29 @@
       onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit(true);},onResize:function(){fit(true);},
       onController:function(controller){
         if(!scene)return;
-        var toggle=controller.toggle,up=controller.up;
+        var toggle=controller.toggle,up=controller.up,down=controller.down;
         controller.toggle=function(){
-          if(!seasonControl)return toggle();
+          var target=nativeFocusTarget(root,comp.last) || nativeFocusTarget(root,seasonControl);
+          if(!target)return toggle.apply(this,arguments);
           if(comp.scroll.restorePosition)comp.scroll.restorePosition();
-          Lampa.Controller.collectionSet(root);
-          if(Lampa.Platform.screen("tv"))Lampa.Controller.collectionFocus(comp.last || seasonControl,root);
+          if(!focusNativeTarget(root,target,true))return toggle.apply(this,arguments);
           comp.emit("toggle");
         };
         controller.up=function(){
-          if(comp.last===seasonControl)return Lampa.Controller.toggle("head");
-          if(comp.active<=1)return focusSeason();
-          return up();
+          var focused=nativeFocusTarget(root,root.querySelector(".selector.focus")) || nativeFocusTarget(root,comp.last);
+          if(focused===seasonControl)return Lampa.Controller.toggle("head");
+          if(comp.active<=1 && focusSeason())return;
+          return up.apply(this,arguments);
         };
         // Skip the hidden Explorer information column, not Lampa's menu.
-        controller.left=function(){
-          if(typeof Navigator!=="undefined" && Navigator.canmove("left"))Navigator.move("left");
-          else Lampa.Controller.toggle("menu");
-        };
+        controller.left=nativeLeftOrMenu;
         controller.down=function(){
-          if(comp.last===seasonControl){
-            var first=(comp.items || []).map(nativeDetailItemNode).find(function(node){return node && node!==seasonControl && node.isConnected;});
-            if(first){Lampa.Controller.collectionSet(root);Lampa.Controller.collectionFocus(first,root);}
-          }else if(typeof Navigator!=="undefined" && Navigator.canmove("down"))Navigator.move("down");
+          var focused=nativeFocusTarget(root,root.querySelector(".selector.focus")) || nativeFocusTarget(root,comp.last);
+          if(focused===seasonControl){
+            var first=(comp.items || []).map(nativeDetailItemNode).filter(function(node){return node && node!==seasonControl;}).map(function(node){return firstNativeFocus(root,node);}).find(Boolean);
+            if(first && focusNativeTarget(root,first,true))return;
+          }
+          if(down)return down.apply(this,arguments);
         };
       },
       onDestroy:function(){

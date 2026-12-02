@@ -43,7 +43,7 @@
           }
           function schedule(){if(dead || frame!==null)return;frame=requestAnimationFrame(function(){frame=null;mount();});}
           comp.use({onCreate:schedule,onBuild:schedule,onStart:schedule,onController:function(controller){
-            controller.left=function(){if(typeof Navigator!=="undefined" && Navigator.canmove && Navigator.canmove("left"))Navigator.move("left");else Lampa.Controller.toggle("menu");};
+            controller.left=nativeLeftOrMenu;
           },onDestroy:function(){dead=true;if(frame!==null)cancelAnimationFrame(frame);}});
         }else if(name==="friend" || name==="nocomponent"){
           var create=comp.create;

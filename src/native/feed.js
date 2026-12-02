@@ -8,6 +8,7 @@
       var originalAppend = this.append, originalStart = this.start, originalDestroy = this.destroy;
       if (typeof originalAppend !== "function") return;
       var self = this, current = null, observer = null, timer = null, destroyed = false;
+      var actionMemory=new WeakMap();
       var logoObserver = null, logoPort = null, logoEntries = new Map();
       function resetLogo(item, state) {
         state.token++;
@@ -123,28 +124,27 @@
           }
         }
       }
+      function slideTarget(item) {
+        if(!item)return null;
+        var buttons=item.querySelector(".feed-item__buttons"),root=rootNode();
+        var remembered=nativeFocusTarget(root,actionMemory.get(item));
+        return buttons && remembered && buttons.contains(remembered)?remembered:firstNativeFocus(root,buttons);
+      }
       function focusSlide(item) {
-        if (!item) return false;
-        var target = item.querySelector(".feed-item__buttons .selector"), port = viewport();
-        if (!target) return false;
-        current = item;
-        loadLogo(item);
-        Lampa.Controller.collectionFocus(target, rootNode());
-        if (port && port.Scroll) port.Scroll.update(item);
+        var target=slideTarget(item),port=viewport();
+        if(!target || !focusNativeTarget(rootNode(),target,false))return false;
+        current=item;actionMemory.set(item,target);loadLogo(item);
+        if(port && port.Scroll)port.Scroll.update(item);
         return true;
       }
       function step(direction, origin) {
-        var items = slides(), port = viewport();
-        var index = items.indexOf(origin || current);
-        if (!origin && port) {
-          var top = port.getBoundingClientRect().top, distance = Infinity;
-          items.forEach(function (item, i) {
-            var d = Math.abs(item.getBoundingClientRect().top - top);
-            if (d < distance) { distance = d; index = i; }
-          });
-        }
-        if (index < 0) index = 0;
-        return focusSlide(items[index + direction]);
+        var items=slides(),root=rootNode(),focused=root.querySelector(".selector.focus");
+        var focusedItem=focused && focused.closest(".nflx-feed-hero");
+        var index=items.indexOf(focusedItem || origin || current);
+        if(index<0)index=items.indexOf(nearestSlide());
+        if(index<0)index=direction>0?-1:items.length;
+        var next=nextNativeFocusIndex(items,index,direction,function(item){return !!slideTarget(item);});
+        return next>=0 && focusSlide(items[next]);
       }
       function refreshAlignment() {
         slides().forEach(function(item,i){item.classList.toggle("nflx-feed-hero--right",i%2===1);});
@@ -175,8 +175,7 @@
           if (active && active.component === "feed" && controller && controller.name === "content") {
             var focused = root.querySelector(".nflx-feed-hero .selector.focus");
             Lampa.Controller.collectionSet(root);
-            if (hadFocus || !focused) focusSlide(slides()[0]);
-            else Lampa.Controller.collectionFocus(focused, root);
+            if (hadFocus || !focusNativeTarget(root,focused,false)) slides().some(focusSlide);
           }
         }
         measure();
@@ -221,7 +220,7 @@
             var identity = feedLogoIdentity(element), title = item.querySelector(".feed-item__title");
             if (identity && title) logoEntries.set(item,{identity:identity,text:title.textContent,token:0,key:null});
             item.classList.add("nflx-feed-hero");
-            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current = item; loadLogo(item); });
+            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current=item;actionMemory.set(item,this);loadLogo(item); });
           });
           refreshAlignment();
           mountHeader();
@@ -234,6 +233,12 @@
         var result = originalStart.apply(this, arguments);
         var active = Lampa.Controller.enabled && Lampa.Controller.enabled();
         if (active && active.name === "content" && active.controller) {
+          var nativeToggle=active.controller.toggle;
+          active.controller.toggle=function(){
+            var target=slideTarget(current);
+            if(target && focusNativeTarget(rootNode(),target,true))return;
+            return nativeToggle.apply(this,arguments);
+          };
           active.controller.up = function () { if (!step(-1, current)) Lampa.Controller.toggle("head"); };
           active.controller.down = function () { step(1, current); };
         }

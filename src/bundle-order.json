@@ -29,6 +29,7 @@
   "src/styles/feed-final.js",
   "src/styles/accessibility.js",
   "src/design/register-templates.js",
+  "src/native/focus.js",
   "src/native/detail.js",
   "src/native/feed-metadata.js",
   "src/native/artwork.js",

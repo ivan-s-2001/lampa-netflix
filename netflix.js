@@ -5419,6 +5419,48 @@
       styleAccessibility()
     ),catalogRules).join("\n") + "</style>");
   }
+  // Match Lampa's selector contract without falling back to an arbitrary target.
+  // Offscreen cards in a scroll container remain valid.
+  function nativeFocusTarget(root,target){
+    var node=target && (target.nodeType===1?target:target[0]);
+    if(!root || !node || !node.isConnected || !root.contains(node))return null;
+    var selector=node.closest(".selector");
+    if(!selector || !root.contains(selector) || selector.offsetParent===null)return null;
+    for(var el=selector;el;el=el.parentElement){
+      if(el.hidden || el.classList.contains("hide") || el.getAttribute("aria-hidden")==="true" || el.hasAttribute("inert"))return null;
+      if(el===root)break;
+    }
+    if(selector.disabled || selector.getAttribute("aria-disabled")==="true")return null;
+    if(typeof window.getComputedStyle==="function" && window.getComputedStyle(selector).visibility==="hidden")return null;
+    return selector;
+  }
+  function firstNativeFocus(root,container){
+    if(!root || !container)return null;
+    var direct=nativeFocusTarget(root,container);
+    if(direct && container===direct)return direct;
+    var nodes=container.querySelectorAll(".selector");
+    for(var i=0;i<nodes.length;i++){
+      var target=nativeFocusTarget(root,nodes[i]);
+      if(target)return target;
+    }
+    return null;
+  }
+  function focusNativeTarget(root,target,reset){
+    target=nativeFocusTarget(root,target);
+    if(!target)return false;
+    if(reset)Lampa.Controller.collectionSet(root,false,true);
+    Lampa.Controller.collectionFocus(target,root,true);
+    return true;
+  }
+  function nativeLeftOrMenu(){
+    if(typeof Navigator!=="undefined" && typeof Navigator.canmove==="function" && Navigator.canmove("left"))return Navigator.move("left");
+    return Lampa.Controller.toggle("menu");
+  }
+  function nextNativeFocusIndex(items,index,direction,eligible){
+    if(direction!==1 && direction!==-1)return -1;
+    for(var i=index+direction;i>=0 && i<items.length;i+=direction)if(eligible(items[i]))return i;
+    return -1;
+  }
   // Keep the real full component, DOM nodes, lifecycle and addon handlers intact.
   function detailReleaseLabel(movie) {
     var date=String(movie.release_date || movie.first_air_date || "");
@@ -6470,6 +6512,7 @@
       var originalAppend = this.append, originalStart = this.start, originalDestroy = this.destroy;
       if (typeof originalAppend !== "function") return;
       var self = this, current = null, observer = null, timer = null, destroyed = false;
+      var actionMemory=new WeakMap();
       var logoObserver = null, logoPort = null, logoEntries = new Map();
       function resetLogo(item, state) {
         state.token++;
@@ -6585,28 +6628,27 @@
           }
         }
       }
+      function slideTarget(item) {
+        if(!item)return null;
+        var buttons=item.querySelector(".feed-item__buttons"),root=rootNode();
+        var remembered=nativeFocusTarget(root,actionMemory.get(item));
+        return buttons && remembered && buttons.contains(remembered)?remembered:firstNativeFocus(root,buttons);
+      }
       function focusSlide(item) {
-        if (!item) return false;
-        var target = item.querySelector(".feed-item__buttons .selector"), port = viewport();
-        if (!target) return false;
-        current = item;
-        loadLogo(item);
-        Lampa.Controller.collectionFocus(target, rootNode());
-        if (port && port.Scroll) port.Scroll.update(item);
+        var target=slideTarget(item),port=viewport();
+        if(!target || !focusNativeTarget(rootNode(),target,false))return false;
+        current=item;actionMemory.set(item,target);loadLogo(item);
+        if(port && port.Scroll)port.Scroll.update(item);
         return true;
       }
       function step(direction, origin) {
-        var items = slides(), port = viewport();
-        var index = items.indexOf(origin || current);
-        if (!origin && port) {
-          var top = port.getBoundingClientRect().top, distance = Infinity;
-          items.forEach(function (item, i) {
-            var d = Math.abs(item.getBoundingClientRect().top - top);
-            if (d < distance) { distance = d; index = i; }
-          });
-        }
-        if (index < 0) index = 0;
-        return focusSlide(items[index + direction]);
+        var items=slides(),root=rootNode(),focused=root.querySelector(".selector.focus");
+        var focusedItem=focused && focused.closest(".nflx-feed-hero");
+        var index=items.indexOf(focusedItem || origin || current);
+        if(index<0)index=items.indexOf(nearestSlide());
+        if(index<0)index=direction>0?-1:items.length;
+        var next=nextNativeFocusIndex(items,index,direction,function(item){return !!slideTarget(item);});
+        return next>=0 && focusSlide(items[next]);
       }
       function refreshAlignment() {
         slides().forEach(function(item,i){item.classList.toggle("nflx-feed-hero--right",i%2===1);});
@@ -6637,8 +6679,7 @@
           if (active && active.component === "feed" && controller && controller.name === "content") {
             var focused = root.querySelector(".nflx-feed-hero .selector.focus");
             Lampa.Controller.collectionSet(root);
-            if (hadFocus || !focused) focusSlide(slides()[0]);
-            else Lampa.Controller.collectionFocus(focused, root);
+            if (hadFocus || !focusNativeTarget(root,focused,false)) slides().some(focusSlide);
           }
         }
         measure();
@@ -6683,7 +6724,7 @@
             var identity = feedLogoIdentity(element), title = item.querySelector(".feed-item__title");
             if (identity && title) logoEntries.set(item,{identity:identity,text:title.textContent,token:0,key:null});
             item.classList.add("nflx-feed-hero");
-            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current = item; loadLogo(item); });
+            $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current=item;actionMemory.set(item,this);loadLogo(item); });
           });
           refreshAlignment();
           mountHeader();
@@ -6696,6 +6737,12 @@
         var result = originalStart.apply(this, arguments);
         var active = Lampa.Controller.enabled && Lampa.Controller.enabled();
         if (active && active.name === "content" && active.controller) {
+          var nativeToggle=active.controller.toggle;
+          active.controller.toggle=function(){
+            var target=slideTarget(current);
+            if(target && focusNativeTarget(rootNode(),target,true))return;
+            return nativeToggle.apply(this,arguments);
+          };
           active.controller.up = function () { if (!step(-1, current)) Lampa.Controller.toggle("head"); };
           active.controller.down = function () { step(1, current); };
         }
@@ -8159,9 +8206,7 @@
       if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(root);
     }
     function focusSeason(){
-      if(!seasonControl)return;
-      Lampa.Controller.collectionSet(root);
-      Lampa.Controller.collectionFocus(seasonControl,root);
+      return focusNativeTarget(root,seasonControl,true);
     }
     function build(){
       try{
@@ -8264,29 +8309,29 @@
       onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit(true);},onResize:function(){fit(true);},
       onController:function(controller){
         if(!scene)return;
-        var toggle=controller.toggle,up=controller.up;
+        var toggle=controller.toggle,up=controller.up,down=controller.down;
         controller.toggle=function(){
-          if(!seasonControl)return toggle();
+          var target=nativeFocusTarget(root,comp.last) || nativeFocusTarget(root,seasonControl);
+          if(!target)return toggle.apply(this,arguments);
           if(comp.scroll.restorePosition)comp.scroll.restorePosition();
-          Lampa.Controller.collectionSet(root);
-          if(Lampa.Platform.screen("tv"))Lampa.Controller.collectionFocus(comp.last || seasonControl,root);
+          if(!focusNativeTarget(root,target,true))return toggle.apply(this,arguments);
           comp.emit("toggle");
         };
         controller.up=function(){
-          if(comp.last===seasonControl)return Lampa.Controller.toggle("head");
-          if(comp.active<=1)return focusSeason();
-          return up();
+          var focused=nativeFocusTarget(root,root.querySelector(".selector.focus")) || nativeFocusTarget(root,comp.last);
+          if(focused===seasonControl)return Lampa.Controller.toggle("head");
+          if(comp.active<=1 && focusSeason())return;
+          return up.apply(this,arguments);
         };
         // Skip the hidden Explorer information column, not Lampa's menu.
-        controller.left=function(){
-          if(typeof Navigator!=="undefined" && Navigator.canmove("left"))Navigator.move("left");
-          else Lampa.Controller.toggle("menu");
-        };
+        controller.left=nativeLeftOrMenu;
         controller.down=function(){
-          if(comp.last===seasonControl){
-            var first=(comp.items || []).map(nativeDetailItemNode).find(function(node){return node && node!==seasonControl && node.isConnected;});
-            if(first){Lampa.Controller.collectionSet(root);Lampa.Controller.collectionFocus(first,root);}
-          }else if(typeof Navigator!=="undefined" && Navigator.canmove("down"))Navigator.move("down");
+          var focused=nativeFocusTarget(root,root.querySelector(".selector.focus")) || nativeFocusTarget(root,comp.last);
+          if(focused===seasonControl){
+            var first=(comp.items || []).map(nativeDetailItemNode).filter(function(node){return node && node!==seasonControl;}).map(function(node){return firstNativeFocus(root,node);}).find(Boolean);
+            if(first && focusNativeTarget(root,first,true))return;
+          }
+          if(down)return down.apply(this,arguments);
         };
       },
       onDestroy:function(){
@@ -8503,10 +8548,7 @@
         // edge that otherwise targets the deliberately hidden Explorer card.
         var enabled=Lampa.Controller && Lampa.Controller.enabled && Lampa.Controller.enabled();
         if(enabled && enabled.name==="content" && enabled.controller && root.querySelector(".torrent-filter")){
-          enabled.controller.left=function(){
-            if(typeof Navigator!=="undefined" && typeof Navigator.canmove==="function" && Navigator.canmove("left"))Navigator.move("left");
-            else Lampa.Controller.toggle("menu");
-          };
+          enabled.controller.left=nativeLeftOrMenu;
         }
         return result;
       };
@@ -8615,7 +8657,7 @@
           }
           function schedule(){if(dead || frame!==null)return;frame=requestAnimationFrame(function(){frame=null;mount();});}
           comp.use({onCreate:schedule,onBuild:schedule,onStart:schedule,onController:function(controller){
-            controller.left=function(){if(typeof Navigator!=="undefined" && Navigator.canmove && Navigator.canmove("left"))Navigator.move("left");else Lampa.Controller.toggle("menu");};
+            controller.left=nativeLeftOrMenu;
           },onDestroy:function(){dead=true;if(frame!==null)cancelAnimationFrame(frame);}});
         }else if(name==="friend" || name==="nocomponent"){
           var create=comp.create;

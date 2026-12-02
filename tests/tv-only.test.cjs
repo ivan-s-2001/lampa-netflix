@@ -9,7 +9,7 @@ test('native plugin no longer creates mobile or duplicate navigation controls',(
   assert.ok(!/designMedia\.|nflx-feed--(?:mobile|portrait|transform)|nflx-headnav|nflx-feed-nav|nflx-catalog-hero--touch|nativeMobile|feedLayout\(/.test(source));
   assert.ok(source.includes('active.controller.up = function () { if (!step(-1, current)) Lampa.Controller.toggle("head"); }'));
   assert.ok(source.includes('active.controller.down = function () { step(1, current); }'));
-  assert.ok(source.includes('Lampa.Controller.collectionFocus(target, rootNode())'));
+  assert.ok(source.includes('focusNativeTarget(rootNode(),target,false)'));
 });
 test('HD through UHD use identical logical design scale',()=>{
   const context={};
