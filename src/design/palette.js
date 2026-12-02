@@ -85,25 +85,35 @@
       var meta=document.querySelector('meta[name="theme-color"]');if(meta){var rgb=ambientRGB(state.palette || ambientNeutral,ambientSettings()).split(",");meta.setAttribute("content","#"+rgb.map(function(v){return ("0"+Number(v).toString(16)).slice(-2);}).join(""));}
     }
   }
-  function readArtworkPalette(image){
+  // A URL is not sufficient: the same image is cropped differently on
+  // a portrait screen, a wide catalog and a full detail page.
+  function ambientCrop(sw,sh,width,height,fit,position){
+    if(!(sw>0 && sh>0))return null;
+    if(fit!=="cover" || !(width>0 && height>0))return [0,0,sw,sh];
+    var scale=Math.max(width/sw,height/sh),cw=Math.min(sw,width/scale),ch=Math.min(sh,height/scale);
+    var parts=String(position || "50% 50%").trim().split(/\s+/);
+    if(parts.length===1){if(/^(top|bottom)$/.test(parts[0]))parts=["50%",parts[0]];else parts.push("50%");}
+    if(/^(top|bottom)$/.test(parts[0]) || /^(left|right)$/.test(parts[1]))parts.reverse();
+    function offset(value){if(value==="right" || value==="bottom")return 1;if(value==="left" || value==="top")return 0;if(value==="center")return .5;var n=parseFloat(value);return Number.isFinite(n) && /%$/.test(value)?Math.max(0,Math.min(1,n/100)):.5;}
+    return [(sw-cw)*offset(parts[0]),(sh-ch)*offset(parts[1]),cw,ch];
+  }
+  function artworkCrop(image){
+    if(!image)return null;
+    var sw=image.naturalWidth || image.width,sh=image.naturalHeight || image.height;
+    var rect=image.getBoundingClientRect && image.getBoundingClientRect();
+    var style=rect && rect.width>0 && rect.height>0 && typeof getComputedStyle==="function"?getComputedStyle(image):null;
+    return ambientCrop(sw,sh,rect && rect.width,rect && rect.height,style && style.objectFit,style && style.objectPosition);
+  }
+  function ambientCropKey(url,crop){
+    if(!url)return "";
+    return url+"|"+(crop?crop.map(function(v){return Math.round(v/4)*4;}).join(":"):"natural");
+  }
+  function readArtworkPalette(image,crop){
     try{
       var canvas=document.createElement("canvas");canvas.width=72;canvas.height=48;
-      var context=canvas.getContext("2d");
-      if(!context)return null;
-      // Match the visible cover crop for artwork already mounted in the hero.
-      var sw=image.naturalWidth || image.width,sh=image.naturalHeight || image.height;
-      var rect=image.getBoundingClientRect && image.getBoundingClientRect(),sx=0,sy=0;
-      if(sw && sh && rect && rect.width>0 && rect.height>0){
-        var style=typeof getComputedStyle==="function"?getComputedStyle(image):null;
-        if(style && style.objectFit==="cover"){
-          var scale=Math.max(rect.width/sw,rect.height/sh),cw=rect.width/scale,ch=rect.height/scale;
-          var position=String(style.objectPosition || "50% 50%").split(/\s+/);
-          function offset(value){return value==="right" || value==="bottom"?1:value==="left" || value==="top"?0:parseFloat(value)/100 || 0;}
-          sx=(sw-cw)*offset(position[0]);sy=(sh-ch)*offset(position[1] || "50%");
-          sw=cw;sh=ch;
-        }
-      }
-      if(sw && sh)context.drawImage(image,sx,sy,sw,sh,0,0,72,48);
+      var context=canvas.getContext("2d");if(!context)return null;
+      crop=crop || artworkCrop(image);
+      if(crop)context.drawImage(image,crop[0],crop[1],crop[2],crop[3],0,0,72,48);
       else context.drawImage(image,0,0,72,48);
       return darkArtworkPalette(context.getImageData(0,0,72,48).data,72,48);
     }catch(error){return null;}
@@ -121,14 +131,14 @@
   }
   function sampleAmbient(scope,state){
     if(!ambientSettings() || !state.image || !state.url || state.pending || state.palette || (state.retryAfter || 0)>Date.now())return;
-    var record=cachedAmbient(state.url);
+    var record=cachedAmbient(state.key);
     function apply(palette){
       if(ambientStates.get(scope)!==state)return;
       state.pending=false;state.palette=palette || null;state.retryAfter=palette?0:Date.now()+60000;publishAmbient(scope,state);
     }
     if(record && record.palette){apply(record.palette);return;}
-    var palette=readArtworkPalette(state.image);
-    if(palette){rememberAmbient(state.url,palette);apply(palette);return;}
+    var palette=readArtworkPalette(state.image,state.crop);
+    if(palette){rememberAmbient(state.key,palette);apply(palette);return;}
     if(record){apply(null);return;}
     // Do not change the original image's CORS mode. At most two short
     // anonymous sampling attempts may be in flight, with a black fallback.
@@ -141,10 +151,10 @@
     function finish(palette){
       if(finished)return;
       finished=true;ambientJobs--;clearTimeout(timer);image.onload=image.onerror=null;
-      image.removeAttribute("src");rememberAmbient(state.url,palette);apply(palette);
+      image.removeAttribute("src");rememberAmbient(state.key,palette);apply(palette);
     }
     image.crossOrigin="anonymous";
-    image.onload=function(){finish(readArtworkPalette(image));};
+    image.onload=function(){finish(readArtworkPalette(image,state.crop));};
     image.onerror=function(){finish(null);};
     timer=setTimeout(function(){finish(null);},2500);
     image.src=state.url;
@@ -155,12 +165,12 @@
   function setAmbientArtwork(scope,image,isPoster,localOnly){
     if(!scope)return;
     image=ambientHeroImage(image,isPoster);
-    var url=image && (image.currentSrc || image.src) || "",state=ambientStates.get(scope);
-    if(!state || state.url!==url){
+    var url=image && (image.currentSrc || image.src) || "",crop=artworkCrop(image),key=ambientCropKey(url,crop),state=ambientStates.get(scope);
+    if(!state || state.key!==key){
       if(state && state.retryTimer)clearTimeout(state.retryTimer);
-      state={url:url,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
+      state={url:url,key:key,crop:crop,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
       ambientStates.set(scope,state);
-    }else state.image=image;
+    }else {state.image=image;state.crop=crop;}
     state.localOnly=!!localOnly;
     scope.classList.add("nflx-palette-scope");
     scope.classList.toggle("nflx-palette-local",state.localOnly);
@@ -179,7 +189,8 @@
     var state=owner && ambientStates.get(owner);
     if(state && state.localOnly)state=null;
     writeAmbient(document.body,state && state.palette || ambientNeutral);
-    if(state){publishAmbient(owner,state);sampleAmbient(owner,state);}
+    if(state){setAmbientArtwork(owner,state.image,false,state.localOnly);}
+    else {var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content","#000000");}
   }
   function refreshAmbientSettings(event){
     var key=event && (event.name || event.key);
@@ -187,7 +198,18 @@
     if(typeof document==="undefined")return;
     Array.from(document.querySelectorAll(".nflx-palette-scope")).forEach(function(scope){
       var state=ambientStates.get(scope);
-      if(state)publishAmbient(scope,state);
+      if(state){publishAmbient(scope,state);if(isDesignScreenActive(scope))sampleAmbient(scope,state);}
     });
     syncActiveAmbient();
+  }
+  var ambientResizeTimer=null;
+  function refreshAmbientGeometry(){
+    clearTimeout(ambientResizeTimer);
+    ambientResizeTimer=setTimeout(function(){
+      ambientResizeTimer=null;
+      Array.from(document.querySelectorAll(".activity--active .nflx-palette-scope,.activity--active.nflx-palette-scope")).forEach(function(scope){
+        var state=ambientStates.get(scope);
+        if(state && state.image)setAmbientArtwork(scope,state.image,false,state.localOnly);
+      });
+    },120);
   }

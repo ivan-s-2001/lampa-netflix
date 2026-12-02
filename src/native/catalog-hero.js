@@ -562,7 +562,7 @@
           }
           // A plugin can supply display-only metadata asynchronously for this preview.
           function addMetadata(value) {
-            if (dead || paused || serial !== version || value == null) return;
+            if (dead || paused || serial !== version || pending!==card || value == null) return;
             var element = value.jquery ? value[0] : value;
             if (element && element.nodeType === 1) {
               var copy = cloneCatalogMetadata(element);
@@ -582,22 +582,22 @@
           observeMetadataFit(tpl);
           observeLabels();
           layout();
-          extendCatalogPreview(tpl,data,data.source || object.source,function(){return !dead && !paused && serial === version;});
+          extendCatalogPreview(tpl,data,data.source || object.source,function(){return !dead && !paused && serial === version && pending===card;});
           // Add-on authors receive an isolated preview context; existing full
           // plugins still run unmodified when the user opens the real card.
-          Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open,addMetadata:addMetadata,isCurrent:function(){return !dead && !paused && serial === version;}});
+          Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open,addMetadata:addMetadata,isCurrent:function(){return !dead && !paused && serial === version && pending===card;}});
           if (feedLogosEnabled()) {
             var identity = feedLogoIdentity({data:data,source:object.source});
             if (identity) {
               var logoReady = function(){};
               getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
-              if (!url || dead || paused || serial !== version || !feedLogosEnabled()) { logoReady(); return; }
+              if (!url || dead || paused || serial !== version || pending!==card || !feedLogosEnabled()) { logoReady(); return; }
               var heading = tpl.querySelector(".full-start-new__title");
               if (!heading || heading.querySelector("img,svg") || heading.classList.contains("hide")) { logoReady(); return; }
               var logo = document.createElement("img");
               logo.alt = title;
               logo.onload = function () {
-                if (!dead && !paused && serial === version && feedLogosEnabled() && !heading.querySelector("img,svg") && tpl.contains(heading)) {
+                if (!dead && !paused && serial === version && pending===card && feedLogosEnabled() && !heading.querySelector("img,svg") && tpl.contains(heading)) {
                   heading.replaceChildren(logo);
                   heading.classList.add("nflx-catalog-hero__logo");
                 }
@@ -622,6 +622,8 @@
           // Cancel obsolete artwork before the debounce expires; keep the
           // visible image until the next selection is ready.
           if(!initialGate && selected && selected!==card){retryArtwork=stopArtwork() || retryArtwork;}
+          // In-flight passive data must not decorate the old hero once a
+          // different card has acquired focus. Selection itself stays native.
           if(selected && cardOwners.get(selected)!==cardOwners.get(card))delay=0;
           timer = setTimeout(function () {
             timer=null;

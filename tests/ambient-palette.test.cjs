@@ -81,3 +81,11 @@ test('dark edge stays dark but nearby actual image colors contribute',()=>{
   assert.ok(p.left[2][2]>0);assert.ok(p.left[2][2]>p.left[2][0]);
   assert.ok(p.left[2][2]<p.bottom[2][2]+40);
 });
+
+test('same image uses different cache keys for portrait and landscape crops',()=>{
+  const c=fixture(),wide=c.ambientCrop(1920,1080,1280,720,'cover','top right'),narrow=c.ambientCrop(1920,1080,600,900,'cover','top right');
+  assert.deepEqual(Array.from(wide),[0,0,1920,1080]);
+  assert.deepEqual(Array.from(narrow),[1200,0,720,1080]);
+  assert.notEqual(c.ambientCropKey('image',wide),c.ambientCropKey('image',narrow));
+  assert.deepEqual(Array.from(c.ambientCrop(1920,1080,600,900,'cover','center')),[600,0,720,1080]);
+});

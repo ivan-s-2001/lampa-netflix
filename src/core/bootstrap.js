@@ -75,6 +75,7 @@
       }
     });
     if(Lampa.Storage.listener && Lampa.Storage.listener.follow)Lampa.Storage.listener.follow("change",refreshAmbientSettings);
+    if(window.addEventListener)window.addEventListener("resize",refreshAmbientGeometry);
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cC());
     }), Lampa.Listener.follow("activity", function (d0) {

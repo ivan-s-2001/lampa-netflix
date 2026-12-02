@@ -94,13 +94,16 @@
     }
   }
   function catalogHasVisibleContent(node) {
-    return !!node && !node.hidden && !node.classList.contains("hide") &&
-      (!!String(node.textContent || "").trim() || node.matches("img,svg") || !!node.querySelector("img,svg"));
+    if(!node || node.hidden || node.classList.contains("hide"))return false;
+    if(node.matches("img,svg"))return true;
+    // Hidden rating placeholders must not keep an otherwise empty row visible.
+    if(node.childNodes){return Array.from(node.childNodes).some(function(child){return child.nodeType===3?!!String(child.textContent || "").trim():child.nodeType===1 && catalogHasVisibleContent(child);});}
+    return !!String(node.textContent || "").trim() || !!node.querySelector("img,svg");
   }
   function refreshCatalogMetadataVisibility(tpl) {
     var meta = tpl.querySelector(".nflx-catalog-hero__addon-meta");
     if (meta) {
-      var hidden = !Array.from(meta.children).some(function (group) { return group.childElementCount > 0; });
+      var hidden = !Array.from(meta.children).some(catalogHasVisibleContent);
       if (meta.hidden !== hidden) meta.hidden = hidden;
     }
   }

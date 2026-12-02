@@ -56,3 +56,11 @@ test('partial detail snapshot does not discard known catalog year',()=>{
   c.applyCatalogFullMetadata(tpl,key);
   assert.ok(nodes.includes(year));
 });
+
+test('hidden rating children never keep a metadata group visible',()=>{
+  const c=fixture();
+  function node(children=[],hidden=false){return {nodeType:1,hidden,classList:{contains:()=>false},matches:()=>false,childNodes:children};}
+  const label={nodeType:3,textContent:'0.0'};
+  assert.equal(c.catalogHasVisibleContent(node([node([label],true)])),false);
+  assert.equal(c.catalogHasVisibleContent(node([node([label])])),true);
+});

@@ -4383,25 +4383,35 @@
       var meta=document.querySelector('meta[name="theme-color"]');if(meta){var rgb=ambientRGB(state.palette || ambientNeutral,ambientSettings()).split(",");meta.setAttribute("content","#"+rgb.map(function(v){return ("0"+Number(v).toString(16)).slice(-2);}).join(""));}
     }
   }
-  function readArtworkPalette(image){
+  // A URL is not sufficient: the same image is cropped differently on
+  // a portrait screen, a wide catalog and a full detail page.
+  function ambientCrop(sw,sh,width,height,fit,position){
+    if(!(sw>0 && sh>0))return null;
+    if(fit!=="cover" || !(width>0 && height>0))return [0,0,sw,sh];
+    var scale=Math.max(width/sw,height/sh),cw=Math.min(sw,width/scale),ch=Math.min(sh,height/scale);
+    var parts=String(position || "50% 50%").trim().split(/\s+/);
+    if(parts.length===1){if(/^(top|bottom)$/.test(parts[0]))parts=["50%",parts[0]];else parts.push("50%");}
+    if(/^(top|bottom)$/.test(parts[0]) || /^(left|right)$/.test(parts[1]))parts.reverse();
+    function offset(value){if(value==="right" || value==="bottom")return 1;if(value==="left" || value==="top")return 0;if(value==="center")return .5;var n=parseFloat(value);return Number.isFinite(n) && /%$/.test(value)?Math.max(0,Math.min(1,n/100)):.5;}
+    return [(sw-cw)*offset(parts[0]),(sh-ch)*offset(parts[1]),cw,ch];
+  }
+  function artworkCrop(image){
+    if(!image)return null;
+    var sw=image.naturalWidth || image.width,sh=image.naturalHeight || image.height;
+    var rect=image.getBoundingClientRect && image.getBoundingClientRect();
+    var style=rect && rect.width>0 && rect.height>0 && typeof getComputedStyle==="function"?getComputedStyle(image):null;
+    return ambientCrop(sw,sh,rect && rect.width,rect && rect.height,style && style.objectFit,style && style.objectPosition);
+  }
+  function ambientCropKey(url,crop){
+    if(!url)return "";
+    return url+"|"+(crop?crop.map(function(v){return Math.round(v/4)*4;}).join(":"):"natural");
+  }
+  function readArtworkPalette(image,crop){
     try{
       var canvas=document.createElement("canvas");canvas.width=72;canvas.height=48;
-      var context=canvas.getContext("2d");
-      if(!context)return null;
-      // Match the visible cover crop for artwork already mounted in the hero.
-      var sw=image.naturalWidth || image.width,sh=image.naturalHeight || image.height;
-      var rect=image.getBoundingClientRect && image.getBoundingClientRect(),sx=0,sy=0;
-      if(sw && sh && rect && rect.width>0 && rect.height>0){
-        var style=typeof getComputedStyle==="function"?getComputedStyle(image):null;
-        if(style && style.objectFit==="cover"){
-          var scale=Math.max(rect.width/sw,rect.height/sh),cw=rect.width/scale,ch=rect.height/scale;
-          var position=String(style.objectPosition || "50% 50%").split(/\s+/);
-          function offset(value){return value==="right" || value==="bottom"?1:value==="left" || value==="top"?0:parseFloat(value)/100 || 0;}
-          sx=(sw-cw)*offset(position[0]);sy=(sh-ch)*offset(position[1] || "50%");
-          sw=cw;sh=ch;
-        }
-      }
-      if(sw && sh)context.drawImage(image,sx,sy,sw,sh,0,0,72,48);
+      var context=canvas.getContext("2d");if(!context)return null;
+      crop=crop || artworkCrop(image);
+      if(crop)context.drawImage(image,crop[0],crop[1],crop[2],crop[3],0,0,72,48);
       else context.drawImage(image,0,0,72,48);
       return darkArtworkPalette(context.getImageData(0,0,72,48).data,72,48);
     }catch(error){return null;}
@@ -4419,14 +4429,14 @@
   }
   function sampleAmbient(scope,state){
     if(!ambientSettings() || !state.image || !state.url || state.pending || state.palette || (state.retryAfter || 0)>Date.now())return;
-    var record=cachedAmbient(state.url);
+    var record=cachedAmbient(state.key);
     function apply(palette){
       if(ambientStates.get(scope)!==state)return;
       state.pending=false;state.palette=palette || null;state.retryAfter=palette?0:Date.now()+60000;publishAmbient(scope,state);
     }
     if(record && record.palette){apply(record.palette);return;}
-    var palette=readArtworkPalette(state.image);
-    if(palette){rememberAmbient(state.url,palette);apply(palette);return;}
+    var palette=readArtworkPalette(state.image,state.crop);
+    if(palette){rememberAmbient(state.key,palette);apply(palette);return;}
     if(record){apply(null);return;}
     // Do not change the original image's CORS mode. At most two short
     // anonymous sampling attempts may be in flight, with a black fallback.
@@ -4439,10 +4449,10 @@
     function finish(palette){
       if(finished)return;
       finished=true;ambientJobs--;clearTimeout(timer);image.onload=image.onerror=null;
-      image.removeAttribute("src");rememberAmbient(state.url,palette);apply(palette);
+      image.removeAttribute("src");rememberAmbient(state.key,palette);apply(palette);
     }
     image.crossOrigin="anonymous";
-    image.onload=function(){finish(readArtworkPalette(image));};
+    image.onload=function(){finish(readArtworkPalette(image,state.crop));};
     image.onerror=function(){finish(null);};
     timer=setTimeout(function(){finish(null);},2500);
     image.src=state.url;
@@ -4453,12 +4463,12 @@
   function setAmbientArtwork(scope,image,isPoster,localOnly){
     if(!scope)return;
     image=ambientHeroImage(image,isPoster);
-    var url=image && (image.currentSrc || image.src) || "",state=ambientStates.get(scope);
-    if(!state || state.url!==url){
+    var url=image && (image.currentSrc || image.src) || "",crop=artworkCrop(image),key=ambientCropKey(url,crop),state=ambientStates.get(scope);
+    if(!state || state.key!==key){
       if(state && state.retryTimer)clearTimeout(state.retryTimer);
-      state={url:url,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
+      state={url:url,key:key,crop:crop,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
       ambientStates.set(scope,state);
-    }else state.image=image;
+    }else {state.image=image;state.crop=crop;}
     state.localOnly=!!localOnly;
     scope.classList.add("nflx-palette-scope");
     scope.classList.toggle("nflx-palette-local",state.localOnly);
@@ -4477,7 +4487,8 @@
     var state=owner && ambientStates.get(owner);
     if(state && state.localOnly)state=null;
     writeAmbient(document.body,state && state.palette || ambientNeutral);
-    if(state){publishAmbient(owner,state);sampleAmbient(owner,state);}
+    if(state){setAmbientArtwork(owner,state.image,false,state.localOnly);}
+    else {var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content","#000000");}
   }
   function refreshAmbientSettings(event){
     var key=event && (event.name || event.key);
@@ -4485,9 +4496,20 @@
     if(typeof document==="undefined")return;
     Array.from(document.querySelectorAll(".nflx-palette-scope")).forEach(function(scope){
       var state=ambientStates.get(scope);
-      if(state)publishAmbient(scope,state);
+      if(state){publishAmbient(scope,state);if(isDesignScreenActive(scope))sampleAmbient(scope,state);}
     });
     syncActiveAmbient();
+  }
+  var ambientResizeTimer=null;
+  function refreshAmbientGeometry(){
+    clearTimeout(ambientResizeTimer);
+    ambientResizeTimer=setTimeout(function(){
+      ambientResizeTimer=null;
+      Array.from(document.querySelectorAll(".activity--active .nflx-palette-scope,.activity--active.nflx-palette-scope")).forEach(function(scope){
+        var state=ambientStates.get(scope);
+        if(state && state.image)setAmbientArtwork(scope,state.image,false,state.localOnly);
+      });
+    },120);
   }
   // Generate scoped related-title selectors from the same catalog rules.
   // Derive responsive rules as well as base rules from the actual catalog.
@@ -5192,7 +5214,7 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person {background:transparent;color:inherit;border-radius:var(--nflx-radius-panel)}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__name,body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__role {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__role {font-size:.85em;margin-top:.3em;color:#b5b5b5}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person.hover {outline:var(--nflx-focus-width) solid var(--nflx-color-selected,#fff);outline-offset:var(--nflx-focus-offset);background:#242424;color:var(--nflx-color-text,#fff)}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person.hover {outline:var(--nflx-focus-width) solid var(--nflx-color-selected,#fff);outline-offset:var(--nflx-focus-offset);background:var(--nflx-color-control);color:var(--nflx-color-text,#fff)}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__photo {border-radius:var(--nflx-radius-control)}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode--small {width:calc(168 * var(--nflx-page-dp))}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode.nflx-episode-tile {position:relative;overflow:visible;border-radius:var(--nflx-radius-panel)}",
@@ -5202,7 +5224,7 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode.nflx-episode-tile .full-episode__date {display:block;font-size:calc(10 * var(--nflx-page-dp));line-height:1.3;color:#eee;margin:calc(3 * var(--nflx-page-dp)) 0 0;text-shadow:0 1px 3px #000}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes > .items-line__body {flex:none;margin-top:auto}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes > .nflx-section-preview {flex:none}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add.focus {background:#262626;color:var(--nflx-color-text,#fff);outline-offset:0}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add.focus {background:var(--nflx-color-raised);color:var(--nflx-color-text,#fff);outline-offset:0}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) > .items-line__head > .nflx-detail-section-heading {display:flex!important;flex-direction:column;align-items:flex-start;gap:calc(5 * var(--nflx-page-dp));min-width:0;max-width:100%;height:auto;max-height:none;flex:1 1 auto;margin:0;white-space:normal;overflow:visible!important}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .nflx-detail-section-owner {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:100%;font-size:var(--nflx-font-hero);font-weight:600;line-height:1.24;color:var(--nflx-color-text,#fff);letter-spacing:-.02em}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page:not(.nflx-detail-page--cards) .items-line__title.nflx-detail-section-label {display:block!important;visibility:visible!important;opacity:1!important;flex:none;width:auto;height:auto;min-height:1.4em;max-height:none;max-width:100%;margin:0;padding:0;overflow:visible!important;white-space:normal;font-size:var(--nflx-font-row);line-height:1.4;font-weight:500;letter-spacing:normal;color:#b5b5b5}",
@@ -5238,13 +5260,13 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .nflx-descr-facts-scroll .scroll__content {padding:var(--nflx-space-12) calc(3 * var(--nflx-page-dp));box-sizing:border-box}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details {display:flex;flex-flow:row nowrap;flex:none;align-items:stretch;gap:var(--nflx-space-16);width:max-content;max-width:none;margin:0;padding:0;border:0}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details > .full-descr__info {flex:0 0 auto;justify-content:flex-start;width:calc(230 * var(--nflx-page-dp));max-width:75vw;min-height:calc(96 * var(--nflx-page-dp));padding:var(--nflx-space-12);border-radius:var(--nflx-radius-control);box-sizing:border-box;outline:var(--nflx-focus-width) solid transparent;outline-offset:0}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info:focus-visible {outline-color:#fff;background:#242424}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info:focus-visible {outline-color:#fff;background:var(--nflx-color-control)}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group {gap:calc(18 * var(--nflx-page-dp))}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group > .nflx-detail-page {min-height:0;padding:0;flex:none;background:transparent!important}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group > .nflx-detail-page .nflx-detail-section-owner,body.nflx--detail .nflx-native-root .nflx-detail-group .nflx-section-preview {display:none!important}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group > .nflx-detail-page > .items-line__head {margin-bottom:var(--nflx-space-8)}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group .register {width:calc(180 * var(--nflx-page-dp));min-height:calc(100 * var(--nflx-page-dp));flex:none;border-radius:var(--nflx-radius-panel);font-size:var(--nflx-font-body);background:#1b1b1b}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-group .register.focus {outline:var(--nflx-focus-width) solid var(--nflx-color-selected,#fff);outline-offset:var(--nflx-focus-offset);background:#303030;color:var(--nflx-color-text,#fff)}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-group .register.focus {outline:var(--nflx-focus-width) solid var(--nflx-color-selected,#fff);outline-offset:var(--nflx-focus-offset);background:var(--nflx-color-hover);color:var(--nflx-color-text,#fff)}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group .register {min-width:0;box-sizing:border-box;padding:var(--nflx-space-16);height:calc(110 * var(--nflx-page-dp))}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group .register__name {max-width:none;min-width:0;white-space:normal;overflow:visible;font-size:var(--nflx-font-body);line-height:1.35}",
       "body.nflx--detail .nflx-native-root .nflx-detail-group .register__chart {position:absolute;right:calc(12 * var(--nflx-page-dp));bottom:calc(16 * var(--nflx-page-dp));float:none;height:calc(36 * var(--nflx-page-dp));padding:0}",
@@ -6951,13 +6973,16 @@
     }
   }
   function catalogHasVisibleContent(node) {
-    return !!node && !node.hidden && !node.classList.contains("hide") &&
-      (!!String(node.textContent || "").trim() || node.matches("img,svg") || !!node.querySelector("img,svg"));
+    if(!node || node.hidden || node.classList.contains("hide"))return false;
+    if(node.matches("img,svg"))return true;
+    // Hidden rating placeholders must not keep an otherwise empty row visible.
+    if(node.childNodes){return Array.from(node.childNodes).some(function(child){return child.nodeType===3?!!String(child.textContent || "").trim():child.nodeType===1 && catalogHasVisibleContent(child);});}
+    return !!String(node.textContent || "").trim() || !!node.querySelector("img,svg");
   }
   function refreshCatalogMetadataVisibility(tpl) {
     var meta = tpl.querySelector(".nflx-catalog-hero__addon-meta");
     if (meta) {
-      var hidden = !Array.from(meta.children).some(function (group) { return group.childElementCount > 0; });
+      var hidden = !Array.from(meta.children).some(catalogHasVisibleContent);
       if (meta.hidden !== hidden) meta.hidden = hidden;
     }
   }
@@ -7793,7 +7818,7 @@
           }
           // A plugin can supply display-only metadata asynchronously for this preview.
           function addMetadata(value) {
-            if (dead || paused || serial !== version || value == null) return;
+            if (dead || paused || serial !== version || pending!==card || value == null) return;
             var element = value.jquery ? value[0] : value;
             if (element && element.nodeType === 1) {
               var copy = cloneCatalogMetadata(element);
@@ -7813,22 +7838,22 @@
           observeMetadataFit(tpl);
           observeLabels();
           layout();
-          extendCatalogPreview(tpl,data,data.source || object.source,function(){return !dead && !paused && serial === version;});
+          extendCatalogPreview(tpl,data,data.source || object.source,function(){return !dead && !paused && serial === version && pending===card;});
           // Add-on authors receive an isolated preview context; existing full
           // plugins still run unmodified when the user opens the real card.
-          Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open,addMetadata:addMetadata,isCurrent:function(){return !dead && !paused && serial === version;}});
+          Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open,addMetadata:addMetadata,isCurrent:function(){return !dead && !paused && serial === version && pending===card;}});
           if (feedLogosEnabled()) {
             var identity = feedLogoIdentity({data:data,source:object.source});
             if (identity) {
               var logoReady = function(){};
               getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
-              if (!url || dead || paused || serial !== version || !feedLogosEnabled()) { logoReady(); return; }
+              if (!url || dead || paused || serial !== version || pending!==card || !feedLogosEnabled()) { logoReady(); return; }
               var heading = tpl.querySelector(".full-start-new__title");
               if (!heading || heading.querySelector("img,svg") || heading.classList.contains("hide")) { logoReady(); return; }
               var logo = document.createElement("img");
               logo.alt = title;
               logo.onload = function () {
-                if (!dead && !paused && serial === version && feedLogosEnabled() && !heading.querySelector("img,svg") && tpl.contains(heading)) {
+                if (!dead && !paused && serial === version && pending===card && feedLogosEnabled() && !heading.querySelector("img,svg") && tpl.contains(heading)) {
                   heading.replaceChildren(logo);
                   heading.classList.add("nflx-catalog-hero__logo");
                 }
@@ -7853,6 +7878,8 @@
           // Cancel obsolete artwork before the debounce expires; keep the
           // visible image until the next selection is ready.
           if(!initialGate && selected && selected!==card){retryArtwork=stopArtwork() || retryArtwork;}
+          // In-flight passive data must not decorate the old hero once a
+          // different card has acquired focus. Selection itself stays native.
           if(selected && cardOwners.get(selected)!==cardOwners.get(card))delay=0;
           timer = setTimeout(function () {
             timer=null;
@@ -9022,6 +9049,7 @@
       }
     });
     if(Lampa.Storage.listener && Lampa.Storage.listener.follow)Lampa.Storage.listener.follow("change",refreshAmbientSettings);
+    if(window.addEventListener)window.addEventListener("resize",refreshAmbientGeometry);
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cC());
     }), Lampa.Listener.follow("activity", function (d0) {
