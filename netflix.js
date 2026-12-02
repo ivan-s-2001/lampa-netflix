@@ -4540,14 +4540,27 @@
     });
   }
   // Generate scoped related-title selectors from the same catalog rules.
+  // Derive responsive rules as well as base rules from the actual catalog.
   function catalogScopedStyles(rules) {
     var scope="body.nflx--detail .nflx-native-root .nflx-related-scope";
-    var tokens=rules.find(function(rule){return rule.indexOf("body.nflx--catalog {--nflx-catalog-dp:")===0;});
-    if(!tokens)return rules;
-    var shared=[scope+" "+tokens.slice(tokens.indexOf("{"))];
+    var shared=[];
+    function adapt(rule){
+      if(rule.indexOf("body.nflx--catalog ")!==0)return "";
+      var tokens=rule.indexOf("body.nflx--catalog {")===0;
+      if(!tokens && !/\.nflx-catalog-hero(?:\b|__)|\.nflx-uniform-rail\b|\.card \.card__|\.card\.focus|\.card\.hover/.test(rule))return "";
+      if(rule.indexOf(".nflx-catalog-preparing")>=0)return "";
+      if(rule.indexOf(".nflx-catalog-scene")>=0 && rule.indexOf(".nflx-catalog-scene > .nflx-catalog-hero__art")<0)return "";
+      if(tokens)return scope+" "+rule.slice(rule.indexOf("{"));
+      return rule.split("body.nflx--catalog .nflx-catalog-scene").join(scope).split("body.nflx--catalog .nflx-uniform-rail").join(scope+".nflx-uniform-rail").split("body.nflx--catalog ").join(scope+" ");
+    }
     rules.forEach(function(rule){
-      if(rule.indexOf("body.nflx--catalog ")!==0 || !/\.nflx-catalog-hero\b|\.nflx-uniform-rail\b|\.card \.card__|\.card\.focus|\.card\.hover/.test(rule) || rule.indexOf(".nflx-catalog-scene")>=0 && rule.indexOf(".nflx-catalog-scene > .nflx-catalog-hero__art")<0 || rule.indexOf(".nflx-catalog-preparing")>=0)return;
-      shared.push(rule.split("body.nflx--catalog .nflx-catalog-scene").join(scope).split("body.nflx--catalog .nflx-uniform-rail").join(scope+".nflx-uniform-rail").split("body.nflx--catalog ").join(scope+" "));
+      if(rule.indexOf("@media")===0){
+        var at=rule.indexOf("{"),body=rule.slice(at+1,-1);
+        var adapted=(body.match(/[^{}]+\{[^{}]*\}/g)||[]).map(adapt).filter(Boolean);
+        if(adapted.length)shared.push(rule.slice(0,at+1)+adapted.join("")+"}");
+      }else{
+        var adapted=adapt(rule);if(adapted)shared.push(adapted);
+      }
     });
     var index=rules.indexOf("/* NFLX_SHARED_CATALOG_SCOPE */");
     if(index>=0)rules.splice.apply(rules,[index,1].concat(shared));
@@ -4981,9 +4994,6 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__photo {width:100%;height:auto;aspect-ratio:2/3;border-radius:calc(8 * var(--nflx-page-dp));overflow:hidden;background:#141414}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__photo img {width:100%;height:100%;object-fit:cover}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__name {font-size:1em;font-weight:600;line-height:1.3}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--cards .mapping--line > .card:not(.card--wide):not(.card--collection) {width:calc(112 * var(--nflx-page-dp));flex:0 0 auto;padding:0;box-sizing:border-box}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--cards .card__view {border-radius:calc(8 * var(--nflx-page-dp))}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--cards .card__title {font-size:.9em;line-height:1.3}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview {position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(7 * var(--nflx-page-dp));padding:calc(12 * var(--nflx-page-dp)) var(--nflx-page-inset);min-height:calc(132 * var(--nflx-page-dp));max-width:100%;isolation:isolate;overflow:hidden;margin:0 0 calc(10 * var(--nflx-page-dp));pointer-events:none}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview[hidden] {display:none!important}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview > *:not(.nflx-section-preview__art) {position:relative;max-width:72%;z-index:1}",
@@ -4993,10 +5003,9 @@
       "body.nflx--detail .nflx-native-root .nflx-section-preview__title {font-size:calc(24 * var(--nflx-page-dp));font-weight:650;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview__meta {font-size:.93em;color:#bcbcbc;line-height:1.4}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview__text {font-size:1em;line-height:1.45;color:#d7d7d7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--cards .nflx-section-preview {min-height:calc(164 * var(--nflx-page-dp))}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:calc(146 * var(--nflx-page-dp))}",
-      "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page {--nflx-page-dp:1px;--nflx-page-inset:16px;padding-top:calc(var(--nflx-detail-top-inset,4em) + 16px)}body.nflx--detail .nflx-native-root .nflx-detail-page > .items-line__head .items-line__title {font-size:23px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__text {font-size:16px}body.nflx--detail .nflx-native-root .nflx-section-preview > *:not(.nflx-section-preview__art) {max-width:100%}body.nflx--detail .nflx-native-root .nflx-section-preview__art {opacity:.35;width:75%}body.nflx--detail .nflx-native-root .nflx-section-preview__title {font-size:20px}body.nflx--detail .nflx-native-root .nflx-detail-page--cards .mapping--line > .card:not(.card--wide):not(.card--collection) {width:clamp(104px,31vw,150px)}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode--small {width:clamp(164px,54vw,250px)}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person {width:clamp(100px,29vw,140px)}}",
-      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page {--nflx-page-dp:.85px;--nflx-page-inset:20px}body.nflx--detail .nflx-native-root .nflx-section-preview {min-height:90px;padding-top:6px;padding-bottom:6px}body.nflx--detail .nflx-native-root .nflx-detail-page--cards .nflx-section-preview {min-height:110px}body.nflx--detail .nflx-native-root .nflx-section-preview__text {-webkit-line-clamp:2}}",
+      "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page {--nflx-page-dp:1px;--nflx-page-inset:16px;padding-top:calc(var(--nflx-detail-top-inset,4em) + 16px)}body.nflx--detail .nflx-native-root .nflx-detail-page > .items-line__head .items-line__title {font-size:23px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__text {font-size:16px}body.nflx--detail .nflx-native-root .nflx-section-preview > *:not(.nflx-section-preview__art) {max-width:100%}body.nflx--detail .nflx-native-root .nflx-section-preview__art {opacity:.35;width:75%}body.nflx--detail .nflx-native-root .nflx-section-preview__title {font-size:20px}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode--small {width:clamp(164px,54vw,250px)}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person {width:clamp(100px,29vw,140px)}}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page {--nflx-page-dp:.85px;--nflx-page-inset:20px}body.nflx--detail .nflx-native-root .nflx-section-preview {min-height:90px;padding-top:6px;padding-bottom:6px}body.nflx--detail .nflx-native-root .nflx-section-preview__text {-webkit-line-clamp:2}}",
       "/* NFLX_SHARED_CATALOG_SCOPE */",
       "body.nflx--detail .nflx-native-root .nflx-related-scope.nflx-detail-page {min-height:var(--nflx-page-height);padding-top:calc(var(--nflx-detail-top-inset,4em) + 10 * var(--nflx-catalog-dp));overflow:hidden;background:#000!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
@@ -5038,8 +5047,8 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review__text {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:calc(12 * var(--nflx-page-dp));line-height:1.4}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review.focus,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add.focus {background:#262626;color:#fff;outline-offset:0}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review__footer {margin-top:auto}",
-      "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-related-scope {--nflx-catalog-dp:1px;--nflx-screen-inset:16px;--nflx-poster-width:clamp(112px,32vw,160px);--nflx-wide-width:clamp(170px,55vw,250px);--nflx-poster-radius:8px;--nflx-logo-max:80px;--nflx-meta-size:13px}body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {height:clamp(200px,70vw,360px)}body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero .full-start-new {padding-right:16px}body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero .full-start-new__body {width:90%}body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero .full-start-new__title {font-size:clamp(19px,5vw,25px)}body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero__art {width:100%}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__left {display:flex;flex-direction:column;gap:12px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details {width:100%}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview {height:auto;display:flex;flex-direction:column;gap:8px}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview__art {height:auto;aspect-ratio:16/9}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview__text {-webkit-line-clamp:3}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview {grid-template-columns:108px minmax(0,1fr);height:170px}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview__title {font-size:21px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:200px;max-height:none}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add {width:clamp(210px,70vw,280px)}}",
-      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {height:48vh}body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero .full-start-new__body {width:75%}body.nflx--detail .nflx-native-root .nflx-related-scope .nflx-catalog-hero__overview {--nflx-overview-lines:2}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview,body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview {height:120px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:110px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview__text {-webkit-line-clamp:3}}",
+      "@media(max-width:760px){body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__left {display:flex;flex-direction:column;gap:12px}body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__details {width:100%}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview {height:auto;display:flex;flex-direction:column;gap:8px}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview__art {height:auto;aspect-ratio:16/9}body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview__text {-webkit-line-clamp:3}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview {grid-template-columns:108px minmax(0,1fr);height:170px}body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview__title {font-size:21px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:200px;max-height:none}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add {width:clamp(210px,70vw,280px)}}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .nflx-section-preview,body.nflx--detail .nflx-native-root .nflx-detail-page--persons .nflx-section-preview {height:120px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:110px}body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview__text {-webkit-line-clamp:3}}",
       "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity:not(.activity--active) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
@@ -6287,7 +6296,7 @@
   // Shared catalog hero controller; embedded rows preserve their native
   // horizontal Scroll and do not reserve height on the parent activity.
   function attachCatalogHero(comp,object,name,embedded) {
-    if(!comp || !comp.use || !comp.scroll || !comp.scroll.render)return comp;
+    if(!comp || !comp.use || !comp.scroll || !comp.scroll.render || !embedded && !comp.scroll.minus)return comp;
         var hero = document.createElement("section");
         hero.className = "nflx-catalog-hero";
         hero.hidden = true;
