@@ -4968,6 +4968,28 @@
       "@media(max-width:760px) and (orientation:portrait){body.nflx--catalog:not(.nflx--catalog-grid) .nflx-catalog-hero + .scroll {--nflx-rail-poster-height:min(calc(var(--nflx-poster-width) * 1.5),max(40px,calc(var(--nflx-catalog-available,100vh) - clamp(200px,70vw,360px) - 120 * var(--nflx-catalog-dp))))}}",
       "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--catalog:not(.nflx--catalog-grid) .nflx-catalog-hero + .scroll {--nflx-rail-poster-height:min(calc(var(--nflx-poster-width) * 1.5),max(40px,calc(var(--nflx-catalog-available,100vh) - 48vh - 120 * var(--nflx-catalog-dp))))}}",
       "@media(prefers-reduced-motion:reduce){body.nflx--catalog .nflx-catalog-hero__art img {transition:none!important}}",
+      "/* Nuvio ModernHomeContent: separate media, metadata and rows layers.",
+      "   Row title line height 24dp + title bottom spacing 14dp = 38dp overlap.",
+      "   Preserve the black scene while keeping the overlapping scroll transparent. */",
+      "body.nflx--catalog .nflx-catalog-scene {position:relative;isolation:isolate;background:#000;overflow:hidden}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero {overflow:visible;isolation:isolate;clip-path:none}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero > .nflx-catalog-hero__art {top:0;bottom:auto;height:calc(100% + 38 * var(--nflx-catalog-dp));width:72%;right:calc(-56 * var(--nflx-catalog-dp));overflow:hidden}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero > .full-start-new {position:relative;z-index:0;height:100%;overflow:hidden}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll {position:relative;z-index:1;background:transparent!important;mask-image:none;-webkit-mask-image:none}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll > .scroll__content,body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll > .scroll__content > .scroll__body {background:transparent}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll .items-line__head {position:relative;z-index:1}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero .nflx-catalog-hero__art::after {background:linear-gradient(to bottom,transparent 82%,rgba(0,0,0,.25) 89.2%,rgba(0,0,0,.65) 95.5%,#000 100%),linear-gradient(to right,#000 0%,rgba(0,0,0,.86) 9.9%,rgba(0,0,0,.56) 20.7%,rgba(0,0,0,.16) 34.2%,transparent 45%)}",
+      "@media(min-width:761px) and (min-height:501px){",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero {height:calc(var(--nflx-catalog-available,100vh) - var(--nflx-catalog-screen-height,100vh) * .52)}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero > .nflx-catalog-hero__art {height:calc(var(--nflx-catalog-screen-height,100vh) * .48 + 38 * var(--nflx-catalog-dp))}",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero + .scroll {--nflx-rail-poster-height:min(calc(var(--nflx-poster-width) * 1.5),max(40px,calc(var(--nflx-catalog-screen-height,100vh) * .52 - 120 * var(--nflx-catalog-dp))))}",
+      "}",
+      "@media(max-width:760px) and (orientation:portrait){",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero > .nflx-catalog-hero__art {right:0;height:calc(100% + 38 * var(--nflx-catalog-dp))}",
+      "}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){",
+      "body.nflx--catalog .nflx-catalog-scene > .nflx-catalog-hero > .nflx-catalog-hero__art {right:0;height:calc(100% + 24 * var(--nflx-catalog-dp))}",
+      "}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5619,6 +5641,9 @@
           var head = document.querySelector(".head"), nav = document.querySelector(".navigation-bar");
           var available = window.innerHeight - (head ? head.getBoundingClientRect().height : 0) - (nav && window.innerHeight >= window.innerWidth ? nav.getBoundingClientRect().height : 0);
           root.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
+          // The screen-coordinate backdrop and the catalog reservation are
+          // deliberately separate. Nuvio adds title line height + 14 dp.
+          root.style.setProperty("--nflx-catalog-screen-height",window.innerHeight + "px");
           hero.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
           if (Lampa.Layer && Lampa.Layer.update) Lampa.Layer.update(root);
         }
@@ -5627,6 +5652,7 @@
           if (!root || !port || hero.parentNode) return;
           // Do not override an existing explorer or other plugin's height reservation.
           if (port.mheight) return;
+          root.classList.add("nflx-catalog-scene");
           root.insertBefore(hero,port.parentNode === root ? port : root.firstChild);
           comp.scroll.minus(hero);
         }
