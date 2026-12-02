@@ -5047,10 +5047,6 @@
       ".nflx-season-screen .season-episode__img {border-radius:var(--nflx-poster-radius)}",
       ".nflx-season-screen .season-episode.focus,.nflx-season-screen .season-info.focus {background:#171717!important}",
       "@media(max-width:760px){.nflx-season-screen .nflx-season-scene > .nflx-catalog-hero__art {width:100%;height:100%}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new {padding-top:32vw}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__body {width:100%}.nflx-season-screen .season-episode__img {width:clamp(96px,34vw,180px)}.nflx-season-screen .season-episode__title {font-size:14px}.nflx-season-screen .season-episode__head,.nflx-season-screen .season-episode__footer {flex-wrap:wrap;gap:4px}.nflx-season-screen .season-episode__time,.nflx-season-screen .season-episode__quality {padding-left:0}.nflx-season-screen .season-episode__info {flex-wrap:wrap}.nflx-season-screen .season-episode__body {padding:5px 3px 5px 0}}",
-      "body.nflx--seasons .wrap__left {display:none!important;width:0!important;margin:0!important}",
-      "body.nflx--seasons .wrap__content {transform:none!important}",
-      "body.nflx--seasons .head__menu-icon {display:none!important}",
-      "body.nflx--seasons .head .nflx-headnav {display:flex;margin-left:0;margin-right:.6em}",
       "body.nflx-unified-shell .nflx-season-screen > .nflx-season-scene.nflx-catalog-scene {position:relative;margin:0;flex:none;z-index:2;--nflx-overview-lines:3;background:#000;overflow:hidden}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:clamp(128px,26vh,360px);height:auto;display:flex;align-items:flex-end}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new {padding-top:calc(10 * var(--nflx-catalog-dp));padding-bottom:calc(8 * var(--nflx-catalog-dp))}",
@@ -5067,16 +5063,23 @@
       ".nflx-season-screen .mapping--list {padding-top:calc(8 * var(--nflx-catalog-dp))}",
       "@media(max-width:760px){body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new {padding-top:12px}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__body {width:100%}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-hero__overview {-webkit-line-clamp:2}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .season-info {gap:5px;margin-bottom:8px}}",
       "@media(max-height:500px) and (orientation:landscape){body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-hero__overview {-webkit-line-clamp:1}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__title img {max-height:42px!important}}",
-      "body.nflx--seasons .wrap__left,body.nflx--seasons .wrap__left * {visibility:hidden!important}",
-      "body.nflx--seasons .wrap__content {margin-left:0!important;left:0!important;width:100%!important;min-width:0!important}",
-      "body.nflx--seasons .activity--active .activity__body {width:100%!important}",
       "body.nflx--seasons .nflx-season-screen {width:100%!important;min-width:0!important}",
       "body.nflx--seasons .nflx-season-screen .nflx-season-scene {position:relative;z-index:3;isolation:isolate;margin:0!important;flex:none}",
       "body.nflx--seasons .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {display:flex!important;min-height:clamp(150px,29vh,380px)}",
       "body.nflx--seasons .nflx-season-screen .nflx-season-scene .full-start-new {display:flex!important;align-items:flex-end!important}",
       "body.nflx--seasons .nflx-season-screen .nflx-season-scene .full-start-new__right {display:flex!important;visibility:visible!important}",
-      "@supports selector(body:has(.activity--active .season-info)){body:has(.activity--active .season-info) .wrap__left {display:none!important;width:0!important;margin:0!important;visibility:hidden!important}body:has(.activity--active .season-info) .wrap__content {width:100%!important;transform:none!important;margin-left:0!important}body:has(.activity--active .season-info) .head__menu-icon {display:none!important}body:has(.activity--active .season-info) .head .nflx-headnav {display:flex}}",
       "@media(max-width:760px){body.nflx--seasons .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__left {display:none!important}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files {width:100%!important;min-width:0;flex:1 1 100%}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files-head {padding:0!important;line-height:normal;position:relative;z-index:3;flex:none}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files-head > .nflx-season-scene {margin:0!important;position:relative;overflow:hidden}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files-body > .scroll {mask-image:none!important;-webkit-mask-image:none!important;background:#000}",
+      "body.nflx-unified-shell .nflx-season-screen .explorer__files-body > .scroll > .scroll__content {padding:0!important}",
+      "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:clamp(128px,25vh,320px)}",
+      "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__body {width:100%;max-width:100%}",
+      "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-hero__art {width:100%;clip-path:none;right:0}",
+      "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero__art::after {background:linear-gradient(to bottom,rgba(0,0,0,.50),rgba(0,0,0,.78) 65%,#000 100%),linear-gradient(to right,rgba(0,0,0,.85),rgba(0,0,0,.15))}",
+      "@media(max-width:760px),(max-height:500px) and (orientation:landscape){body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}}",
       "/* NFLX_SHARED_CATALOG_SCOPE */",
       "body.nflx--detail .nflx-native-root .nflx-related-scope.nflx-detail-page {min-height:var(--nflx-page-height);padding-top:calc(var(--nflx-detail-top-inset,4em) + 10 * var(--nflx-catalog-dp));overflow:hidden;background:#000!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
@@ -7527,7 +7530,15 @@
         if(!port || !port.parentNode)return;
         // The scroll may be wrapped by the installed Lampa build. Pin to its
         // actual parent instead of assuming it is a direct child of render().
-        port.parentNode.insertBefore(next,port);scene=next;seasonControl=season;
+        var explorer=root.querySelector(".explorer"),head=explorer && explorer.querySelector(".explorer__files-head");
+        // Use the Explorer's existing stationary header, outside its files scroll.
+        // Leave the application navigation menu completely untouched.
+        if(head){
+          explorer.classList.add("nflx-season-explorer","explorer--fullsize");
+          head.classList.remove("hide");
+          head.appendChild(next);
+        }else port.parentNode.insertBefore(next,port);
+        scene=next;seasonControl=season;
         next.appendChild(season);
         // Page virtualization must never detach the pinned selector.
         Object.keys(comp.pages || {}).forEach(function(key){
@@ -7541,7 +7552,7 @@
             return originalUpdate.call(comp.scroll,target,center);
           };
         }
-        if(comp.scroll && typeof comp.scroll.minus==="function")comp.scroll.minus(next);
+        if(comp.scroll && typeof comp.scroll.minus==="function")comp.scroll.minus(head || next);
         if(typeof ResizeObserver==="function"){resizeObserver=new ResizeObserver(fit);resizeObserver.observe(next);}
         fit();
         var paths=heroArtworkCandidates(data);
@@ -7586,8 +7597,11 @@
           if(comp.active<=1)return focusSeason();
           return up();
         };
-        // No sidebar destination on this screen.
-        controller.left=function(){};
+        // Skip the hidden Explorer information column, not Lampa's menu.
+        controller.left=function(){
+          if(typeof Navigator!=="undefined" && Navigator.canmove("left"))Navigator.move("left");
+          else Lampa.Controller.toggle("menu");
+        };
         controller.down=function(){
           if(comp.last===seasonControl){
             var first=(comp.items || []).map(nativeDetailItemNode).find(function(node){return node && node!==seasonControl && node.isConnected;});
