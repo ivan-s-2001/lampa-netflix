@@ -16,7 +16,7 @@
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .nflx-catalog-hero__art {top:0;right:0;clip-path:none}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .items-line__head,body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .items-line__body {position:relative;z-index:var(--nflx-layer-content);background:transparent!important}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits .items-line__title.nflx-related-heading {display:flex;align-items:center;gap:var(--nflx-space-8);min-width:0;white-space:nowrap;overflow:hidden}",
-      "body.nflx-unified-shell .nflx-person-screen .nflx-person-owner-photo {width:calc(30 * var(--nflx-catalog-dp));height:calc(30 * var(--nflx-catalog-dp));object-fit:cover!important;object-position:top;border-radius:50%;flex:none}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-owner-photo {width:var(--nflx-heading-icon-size);height:var(--nflx-heading-icon-size);object-fit:cover!important;object-position:top;border-radius:var(--nflx-heading-icon-radius);flex:none}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-owner {flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a6a6a6;font-weight:400}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-separator {flex:none;color:#707070;font-size:1.25em}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-label {flex:0 0 auto;color:var(--nflx-color-text,#fff);font-weight:600;white-space:nowrap}",

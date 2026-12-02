@@ -84,6 +84,23 @@
     if(!(movie.title || movie.name))return null;
     return Object.assign({},movie,{poster_path:movie.poster_path || undefined,source:movie.source || data.source});
   }
+  function catalogMoreModel(row,ru){
+    var data=row && row.data || {},root=row && row.render && row.render(true);
+    var heading=root && root.querySelector(".items-line__title");
+    var title=String(heading && heading.textContent || data.title || "").replace(/\s+/g," ").trim();
+    var cards=Array.isArray(data.results)?data.results:[];
+    var last=null;
+    for(var i=cards.length-1;i>=0;i--){
+      var card=cards[i];
+      if(card && card.id && (card.title || card.name) && !card.adult && !card.blocked && !card.lgbt &&
+        card.media_type!=="person" && (card.poster_path || card.backdrop_path)){
+        last=card;break;
+      }
+    }
+    return {title:title || (ru?"Подборка":"Collection"),caption:ru?"Все произведения":"Browse collection",
+      count:null,movies:null,tv:null,best:[],more:true,artwork:last,
+      summary:last?(ru?"Из подборки: ":"From this collection: ")+String(last.title || last.name):""};
+  }
   function attachCatalogHero(comp,object,name,embedded) {
     if(!comp || !comp.use || !comp.scroll || !comp.scroll.render || !embedded && !comp.scroll.minus)return comp;
         var hero = document.createElement("section");
@@ -93,7 +110,7 @@
         art.className = "nflx-catalog-hero__art";
         art.setAttribute("aria-hidden","true");
         art.hidden = true;
-        var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet(), cardOwners=new WeakMap();
+        var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet(), cardOwners=new WeakMap(), moreOwners=new WeakMap(), moreNodes=new WeakMap();
         var labelObserver = null, labelTimer = null, labelTarget=null, cancelArtwork=null, retryArtwork=false;
         function stopArtwork(){
           stopCatalogWarm(hero);
@@ -397,6 +414,7 @@
         }
         function collectionPreview(card){
           var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+          if(card && moreOwners.has(card))return catalogMoreModel(moreOwners.get(card),ru);
           if(name==="bookmarks")return libraryCollectionPreview(card,ru);
           if(card && card.data){
             var person=personCatalogPreview(card.data,ru);
@@ -408,7 +426,7 @@
           return null;
         }
         function showCollection(card,model){
-          if(selected===card && !hero.hidden && hero.classList.contains("nflx-collection-preview"))return;
+          if(selected===card && !hero.hidden && !retryArtwork && hero.classList.contains("nflx-collection-preview"))return;
           clearTimeout(timer);clearTimeout(artworkTimer);
           // Invalidate all in-flight film artwork, logos, and addon metadata.
           serial++;stopArtwork();retryArtwork=false;selected=card;pending=card;
@@ -439,6 +457,7 @@
             titles.textContent=model.best.map(function(entry){return entry.title+" ("+entry.score.toFixed(1)+")";}).join(" · ");
             best.appendChild(titles);right.appendChild(best);
           }
+          if(model.summary){var summary=document.createElement("div");summary.className="nflx-catalog-hero__overview";summary.textContent=model.summary;right.appendChild(summary);}
           if(model.known && model.known.length){
             var known=document.createElement("div");known.className="nflx-catalog-hero__overview";known.textContent=(ru?"Известные работы: ":"Known for: ")+model.known.join(" · ");right.appendChild(known);
           }
@@ -448,8 +467,26 @@
             portrait.onerror=function(){portrait.remove();};
             try{portrait.src=Lampa.Api.img(model.portrait,"w500");tpl.appendChild(portrait);}catch(error){}
           }
-          hero.classList.add("nflx-collection-preview");hero.replaceChildren(tpl);hero.hidden=false;
+          hero.classList.add("nflx-collection-preview");hero.classList.toggle("nflx-more-preview",!!model.more);hero.replaceChildren(tpl);hero.hidden=false;
           arrangeCatalogMetadata(right);layout();
+          if(model.artwork){
+            var version=serial,paths=[];
+            if(model.artwork.poster_path)try{paths.push({url:Lampa.Api.img(model.artwork.poster_path,"w500"),poster:true});}catch(error){}
+            paths=paths.concat(heroArtworkCandidates(model.artwork));
+            if(paths.length){
+              var ready=holdInitialAsset(version);
+              cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
+                if(!dead && !paused && serial===version && selected===card && image){
+                  var chosen=paths.find(function(entry){return entry.url===url;});
+                  image.alt="";if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
+                  art.replaceChildren(image);art.hidden=false;
+                  if(!embedded)setAmbientArtwork(comp.render(true),image);
+                  image.getBoundingClientRect();image.classList.add("nflx-art-ready");
+                }
+                ready();
+              },2500);
+            }
+          }
           if(initialGate)maybeFinishInitial();
         }
         function clearPreview(){
@@ -480,7 +517,12 @@
           var node = card.render(true), data = previewData(card);
           if (!node || !data || !data.id || !(data.title || data.name) || data.blocked || data.adult || data.lgbt) {clearPreview();return;}
           if (selected === card && !hero.hidden && !retryArtwork) {if(embedded){refreshLabels();layout();}return;}
-          hero.classList.remove("nflx-collection-preview");
+          var oldOwner=selected && cardOwners.get(selected),newOwner=cardOwners.get(card);
+          hero.classList.remove("nflx-collection-preview","nflx-more-preview");
+          if(oldOwner && newOwner && oldOwner!==newOwner){
+            clearTimeout(artworkTimer);art.replaceChildren();art.hidden=true;
+            if(!embedded)setAmbientArtwork(comp.render(true),null);
+          }
           selected = card;
           var version = ++serial, title = String(data.title || data.name);
           stopArtwork();retryArtwork=false;
@@ -576,6 +618,7 @@
           clearTimeout(timer);
           pending = card;
           if (paused) return;
+          if(selected && cardOwners.get(selected)!==cardOwners.get(card))delay=0;
           timer = setTimeout(function () {
             timer=null;
             if (!dead && !paused && pending === card && (!embedded || isDesignScreenActive(comp.render(true)))) {
@@ -583,6 +626,35 @@
               else try{show(card);}catch(error){console.warn("Netflix focus preview",error);clearPreview();}
             }
           },initialGate ? 0 : delay);
+        }
+        // MoreFirst is created during row.create, More at row.scroll. Neither
+        // emits the normal card instance/active events. Preserve native Enter.
+        function bindRowMore(row){
+          if(!row || !row.render)return;
+          var rowRoot=row.render(true);
+          if(!rowRoot)return;
+          var nodes=[];
+          if(row.more && row.more.render){var node=row.more.render(true);if(node)nodes.push(node);}
+          var header=rowRoot.querySelector(".items-line__head .items-line__more");
+          if(header)nodes.push(header);
+          nodes.forEach(function(node){
+            var card=moreNodes.get(node);
+            if(!card){
+              card=node.classList.contains("card-more") && row.more || {render:function(){return node;}};
+              moreNodes.set(node,card);moreOwners.set(card,row);cardOwners.set(card,row);
+              $(node).on("hover:focus",function(){
+                if(dead)return;
+                clearTimeout(timer);pending=card;
+                if(paused)return;
+                try{if(initialGate)prepareInitial();else show(card);}catch(error){console.warn("Netflix collection preview",error);clearPreview();}
+              });
+            }
+            // Native toggle may have focused More before our handler was bound.
+            if(node.classList.contains("focus") && isDesignScreenActive(rowRoot) && pending!==card && !paused){
+              clearTimeout(timer);pending=card;
+              try{if(initialGate)prepareInitial();else show(card);}catch(error){clearPreview();}
+            }
+          });
         }
         function bind(card,owner) {
           if (!card || !card.use || !card.data || bound.has(card)) return;
@@ -614,7 +686,7 @@
         }
         if(embedded){
           mount();
-          function valid(card){return card && card.data && card.data.id && (card.data.title || card.data.name) && !card.data.adult && !card.data.blocked && !card.data.lgbt;}
+          function valid(card){return card && (moreOwners.has(card) || card.data && card.data.id && (card.data.title || card.data.name) && !card.data.adult && !card.data.blocked && !card.data.lgbt);}
           var root=comp.render(true);
           function attached(card){
             if(!valid(card) || typeof card.render!=="function")return false;
@@ -646,8 +718,7 @@
             if(card!==selected || retryArtwork || hero.hidden)show(card);
             else {
               var tpl=hero.querySelector(".full-start-new");
-              if(tpl){applyCatalogFullMetadata(tpl,catalogMetadataKey(selected.data,object.source));observeMetadataFit(tpl);}
-              observeLabels();
+              if(tpl && !collectionPreview(selected)){applyCatalogFullMetadata(tpl,catalogMetadataKey(selected.data,object.source));observeMetadataFit(tpl);observeLabels();}
             }
             layout();
           }
@@ -656,8 +727,9 @@
           root.nflxCatalogSuspend=suspend;
           comp.use({
             onActive:function(card){if(valid(card))schedule(card,100);},
-            onToggle:function(){try{resume(true);}catch(error){console.warn("Netflix related preview",error);}},
-            onVisible:function(){if(paused || !selected)safeResume();},
+            onCreate:function(){bindRowMore(comp);},onScroll:function(){bindRowMore(comp);},
+            onToggle:function(){bindRowMore(comp);try{resume(true);}catch(error){console.warn("Netflix related preview",error);}},
+            onVisible:function(){bindRowMore(comp);if(paused || !selected)safeResume();},
             onDestroy:function(){
               suspend();dead=true;serial++;
               delete root.nflxCatalogResume;delete root.nflxCatalogSuspend;
@@ -679,6 +751,8 @@
             if (isCatalogGridScreen(name)) bind(item,comp);
             else if (item && item.use) item.use({
               onInstance:function(card){bind(card,item);},
+              onCreate:function(){bindRowMore(item);},onScroll:function(){bindRowMore(item);},
+              onVisible:function(){bindRowMore(item);},onToggle:function(){bindRowMore(item);},
               onActive:function(card){
                 if(collectionPreview(card)){
                   clearTimeout(timer);pending=card;
