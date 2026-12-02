@@ -10,8 +10,8 @@
       if(!root || !root.classList)return comp;
       root.classList.add("nflx-torrent-screen","explorer--fullsize");
       var dead=false,scene=null,frame=null,observer=null,resize=null;
-      function fit(){
-        if(dead || !root.isConnected || !fitPinnedCatalogHero(scene))return;
+      function fit(force){
+        if(dead || !root.isConnected || !fitPinnedCatalogHero(scene,force===true))return;
         var port=root.querySelector(".explorer__files-body > .scroll");
         if(port && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(port);
       }
@@ -57,10 +57,11 @@
       }
       function schedule(){if(dead || frame!==null)return;frame=requestAnimationFrame(function(){frame=null;try{build();}catch(error){console.warn("Netflix torrent hero",error);}});}
       if(typeof MutationObserver==="function"){observer=new MutationObserver(schedule);observer.observe(root,{childList:true,subtree:true});}
-      window.addEventListener("resize",schedule);
+      function onWindowResize(){if(scene)fit(true);else schedule();}
+      window.addEventListener("resize",onWindowResize);
       var start=comp.start,destroy=comp.destroy;
       comp.start=function(){
-        var result=start.apply(this,arguments);schedule();
+        var result=start.apply(this,arguments);schedule();if(scene)fit(true);
         // Keep native filter and playback controllers; only redirect the
         // edge that otherwise targets the deliberately hidden Explorer card.
         var enabled=Lampa.Controller && Lampa.Controller.enabled && Lampa.Controller.enabled();
@@ -74,7 +75,7 @@
       };
       comp.destroy=function(){
         dead=true;if(observer)observer.disconnect();if(resize)resize.disconnect();if(frame!==null)cancelAnimationFrame(frame);
-        window.removeEventListener("resize",schedule);
+        window.removeEventListener("resize",onWindowResize);
         return destroy.apply(this,arguments);
       };
       return comp;

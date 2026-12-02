@@ -16,21 +16,42 @@
     var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar");
     return designViewport(window.innerWidth,window.innerHeight,head?head.getBoundingClientRect().height:0,nav?nav.getBoundingClientRect().height:0);
   }
-  function fitPinnedCatalogHero(scene){
+  // Geometry is shared; write only changes to avoid forcing observer feedback.
+  function setDesignStyle(element,name,value){
+    if(element.style.getPropertyValue(name)===value)return false;
+    element.style.setProperty(name,value);
+    return true;
+  }
+  function isDesignScreenActive(element){
+    if(!element || !element.isConnected)return false;
+    var activity=element.closest && element.closest(".activity");
+    return !activity || activity.classList.contains("activity--active");
+  }
+  function catalogArtGeometry(boundary,dp){
+    var mediaHeight=Math.ceil(boundary+38*dp);
+    return {height:mediaHeight,fade:catalogBackdropFade(boundary,mediaHeight,dp)};
+  }
+  var pinnedCatalogGeometry=new WeakMap();
+  function fitPinnedCatalogHero(scene,force){
     var hero=scene && scene.querySelector(".nflx-catalog-hero");
     if(!hero || !scene.isConnected)return false;
     var view=measureDesignViewport(),inset=Math.max(0,scene.getBoundingClientRect().top);
-    scene.style.setProperty("--nflx-catalog-available",view.available+"px");
-    scene.style.setProperty("--nflx-catalog-screen-height",view.height+"px");
-    scene.style.setProperty("--nflx-catalog-top-inset",inset+"px");
-    hero.style.maxHeight=catalogHeroHeightLimit(view.available,view.height,view.dp)+"px";
+    var changed=setDesignStyle(scene,"--nflx-catalog-available",view.available+"px");
+    changed=setDesignStyle(scene,"--nflx-catalog-screen-height",view.height+"px") || changed;
+    changed=setDesignStyle(scene,"--nflx-catalog-top-inset",inset+"px") || changed;
+    changed=setDesignStyle(hero,"max-height",catalogHeroHeightLimit(view.available,view.height,view.dp)+"px") || changed;
     var height=hero.getBoundingClientRect().height;
-    if(height>0){
-      var boundary=inset+height,mediaHeight=Math.ceil(boundary+38*view.dp);
-      scene.style.setProperty("--nflx-catalog-art-height",mediaHeight+"px");
-      scene.style.setProperty("--nflx-art-fade",catalogBackdropFade(boundary,mediaHeight,view.dp).gradient);
+    if(height<=0)return false;
+    var boundary=inset+height,key=[view.width,view.height,view.dp,view.available,inset,height].join(":");
+    var previous=pinnedCatalogGeometry.get(scene);
+    if(force || changed || !previous || previous.hero!==hero || previous.key!==key){
+      var art=catalogArtGeometry(boundary,view.dp);
+      setDesignStyle(scene,"--nflx-catalog-art-height",art.height+"px");
+      setDesignStyle(scene,"--nflx-art-fade",art.fade.gradient);
+      pinnedCatalogGeometry.set(scene,{key:key,hero:hero});
+      return true;
     }
-    return true;
+    return false;
   }
   function catalogHeroHeightLimit(available, screenHeight, dp) {
     available=Math.max(1,available);

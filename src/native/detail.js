@@ -733,12 +733,12 @@
   }
   function configureDetailViewport(root,scroll) {
     if(!root || !scroll)return;
+    if(root.nflxHeaderScroll===scroll && root.nflxHeaderRefresh){root.nflxHeaderRefresh();return;}
     if(root.nflxHeaderCleanup)root.nflxHeaderCleanup();
+    root.nflxHeaderScroll=scroll;
     scroll.classList.add("nflx-detail-scroll","nflx-detail-under-head");
     var frame=null, stopped=false, head=document.querySelector(".head"), nav=document.querySelector(".navigation-bar");
-    function write(name,value){
-      if(root.style.getPropertyValue(name)!==value)root.style.setProperty(name,value);
-    }
+    function write(name,value){setDesignStyle(root,name,value);}
     function measure(){
       frame=null;
       if(stopped || !root.isConnected)return;
@@ -751,7 +751,7 @@
       write("--nflx-detail-top-inset",inset+"px");
       write("--nflx-detail-hero-height",Math.max(1,window.innerHeight-bottom-Math.max(0,top-inset))+"px");
     }
-    function schedule(){if(!stopped && frame===null)frame=requestAnimationFrame(measure);}
+    function schedule(){if(!stopped && frame===null && isDesignScreenActive(root))frame=requestAnimationFrame(measure);}
     var observer=typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;
     if(observer){observer.observe(root);if(head)observer.observe(head);if(nav)observer.observe(nav);}
     window.addEventListener("resize",schedule);
@@ -762,7 +762,7 @@
       scroll.classList.remove("nflx-detail-under-head");
       root.style.removeProperty("--nflx-detail-top-inset");
       root.style.removeProperty("--nflx-detail-hero-height");
-      root.nflxHeaderCleanup=null;root.nflxHeaderRefresh=null;
+      root.nflxHeaderCleanup=null;root.nflxHeaderRefresh=null;delete root.nflxHeaderScroll;
     };
     root.nflxHeaderRefresh=schedule;measure();
   }
@@ -791,7 +791,7 @@
     var moving=scroll.querySelector(".scroll__body"),observer=null,frame=null,until=0,dead=false,last="";
     function tick(now){
       frame=null;
-      if(dead || !root.isConnected)return;
+      if(dead || !isDesignScreenActive(root))return;
       var port=scroll.getBoundingClientRect(),rect=hero.getBoundingClientRect();
       if(port.height>0 && rect.height>0){
         var first=moving && moving.querySelector(".nflx-detail-page--cards");
@@ -800,7 +800,7 @@
       }
       if(now<until)frame=requestAnimationFrame(tick);
     }
-    function refresh(){if(dead)return;until=performance.now()+380;if(frame===null)frame=requestAnimationFrame(tick);}
+    function refresh(){if(dead || !isDesignScreenActive(root))return;until=performance.now()+380;if(frame===null)frame=requestAnimationFrame(tick);}
     if(moving && typeof MutationObserver==="function"){
       observer=new MutationObserver(refresh);observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
     }

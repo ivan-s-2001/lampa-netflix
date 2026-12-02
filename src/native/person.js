@@ -8,13 +8,13 @@
     function fit(){
       if(dead || !root.isConnected)return;
       var head=document.querySelector(".head"),view=measureDesignViewport(),available=view.available;
-      root.style.setProperty("--nflx-person-available",available+"px");
+      setDesignStyle(root,"--nflx-person-available",available+"px");
       var inset=detailHeaderInset(root.getBoundingClientRect().top,head?head.getBoundingClientRect().bottom:0);
       var port=comp.scroll && comp.scroll.render(true);
       var viewport=Math.max(1,available+inset);
-      root.style.setProperty("--nflx-person-top-inset",inset+"px");
-      root.style.setProperty("--nflx-person-viewport",viewport+"px");
-      root.style.setProperty("--nflx-person-hero-cap",catalogHeroHeightLimit(available,view.height,view.dp)+"px");
+      setDesignStyle(root,"--nflx-person-top-inset",inset+"px");
+      setDesignStyle(root,"--nflx-person-viewport",viewport+"px");
+      setDesignStyle(root,"--nflx-person-hero-cap",catalogHeroHeightLimit(available,view.height,view.dp)+"px");
       if(port)port.classList.add("nflx-person-under-head");
     }
     function decorate(){

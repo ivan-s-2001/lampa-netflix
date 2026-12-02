@@ -201,15 +201,17 @@
           if (fitResizeObserver) fitResizeObserver.disconnect();
           if (fitTarget) fitTarget.removeEventListener("load",scheduleMetadataFit,true);
           fitTarget = null;
+          fitObserver = null;fitResizeObserver = null;
         }
         function scheduleMetadataFit() {
-          if (dead || paused || fitTimer !== null) return;
+          if (dead || paused || fitTimer !== null || !isDesignScreenActive(hero)) return;
           fitTimer = setTimeout(function() {
             fitTimer = null;
-            if (!dead && !paused) layout();
+            if (!dead && !paused && isDesignScreenActive(hero)) layout();
           },16);
         }
         function observeMetadataFit(tpl) {
+          if(fitTarget===tpl)return;
           stopMetadataFit();
           fitTarget = tpl;
           if (typeof MutationObserver === "function") {
@@ -313,24 +315,24 @@
           if (dead || paused || !root || !root.isConnected || !root.clientWidth || (embedded ? (name === "person_credits" ? !root.closest(".nflx-person-screen") || !root.closest(".activity--active") : name === "company_credits" ? !root.closest(".nflx-company-screen") || !root.closest(".activity--active") : !mode.contains("nflx--detail")) : !mode.contains("nflx--catalog") || mode.contains("nflx--detail"))) return;
           var tv = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
           var touch = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
-          hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= 760));
+          hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= designMetrics.phoneWidth));
           var view=measureDesignViewport(),available=view.available;
-          root.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
+          setDesignStyle(root,"--nflx-catalog-available",Math.max(1,available) + "px");
           // The screen-coordinate backdrop and the catalog reservation are
           // deliberately separate. Nuvio adds title line height + 14 dp.
-          root.style.setProperty("--nflx-catalog-screen-height",window.innerHeight + "px");
+          setDesignStyle(root,"--nflx-catalog-screen-height",window.innerHeight + "px");
           // Extend only artwork into the reserved native header area. Keep
           // the metadata and the native scroll reservation in normal flow.
           var topInset=embedded ? parseFloat(window.getComputedStyle(root).paddingTop)||0 : Math.max(0,root.getBoundingClientRect().top);
-          root.style.setProperty("--nflx-catalog-top-inset",topInset + "px");
-          hero.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
+          setDesignStyle(root,"--nflx-catalog-top-inset",topInset + "px");
+          setDesignStyle(hero,"--nflx-catalog-available",Math.max(1,available) + "px");
           var geometryKey = [window.innerWidth,window.innerHeight,root.clientWidth,Math.round(available),Math.round(topInset*100)/100].join(":");
           var geometryChanged = geometryKey !== sceneGeometryKey;
           // Only the first reveal and a real viewport change may alter the
           // reserved height. A different title or a late badge must not
           // resize the backdrop underneath a running image crossfade.
           var cap = catalogHeroHeightLimit(available,view.height,view.dp);
-          hero.style.maxHeight = cap + "px";
+          setDesignStyle(hero,"max-height",cap + "px");
           var allowResize = geometryChanged || !sceneHeight || sceneHeight > cap || !!initialGate;
           if (!hero.hidden && hero.clientHeight) {
             fitMetadata(Math.max(1,available),allowResize);
@@ -343,9 +345,7 @@
           // Match the CSS logical scale even on 4K and ultrawide viewports.
           var dp = view.dp;
           var boundary = topInset + hero.getBoundingClientRect().height;
-          var overlap = 38 * dp;
-          var mediaHeight = Math.ceil(boundary + overlap);
-          var fade = catalogBackdropFade(boundary,mediaHeight,dp);
+          var artGeometry=catalogArtGeometry(boundary,dp),mediaHeight=artGeometry.height,fade=artGeometry.fade;
           var paintKey = [geometryKey,mediaHeight,fade.start,fade.end].join(":");
           if (scenePaintKey !== paintKey) {
             scenePaintKey = paintKey;
@@ -584,6 +584,7 @@
           function valid(card){return card && card.data && card.data.id && (card.data.title || card.data.name) && !card.data.adult && !card.data.blocked && !card.data.lgbt;}
           function resume(force){
             if(dead)return;
+            if(!isDesignScreenActive(comp.render(true)))return;
             var bounds=comp.render(true).getBoundingClientRect();
             if(!force && (bounds.bottom<=0 || bounds.top>=window.innerHeight))return;
             paused=false;

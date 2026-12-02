@@ -6353,12 +6353,12 @@
   }
   function configureDetailViewport(root,scroll) {
     if(!root || !scroll)return;
+    if(root.nflxHeaderScroll===scroll && root.nflxHeaderRefresh){root.nflxHeaderRefresh();return;}
     if(root.nflxHeaderCleanup)root.nflxHeaderCleanup();
+    root.nflxHeaderScroll=scroll;
     scroll.classList.add("nflx-detail-scroll","nflx-detail-under-head");
     var frame=null, stopped=false, head=document.querySelector(".head"), nav=document.querySelector(".navigation-bar");
-    function write(name,value){
-      if(root.style.getPropertyValue(name)!==value)root.style.setProperty(name,value);
-    }
+    function write(name,value){setDesignStyle(root,name,value);}
     function measure(){
       frame=null;
       if(stopped || !root.isConnected)return;
@@ -6371,7 +6371,7 @@
       write("--nflx-detail-top-inset",inset+"px");
       write("--nflx-detail-hero-height",Math.max(1,window.innerHeight-bottom-Math.max(0,top-inset))+"px");
     }
-    function schedule(){if(!stopped && frame===null)frame=requestAnimationFrame(measure);}
+    function schedule(){if(!stopped && frame===null && isDesignScreenActive(root))frame=requestAnimationFrame(measure);}
     var observer=typeof ResizeObserver==="function"?new ResizeObserver(schedule):null;
     if(observer){observer.observe(root);if(head)observer.observe(head);if(nav)observer.observe(nav);}
     window.addEventListener("resize",schedule);
@@ -6382,7 +6382,7 @@
       scroll.classList.remove("nflx-detail-under-head");
       root.style.removeProperty("--nflx-detail-top-inset");
       root.style.removeProperty("--nflx-detail-hero-height");
-      root.nflxHeaderCleanup=null;root.nflxHeaderRefresh=null;
+      root.nflxHeaderCleanup=null;root.nflxHeaderRefresh=null;delete root.nflxHeaderScroll;
     };
     root.nflxHeaderRefresh=schedule;measure();
   }
@@ -6411,7 +6411,7 @@
     var moving=scroll.querySelector(".scroll__body"),observer=null,frame=null,until=0,dead=false,last="";
     function tick(now){
       frame=null;
-      if(dead || !root.isConnected)return;
+      if(dead || !isDesignScreenActive(root))return;
       var port=scroll.getBoundingClientRect(),rect=hero.getBoundingClientRect();
       if(port.height>0 && rect.height>0){
         var first=moving && moving.querySelector(".nflx-detail-page--cards");
@@ -6420,7 +6420,7 @@
       }
       if(now<until)frame=requestAnimationFrame(tick);
     }
-    function refresh(){if(dead)return;until=performance.now()+380;if(frame===null)frame=requestAnimationFrame(tick);}
+    function refresh(){if(dead || !isDesignScreenActive(root))return;until=performance.now()+380;if(frame===null)frame=requestAnimationFrame(tick);}
     if(moving && typeof MutationObserver==="function"){
       observer=new MutationObserver(refresh);observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
     }
@@ -7225,21 +7225,42 @@
     var head=document.querySelector(".head"),nav=document.querySelector(".navigation-bar");
     return designViewport(window.innerWidth,window.innerHeight,head?head.getBoundingClientRect().height:0,nav?nav.getBoundingClientRect().height:0);
   }
-  function fitPinnedCatalogHero(scene){
+  // Geometry is shared; write only changes to avoid forcing observer feedback.
+  function setDesignStyle(element,name,value){
+    if(element.style.getPropertyValue(name)===value)return false;
+    element.style.setProperty(name,value);
+    return true;
+  }
+  function isDesignScreenActive(element){
+    if(!element || !element.isConnected)return false;
+    var activity=element.closest && element.closest(".activity");
+    return !activity || activity.classList.contains("activity--active");
+  }
+  function catalogArtGeometry(boundary,dp){
+    var mediaHeight=Math.ceil(boundary+38*dp);
+    return {height:mediaHeight,fade:catalogBackdropFade(boundary,mediaHeight,dp)};
+  }
+  var pinnedCatalogGeometry=new WeakMap();
+  function fitPinnedCatalogHero(scene,force){
     var hero=scene && scene.querySelector(".nflx-catalog-hero");
     if(!hero || !scene.isConnected)return false;
     var view=measureDesignViewport(),inset=Math.max(0,scene.getBoundingClientRect().top);
-    scene.style.setProperty("--nflx-catalog-available",view.available+"px");
-    scene.style.setProperty("--nflx-catalog-screen-height",view.height+"px");
-    scene.style.setProperty("--nflx-catalog-top-inset",inset+"px");
-    hero.style.maxHeight=catalogHeroHeightLimit(view.available,view.height,view.dp)+"px";
+    var changed=setDesignStyle(scene,"--nflx-catalog-available",view.available+"px");
+    changed=setDesignStyle(scene,"--nflx-catalog-screen-height",view.height+"px") || changed;
+    changed=setDesignStyle(scene,"--nflx-catalog-top-inset",inset+"px") || changed;
+    changed=setDesignStyle(hero,"max-height",catalogHeroHeightLimit(view.available,view.height,view.dp)+"px") || changed;
     var height=hero.getBoundingClientRect().height;
-    if(height>0){
-      var boundary=inset+height,mediaHeight=Math.ceil(boundary+38*view.dp);
-      scene.style.setProperty("--nflx-catalog-art-height",mediaHeight+"px");
-      scene.style.setProperty("--nflx-art-fade",catalogBackdropFade(boundary,mediaHeight,view.dp).gradient);
+    if(height<=0)return false;
+    var boundary=inset+height,key=[view.width,view.height,view.dp,view.available,inset,height].join(":");
+    var previous=pinnedCatalogGeometry.get(scene);
+    if(force || changed || !previous || previous.hero!==hero || previous.key!==key){
+      var art=catalogArtGeometry(boundary,view.dp);
+      setDesignStyle(scene,"--nflx-catalog-art-height",art.height+"px");
+      setDesignStyle(scene,"--nflx-art-fade",art.fade.gradient);
+      pinnedCatalogGeometry.set(scene,{key:key,hero:hero});
+      return true;
     }
-    return true;
+    return false;
   }
   function catalogHeroHeightLimit(available, screenHeight, dp) {
     available=Math.max(1,available);
@@ -7469,15 +7490,17 @@
           if (fitResizeObserver) fitResizeObserver.disconnect();
           if (fitTarget) fitTarget.removeEventListener("load",scheduleMetadataFit,true);
           fitTarget = null;
+          fitObserver = null;fitResizeObserver = null;
         }
         function scheduleMetadataFit() {
-          if (dead || paused || fitTimer !== null) return;
+          if (dead || paused || fitTimer !== null || !isDesignScreenActive(hero)) return;
           fitTimer = setTimeout(function() {
             fitTimer = null;
-            if (!dead && !paused) layout();
+            if (!dead && !paused && isDesignScreenActive(hero)) layout();
           },16);
         }
         function observeMetadataFit(tpl) {
+          if(fitTarget===tpl)return;
           stopMetadataFit();
           fitTarget = tpl;
           if (typeof MutationObserver === "function") {
@@ -7581,24 +7604,24 @@
           if (dead || paused || !root || !root.isConnected || !root.clientWidth || (embedded ? (name === "person_credits" ? !root.closest(".nflx-person-screen") || !root.closest(".activity--active") : name === "company_credits" ? !root.closest(".nflx-company-screen") || !root.closest(".activity--active") : !mode.contains("nflx--detail")) : !mode.contains("nflx--catalog") || mode.contains("nflx--detail"))) return;
           var tv = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
           var touch = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
-          hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= 760));
+          hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= designMetrics.phoneWidth));
           var view=measureDesignViewport(),available=view.available;
-          root.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
+          setDesignStyle(root,"--nflx-catalog-available",Math.max(1,available) + "px");
           // The screen-coordinate backdrop and the catalog reservation are
           // deliberately separate. Nuvio adds title line height + 14 dp.
-          root.style.setProperty("--nflx-catalog-screen-height",window.innerHeight + "px");
+          setDesignStyle(root,"--nflx-catalog-screen-height",window.innerHeight + "px");
           // Extend only artwork into the reserved native header area. Keep
           // the metadata and the native scroll reservation in normal flow.
           var topInset=embedded ? parseFloat(window.getComputedStyle(root).paddingTop)||0 : Math.max(0,root.getBoundingClientRect().top);
-          root.style.setProperty("--nflx-catalog-top-inset",topInset + "px");
-          hero.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
+          setDesignStyle(root,"--nflx-catalog-top-inset",topInset + "px");
+          setDesignStyle(hero,"--nflx-catalog-available",Math.max(1,available) + "px");
           var geometryKey = [window.innerWidth,window.innerHeight,root.clientWidth,Math.round(available),Math.round(topInset*100)/100].join(":");
           var geometryChanged = geometryKey !== sceneGeometryKey;
           // Only the first reveal and a real viewport change may alter the
           // reserved height. A different title or a late badge must not
           // resize the backdrop underneath a running image crossfade.
           var cap = catalogHeroHeightLimit(available,view.height,view.dp);
-          hero.style.maxHeight = cap + "px";
+          setDesignStyle(hero,"max-height",cap + "px");
           var allowResize = geometryChanged || !sceneHeight || sceneHeight > cap || !!initialGate;
           if (!hero.hidden && hero.clientHeight) {
             fitMetadata(Math.max(1,available),allowResize);
@@ -7611,9 +7634,7 @@
           // Match the CSS logical scale even on 4K and ultrawide viewports.
           var dp = view.dp;
           var boundary = topInset + hero.getBoundingClientRect().height;
-          var overlap = 38 * dp;
-          var mediaHeight = Math.ceil(boundary + overlap);
-          var fade = catalogBackdropFade(boundary,mediaHeight,dp);
+          var artGeometry=catalogArtGeometry(boundary,dp),mediaHeight=artGeometry.height,fade=artGeometry.fade;
           var paintKey = [geometryKey,mediaHeight,fade.start,fade.end].join(":");
           if (scenePaintKey !== paintKey) {
             scenePaintKey = paintKey;
@@ -7852,6 +7873,7 @@
           function valid(card){return card && card.data && card.data.id && (card.data.title || card.data.name) && !card.data.adult && !card.data.blocked && !card.data.lgbt;}
           function resume(force){
             if(dead)return;
+            if(!isDesignScreenActive(comp.render(true)))return;
             var bounds=comp.render(true).getBoundingClientRect();
             if(!force && (bounds.bottom<=0 || bounds.top>=window.innerHeight))return;
             paused=false;
@@ -8368,8 +8390,8 @@
       if(dead || frame!==null)return;
       frame=requestAnimationFrame(function(){frame=null;if(!dead)build();});
     }
-    function fit(){
-      if(dead || !root.isConnected || !root.clientWidth || !fitPinnedCatalogHero(scene))return;
+    function fit(force){
+      if(dead || !root.isConnected || !root.clientWidth || !fitPinnedCatalogHero(scene,force===true))return;
       if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(root);
     }
     function focusSeason(){
@@ -8475,7 +8497,7 @@
     }
     if(typeof MutationObserver==="function"){domObserver=new MutationObserver(scheduleBuild);domObserver.observe(root,{childList:true,subtree:true});}
     comp.use({
-      onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit();},onResize:fit,
+      onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit(true);},onResize:function(){fit(true);},
       onController:function(controller){
         if(!scene)return;
         var toggle=controller.toggle,up=controller.up;
@@ -8530,13 +8552,13 @@
     function fit(){
       if(dead || !root.isConnected)return;
       var head=document.querySelector(".head"),view=measureDesignViewport(),available=view.available;
-      root.style.setProperty("--nflx-person-available",available+"px");
+      setDesignStyle(root,"--nflx-person-available",available+"px");
       var inset=detailHeaderInset(root.getBoundingClientRect().top,head?head.getBoundingClientRect().bottom:0);
       var port=comp.scroll && comp.scroll.render(true);
       var viewport=Math.max(1,available+inset);
-      root.style.setProperty("--nflx-person-top-inset",inset+"px");
-      root.style.setProperty("--nflx-person-viewport",viewport+"px");
-      root.style.setProperty("--nflx-person-hero-cap",catalogHeroHeightLimit(available,view.height,view.dp)+"px");
+      setDesignStyle(root,"--nflx-person-top-inset",inset+"px");
+      setDesignStyle(root,"--nflx-person-viewport",viewport+"px");
+      setDesignStyle(root,"--nflx-person-hero-cap",catalogHeroHeightLimit(available,view.height,view.dp)+"px");
       if(port)port.classList.add("nflx-person-under-head");
     }
     function decorate(){
@@ -8661,8 +8683,8 @@
       if(!root || !root.classList)return comp;
       root.classList.add("nflx-torrent-screen","explorer--fullsize");
       var dead=false,scene=null,frame=null,observer=null,resize=null;
-      function fit(){
-        if(dead || !root.isConnected || !fitPinnedCatalogHero(scene))return;
+      function fit(force){
+        if(dead || !root.isConnected || !fitPinnedCatalogHero(scene,force===true))return;
         var port=root.querySelector(".explorer__files-body > .scroll");
         if(port && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(port);
       }
@@ -8708,10 +8730,11 @@
       }
       function schedule(){if(dead || frame!==null)return;frame=requestAnimationFrame(function(){frame=null;try{build();}catch(error){console.warn("Netflix torrent hero",error);}});}
       if(typeof MutationObserver==="function"){observer=new MutationObserver(schedule);observer.observe(root,{childList:true,subtree:true});}
-      window.addEventListener("resize",schedule);
+      function onWindowResize(){if(scene)fit(true);else schedule();}
+      window.addEventListener("resize",onWindowResize);
       var start=comp.start,destroy=comp.destroy;
       comp.start=function(){
-        var result=start.apply(this,arguments);schedule();
+        var result=start.apply(this,arguments);schedule();if(scene)fit(true);
         // Keep native filter and playback controllers; only redirect the
         // edge that otherwise targets the deliberately hidden Explorer card.
         var enabled=Lampa.Controller && Lampa.Controller.enabled && Lampa.Controller.enabled();
@@ -8725,7 +8748,7 @@
       };
       comp.destroy=function(){
         dead=true;if(observer)observer.disconnect();if(resize)resize.disconnect();if(frame!==null)cancelAnimationFrame(frame);
-        window.removeEventListener("resize",schedule);
+        window.removeEventListener("resize",onWindowResize);
         return destroy.apply(this,arguments);
       };
       return comp;

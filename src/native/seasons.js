@@ -35,8 +35,8 @@
       if(dead || frame!==null)return;
       frame=requestAnimationFrame(function(){frame=null;if(!dead)build();});
     }
-    function fit(){
-      if(dead || !root.isConnected || !root.clientWidth || !fitPinnedCatalogHero(scene))return;
+    function fit(force){
+      if(dead || !root.isConnected || !root.clientWidth || !fitPinnedCatalogHero(scene,force===true))return;
       if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(root);
     }
     function focusSeason(){
@@ -142,7 +142,7 @@
     }
     if(typeof MutationObserver==="function"){domObserver=new MutationObserver(scheduleBuild);domObserver.observe(root,{childList:true,subtree:true});}
     comp.use({
-      onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit();},onResize:fit,
+      onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit(true);},onResize:function(){fit(true);},
       onController:function(controller){
         if(!scene)return;
         var toggle=controller.toggle,up=controller.up;
