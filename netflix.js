@@ -5662,10 +5662,13 @@
           initialTimer = null;
           initialGate = null;
           initialDone = true;
-          if (!hero.hidden) layout();
-          comp.render(true).classList.remove("nflx-catalog-preparing");
-          gate.loader.call(gate.activity,false);
-          if (gate.toggleRequested) gate.toggle.call(gate.activity);
+          try { if (!hero.hidden) layout(); }
+          catch(error) { console.warn("Catalog initial layout",error); }
+          finally {
+            comp.render(true).classList.remove("nflx-catalog-preparing");
+            gate.loader.call(gate.activity,false);
+            if (gate.toggleRequested) gate.toggle.call(gate.activity);
+          }
         }
         function maybeFinishInitial() {
           var gate = initialGate;
@@ -5688,14 +5691,20 @@
           var gate = initialGate;
           if (!gate || !gate.built || dead || paused || !comp.render(true).isConnected) return;
           if (!pending && !selected) { finishInitial(); return; }
-          if (hero.hidden || pending && pending !== selected) show(pending || selected);
-          if (gate.expired) finishInitial();
-          else maybeFinishInitial();
+          try {
+            if (hero.hidden || pending && pending !== selected) show(pending || selected);
+            if (gate.expired) finishInitial();
+            else maybeFinishInitial();
+          } catch(error) {
+            console.warn("Catalog initial preview",error);
+            finishInitial();
+          }
         }
         if (typeof comp.build === "function") {
           var nativeBuild = comp.build;
           comp.build = function() {
             var activity = comp.activity;
+            if (!initialDone && !initialGate && !hero.parentNode) mount();
             if (initialDone || initialGate || !hero.parentNode || !activity || typeof activity.loader !== "function" || typeof activity.toggle !== "function") return nativeBuild.apply(this,arguments);
             var gate = initialGate = {activity:activity,loader:activity.loader,toggle:activity.toggle,toggleRequested:false,built:false,baseReady:false,assets:0,version:0,expired:false};
             comp.render(true).classList.add("nflx-catalog-preparing");
