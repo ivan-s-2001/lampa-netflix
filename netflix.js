@@ -4822,6 +4822,9 @@
       "body.nflx--catalog .nflx-catalog-hero.nflx-fit-text-title .nflx-catalog-logo-fallback {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}",
       "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-primary,body.nflx--catalog .nflx-catalog-hero .nflx-catalog-secondary,body.nflx--catalog .nflx-catalog-hero .full-start-new__rate-line,body.nflx--catalog .nflx-catalog-hero__addon-meta,body.nflx--catalog .nflx-catalog-hero__card-labels,body.nflx--catalog .nflx-catalog-hero__snapshot,body.nflx--catalog .nflx-catalog-hero__providers {display:flex;align-items:center;flex-wrap:wrap;gap:calc(8 * var(--nflx-catalog-dp));max-width:100%;min-width:0;margin:0;padding:0;font-size:var(--nflx-meta-size);line-height:1.33333;color:#b3b3b3}",
       "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-primary[hidden],body.nflx--catalog .nflx-catalog-hero .nflx-catalog-secondary[hidden],body.nflx--catalog .nflx-catalog-hero .full-start-new__rate-line[hidden],body.nflx--catalog .nflx-catalog-hero__addon-meta[hidden],body.nflx--catalog .nflx-catalog-hero__card-labels:empty,body.nflx--catalog .nflx-catalog-hero__snapshot:empty,body.nflx--catalog .nflx-catalog-hero__providers:empty,body.nflx--catalog .nflx-catalog-hero .full-start-new__head:empty,body.nflx--catalog .nflx-catalog-hero .full-start-new__details:empty {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-primary {order:-1}",
+      "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-secondary {order:0}",
+      "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-hero__overview {order:2}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__head,body.nflx--catalog .nflx-catalog-hero .full-start-new__details,body.nflx--catalog .nflx-catalog-hero .full-start-new__tagline,body.nflx--catalog .nflx-catalog-hero .full-start-new__reactions {font-size:var(--nflx-meta-size);line-height:1.33333;margin:0;padding:0;min-height:0;max-width:100%;color:#b3b3b3;letter-spacing:calc(.5 * var(--nflx-catalog-dp))}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__details {gap:calc(4 * var(--nflx-catalog-dp))}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__rate-line > *,body.nflx--catalog .nflx-catalog-hero .full-start-new__details > * {margin:0!important}",
@@ -5426,6 +5429,9 @@
     }
     var primary=group("nflx-catalog-primary",[".full-start-new__details",".full-start-new__head"]);
     var secondary=group("nflx-catalog-secondary",[".full-start-new__rate-line",".nflx-catalog-hero__addon-meta"]);
+    var heading=right.querySelector(".full-start-new__title");
+    if(heading && heading.parentNode === right && heading.nextElementSibling !== primary) right.insertBefore(primary,heading.nextSibling);
+    if(primary.nextElementSibling !== secondary) right.insertBefore(secondary,primary.nextSibling);
     var rate=secondary.querySelector(".full-start-new__rate-line");
     if(rate) {
       var hasRate=Array.from(rate.children).some(catalogHasVisibleContent);
@@ -5463,6 +5469,7 @@
   // Known extension adapters. Reuse SURS's registered callback with a
   // per-title render target, never broadcast a fake full event.
   function catalogMediaType(card) {
+    if (card.media_type === "movie" || card.type === "movie") return "movie";
     return card.media_type === "tv" || card.type === "tv" || card.first_air_date || card.original_name ? "tv" : "movie";
   }
   function catalogStatusColor(status) {
@@ -5765,7 +5772,7 @@
               var other = Math.max(0,used()-heading.getBoundingClientRect().height);
               var limit = catalogLogoBudget(budget(),other,preferred,extra);
               hero.style.setProperty("--nflx-logo-budget",Math.max(1,limit)+"px");
-              if (limit < 24*dp && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
+              if ((limit < 24*dp || (logo.tagName === "IMG" && logo.complete && !logo.naturalWidth)) && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
             }
             fitLogo(reserve);
             if (used()+reserve > budget()-2 || hero.classList.contains("nflx-fit-text-title")) {
@@ -5926,7 +5933,7 @@
           var genres = Array.isArray(data.genres) ? data.genres.map(function (g) { return typeof g === "string" ? g : g && g.name; }).filter(Boolean) : [];
           if (!genres.length && Array.isArray(data.genre_ids)) {
             var genreProvider=Lampa.Api.sources && Lampa.Api.sources.tmdb;
-            if (genreProvider && typeof genreProvider.getGenresNameFromIds === "function" && (!data.source || data.source === "tmdb")) {
+            if (genreProvider && typeof genreProvider.getGenresNameFromIds === "function" && ((data.source || object.source || "tmdb") === "tmdb")) {
               try { genres=genreProvider.getGenresNameFromIds(catalogMediaType(data),data.genre_ids) || []; } catch(error) {}
             }
           }
