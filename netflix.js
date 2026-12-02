@@ -4855,10 +4855,6 @@
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:clamp(18px,5vh,24px)}",
       "body.nflx--catalog .nflx-catalog-hero__overview {-webkit-line-clamp:1;font-size:13px}",
       "}",
-      "body.nflx--catalog .nflx-catalog-hero__details {display:none}",
-      "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__details {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px;color:#f1f1f1;background:rgba(20,20,20,.75);font-family:inherit;font-weight:500;font-size:14px;line-height:1.3;cursor:pointer;flex:none}",
-      "body.nflx--catalog .nflx-catalog-hero__details:active {background:#f1f1f1;color:#0d0d0d}",
-      "body.nflx--catalog .nflx-catalog-hero__details svg {width:16px;height:16px;flex:none}",
       "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__overview {-webkit-line-clamp:2}",
       "@media(max-height:500px) and (orientation:landscape){body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__overview {display:none}body.nflx--catalog .nflx-catalog-hero--touch .full-start-new__title img {max-height:42px}}",
       "/* Nuvio ModernHome: original logical dimensions, adapted to the Lampa viewport. */",
@@ -4884,7 +4880,6 @@
       "body.nflx--catalog .nflx-catalog-hero__addon-meta[hidden] {display:none!important}body.nflx--catalog .nflx-catalog-hero__snapshot,body.nflx--catalog .nflx-catalog-hero__providers {display:flex;flex-wrap:wrap;align-items:center;gap:inherit}body.nflx--catalog .nflx-catalog-hero__snapshot:empty,body.nflx--catalog .nflx-catalog-hero__providers:empty {display:none}",
       "body.nflx--catalog .nflx-catalog-hero__addon-meta img {max-height:calc(24 * var(--nflx-catalog-dp));width:auto;object-fit:contain}",
       "body.nflx--catalog .nflx-catalog-hero__addon-meta > * {max-width:100%;margin:0}",
-      "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__details {min-height:52px;padding:8px 16px;border-radius:12px}",
       "@media(max-width:760px) and (orientation:portrait){",
       "body.nflx--catalog:not(.nflx--catalog-grid) {--nflx-screen-inset:16px;--nflx-poster-width:clamp(112px,32vw,160px)}",
       "body.nflx--catalog:not(.nflx--catalog-grid) .items-line__title {font-size:20px}",
@@ -4903,11 +4898,10 @@
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {gap:4px}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:clamp(18px,5vh,24px)}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title img {width:auto;height:auto;max-height:42px}",
-      "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__details {min-height:44px}",
       "}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > * {max-width:100%;min-width:0}",
-      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > :not(.nflx-catalog-hero__details) {pointer-events:none}",
-      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right button:not(.nflx-catalog-hero__details),body.nflx--catalog .nflx-catalog-hero .full-start-new__right [role=button],body.nflx--catalog .nflx-catalog-hero .full-start-new__right .full-start__button,body.nflx--catalog .nflx-catalog-hero .full-start-new__right .simple-button {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > * {pointer-events:none}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right button,body.nflx--catalog .nflx-catalog-hero .full-start-new__right [role=button],body.nflx--catalog .nflx-catalog-hero .full-start-new__right .full-start__button,body.nflx--catalog .nflx-catalog-hero .full-start-new__right .simple-button {display:none!important}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__tagline,body.nflx--catalog .nflx-catalog-hero .full-start-new__reactions {font-size:calc(12 * var(--nflx-catalog-dp));line-height:1.33333;margin:0;color:#b3b3b3}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > .full-start-new__title {order:-2}",
       "body.nflx--catalog .nflx-catalog-hero__card-labels {display:flex;align-items:center;flex-wrap:wrap;gap:calc(8 * var(--nflx-catalog-dp));max-width:100%}",
@@ -5506,7 +5500,7 @@
     var right = tpl.querySelector(".full-start-new__right");
     if (!right || !snapshot.visual) return;
     var kept = Array.from(right.children).filter(function (node) {
-      return node.matches(".nflx-catalog-hero__addon-meta,.nflx-catalog-hero__overview,.nflx-catalog-hero__details");
+      return node.matches(".nflx-catalog-hero__addon-meta,.nflx-catalog-hero__overview");
     });
     Array.from(right.children).forEach(function (node) { if (kept.indexOf(node) < 0) node.remove(); });
     var reference = kept[0] || null;
@@ -6000,14 +5994,6 @@
           if (overview.textContent) tpl.querySelector(".full-start-new__right").appendChild(overview);
           // The hero never joins Lampa's D-pad collection; posters remain the only entry points on TV.
           Array.from(tpl.querySelectorAll(".selector")).forEach(function (el) { el.classList.remove("selector","focus"); });
-          var details = document.createElement("button");
-          details.type = "button";
-          details.className = "nflx-catalog-hero__details";
-          details.tabIndex = -1;
-          details.textContent = "Подробнее";
-          details.setAttribute("aria-label","Подробнее: " + title);
-          details.addEventListener("click",function (event) { event.stopPropagation(); open(); });
-          tpl.querySelector(".full-start-new__right").appendChild(details);
           stopMetadataFit();
           hero.replaceChildren(tpl);
           hero.hidden = false;
