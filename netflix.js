@@ -4583,6 +4583,7 @@
       "body.nflx--detail .full-start-new__buttons > .full-start__button > svg { width:1.4em; height:1.4em; }",
       "body.nflx--detail .full-descr { background:#0d0d0d; }",
       "body.nflx--detail .full-start-new__title { font-family:Roboto,Arial,sans-serif; font-size:2.6em; line-height:1.12; font-weight:700; margin-bottom:.35em; }",
+      "body.nflx--detail .nflx-native-title-logo {display:block;width:auto;height:auto;max-width:100%;max-height:3em;object-fit:contain;object-position:left center}",
       "body.nflx--detail .full-start-new__rate-line { flex-wrap:wrap; gap:.5em; }",
       "body.nflx--detail .full-start-new__details { color:#b3b3b3; line-height:1.5; }",
       "body.nflx--detail .full-start-new__buttons { display:flex; flex-wrap:wrap; gap:.6em; height:auto; overflow:visible; }",
@@ -4970,31 +4971,109 @@
   }
   function feedLogoIdentity(element) {
     var card = element && element.data;
-    if (!card || card.source && card.source !== "tmdb") return null;
-    var id = String(card.id || card.tmdb_id || element.card_id || "");
+    if (!card) return null;
+    var source = String(card.source || element.source || "tmdb").toLowerCase();
+    var id = String(card.tmdb_id || card.tmdbId || (source === "tmdb" ? card.id || element.card_id : "") || "");
     if (!/^[1-9][0-9]*$/.test(id)) return null;
-    var type = element.card_type === "tv" || element.card_type === "movie" ? element.card_type :
-      card.media_type === "tv" || card.first_air_date || card.name ? "tv" : "movie";
-    return {id:id,type:type};
+    var type = element.card_type || card.media_type || card.type;
+    if (type !== "tv" && type !== "movie") type = card.first_air_date || card.original_name || card.name && !card.release_date && !card.title ? "tv" : "movie";
+    return {id:id,type:type,originalLanguage:card.original_language || ""};
+  }
+  function logoLanguage(value) {
+    return String(value || "").toLowerCase().split(/[-_]/)[0];
+  }
+  function rankedFeedLogos(logos, language, originalLanguage) {
+    var preferred = [logoLanguage(language),logoLanguage(originalLanguage),"en",""].filter(function(value,index,all){return all.indexOf(value) === index;});
+    if (!preferred[0]) preferred = ["en",""];
+    function rank(entry) {
+      var index = preferred.indexOf(logoLanguage(entry.iso_639_1));
+      return index < 0 ? preferred.length : index;
+    }
+    return (Array.isArray(logos) ? logos : []).filter(function(entry) {
+      return entry && typeof entry.file_path === "string" && /^\\/[^/?#]+\\.(png|svg|webp|jpg|jpeg)$/i.test(entry.file_path);
+    }).sort(function(a,b) {
+      return rank(a)-rank(b) || (Number(b.vote_average)||0)-(Number(a.vote_average)||0) ||
+        (Number(b.vote_count)||0)-(Number(a.vote_count)||0) || (Number(b.width)||0)-(Number(a.width)||0);
+    });
   }
   function getFeedLogo(identity, language) {
-    var key = identity.type + ":" + identity.id + ":" + language;
-    if (feedLogoCache.has(key)) return feedLogoCache.get(key);
-    var promise = new Promise(function (resolve) {
+    var key = identity.type + ":" + identity.id + ":" + logoLanguage(language) + ":" + logoLanguage(identity.originalLanguage);
+    var cached = feedLogoCache.get(key);
+    if (cached && cached.until > Date.now()) return cached.promise;
+    var record = {until:Date.now()+60000,promise:null};
+    record.promise = new Promise(function (resolve) {
+      function finish(url, transient) {
+        record.until = Date.now() + (transient ? 15000 : url ? 3600000 : 300000);
+        resolve(url);
+      }
       try {
+        // With no language filter TMDB returns all available image languages.
         var url = Lampa.TMDB.api(identity.type + "/" + identity.id + "/images?api_key=" +
-          encodeURIComponent(Lampa.TMDB.key()) + "&language=" + encodeURIComponent(language));
+          encodeURIComponent(Lampa.TMDB.key()));
         $.ajax({url:url,dataType:"json",timeout:10000}).done(function (data) {
-          var logo = data && Array.isArray(data.logos) && data.logos.find(function (entry) {
-            return entry && typeof entry.file_path === "string" && entry.file_path.charAt(0) === "/";
-          });
-          resolve(logo ? Lampa.TMDB.image("/t/p/w300" + logo.file_path.replace(/\.svg$/i, ".png")) : null);
-        }).fail(function () { feedLogoCache.delete(key); resolve(null); });
-      } catch (error) { resolve(null); }
+          var candidates = rankedFeedLogos(data && data.logos,language,identity.originalLanguage);
+          var paths = new Set(), index = 0, attempts = 0;
+          function next() {
+            if (index >= candidates.length || attempts >= 8) { finish(null,!!attempts); return; }
+            var path = candidates[index++].file_path.replace(/\.svg$/i,".png");
+            if (paths.has(path)) { next(); return; }
+            paths.add(path); attempts++;
+            var src = Lampa.TMDB.image("/t/p/w500"+path);
+            var img = document.createElement("img"), settled = false;
+            var timer = setTimeout(function(){complete(false);},2500);
+            function complete(ok) {
+              if (settled) return;
+              settled = true; clearTimeout(timer);
+              img.onload = img.onerror = null;
+              if (ok) finish(src,false); else next();
+            }
+            img.onload = function(){complete(img.naturalWidth > 0);};
+            img.onerror = function(){complete(false);};
+            img.src = src;
+          }
+          next();
+        }).fail(function () { finish(null,true); });
+      } catch (error) { finish(null,true); }
     });
-    feedLogoCache.set(key,promise);
+    feedLogoCache.set(key,record);
     if (feedLogoCache.size > 200) feedLogoCache.delete(feedLogoCache.keys().next().value);
-    return promise;
+    return record.promise;
+  }
+  // Apply the same resolver to the real full screen. The legacy logo add-on
+  // may finish its language-only request later; keep the successfully loaded logo.
+  var nativeLogoObserver = null, nativeLogoVersion = 0;
+  function stopNativeLogo() {
+    nativeLogoVersion++;
+    if (nativeLogoObserver) nativeLogoObserver.disconnect();
+    nativeLogoObserver = null;
+  }
+  function nativeFullLogo(event) {
+    if (event.type !== "complite" || !event.data || !event.data.movie) return;
+    stopNativeLogo();
+    if (!feedLogosEnabled()) return;
+    var card = event.data.movie;
+    var identity = feedLogoIdentity({data:card,source:event.object && event.object.source});
+    var root = event.body && $(event.body).find(".full-start-new__title")[0];
+    if (!root || !identity) return;
+    var version = nativeLogoVersion, title = String(card.title || card.name || "");
+    getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function(url) {
+      if (!url || version !== nativeLogoVersion || !feedLogosEnabled()) return;
+      var logo = document.createElement("img");
+      logo.alt = title; logo.className = "nflx-native-title-logo";
+      function apply() {
+        if (version !== nativeLogoVersion || !feedLogosEnabled() || !root.isConnected) return;
+        if (root.firstChild !== logo || root.childNodes.length !== 1) root.replaceChildren(logo);
+      }
+      logo.onload = function() {
+        if (version !== nativeLogoVersion || !feedLogosEnabled()) return;
+        apply();
+        if (typeof MutationObserver === "function") {
+          nativeLogoObserver = new MutationObserver(apply);
+          nativeLogoObserver.observe(root,{childList:true});
+        }
+      };
+      logo.src = url;
+    });
   }
   // A narrow browser window must use the same layout as a phone, even
   // when Lampa has selected its TV/transform scrolling backend.
@@ -5026,12 +5105,14 @@
         if (!state || destroyed) return;
         if (!feedLogosEnabled()) { if (state.key) resetLogo(item, state); return; }
         var language = String(Lampa.Storage.get("language", "ru") || "ru"), key = language;
-        if (state.key === key) return;
+        if (state.key === key && (!state.retryAt || Date.now() < state.retryAt)) return;
         resetLogo(item, state);
         state.key = key;
+        state.retryAt = 0;
         var token = state.token;
         getFeedLogo(state.identity, language).then(function (url) {
-          if (!url || destroyed || state.token !== token || !feedLogosEnabled()) return;
+          if (destroyed || state.token !== token || !feedLogosEnabled()) return;
+          if (!url) { state.retryAt = Date.now()+60000; return; }
           var title = item.querySelector(".feed-item__title");
           if (!title) return;
           var img = document.createElement("img");
@@ -5451,9 +5532,9 @@
     var kept = Array.from(right.children).filter(function (node) {
       return node.matches(".nflx-catalog-hero__addon-meta,.nflx-catalog-hero__overview");
     });
-    Array.from(right.children).forEach(function (node) { if (kept.indexOf(node) < 0) node.remove(); });
+    Array.from(right.children).forEach(function (node) { if (kept.indexOf(node) < 0 && !node.matches(".full-start-new__title")) node.remove(); });
     var reference = kept[0] || null;
-    snapshot.visual.map(cloneCatalogMetadata).filter(Boolean).forEach(function (node) {
+    snapshot.visual.filter(function(node){return !node.matches(".full-start-new__title");}).map(cloneCatalogMetadata).filter(Boolean).forEach(function (node) {
       right.insertBefore(node,reference);
     });
     var title = right.querySelector(".full-start-new__title");
@@ -5771,8 +5852,8 @@
               var preferred = Math.max(1,Math.ceil(heading.getBoundingClientRect().height));
               var other = Math.max(0,used()-heading.getBoundingClientRect().height);
               var limit = catalogLogoBudget(budget(),other,preferred,extra);
-              hero.style.setProperty("--nflx-logo-budget",Math.max(1,limit)+"px");
-              if ((limit < 24*dp || (logo.tagName === "IMG" && logo.complete && !logo.naturalWidth)) && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
+              hero.style.setProperty("--nflx-logo-budget",Math.max(24*dp,limit)+"px");
+              if ((logo.tagName === "IMG" && logo.complete && !logo.naturalWidth) && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
             }
             fitLogo(reserve);
             if (used()+reserve > budget()-2 || hero.classList.contains("nflx-fit-text-title")) {
@@ -5994,7 +6075,7 @@
           // plugins still run unmodified when the user opens the real card.
           Lampa.Listener.send("catalog_hero",{type:"build",component:name,card:data,object:object,body:$(tpl),root:$(hero),open:open,addMetadata:addMetadata,isCurrent:function(){return !dead && !paused && serial === version;}});
           if (feedLogosEnabled()) {
-            var identity = feedLogoIdentity({data:data});
+            var identity = feedLogoIdentity({data:data,source:object.source});
             if (identity) {
               var logoReady = holdInitialAsset(version);
               getFeedLogo(identity,String(Lampa.Storage.get("language","ru") || "ru")).then(function (url) {
@@ -6081,8 +6162,9 @@
     installCatalogHeroes();
     Lampa.Listener.follow("full", decorateNativeDetail);
     Lampa.Listener.follow("full", observeCatalogFullMetadata);
-    Lampa.Listener.follow("activity",function(event){if(event.type === "start" && event.component !== "full") stopCatalogFullObservation();});
-    Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopCatalogFullObservation();catalogFullMetadata.clear();}});
+    Lampa.Listener.follow("full", nativeFullLogo);
+    Lampa.Listener.follow("activity",function(event){if(event.type === "start" && event.component !== "full") { stopNativeLogo(); stopCatalogFullObservation(); }});
+    Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopNativeLogo();stopCatalogFullObservation();catalogFullMetadata.clear();}});
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").append(Lampa.Template.get("nflx_style", {}, true)), addHeaderNavigation(), cT(), cC(), cb() && cg());
     }), Lampa.Listener.follow("activity", function (d0) {
