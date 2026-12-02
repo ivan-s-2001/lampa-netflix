@@ -94,7 +94,12 @@
         art.setAttribute("aria-hidden","true");
         art.hidden = true;
         var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
-        var labelObserver = null, labelTimer = null;
+        var labelObserver = null, labelTimer = null, cancelArtwork=null, retryArtwork=false;
+        function stopArtwork(){
+          var cancelled=cancelArtwork && cancelArtwork();
+          cancelArtwork=null;
+          return !!cancelled;
+        }
         var initialGate = null, initialDone = false, initialTimer = null;
         var sceneGeometryKey = "", scenePaintKey = "", sceneHeight = 0, artworkTimer = null, resumeFrame = null;
         var fitObserver = null, fitResizeObserver = null, fitTimer = null, fitTarget = null;
@@ -404,7 +409,7 @@
           if(selected===card && !hero.hidden && hero.classList.contains("nflx-collection-preview"))return;
           clearTimeout(timer);clearTimeout(artworkTimer);
           // Invalidate all in-flight film artwork, logos, and addon metadata.
-          serial++;selected=card;pending=card;
+          serial++;stopArtwork();retryArtwork=false;selected=card;pending=card;
           if(initialGate){initialGate.version=serial;initialGate.assets=0;initialGate.baseReady=true;}
           stopLabels();stopMetadataFit();
           art.replaceChildren();art.hidden=true;
@@ -446,7 +451,7 @@
           if(initialGate)maybeFinishInitial();
         }
         function clearPreview(){
-          serial++;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
+          serial++;stopArtwork();retryArtwork=false;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
           stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;
           if(initialGate){initialGate.baseReady=true;initialGate.assets=0;maybeFinishInitial();}
           if(!embedded && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(comp.render(true));
@@ -457,10 +462,11 @@
           if(collection){showCollection(card,collection);return;}
           var node = card.render(true), data = previewData(card);
           if (!node || !data || !data.id || !(data.title || data.name) || data.blocked || data.adult || data.lgbt) {clearPreview();return;}
-          if (selected === card && !hero.hidden) {if(embedded){refreshLabels();layout();}return;}
+          if (selected === card && !hero.hidden && !retryArtwork) {if(embedded){refreshLabels();layout();}return;}
           hero.classList.remove("nflx-collection-preview");
           selected = card;
           var version = ++serial, title = String(data.title || data.name);
+          stopArtwork();retryArtwork=false;
           if (initialGate) { initialGate.version = version; initialGate.assets = 0; initialGate.baseReady = false; }
           var built=buildCatalogHeroTemplate(data,object.source);
           if(!built){if(initialGate)finishInitial();return;}
@@ -470,7 +476,7 @@
           Array.from(art.querySelectorAll("img:not(.nflx-art-ready)")).forEach(function(img){img.remove();});
           if (paths.length) {
             var backdropReady = holdInitialAsset(version);
-            loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
+            cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
               if (dead || paused || serial !== version) {backdropReady();return;}
               if(!image){
                 clearTimeout(artworkTimer);art.textContent="";art.hidden=true;backdropReady();return;
@@ -600,7 +606,7 @@
             onActive:function(card){if(valid(card))schedule(card,100);},
             onToggle:function(){try{resume(true);}catch(error){console.warn("Netflix related preview",error);}},
             onVisible:function(){if(!selected)safeResume();},
-            onDestroy:function(){dead=true;serial++;clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
+            onDestroy:function(){dead=true;serial++;stopArtwork();clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
           });
           return comp;
         }
@@ -608,7 +614,7 @@
           onCreate:mount,
           onEmpty:function(){
             if(name!=="favorite" && name!=="bookmarks" && name!=="mytorrents" && name!=="relise" && name!=="subscribes" && name!=="myperson" && name!=="recomend" && name!=="watch_history")return;
-            clearTimeout(timer);clearTimeout(artworkTimer);pending=null;selected=null;serial++;
+            clearTimeout(timer);clearTimeout(artworkTimer);pending=null;selected=null;serial++;stopArtwork();retryArtwork=false;
             stopLabels();stopMetadataFit();hero.hidden=true;art.hidden=true;
             hero.replaceChildren();art.replaceChildren();
             if(comp.scroll && comp.scroll.minus)comp.scroll.minus(hero);
@@ -650,6 +656,7 @@
               if(returning){sceneHeight=0;sceneGeometryKey="";scenePaintKey="";hero.style.minHeight="";hero.style.maxHeight="";hero.style.removeProperty("--nflx-logo-budget");}
               if(initialGate){layout();prepareInitial();return;}
               if(pending && pending!==selected)schedule(pending,0);
+              else if(selected && retryArtwork){show(selected);}
               else if(selected && !collectionPreview(selected)){
                 var activeData=previewData(selected);
                 if(!activeData)return;
@@ -662,8 +669,8 @@
             });
           },
           onResize:layout,
-          onPause:function () { if(initialGate){clearTimeout(initialTimer);initialGate=null;initialDone=true;comp.render(true).classList.remove("nflx-catalog-preparing");if(comp.activity && comp.activity.loader)comp.activity.loader(false);} paused = true; serial++; if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); stopLabels(); stopMetadataFit(); },
-          onDestroy:function () { dead = true; serial++; if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); clearTimeout(initialTimer); clearTimeout(artworkTimer); initialGate = null; stopLabels(); stopMetadataFit(); hero.remove(); art.remove(); }
+          onPause:function () { if(initialGate){clearTimeout(initialTimer);initialGate=null;initialDone=true;comp.render(true).classList.remove("nflx-catalog-preparing");if(comp.activity && comp.activity.loader)comp.activity.loader(false);} paused = true; serial++; retryArtwork=stopArtwork() || retryArtwork; if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); stopLabels(); stopMetadataFit(); },
+          onDestroy:function () { dead = true; serial++; stopArtwork(); if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); clearTimeout(initialTimer); clearTimeout(artworkTimer); initialGate = null; stopLabels(); stopMetadataFit(); hero.remove(); art.remove(); }
         });
     return comp;
   }

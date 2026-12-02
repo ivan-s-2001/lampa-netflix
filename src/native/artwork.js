@@ -52,31 +52,48 @@
     add(card.poster_path,true,["w500","w342"]);
     return result;
   }
+  // Cancellation stops fallback attempts and releases handlers/timers.
+  // Removing src is best effort; the browser owns actual network cancellation.
   function loadHeroImage(urls, done, timeout) {
-    var i=0, finished=false;
-    function next() {
-      if(finished) return;
+    var i=0,finished=false,current=null,timer=null;
+    urls=urls.filter(function(url,index,all){return url && all.indexOf(url)===index;});
+    function release(abort){
+      if(timer!==null){clearTimeout(timer);timer=null;}
+      if(current){
+        current.onload=current.onerror=null;
+        if(abort)current.removeAttribute("src");
+        current=null;
+      }
+    }
+    function cancel(){
+      if(finished)return false;
+      finished=true;release(true);return true;
+    }
+    function next(){
+      if(finished)return;
       if(i>=urls.length){finished=true;done(null);return;}
-      var img=document.createElement("img"), settled=false, src=urls[i++];
-      var timer=setTimeout(function(){complete(false);},timeout || 2500);
-      function complete(ok) {
-        if(settled || finished)return;
-        settled=true;clearTimeout(timer);img.onload=img.onerror=null;
+      var img=current=document.createElement("img"),src=urls[i++];
+      function complete(ok){
+        if(finished || current!==img)return;
+        release(!ok);
         if(ok){finished=true;done(img,src);}else next();
       }
+      timer=setTimeout(function(){complete(false);},timeout || 2500);
       img.onload=function(){complete(img.naturalWidth>0 && img.naturalHeight>0);};
       img.onerror=function(){complete(false);};
       img.src=src;
     }
     next();
+    return cancel;
   }
   function getFeedLogo(identity, language) {
     var key = identity.type + ":" + identity.id + ":" + logoLanguage(language) + ":" + logoLanguage(identity.originalLanguage);
     var cached = feedLogoCache.get(key);
-    if (cached && cached.until > Date.now()) return cached.promise;
-    var record = {until:Date.now()+60000,promise:null};
+    if (cached && (cached.pending || cached.until > Date.now())) return cached.promise;
+    var record = {until:0,pending:true,promise:null};
     record.promise = new Promise(function (resolve) {
       function finish(url, transient) {
+        record.pending=false;
         record.until = Date.now() + (transient ? 15000 : url ? 3600000 : 300000);
         resolve(url);
       }

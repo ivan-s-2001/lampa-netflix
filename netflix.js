@@ -6551,31 +6551,48 @@
     add(card.poster_path,true,["w500","w342"]);
     return result;
   }
+  // Cancellation stops fallback attempts and releases handlers/timers.
+  // Removing src is best effort; the browser owns actual network cancellation.
   function loadHeroImage(urls, done, timeout) {
-    var i=0, finished=false;
-    function next() {
-      if(finished) return;
+    var i=0,finished=false,current=null,timer=null;
+    urls=urls.filter(function(url,index,all){return url && all.indexOf(url)===index;});
+    function release(abort){
+      if(timer!==null){clearTimeout(timer);timer=null;}
+      if(current){
+        current.onload=current.onerror=null;
+        if(abort)current.removeAttribute("src");
+        current=null;
+      }
+    }
+    function cancel(){
+      if(finished)return false;
+      finished=true;release(true);return true;
+    }
+    function next(){
+      if(finished)return;
       if(i>=urls.length){finished=true;done(null);return;}
-      var img=document.createElement("img"), settled=false, src=urls[i++];
-      var timer=setTimeout(function(){complete(false);},timeout || 2500);
-      function complete(ok) {
-        if(settled || finished)return;
-        settled=true;clearTimeout(timer);img.onload=img.onerror=null;
+      var img=current=document.createElement("img"),src=urls[i++];
+      function complete(ok){
+        if(finished || current!==img)return;
+        release(!ok);
         if(ok){finished=true;done(img,src);}else next();
       }
+      timer=setTimeout(function(){complete(false);},timeout || 2500);
       img.onload=function(){complete(img.naturalWidth>0 && img.naturalHeight>0);};
       img.onerror=function(){complete(false);};
       img.src=src;
     }
     next();
+    return cancel;
   }
   function getFeedLogo(identity, language) {
     var key = identity.type + ":" + identity.id + ":" + logoLanguage(language) + ":" + logoLanguage(identity.originalLanguage);
     var cached = feedLogoCache.get(key);
-    if (cached && cached.until > Date.now()) return cached.promise;
-    var record = {until:Date.now()+60000,promise:null};
+    if (cached && (cached.pending || cached.until > Date.now())) return cached.promise;
+    var record = {until:0,pending:true,promise:null};
     record.promise = new Promise(function (resolve) {
       function finish(url, transient) {
+        record.pending=false;
         record.until = Date.now() + (transient ? 15000 : url ? 3600000 : 300000);
         resolve(url);
       }
@@ -7138,6 +7155,26 @@
     if (window.tv_status_color) el.style.backgroundColor = catalogStatusColor(status);
   }
   var catalogStatusCache = new Map(), catalogQualityRequests = new Map();
+  function getCatalogStatus(provider,key){
+    var cached=catalogStatusCache.get(key);
+    if(cached && (cached.pending || cached.until>Date.now()))return cached.promise;
+    var record={pending:true,until:0,promise:null};
+    record.promise=new Promise(function(resolve){
+      var timer=setTimeout(function(){finish("");},8000);
+      function finish(status){
+        if(!record.pending)return;
+        clearTimeout(timer);
+        record.pending=false;
+        record.until=Date.now()+(status?3600000:15000);
+        resolve(status);
+      }
+      try{provider.get("tv/"+key,{},function(data){finish(data && data.status || "");},function(){finish("");});}
+      catch(error){finish("");}
+    });
+    catalogStatusCache.set(key,record);
+    if(catalogStatusCache.size>120)catalogStatusCache.delete(catalogStatusCache.keys().next().value);
+    return record.promise;
+  }
   function extendCatalogPreview(tpl, card, source, isCurrent) {
     var type = catalogMediaType(card);
     function quality(item) {
@@ -7172,15 +7209,7 @@
     var provider = Lampa.Api.sources && Lampa.Api.sources.tmdb;
     if (!provider || typeof provider.get !== "function" || !/^[1-9][0-9]*$/.test(String(card.id)) || (source && source !== "tmdb" && source !== "cub")) return;
     var key = String(card.id);
-    if (!catalogStatusCache.has(key)) {
-      var promise = new Promise(function(resolve) {
-        try { provider.get("tv/"+key,{},function(data){resolve(data && data.status || "");},function(){catalogStatusCache.delete(key);resolve("");}); }
-        catch(error){resolve("");}
-      });
-      catalogStatusCache.set(key,promise);
-      if (catalogStatusCache.size > 120) catalogStatusCache.delete(catalogStatusCache.keys().next().value);
-    }
-    catalogStatusCache.get(key).then(function(status){if(isCurrent())applyCatalogStatus(tpl,status);});
+    getCatalogStatus(provider,key).then(function(status){if(isCurrent())applyCatalogStatus(tpl,status);});
   }
   function catalogCardLabels(node, data) {
     var result = [], seen = new Set();
@@ -7383,7 +7412,12 @@
         art.setAttribute("aria-hidden","true");
         art.hidden = true;
         var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
-        var labelObserver = null, labelTimer = null;
+        var labelObserver = null, labelTimer = null, cancelArtwork=null, retryArtwork=false;
+        function stopArtwork(){
+          var cancelled=cancelArtwork && cancelArtwork();
+          cancelArtwork=null;
+          return !!cancelled;
+        }
         var initialGate = null, initialDone = false, initialTimer = null;
         var sceneGeometryKey = "", scenePaintKey = "", sceneHeight = 0, artworkTimer = null, resumeFrame = null;
         var fitObserver = null, fitResizeObserver = null, fitTimer = null, fitTarget = null;
@@ -7693,7 +7727,7 @@
           if(selected===card && !hero.hidden && hero.classList.contains("nflx-collection-preview"))return;
           clearTimeout(timer);clearTimeout(artworkTimer);
           // Invalidate all in-flight film artwork, logos, and addon metadata.
-          serial++;selected=card;pending=card;
+          serial++;stopArtwork();retryArtwork=false;selected=card;pending=card;
           if(initialGate){initialGate.version=serial;initialGate.assets=0;initialGate.baseReady=true;}
           stopLabels();stopMetadataFit();
           art.replaceChildren();art.hidden=true;
@@ -7735,7 +7769,7 @@
           if(initialGate)maybeFinishInitial();
         }
         function clearPreview(){
-          serial++;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
+          serial++;stopArtwork();retryArtwork=false;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
           stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;
           if(initialGate){initialGate.baseReady=true;initialGate.assets=0;maybeFinishInitial();}
           if(!embedded && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(comp.render(true));
@@ -7746,10 +7780,11 @@
           if(collection){showCollection(card,collection);return;}
           var node = card.render(true), data = previewData(card);
           if (!node || !data || !data.id || !(data.title || data.name) || data.blocked || data.adult || data.lgbt) {clearPreview();return;}
-          if (selected === card && !hero.hidden) {if(embedded){refreshLabels();layout();}return;}
+          if (selected === card && !hero.hidden && !retryArtwork) {if(embedded){refreshLabels();layout();}return;}
           hero.classList.remove("nflx-collection-preview");
           selected = card;
           var version = ++serial, title = String(data.title || data.name);
+          stopArtwork();retryArtwork=false;
           if (initialGate) { initialGate.version = version; initialGate.assets = 0; initialGate.baseReady = false; }
           var built=buildCatalogHeroTemplate(data,object.source);
           if(!built){if(initialGate)finishInitial();return;}
@@ -7759,7 +7794,7 @@
           Array.from(art.querySelectorAll("img:not(.nflx-art-ready)")).forEach(function(img){img.remove();});
           if (paths.length) {
             var backdropReady = holdInitialAsset(version);
-            loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
+            cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
               if (dead || paused || serial !== version) {backdropReady();return;}
               if(!image){
                 clearTimeout(artworkTimer);art.textContent="";art.hidden=true;backdropReady();return;
@@ -7889,7 +7924,7 @@
             onActive:function(card){if(valid(card))schedule(card,100);},
             onToggle:function(){try{resume(true);}catch(error){console.warn("Netflix related preview",error);}},
             onVisible:function(){if(!selected)safeResume();},
-            onDestroy:function(){dead=true;serial++;clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
+            onDestroy:function(){dead=true;serial++;stopArtwork();clearTimeout(timer);clearTimeout(artworkTimer);stopLabels();stopMetadataFit();delete root.nflxCatalogResume;hero.remove();art.remove();}
           });
           return comp;
         }
@@ -7897,7 +7932,7 @@
           onCreate:mount,
           onEmpty:function(){
             if(name!=="favorite" && name!=="bookmarks" && name!=="mytorrents" && name!=="relise" && name!=="subscribes" && name!=="myperson" && name!=="recomend" && name!=="watch_history")return;
-            clearTimeout(timer);clearTimeout(artworkTimer);pending=null;selected=null;serial++;
+            clearTimeout(timer);clearTimeout(artworkTimer);pending=null;selected=null;serial++;stopArtwork();retryArtwork=false;
             stopLabels();stopMetadataFit();hero.hidden=true;art.hidden=true;
             hero.replaceChildren();art.replaceChildren();
             if(comp.scroll && comp.scroll.minus)comp.scroll.minus(hero);
@@ -7939,6 +7974,7 @@
               if(returning){sceneHeight=0;sceneGeometryKey="";scenePaintKey="";hero.style.minHeight="";hero.style.maxHeight="";hero.style.removeProperty("--nflx-logo-budget");}
               if(initialGate){layout();prepareInitial();return;}
               if(pending && pending!==selected)schedule(pending,0);
+              else if(selected && retryArtwork){show(selected);}
               else if(selected && !collectionPreview(selected)){
                 var activeData=previewData(selected);
                 if(!activeData)return;
@@ -7951,8 +7987,8 @@
             });
           },
           onResize:layout,
-          onPause:function () { if(initialGate){clearTimeout(initialTimer);initialGate=null;initialDone=true;comp.render(true).classList.remove("nflx-catalog-preparing");if(comp.activity && comp.activity.loader)comp.activity.loader(false);} paused = true; serial++; if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); stopLabels(); stopMetadataFit(); },
-          onDestroy:function () { dead = true; serial++; if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); clearTimeout(initialTimer); clearTimeout(artworkTimer); initialGate = null; stopLabels(); stopMetadataFit(); hero.remove(); art.remove(); }
+          onPause:function () { if(initialGate){clearTimeout(initialTimer);initialGate=null;initialDone=true;comp.render(true).classList.remove("nflx-catalog-preparing");if(comp.activity && comp.activity.loader)comp.activity.loader(false);} paused = true; serial++; retryArtwork=stopArtwork() || retryArtwork; if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); stopLabels(); stopMetadataFit(); },
+          onDestroy:function () { dead = true; serial++; stopArtwork(); if(resumeFrame!==null){cancelAnimationFrame(resumeFrame);resumeFrame=null;} clearTimeout(timer); clearTimeout(initialTimer); clearTimeout(artworkTimer); initialGate = null; stopLabels(); stopMetadataFit(); hero.remove(); art.remove(); }
         });
     return comp;
   }

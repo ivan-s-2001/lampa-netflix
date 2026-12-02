@@ -166,6 +166,26 @@
     if (window.tv_status_color) el.style.backgroundColor = catalogStatusColor(status);
   }
   var catalogStatusCache = new Map(), catalogQualityRequests = new Map();
+  function getCatalogStatus(provider,key){
+    var cached=catalogStatusCache.get(key);
+    if(cached && (cached.pending || cached.until>Date.now()))return cached.promise;
+    var record={pending:true,until:0,promise:null};
+    record.promise=new Promise(function(resolve){
+      var timer=setTimeout(function(){finish("");},8000);
+      function finish(status){
+        if(!record.pending)return;
+        clearTimeout(timer);
+        record.pending=false;
+        record.until=Date.now()+(status?3600000:15000);
+        resolve(status);
+      }
+      try{provider.get("tv/"+key,{},function(data){finish(data && data.status || "");},function(){finish("");});}
+      catch(error){finish("");}
+    });
+    catalogStatusCache.set(key,record);
+    if(catalogStatusCache.size>120)catalogStatusCache.delete(catalogStatusCache.keys().next().value);
+    return record.promise;
+  }
   function extendCatalogPreview(tpl, card, source, isCurrent) {
     var type = catalogMediaType(card);
     function quality(item) {
@@ -200,15 +220,7 @@
     var provider = Lampa.Api.sources && Lampa.Api.sources.tmdb;
     if (!provider || typeof provider.get !== "function" || !/^[1-9][0-9]*$/.test(String(card.id)) || (source && source !== "tmdb" && source !== "cub")) return;
     var key = String(card.id);
-    if (!catalogStatusCache.has(key)) {
-      var promise = new Promise(function(resolve) {
-        try { provider.get("tv/"+key,{},function(data){resolve(data && data.status || "");},function(){catalogStatusCache.delete(key);resolve("");}); }
-        catch(error){resolve("");}
-      });
-      catalogStatusCache.set(key,promise);
-      if (catalogStatusCache.size > 120) catalogStatusCache.delete(catalogStatusCache.keys().next().value);
-    }
-    catalogStatusCache.get(key).then(function(status){if(isCurrent())applyCatalogStatus(tpl,status);});
+    getCatalogStatus(provider,key).then(function(status){if(isCurrent())applyCatalogStatus(tpl,status);});
   }
   function catalogCardLabels(node, data) {
     var result = [], seen = new Set();
