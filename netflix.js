@@ -4932,9 +4932,9 @@
       "body.nflx--catalog .nflx-catalog-hero__card-labels .card__type {background:#fff;color:#000}",
       "body.nflx--catalog .nflx-catalog-hero .full-start__status {font-size:calc(12 * var(--nflx-catalog-dp));line-height:1.33333;white-space:nowrap}",
       "body.nflx--catalog .nflx-catalog-hero .full-start__status.surs_quality.camrip {color:red!important}",
-      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {max-height:100%;overflow:hidden}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {max-height:none;overflow:visible}",
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > :not(.nflx-catalog-hero__overview) {flex-shrink:0}",
-      "body.nflx--catalog .nflx-catalog-hero__overview {flex-shrink:1;min-height:0}",
+      "body.nflx--catalog .nflx-catalog-hero__overview {flex-shrink:0;min-height:0}",
       "body.nflx--catalog {background:#000000!important}",
       "body.nflx--catalog .background {display:none!important}",
       "body.nflx--catalog .head {background:#000000!important}",
@@ -5000,6 +5000,19 @@
       "body.nflx--catalog .nflx-uniform-rail .card--wide.focus .card__view::after,body.nflx--catalog .nflx-uniform-rail .card--collection.focus .card__view::after,body.nflx--catalog .nflx-uniform-rail .card-more.focus .card-more__box::after {inset:0;border:var(--nflx-focus-width) solid #fff;border-radius:var(--nflx-poster-radius);z-index:3;pointer-events:none}",
       "body.nflx--catalog:not(.nflx--catalog-grid) .nflx-catalog-hero + .scroll > .scroll__content {padding-top:0;padding-bottom:0}",
       "body.nflx--catalog .items-line__head .items-line__more {display:none!important}",
+      "/* Fit metadata in complete line boxes. The image layer is independent. */",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__body {min-height:0;max-height:none}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right {min-height:0;max-height:none;overflow:visible;flex-shrink:0}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__right > * {flex-shrink:0;box-sizing:border-box}",
+      "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-hero__overview {width:100%;display:-webkit-box;flex:none;min-height:0;margin:0;padding:0;border:0;overflow:hidden;overflow-wrap:break-word;-webkit-box-orient:vertical;-webkit-line-clamp:var(--nflx-overview-lines,4)}",
+      "body.nflx--catalog .nflx-catalog-hero .nflx-catalog-hero__overview[hidden],body.nflx--catalog .nflx-catalog-hero .nflx-fit-omitted {display:none!important}",
+      "body.nflx--catalog .nflx-catalog-hero .full-start-new__rate-line:empty {display:none}",
+      "body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__right {gap:calc(4 * var(--nflx-catalog-dp))}",
+      "body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__body {width:55%;max-width:100%}",
+      "body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__title img {max-height:calc(56 * var(--nflx-catalog-dp));height:auto;width:auto;max-width:100%;object-fit:contain}",
+      "body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__title:not(.nflx-catalog-hero__logo) {max-height:1.285714em;-webkit-line-clamp:1}",
+      "@media(max-width:760px) and (orientation:portrait){body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__body {width:90%}}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__body {width:68%}body.nflx--catalog .nflx-catalog-hero.nflx-fit-compact .full-start-new__title img {max-height:42px}}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5609,6 +5622,11 @@
     return result;
   }
   // Nuvio Modern Home: top-end aligned crop viewport.
+  // A fractional line is never a valid visible description.
+  function catalogWholeLines(remaining, lineHeight, maxLines) {
+    if (!isFinite(remaining) || !isFinite(lineHeight) || lineHeight <= 0) return 0;
+    return Math.max(0,Math.min(maxLines,Math.floor((remaining - 1) / lineHeight)));
+  }
   function installCatalogHeroes() {
     if (!Lampa.Component.get || !Lampa.Template.js) return;
     ["main","category","category_full"].forEach(function (name) {
@@ -5622,6 +5640,8 @@
         hero.hidden = true;
         var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
         var labelObserver = null, labelTimer = null;
+        var fitObserver = null, fitResizeObserver = null, fitTimer = null, fitTarget = null;
+        var fitOptions = {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","style","src","hidden"]};
         function stopLabels() {
           if (labelObserver) labelObserver.disconnect();
           labelObserver = null;
@@ -5642,6 +5662,97 @@
           labelObserver = new MutationObserver(function(){clearTimeout(labelTimer);labelTimer=setTimeout(refreshLabels,80);});
           labelObserver.observe(selected.render(true),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","style","src","title"]});
         }
+        function stopMetadataFit() {
+          clearTimeout(fitTimer);
+          fitTimer = null;
+          if (fitObserver) fitObserver.disconnect();
+          if (fitResizeObserver) fitResizeObserver.disconnect();
+          if (fitTarget) fitTarget.removeEventListener("load",scheduleMetadataFit,true);
+          fitTarget = null;
+        }
+        function scheduleMetadataFit() {
+          if (dead || paused || fitTimer !== null) return;
+          fitTimer = setTimeout(function() {
+            fitTimer = null;
+            if (!dead && !paused) layout();
+          },16);
+        }
+        function observeMetadataFit(tpl) {
+          stopMetadataFit();
+          fitTarget = tpl;
+          if (typeof MutationObserver === "function") {
+            fitObserver = new MutationObserver(scheduleMetadataFit);
+            fitObserver.observe(tpl,fitOptions);
+          }
+          if (typeof ResizeObserver === "function") {
+            fitResizeObserver = new ResizeObserver(scheduleMetadataFit);
+            fitResizeObserver.observe(hero);
+          }
+          tpl.addEventListener("load",scheduleMetadataFit,true);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() {
+            if (fitTarget === tpl) scheduleMetadataFit();
+          });
+        }
+        function fitMetadata(available) {
+          var tpl = hero.querySelector(".full-start-new"), right = tpl && tpl.querySelector(".full-start-new__right");
+          if (!tpl || !right || hero.hidden || !hero.clientHeight) return;
+          var overview = right.querySelector(".nflx-catalog-hero__overview");
+          // Do not observe our own measurement writes.
+          if (fitObserver) fitObserver.disconnect();
+          try {
+            hero.style.minHeight = "";
+            hero.classList.remove("nflx-fit-compact");
+            Array.from(right.querySelectorAll(".nflx-fit-omitted")).forEach(function(node){node.classList.remove("nflx-fit-omitted");});
+            if (overview) { overview.hidden = true; overview.style.maxHeight = ""; }
+            function budget() {
+              var style = window.getComputedStyle(tpl);
+              return Math.max(0,tpl.clientHeight - (parseFloat(style.paddingTop)||0) - (parseFloat(style.paddingBottom)||0));
+            }
+            function used() { return right.getBoundingClientRect().height; }
+            if (used() > budget() - 2) hero.classList.add("nflx-fit-compact");
+            if (used() > budget() - 2) {
+              // Preserve metadata first; expand only if the normal composition
+              // cannot contain it, reserving a usable part of the catalog.
+              var padding = tpl.clientHeight - budget();
+              var maxHero = Math.max(hero.clientHeight,available - Math.max(96,available * .25));
+              hero.style.minHeight = Math.min(maxHero,Math.ceil(used()+padding+2)) + "px";
+            }
+            if (used() > budget() - 2) {
+              // Pathological plugin content / extremely short windows:
+              // omit whole low-priority fields instead of slicing them.
+              [".full-start-new__tagline",".full-start-new__reactions",".full-start-new__details",".nflx-catalog-hero__addon-meta",".full-start-new__head",".full-start-new__rate-line"].forEach(function(selector){
+                if (used() <= budget()-2) return;
+                var field=right.querySelector(selector);
+                if (field) field.classList.add("nflx-fit-omitted");
+              });
+            }
+            if (!overview || !overview.textContent.trim()) return;
+            // Resolve actual line-height after media queries and plugin styles.
+            overview.hidden = false;
+            var style=window.getComputedStyle(overview);
+            var lineHeight=parseFloat(style.lineHeight) || (parseFloat(style.fontSize)||14)*1.42857;
+            var rightStyle=window.getComputedStyle(right);
+            var gap=parseFloat(rightStyle.rowGap || rightStyle.gap)||0;
+            overview.hidden=true;
+            var small=hero.classList.contains("nflx-catalog-hero--touch") && window.innerWidth<=1000;
+            var cap=small ? (window.innerHeight>=window.innerWidth ? 2 : 1) : 4;
+            var count=catalogWholeLines(budget()-used()-gap,lineHeight,cap);
+            // Verify the actual rendered result; fractional CSS pixels and
+            // third-party wrappers can add extra space beyond the estimate.
+            while(count>0) {
+              overview.style.setProperty("--nflx-overview-lines",String(count));
+              overview.style.setProperty("-webkit-line-clamp",String(count));
+              overview.style.maxHeight=(count*lineHeight+0.25)+"px";
+              overview.hidden=false;
+              if (used()<=budget()-0.5) break;
+              overview.hidden=true;
+              count--;
+            }
+            if (!count) overview.hidden=true;
+          } finally {
+            if (fitObserver && fitTarget === tpl && !paused && !dead) fitObserver.observe(tpl,fitOptions);
+          }
+        }
         function layout() {
           var root = comp.render(true);
           if (!root || !root.isConnected) return;
@@ -5655,6 +5766,7 @@
           // deliberately separate. Nuvio adds title line height + 14 dp.
           root.style.setProperty("--nflx-catalog-screen-height",window.innerHeight + "px");
           hero.style.setProperty("--nflx-catalog-available",Math.max(1,available) + "px");
+          fitMetadata(Math.max(1,available));
           if (Lampa.Layer && Lampa.Layer.update) Lampa.Layer.update(root);
           var port = comp.scroll.render(true);
           if (port && port.clientHeight > 0) root.style.setProperty("--nflx-catalog-rows-height",port.clientHeight + "px");
@@ -5751,6 +5863,7 @@
           var overview = document.createElement("div");
           overview.className = "nflx-catalog-hero__overview";
           overview.textContent = data.overview || data.description || "";
+          overview.hidden = true;
           if (overview.textContent) tpl.querySelector(".full-start-new__right").appendChild(overview);
           // The hero never joins Lampa's D-pad collection; posters remain the only entry points on TV.
           Array.from(tpl.querySelectorAll(".selector")).forEach(function (el) { el.classList.remove("selector","focus"); });
@@ -5762,8 +5875,10 @@
           details.setAttribute("aria-label","Подробнее: " + title);
           details.addEventListener("click",function (event) { event.stopPropagation(); open(); });
           tpl.querySelector(".full-start-new__right").appendChild(details);
+          stopMetadataFit();
           hero.replaceChildren(art,tpl);
           hero.hidden = false;
+          observeMetadataFit(tpl);
           observeLabels();
           layout();
           extendCatalogPreview(tpl,data,data.source || object.source,function(){return !dead && !paused && serial === version;});
@@ -5832,10 +5947,10 @@
               }
             });
           },
-          onStart:function () { paused = false; mount(); layout(); if (pending && pending !== selected) schedule(pending,0); else if (selected) { applyCatalogFullMetadata(hero,catalogMetadataKey(selected.data,object.source)); observeLabels(); extendCatalogPreview(hero,selected.data,selected.data.source || object.source,function(){return !dead && !paused;}); } },
+          onStart:function () { paused = false; mount(); layout(); if (pending && pending !== selected) schedule(pending,0); else if (selected) { applyCatalogFullMetadata(hero,catalogMetadataKey(selected.data,object.source)); var tpl=hero.querySelector(".full-start-new"); if(tpl) observeMetadataFit(tpl); observeLabels(); extendCatalogPreview(hero,selected.data,selected.data.source || object.source,function(){return !dead && !paused;}); layout(); } },
           onResize:layout,
-          onPause:function () { paused = true; clearTimeout(timer); stopLabels(); },
-          onDestroy:function () { dead = true; serial++; clearTimeout(timer); stopLabels(); hero.remove(); }
+          onPause:function () { paused = true; clearTimeout(timer); stopLabels(); stopMetadataFit(); },
+          onDestroy:function () { dead = true; serial++; clearTimeout(timer); stopLabels(); stopMetadataFit(); hero.remove(); }
         });
         return comp;
       }
