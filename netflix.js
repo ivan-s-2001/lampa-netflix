@@ -4910,7 +4910,14 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-facts {display:flex;flex-wrap:wrap;column-gap:1.6em;row-gap:.4em;font-size:1em;line-height:1.4;color:#fff}",
       "body.nflx--detail .nflx-native-root .nflx-detail-fact {display:flex;flex-wrap:wrap;gap:.45em}",
       "body.nflx--detail .nflx-native-root .nflx-detail-fact-label {color:#b3b3b3}",
-      "body.nflx--detail .nflx-native-root .full-start-new__reactions:not(:empty) {display:flex;flex-wrap:wrap;gap:.45em}",
+      "body.nflx--detail .nflx-native-root .full-start-new > .nflx-detail-reactions {display:none!important}",
+      "body.nflx--detail .nflx-native-root .full-start-new > .nflx-detail-reactions.nflx-reactions-ready {display:inline-flex!important;position:absolute;top:calc(20 * var(--nflx-detail-dp));right:calc(32 * var(--nflx-detail-dp));z-index:3;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.45em;width:max-content;max-width:48%;min-height:0;margin:0;padding:.48em .65em;box-sizing:border-box;border:1px solid rgba(255,255,255,.09);border-radius:.6em;background:rgba(13,13,13,.75);color:#e0e0e0;font-size:calc(10.5 * var(--nflx-detail-dp));line-height:1.2;pointer-events:none}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-reactions > div {margin:0!important;padding:0;flex:0 0 auto}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-reactions .reaction {display:flex;align-items:center;gap:.3em;padding:.22em .35em;border-radius:.35em;background:none;box-shadow:none;line-height:1.2}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-reactions .reaction__icon {width:1.3em;height:1.3em;flex:none;filter:saturate(.55);object-fit:contain}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-reactions .reaction__count {font-size:1em;font-weight:500;line-height:1.2;padding:0;color:inherit;font-variant-numeric:tabular-nums}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-reactions .reaction--voted {background:rgba(255,255,255,.13)}",
+      "@media(max-width:760px),(max-width:1000px) and (max-height:500px){body.nflx--detail .nflx-native-root .full-start-new > .nflx-detail-reactions.nflx-reactions-ready {position:relative;inset:auto;align-self:flex-start;justify-content:flex-start;max-width:calc(100% - 32px);width:max-content;margin:0 16px 16px;padding:.35em .5em;background:rgba(255,255,255,.06);font-size:12px;gap:.35em}body.nflx--detail .nflx-native-root .full-start-new {flex-direction:column;align-items:stretch}}",
       "body.nflx--detail .nflx-native-root .full-start-new__buttons {width:100%;margin-top:.55em;gap:.55em}",
       "body.nflx--detail .nflx-native-root .nflx-detail-tag-row {display:flex;flex-wrap:nowrap;align-items:center;gap:calc(6 * var(--nflx-detail-dp));width:100%;margin:calc(2 * var(--nflx-detail-dp)) 0 0;padding:3px 2px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:calc(11 * var(--nflx-detail-dp));line-height:1.2}",
       "body.nflx--detail .nflx-native-root .nflx-detail-tag-row > .tag-count {display:flex;align-items:center;justify-content:space-between;gap:.45em;flex:0 0 auto;min-height:2.5em;margin:0;padding:.22em .28em .22em .62em;border:1px solid rgba(255,255,255,.13);border-radius:.5em;background:rgba(255,255,255,.09);color:#e4e4e4;white-space:nowrap;box-sizing:border-box;font-size:inherit;line-height:1.2}",
@@ -4959,6 +4966,27 @@
     var date=String(movie.release_date || movie.first_air_date || "");
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return date;
     return date.slice(8,10)+"."+date.slice(5,7)+"."+date.slice(0,4);
+  }
+  // Move the existing live counters, not a clone. The native reaction
+  // component still resolves them through its full-start root on every vote.
+  function dockNativeReactions(section) {
+    if(!section)return;
+    var reactions=section.querySelector(".full-start-new__reactions");
+    if(!reactions || reactions.classList.contains("nflx-detail-reactions"))return;
+    reactions.classList.add("nflx-detail-reactions");
+    function refresh(){
+      var hasVotes=!!reactions.querySelector(".reaction");
+      reactions.classList.toggle("nflx-reactions-ready",hasVotes);
+      reactions.hidden=!hasVotes;
+      if(hasVotes && Lampa.Lang && Lampa.Lang.translate)reactions.setAttribute("aria-label",Lampa.Lang.translate("title_reactions"));
+    }
+    section.appendChild(reactions);
+    refresh();
+    // Lampa redraws the children after each vote; only observe child changes.
+    if(typeof MutationObserver==="function"){
+      var observer=new MutationObserver(refresh);
+      observer.observe(reactions,{childList:true,subtree:true});
+    }
   }
   function enrichNativeDetail(event,section,movie) {
     var right=section.find(".full-start-new__right")[0], buttons=section.find(".full-start-new__buttons")[0];
@@ -5038,6 +5066,7 @@
       }
     }
     section.find(".nflx-detail-overview").remove();
+    dockNativeReactions(section[0]);
     if(event.type === "complite") enrichNativeDetail(event,section,movie);
   }
   // Keep the native feed data, pagination, buttons and navigation.
@@ -5588,7 +5617,7 @@
           return !node.matches(".full-start-new__left,.full-start-new__right");
         }));
         outside = outside.concat(Array.from(section.children).filter(function (node) {
-          return !node.matches(".full-start-new__body,.nflx-detail-banner,.full-start__background,.full-start-new__left,.full-start-new__poster,.nflx-detail-facts,.nflx-detail-tag-row,img");
+          return !node.matches(".full-start-new__body,.nflx-detail-banner,.full-start__background,.full-start-new__left,.full-start-new__poster,.nflx-detail-facts,.nflx-detail-tag-row,.full-start-new__reactions,.nflx-detail-reactions,img");
         }));
       }
       var extra = outside.map(cloneCatalogMetadata).filter(Boolean);
