@@ -332,7 +332,7 @@ test('native layout and CSS share responsive metrics and navigation contract', (
   const ast = require('@babel/parser').parse(source);
   const generate = require('@babel/generator').default;
   const declarations = [], functions = [];
-  const vars = new Set(['designMetrics', 'designMedia']);
+  const vars = new Set(['designMetrics']);
   const names = new Set(['designScaleCss', 'designNavigationIsSide', 'catalogLogicalScale', 'designViewport', 'designSystemTokens', 'designSystemPrimitives']);
   require('@babel/traverse').default(ast, {
     VariableDeclarator(p) {
@@ -346,14 +346,12 @@ test('native layout and CSS share responsive metrics and navigation contract', (
   vm.runInContext(declarations.concat(functions).join('\n'), context);
   assert.equal(context.designScaleCss(), 'max(.85px,min(.104166667vw,.185185185vh))');
   const css = context.designSystemTokens().concat(context.designSystemPrimitives()).join('');
-  assert.ok(css.includes(context.designMedia.phone + '{'));
-  assert.ok(css.includes(context.designMedia.landscape + '{'));
+  assert.ok(!css.includes('@media(max-width:'));
+  assert.ok(!css.includes('orientation:landscape'));
   for (const [width, height, scale, side, available] of [
-    [1920, 1080, 2, false, 970], [3840, 2160, 4, false, 2050],
-    [390, 844, 1, false, 734], [844, 390, 1, true, 330],
-    [760, 800, 1, false, 690], [761, 800, .85, false, 690],
-    [1000, 500, 1, true, 440], [1001, 500, 500/540, true, 440],
-    [1200, 767, 1.25, true, 707], [1200, 768, 1.25, false, 658]
+    [960, 540, 1, true, 480], [1280, 720, 4/3, true, 660],
+    [1366, 768, 768/540, false, 658], [1920, 1080, 2, false, 970],
+    [2560, 1440, 8/3, false, 1330], [3840, 2160, 4, false, 2050]
   ]) {
     const view = context.designViewport(width, height, 60, 50);
     assert.ok(Math.abs(view.dp - scale) < 1e-10);

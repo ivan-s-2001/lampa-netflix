@@ -11,14 +11,6 @@
       ".nflx-error__url { color:#b3b3b3; margin-bottom:1.5em; overflow-wrap:anywhere; }",
       "body.nflx--active { background:#000000; color:#f1f1f1; }",
       "body.nflx--canvas-detail .wrap__content { padding-top:0; }",
-      ".nflx-headnav { display:none; }",
-      "body.true--mobile.nflx--headnav .navigation-bar { display:none; }",
-      "body.true--mobile.nflx--headnav .head__action.open--search, body.true--mobile.nflx--headnav .head__action.open--settings, body.true--mobile.nflx--headnav .nflx-headnav { display:flex; }",
-      "body.true--mobile.nflx--headnav .nflx-headnav { margin-left:0; margin-right:.6em; }",
-      "body.nflx--active ::selection { background:#f1f1f1; color:#000000; }",
-      "@media (max-width:999px) {",
-      "  body.nflx--active .nflx-canvas { padding-bottom:env(safe-area-inset-bottom,0px); box-sizing:border-box; }",
-      "  body.nflx--active .head__body { padding-top:env(safe-area-inset-top,0px); }",
-      "}"
+      "body.nflx--active ::selection { background:#f1f1f1; color:#000000; }"
     ];
   }

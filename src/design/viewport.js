@@ -3,7 +3,6 @@
   // Scale against a 960x540 logical TV viewport, preserving proportions
   // on 1080p, 1440p and 2160p without multiplying CSS pixels by devicePixelRatio.
   function catalogLogicalScale(width,height) {
-    if (width <= designMetrics.phoneWidth || (width <= designMetrics.landscapeWidth && height <= designMetrics.landscapeHeight && width > height)) return 1;
     return Math.max(designMetrics.minScale,Math.min(width / designMetrics.logicalWidth,height / designMetrics.logicalHeight));
   }
   // Reserve metadata before allocating space to decorative title artwork.

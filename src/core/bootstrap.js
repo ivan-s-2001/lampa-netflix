@@ -61,7 +61,7 @@
     });
     Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopNativeLogo();stopCatalogFullObservation();catalogFullMetadata.clear();}});
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
-      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").append(Lampa.Template.get("nflx_style", {}, true)), addHeaderNavigation(), cT(), cC(), cb() && cg());
+      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
     }), Lampa.Listener.follow("activity", function (d0) {
       if (d0.type === "start") {
         var nativeDetail = d0.component === "full";
@@ -76,7 +76,7 @@
         $("body").toggleClass("nflx--catalog-grid", isCatalogGridScreen(catalogComponent));
         var d1 = nativeDetail || d0.component === "netflix_detail";
         $("body").toggleClass("nflx--canvas-detail",d0.component === "netflix_detail");
-        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on"), $("body").toggleClass("nflx--headnav", d1 && Lampa.Platform.screen("mobile") && window.innerWidth > 580);
+        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on");
       }
     });
     // Migrate old bookmarks without touching unrelated card or search links.

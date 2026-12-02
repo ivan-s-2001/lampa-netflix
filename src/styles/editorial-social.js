@@ -29,7 +29,6 @@
       "body.nflx--catalog .nflx-reader-screen .full-review {box-sizing:border-box;width:100%;height:auto;background:#202020;border-radius:var(--nflx-poster-radius);padding:calc(16 * var(--nflx-catalog-dp));margin:0 0 calc(8 * var(--nflx-catalog-dp))}",
       "body.nflx--catalog .nflx-reader-screen .full-review__text {display:block;max-height:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:calc(15 * var(--nflx-catalog-dp));line-height:1.55;-webkit-line-clamp:unset}",
       "body.nflx--catalog .nflx-reader-screen .full-review.focus,body.nflx--catalog .nflx-reader-screen .full-review.hover {outline:var(--nflx-focus-width) solid #fff;outline-offset:0}",
-      designMedia.phone+"{body.nflx--catalog .nflx-company-screen .company-start {gap:16px}body.nflx--catalog .nflx-company-screen .company-start__name {font-size:26px}body.nflx--catalog .nflx-reader-screen .nflx-reader-title {font-size:22px}body.nflx--catalog .nflx-reader-screen .text-markdow {font-size:15px}}",
       "body.nflx--catalog .nflx-friend-screen {background:var(--nflx-color-bg,#000);min-width:0;width:100%;line-height:1.4;color:var(--nflx-color-text,#fff)}",
       "body.nflx--catalog .nflx-friend-screen .friend-profile__left {width:clamp(200px,27%,calc(260 * var(--nflx-catalog-dp)));flex:none}",
       "body.nflx--catalog .nflx-friend-screen .friend-profile__left-body {padding:0 0 0 var(--nflx-screen-inset)}",
@@ -65,9 +64,6 @@
       "body.nflx-unified-shell .watch-history-days__continue.focus {outline:var(--nflx-focus-width) solid #fff;outline-offset:2px}",
       "body.nflx-unified-shell .watch-history-days__title {font-weight:600;line-height:1.3}",
       "body.nflx--catalog .nflx-reader-grid .mapping--grid {padding-left:calc(var(--nflx-screen-inset) - var(--nflx-card-gap) / 2);padding-right:calc(var(--nflx-screen-inset) - var(--nflx-card-gap) / 2)}",
-      "body.nflx--catalog .nflx-reader-grid .mapping--grid > .card {padding:0 calc(var(--nflx-card-gap) / 2) var(--nflx-row-gap)}",
-      "@media(max-width:1000px){body.nflx--catalog .nflx-friend-screen .friend-profile__cards {grid-template-columns:repeat(4,minmax(0,1fr))}}",
-      designMedia.phone+"{body.nflx--catalog .nflx-friend-screen .friend-profile__cards {grid-template-columns:repeat(3,minmax(0,1fr))}body.nflx--catalog .nflx-reader-grid .mapping--grid > .card {width:33.333%}}",
-      "@media(max-width:600px) and (orientation:portrait){body.nflx--catalog .nflx-friend-screen .friend-profile__cards {grid-template-columns:repeat(2,minmax(0,1fr))}body.nflx--catalog .nflx-reader-grid .mapping--grid > .card {width:50%}}"
+      "body.nflx--catalog .nflx-reader-grid .mapping--grid > .card {padding:0 calc(var(--nflx-card-gap) / 2) var(--nflx-row-gap)}"
     ];
   }

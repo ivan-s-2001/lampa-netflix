@@ -35,7 +35,6 @@
       ".nflx-season-screen .season-info.focus::after,.nflx-season-screen .season-info.hover::after,.nflx-season-screen .season-episode.focus::after {display:none}",
       ".nflx-season-screen .season-episode {background:transparent!important}",
       ".nflx-season-screen .season-episode.focus,.nflx-season-screen .season-episode.hover {background:#171717!important;outline:var(--nflx-focus-width) solid #fff;outline-offset:0}",
-      designMedia.phone+"{body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info {gap:5px;margin-bottom:8px}.nflx-season-screen .season-episode__img {width:clamp(96px,34vw,180px)}.nflx-season-screen .season-episode__title {font-size:14px}.nflx-season-screen .season-episode__head,.nflx-season-screen .season-episode__footer {flex-wrap:wrap;gap:4px}.nflx-season-screen .season-episode__time,.nflx-season-screen .season-episode__quality {padding-left:0}.nflx-season-screen .season-episode__info {flex-wrap:wrap}.nflx-season-screen .season-episode__body {padding:5px 3px 5px 0}}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {display:block;pointer-events:none}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info {pointer-events:auto!important;flex:none;align-self:flex-start}",
       "body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .season-info * {pointer-events:auto}",

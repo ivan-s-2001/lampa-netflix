@@ -31,8 +31,8 @@ test('pinned geometry writes only changes, preserving explicit native refresh',(
   assert.ok(writes()>initial);
   assert.equal(c.fitPinnedCatalogHero(scene),false);
 });
-test('art geometry preserves legacy exact fade across FHD, 4K and mobile',()=>{
-  for(const [w,h] of [[1920,1080],[3840,2160],[390,844],[844,390]]){
+test('art geometry preserves legacy exact fade across TV resolutions',()=>{
+  for(const [w,h] of [[960,540],[1280,720],[1366,768],[1920,1080],[2560,1440],[3840,2160]]){
     const {context:c,scene}=fixture(w,h);
     const dp=c.catalogLogicalScale(w,h),boundary=370,mediaHeight=Math.ceil(boundary+38*dp);
     c.fitPinnedCatalogHero(scene);

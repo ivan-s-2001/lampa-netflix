@@ -270,7 +270,7 @@
               var preferred = Math.max(1,Math.ceil(heading.getBoundingClientRect().height));
               var other = Math.max(0,used()-heading.getBoundingClientRect().height);
               var limit = catalogLogoBudget(budget(),other,preferred,extra);
-              hero.style.setProperty("--nflx-logo-budget",Math.max((window.innerHeight<=500 && window.innerWidth>window.innerHeight ? 40 : 56)*dp,limit)+"px");
+              hero.style.setProperty("--nflx-logo-budget",Math.max(56*dp,limit)+"px");
               if ((logo.tagName === "IMG" && logo.complete && !logo.naturalWidth) && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
             }
             fitLogo(reserve);
@@ -295,8 +295,7 @@
             var rightStyle=window.getComputedStyle(right);
             var gap=parseFloat(rightStyle.rowGap || rightStyle.gap)||0;
             overview.hidden=true;
-            var small=hero.classList.contains("nflx-catalog-hero--touch") && window.innerWidth<=1000;
-            var cap=small ? (window.innerHeight>=window.innerWidth ? 2 : 1) : 4;
+            var cap=4;
             var count=catalogWholeLines(budget()-used()-gap,lineHeight,cap);
             // Verify the actual rendered result; fractional CSS pixels and
             // third-party wrappers can add extra space beyond the estimate.
@@ -318,9 +317,6 @@
           var root = comp.render(true);
           var mode=document.body.classList;
           if (dead || paused || !root || !root.isConnected || !root.clientWidth || (embedded ? (name === "person_credits" ? !root.closest(".nflx-person-screen") || !root.closest(".activity--active") : name === "company_credits" ? !root.closest(".nflx-company-screen") || !root.closest(".activity--active") : !mode.contains("nflx--detail")) : !mode.contains("nflx--catalog") || mode.contains("nflx--detail"))) return;
-          var tv = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
-          var touch = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
-          hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= designMetrics.phoneWidth));
           var view=measureDesignViewport(),available=view.available;
           setDesignStyle(root,"--nflx-catalog-available",Math.max(1,available) + "px");
           // The screen-coordinate backdrop and the catalog reservation are

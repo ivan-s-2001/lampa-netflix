@@ -805,14 +805,13 @@
       observer=new MutationObserver(refresh);observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
     }
     scroll.addEventListener("scroll",refresh,{passive:true});
-    scroll.addEventListener("touchmove",refresh,{passive:true});
     if(moving){moving.addEventListener("transitionend",refresh);moving.addEventListener("webkitTransitionEnd",refresh);}
     window.addEventListener("resize",refresh);
     root.nflxFixedArtRefresh=refresh;
     root.nflxFixedArtCleanup=function(){
       dead=true;if(frame!==null)cancelAnimationFrame(frame);
       if(observer)observer.disconnect();
-      scroll.removeEventListener("scroll",refresh);scroll.removeEventListener("touchmove",refresh);
+      scroll.removeEventListener("scroll",refresh);
       if(moving){moving.removeEventListener("transitionend",refresh);moving.removeEventListener("webkitTransitionEnd",refresh);}
       window.removeEventListener("resize",refresh);
       gradient.remove();layer.remove();root.classList.remove("nflx-fixed-art-ready");

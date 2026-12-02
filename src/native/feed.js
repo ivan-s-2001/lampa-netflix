@@ -1,9 +1,4 @@
-  // A narrow browser window must use the same layout as a phone, even
-  // when Lampa has selected its TV/transform scrolling backend.
-  function feedLayout(width, height, actualTV, handheld) {
-    var mobile = !actualTV && (handheld || width <= 760 || width <= 1000 && height >= width);
-    return {mobile:mobile,portrait:mobile && height >= width};
-  }
+  // TV feed: navigation uses the native content controller and remote.
   function installFeedHeroes() {
     if (!Lampa.Component.get) return;
     var NativeFeed = Lampa.Component.get("feed");
@@ -89,14 +84,7 @@
       function logoSettingChanged(event) {
         if (!event || !event.name || event.name === "logo_glav" || event.name === "language") refreshFeedLogos();
       }
-      // Native Scroll chooses its backend once; device layout and orientation are separate.
-      var nativeMobile = !!Lampa.Platform.screen("mobile");
-      var actualTV = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
-      var phoneUA = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-      var handheld = nativeMobile || phoneUA && navigator.maxTouchPoints > 0;
-      var initialLayout = feedLayout(window.innerWidth,window.innerHeight,actualTV,handheld);
-      var mobile = initialLayout.mobile, portrait = initialLayout.portrait;
-      var lastHeight = 0, lastWidth = 0, scrollPort = null, resizeFrame = 0;
+      var lastHeight = 0, lastWidth = 0, resizeFrame = 0;
       function nearestSlide() {
         var port = viewport(), nearest = null, distance = Infinity;
         if (!port) return null;
@@ -107,15 +95,6 @@
         });
         return nearest;
       }
-      function trackMobileScroll() {
-        if (mobile && !resizeFrame) current = nearestSlide() || current;
-        if (!logoObserver) refreshFeedLogos();
-      }
-      function settleTransformSwipe() {
-        // Keep the user's actual scroll position; no automatic snap on touch end.
-        if (destroyed || !mobile || nativeMobile || resizeFrame) return;
-        trackMobileScroll();
-      }
       function rootNode() { return $(self.render())[0]; }
       function slides() { return Array.from(rootNode().querySelectorAll(".nflx-feed-hero")); }
       function viewport() { return rootNode().querySelector(".scroll"); }
@@ -123,21 +102,14 @@
         var port = viewport();
         if (port && port.clientHeight > 0) {
           var root = rootNode(), height = port.clientHeight, width = port.clientWidth || window.innerWidth;
-          var next = feedLayout(width,height,actualTV,handheld);
-          var changed = lastHeight > 0 && (lastHeight !== height || lastWidth !== width || mobile !== next.mobile || portrait !== next.portrait);
-          var modeChanged = mobile !== next.mobile || portrait !== next.portrait;
-          var keep = changed && (modeChanged || !next.mobile) ? nearestSlide() || current : null;
-          mobile = next.mobile;
-          portrait = next.portrait;
-          lastHeight = height;
-          lastWidth = width;
-          root.classList.toggle("nflx-feed--mobile", mobile);
-          root.classList.toggle("nflx-feed--portrait", portrait);
-          root.classList.toggle("nflx-feed--transform", mobile && !nativeMobile);
+          var changed = lastHeight > 0 && (lastHeight !== height || lastWidth !== width);
+          var keep = changed ? nearestSlide() || current : null;
+          lastHeight=height;lastWidth=width;
           root.style.setProperty("--nflx-feed-height", height + "px");
-          root.classList.toggle("nflx-feed--compact", height < 460);
-          root.classList.toggle("nflx-feed--tiny", height < 300);
-          refreshArrows();
+          var dp=catalogLogicalScale(window.innerWidth,window.innerHeight);
+          root.classList.toggle("nflx-feed--compact", height/dp < 460);
+          root.classList.toggle("nflx-feed--tiny", height/dp < 300);
+          refreshAlignment();
           configureFeedScroll(port);
           if (keep && port.Scroll) {
             if (resizeFrame) cancelAnimationFrame(resizeFrame);
@@ -174,30 +146,12 @@
         if (index < 0) index = 0;
         return focusSlide(items[index + direction]);
       }
-      function refreshArrows() {
-        var items = slides();
-        items.forEach(function (item, i) {
-          item.classList.toggle("nflx-feed-hero--right", !portrait && i % 2 === 1);
-          item.querySelector(".nflx-feed-up").hidden = mobile || i === 0;
-          item.querySelector(".nflx-feed-down").hidden = mobile || i === items.length - 1;
-        });
+      function refreshAlignment() {
+        slides().forEach(function(item,i){item.classList.toggle("nflx-feed-hero--right",i%2===1);});
       }
       function configureFeedScroll(port) {
-        if (!port || !port.Scroll) return;
-        // A desktop in portrait layout still needs wheel and keyboard input.
-        port.Scroll.onWheel = function (amount) {
-          if (mobile) {
-            // Native mobile Scroll uses browser scrolling. Transform-backed
-            // narrow desktop windows instead use incremental native Lampa wheel.
-            if (!nativeMobile) port.Scroll.wheel(amount);
-          } else if (!nativeMobile) step(amount > 0 ? 1 : -1);
-        };
-        if (mobile && !nativeMobile) port.Scroll.onAnimateEnd = settleTransformSwipe;
-        if (nativeMobile && scrollPort !== port) {
-          if (scrollPort) scrollPort.removeEventListener("scroll", trackMobileScroll);
-          scrollPort = port;
-          port.addEventListener("scroll", trackMobileScroll, {passive:true});
-        }
+        if(!port || !port.Scroll)return;
+        port.Scroll.onWheel=function(amount){step(amount>0?1:-1);};
       }
       function mountHeader() {
         var root = rootNode(), port = viewport(), head = root.querySelector(".feed-head");
@@ -237,9 +191,6 @@
         var root = rootNode(), before = root.querySelectorAll(".feed-item").length;
         var result = originalAppend.apply(this, arguments);
         root.classList.add("nflx-feed");
-        root.classList.toggle("nflx-feed--mobile", mobile);
-        root.classList.toggle("nflx-feed--portrait", portrait);
-        root.classList.toggle("nflx-feed--transform", mobile && !nativeMobile);
         function decorate() {
           if (destroyed) return;
           Array.from(root.querySelectorAll(".feed-item")).slice(before).forEach(function (item, index) {
@@ -266,30 +217,13 @@
               art.appendChild(img);
             }
             item.insertBefore(art, item.firstChild);
-            var nav = document.createElement("div");
-            nav.className = "nflx-feed-nav";
-            [-1, 1].forEach(function (direction) {
-              var button = document.createElement("button"), up = direction < 0;
-              button.type = "button";
-              button.className = up ? "nflx-feed-up" : "nflx-feed-down";
-              button.setAttribute("aria-label", up ? "Предыдущая карточка" : "Следующая карточка");
-              button.tabIndex = -1;
-              button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (up ? "M5 15l7-7 7 7" : "M5 9l7 7 7-7") + '"/></svg>';
-              button.addEventListener("click", function (event) {
-                event.preventDefault();
-                event.stopPropagation();
-                step(direction, item);
-              });
-              nav.appendChild(button);
-            });
             normalizeFeedMetadata(item, card);
             var identity = feedLogoIdentity(element), title = item.querySelector(".feed-item__title");
             if (identity && title) logoEntries.set(item,{identity:identity,text:title.textContent,token:0,key:null});
-            item.appendChild(nav);
             item.classList.add("nflx-feed-hero");
             $(item).find(".feed-item__buttons .selector").on("hover:focus", function () { current = item; loadLogo(item); });
           });
-          refreshArrows();
+          refreshAlignment();
           mountHeader();
         }
         if (root.querySelectorAll(".feed-item").length > before) decorate();
@@ -299,7 +233,7 @@
       this.start = function () {
         var result = originalStart.apply(this, arguments);
         var active = Lampa.Controller.enabled && Lampa.Controller.enabled();
-        if (!nativeMobile && active && active.name === "content" && active.controller) {
+        if (active && active.name === "content" && active.controller) {
           active.controller.up = function () { if (!step(-1, current)) Lampa.Controller.toggle("head"); };
           active.controller.down = function () { step(1, current); };
         }
@@ -314,7 +248,6 @@
         logoEntries.clear();
         if (Lampa.Storage.listener && Lampa.Storage.listener.remove) Lampa.Storage.listener.remove("change", logoSettingChanged);
         if (resizeFrame) cancelAnimationFrame(resizeFrame);
-        if (scrollPort) scrollPort.removeEventListener("scroll", trackMobileScroll);
         window.removeEventListener("resize", measure);
         return originalDestroy.apply(this, arguments);
       };
