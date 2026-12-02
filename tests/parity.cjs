@@ -8,10 +8,27 @@ const { execFileSync } = require('node:child_process');
 const original = execFileSync('git', ['cat-file', 'blob', 'd7769411610e70a53c9a9d2f12ea82c98222f89d'], { encoding: 'utf8' });
 const recovered = fs.readFileSync('netflix.js', 'utf8');
 
+function fakeCanvas() {
+  const calls = [];
+  const ctx = {
+    calls, font: '400 16px Arial',
+    measureText(text) { return { width: String(text).length * (Number((this.font.match(/(\d+)px/) || [0,16])[1]) * 0.52) }; },
+    createLinearGradient(...args) {
+      calls.push(['gradient', ...args]);
+      return { addColorStop(...stop) { calls.push(['stop', ...stop]); } };
+    },
+    fillText(...args) { calls.push(['text', ...args]); },
+    drawImage(...args) { calls.push(['image', ...args]); }
+  };
+  for (const name of ['save','restore','beginPath','rect','clip','moveTo','arcTo','closePath','stroke','fill','fillRect','arc','lineTo','ellipse']) {
+    ctx[name] = (...args) => { calls.push([name,...args]); };
+  }
+  return { width:0, height:0, getContext:()=>ctx };
+}
 function load(source) {
   // Avoid starting the plugin, network requests and browser rendering.
   const window = { plugin_netflix_ready: true };
-  const ctx = vm.createContext({ window, console, Lampa: {
+  const ctx = vm.createContext({ window, console, document: { createElement: fakeCanvas }, Lampa: {
     Storage: { get: (_key, fallback) => fallback, field: () => undefined },
     Lang: { translate: key => key },
     Platform: { screen: () => false, is: () => false }
@@ -27,7 +44,7 @@ function plain(value) {
 
 const before = load(original);
 const after = load(recovered);
-assert.deepEqual(Object.keys(after).filter(key => key !== 'designTokens').sort(), Object.keys(before).sort());
+assert.deepEqual(Object.keys(after).filter(key => !['designTokens', 'heroLayout'].includes(key)).sort(), Object.keys(before).sort());
 for (const name of Object.keys(before)) {
   assert.equal(typeof after[name], typeof before[name], name);
   if (typeof before[name] !== 'function' && before[name] !== undefined) {
@@ -60,6 +77,45 @@ for (const args of [
     assert.equal(rail.cardW, b.cardWidth('continue'));
     assert.equal(rail.cardH, b.cardHeight('continue'));
     assert.ok(rail.cards[0].x >= 0);
+  }
+}
+// Exercise the real Canvas composition against a recording context (no browser).
+for (const [w,h] of [[1280,720],[1920,1080],[3840,2160]]) {
+  const geometry = after.geometry(w,h,24,{dpr:1});
+  for (const detail of [false,true]) {
+    const geom = after.geometry(w,h,24,{dpr:1});
+    if (detail) {
+      geom.heroH = Math.min(h, Math.round(540*geom.nuvioUnit));
+      geom.heroLeft = Math.round(48*geom.nuvioUnit);
+    }
+    const hero = {
+      title:'Название очень длинного фильма', overview:'Описание фильма. '.repeat(60),
+      rating:'16+', scores:{imdb:8.5}, people:[{label:'Режиссер: ',names:'Имя'}],
+      data:{media_type:'movie',year:2026,runtime:120,genres:['Драма'],language:'RU'},
+      buttons:[{id:'play',text:'Смотреть'},{id:'info',text:'Подробнее'}],
+      nuvioDetail:detail
+    };
+    const scene = {hero,rows:detail?[]:[{style:'providers'}]};
+    const renderer = new after.Renderer(fakeCanvas(),geom,{});
+    renderer.sceneData=scene;
+    const layout = after.heroLayout(geom,detail,!detail);
+    assert.ok(layout.top < layout.buttonY);
+    assert.ok(layout.buttonY + geom.btnH <= geom.heroH);
+    assert.ok(layout.left + layout.width <= geom.w);
+    const canvas=renderer.composeHero(hero,{width:440,height:200},false);
+    const calls=canvas.getContext().calls;
+    assert.ok(calls.some(c=>c[0]==='gradient'));
+    assert.ok(calls.some(c=>c[0]==='image'));
+    assert.ok(calls.some(c=>c[0]==='text'));
+    assert.ok(calls.filter(c=>c[0]==='text').every(c=>Number.isFinite(c[2])&&Number.isFinite(c[3])));
+    const faces=renderer.faces(hero.buttons);
+    assert.equal(faces.length,2);
+    const hit=renderer.hitTest(faces[0].x+faces[0].w/2,layout.buttonY+geom.btnH/2);
+    assert.equal(hit.button,0);
+    renderer.live=true;
+    const live=renderer.composeHero(hero,{width:440,height:200},false);
+    assert.ok(live.getContext().calls.some(c=>c[0]==='image'));
+    assert.ok(!live.getContext().calls.some(c=>c[0]==='text'&&String(c[1]).includes('Описание')));
   }
 }
 assert.equal(after.designTokens.color.background, '#0D0D0D');
