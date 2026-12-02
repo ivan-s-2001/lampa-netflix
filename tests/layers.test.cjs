@@ -33,6 +33,6 @@ test('nested detail surfaces have one dim layer and paint is CSS owned', () => {
   assert.ok(!code.includes('function shadeDetailRows('));
   assert.ok(!code.includes('gradient.style.background='));
   assert.ok(!code.includes('side.style.maskImage='));
-  assert.ok(code.includes('.card .card__view {position:relative;isolation:isolate;background:#242424}'));
+  assert.ok(code.includes('.card .card__view {position:relative;isolation:isolate;background:var(--nflx-color-control)}'));
   assert.ok(code.includes('.nflx-feed .nflx-feed-meta {position:relative;z-index:var(--nflx-layer-content)'));
 });

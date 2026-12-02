@@ -12,9 +12,17 @@
       item.classList.add("nflx-feed-hero--has-poster");
       if(poster.parentNode!==meta)meta.insertBefore(poster,meta.firstChild);
     }
+    var fields=poster?[poster]:[];
     ["label", "title", "info", "tags", "descr", "buttons"].forEach(function (name) {
       var node = item.querySelector(".feed-item__" + name);
-      if (node && node.parentNode!==meta) meta.appendChild(node);
+      if (node) fields.push(node);
+    });
+    // Late addon fields must keep the same reading order as the initial mount.
+    // Move existing nodes only when necessary; native actions retain handlers.
+    var cursor=meta.firstChild;
+    fields.forEach(function(node){
+      if(node!==cursor)meta.insertBefore(node,cursor);
+      cursor=node.nextSibling;
     });
     if(meta.parentNode!==item)item.appendChild(meta);
     return meta;

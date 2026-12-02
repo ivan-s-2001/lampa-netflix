@@ -49,3 +49,13 @@ test('native explorer surfaces reuse common panel and badge tokens',()=>{
     assert.ok(rule && rule.includes('var(--nflx-badge-padding)'),selector);
   }
 });
+
+test('native focus rules remain valid without focus-visible support',()=>{
+  const text=css();
+  for(const rule of text.matchAll(/([^{}]+)\{[^{}]*\}/g)){
+    const selector=rule[1];
+    assert.ok(!(selector.includes(':focus-visible') && /\.focus(?:\b|,)/.test(selector)),selector);
+  }
+  assert.ok(text.includes('@supports selector(:focus-visible)'));
+  assert.ok(text.includes('.register--line:focus-visible'));
+});

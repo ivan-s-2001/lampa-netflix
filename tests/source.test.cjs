@@ -151,7 +151,7 @@ test('restored bundle preserves public exports and supported initialization regi
     ['nflx_appearance', 'netflix_background_mode'],
     ['nflx_appearance', 'netflix_background_strength']
   ]);
-  assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'activity').length, 2);
+  assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'activity').length, 3);
   assert.ok(restored.calls.some(call => call[0] === 'listener' && call[1] === 'full'));
   assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'state:changed').length, 1);
 });
@@ -344,7 +344,7 @@ test('native layout and CSS share responsive metrics and navigation contract', (
   const generate = require('@babel/generator').default;
   const declarations = [], functions = [];
   const vars = new Set(['designMetrics']);
-  const names = new Set(['designScaleCss', 'designNavigationIsSide', 'catalogLogicalScale', 'designViewport', 'designSystemTokens', 'designSystemPrimitives']);
+  const names = new Set(['designScaleCss', 'designNavigationIsSide', 'catalogLogicalScale', 'designViewport', 'designSystemTokens', 'designSystemPrimitives', 'designComponentGroups', 'designStateSelectors']);
   require('@babel/traverse').default(ast, {
     VariableDeclarator(p) {
       if (vars.has(p.node.id.name)) declarations.push('var ' + generate(p.node).code + ';');

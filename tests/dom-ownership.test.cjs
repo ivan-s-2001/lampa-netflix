@@ -10,6 +10,7 @@ function fixture(){
   function element(className=''){
     const el={className,children:[],parentNode:null,outerHTML:'<div class="'+className+'"></div>',hidden:false,
       classList:{add(){},contains(){return false;}},
+      get nextSibling(){if(!this.parentNode)return null;return this.parentNode.children[this.parentNode.children.indexOf(this)+1]||null;},
       get firstChild(){return this.children[0]||null;},
       appendChild(node){if(node.parentNode)node.remove();this.children.push(node);node.parentNode=this;writes++;return node;},
       insertBefore(node,ref){if(!ref)return this.appendChild(node);if(node.parentNode)node.remove();this.children.splice(this.children.indexOf(ref),0,node);node.parentNode=this;writes++;},
@@ -59,4 +60,15 @@ test('standalone artwork badges count as visible content',()=>{
   assert.equal(c.catalogHasVisibleContent(img),true);
   img.hidden=true;
   assert.equal(c.catalogHasVisibleContent(img),false);
+});
+
+test('late feed fields retain reading order and do not replace native actions',()=>{
+  const {c,element,writes}=fixture(),item=element(),title=element('feed-item__title'),buttons=element('feed-item__buttons');
+  item.appendChild(title);item.appendChild(buttons);
+  const meta=c.normalizeFeedMetadata(item,{}),info=element('feed-item__info');
+  item.appendChild(info);
+  c.normalizeFeedMetadata(item,{});
+  assert.deepEqual(meta.children.map(n=>n.className),['feed-item__title','feed-item__info','feed-item__buttons']);
+  assert.equal(meta.children[2],buttons);
+  const count=writes();c.normalizeFeedMetadata(item,{});assert.equal(writes(),count);
 });

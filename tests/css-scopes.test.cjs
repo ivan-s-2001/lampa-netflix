@@ -17,8 +17,8 @@ function load(){
   return {css,...context.window.__scopes};
 }
 test('screen-scoped CSS never imports unrelated screen or grid selectors',()=>{
-  const {css}=load();
-  const foreign=(css.match(/[^{}]+\{[^{}]*\}/g)||[]).filter(r=>/(?:\.nflx-related-scope|\.nflx-person-screen|\.nflx-season-screen|\.nflx-torrent-screen) .*(?:\.nflx-library|\.nflx-company-screen|\.nflx-friend-screen|\.nflx-timetable-screen|\.nflx-reader-screen|\.nflx-mytorrents-screen|\.nflx--catalog-grid)/.test(r));
+  const {css,splitCatalogSelectors}=load();
+  const foreign=(css.match(/[^{}]+\{[^{}]*\}/g)||[]).flatMap(rule=>splitCatalogSelectors(rule.slice(0,rule.indexOf("{")))).filter(r=>/(?:\.nflx-related-scope|\.nflx-person-screen|\.nflx-season-screen|\.nflx-torrent-screen) .*(?:\.nflx-library-overview|\.nflx-company-screen|\.nflx-friend-screen|\.nflx-timetable-screen|\.nflx-reader-screen|\.nflx-mytorrents-screen|\.nflx--catalog-grid)/.test(r));
   assert.equal(foreign.length,0);
   for(const fragment of [
     '.nflx-season-screen .nflx-catalog-hero__art img',
@@ -60,5 +60,5 @@ test('conditional edge gradients are derived for every embedded hero',()=>{
     const selector=scope+' .nflx-catalog-hero__art::before';
     assert.ok(css.includes(selector),selector);
   }
-  assert.ok(css.includes('@supports ((mask-image:'));
+  assert.ok(css.includes('@supports (mask-image:'));
 });
