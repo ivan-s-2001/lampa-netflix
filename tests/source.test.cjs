@@ -284,3 +284,44 @@ test('mobile hero contains the entire image and keeps text below it and above ac
     assert.ok(text.every(item => item.y > geom.bannerTop + geom.bannerH && item.y < top));
   }
 });
+
+test('native season screen preserves series metadata and handles unavailable ratings', () => {
+  const source = fs.readFileSync(path.join(root, 'netflix.js'), 'utf8');
+  const ast = require('@babel/parser').parse(source);
+  let code;
+  require('@babel/traverse').default(ast, { FunctionDeclaration(p) {
+    if (p.node.id.name === 'seasonScreenModel') code = require('@babel/generator').default(p.node).code;
+  } });
+  const context = vm.createContext({Lampa:{Storage:{get:()=> 'ru'}}});
+  vm.runInContext(code, context);
+  const model = context.seasonScreenModel({
+    name:'Сериал', first_air_date:'2024-01-01', vote_average:8.25, overview:'Описание',
+    seasons:[{season_number:0},{season_number:1},{season_number:2}], genres:[{name:'Драма'}]
+  });
+  assert.equal(model.title, 'Сериал');
+  assert.equal(model.meta, '2024 · TMDB 8.3 · Сезонов: 2 · Драма');
+  assert.equal(model.overview, 'Описание');
+  assert.equal(context.seasonScreenModel({vote_average:0}).meta, '');
+  assert.equal(context.seasonScreenModel({}).title, '');
+});
+
+test('native episodes screen is enhanced rather than replaced', () => {
+  const ast = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'netflix.js'), 'utf8'));
+  let code;
+  require('@babel/traverse').default(ast, { FunctionDeclaration(p) {
+    if (p.node.id.name === 'installNativeSeasonScreen') code = require('@babel/generator').default(p.node).code;
+  } });
+  const native = function(object){this.object=object;};
+  let wrapped,received;
+  const context=vm.createContext({
+    Lampa:{Component:{get:name=>{assert.equal(name,'episodes');return native;},add:(name,fn)=>{assert.equal(name,'episodes');wrapped=fn;}}},
+    decorateNativeSeasonScreen:(comp,object)=>{received=object;return comp;}
+  });
+  vm.runInContext(code,context);
+  context.installNativeSeasonScreen();
+  const object={card:{id:84773},season:2};
+  const instance=new wrapped(object);
+  assert.ok(instance instanceof native);
+  assert.equal(instance.object,object);
+  assert.equal(received,object);
+});
