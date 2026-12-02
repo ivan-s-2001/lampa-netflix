@@ -4833,7 +4833,7 @@
       "body.nflx--catalog .card:not(.card--wide):not(.card--collection) > .card__title {font-size:14px}",
       "}",
       "@media(prefers-reduced-motion:reduce){body.nflx--catalog .card > .card__view {transition:none!important;transform:none!important}}",
-      "body.nflx--catalog .nflx-catalog-hero {position:relative;isolation:isolate;width:100%;height:min(56vh,calc(48vh + 38 * var(--nflx-catalog-dp)));overflow:hidden;background:#0d0d0d;box-sizing:border-box;cursor:pointer}",
+      "body.nflx--catalog .nflx-catalog-hero {position:relative;isolation:isolate;width:100%;height:min(56vh,calc(48vh + 38 * var(--nflx-catalog-dp)));overflow:hidden;background:#0d0d0d;box-sizing:border-box;cursor:default}",
       "body.nflx--catalog .nflx-catalog-hero[hidden] {display:none!important}",
       "body.nflx--catalog .nflx-catalog-hero__art {position:absolute;inset:0;pointer-events:none;z-index:-1}",
       "body.nflx--catalog .nflx-catalog-hero__art img {position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;object-position:top right}",
@@ -4865,6 +4865,12 @@
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__title {font-size:clamp(18px,5vh,24px)}",
       "body.nflx--catalog .nflx-catalog-hero__overview {-webkit-line-clamp:1;font-size:13px}",
       "}",
+      "body.nflx--catalog .nflx-catalog-hero__details {display:none}",
+      "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__details {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px;color:#f1f1f1;background:rgba(20,20,20,.75);font-family:inherit;font-weight:500;font-size:14px;line-height:1.3;cursor:pointer;flex:none}",
+      "body.nflx--catalog .nflx-catalog-hero__details:active {background:#f1f1f1;color:#0d0d0d}",
+      "body.nflx--catalog .nflx-catalog-hero__details svg {width:16px;height:16px;flex:none}",
+      "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__overview {-webkit-line-clamp:2}",
+      "@media(max-height:500px) and (orientation:landscape){body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__overview {display:none}body.nflx--catalog .nflx-catalog-hero--touch .full-start-new__title img {max-height:42px}}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5297,10 +5303,13 @@
         var hero = document.createElement("section");
         hero.className = "nflx-catalog-hero";
         hero.hidden = true;
-        var selected = null, pending = null, timer = null, serial = 0, dead = false, bound = new WeakSet();
+        var selected = null, pending = null, timer = null, serial = 0, dead = false, paused = false, bound = new WeakSet();
         function layout() {
           var root = comp.render(true);
           if (!root || !root.isConnected) return;
+          var tv = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
+          var touch = typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
+          hero.classList.toggle("nflx-catalog-hero--touch",!tv && (Lampa.Platform.screen("mobile") || touch || root.clientWidth <= 760));
           if (Lampa.Layer && Lampa.Layer.update) Lampa.Layer.update(root);
         }
         function mount() {
@@ -5316,12 +5325,15 @@
           if (el) { el.textContent = text || ""; el.classList.toggle("hide",!text); }
         }
         function open() {
-          if (!selected || dead || !hero.isConnected) return;
+          if (!selected || dead || paused || !hero.isConnected) return;
           var node = selected.render(true);
-          if (node && node.isConnected) $(node).trigger("hover:enter");
+          if (!node || !node.isConnected) return;
+          // Use the original catalog card activation, including plugin hooks.
+          if (typeof node.trigger === "function") node.trigger("hover:enter");
+          else $(node).trigger("hover:enter");
         }
         function show(card) {
-          if (dead || !card || !hero.parentNode) return;
+          if (dead || paused || !card || !hero.parentNode) return;
           var node = card.render(true), data = card.data;
           if (!node || !data || !data.id || !(data.title || data.name) || data.blocked || data.adult || data.lgbt) return;
           if (selected === card && !hero.hidden) return;
@@ -5355,8 +5367,16 @@
           overview.className = "nflx-catalog-hero__overview";
           overview.textContent = data.overview || data.description || "";
           if (overview.textContent) tpl.querySelector(".full-start-new__right").appendChild(overview);
-          // No inactive controls: opening uses the real card's native action.
+          // The hero never joins Lampa's D-pad collection; posters remain the only entry points on TV.
           Array.from(tpl.querySelectorAll(".selector")).forEach(function (el) { el.classList.remove("selector","focus"); });
+          var details = document.createElement("button");
+          details.type = "button";
+          details.className = "nflx-catalog-hero__details";
+          details.tabIndex = -1;
+          details.textContent = "Подробнее";
+          details.setAttribute("aria-label","Подробнее: " + title);
+          details.addEventListener("click",function (event) { event.stopPropagation(); open(); });
+          tpl.querySelector(".full-start-new__right").appendChild(details);
           hero.replaceChildren(art,tpl);
           hero.hidden = false;
           layout();
@@ -5384,7 +5404,8 @@
           if (!card || dead) return;
           clearTimeout(timer);
           pending = card;
-          timer = setTimeout(function () { if (!dead && pending === card) show(card); },delay);
+          if (paused) return;
+          timer = setTimeout(function () { if (!dead && !paused && pending === card) show(card); },delay);
         }
         function bind(card) {
           if (!card || !card.use || !card.data || bound.has(card)) return;
@@ -5392,10 +5413,9 @@
           bound.add(card);
           card.use({
             onFocus:function () { schedule(card,450); },
+            onTouch:function () { schedule(card,450); },
+            onEnter:function () { clearTimeout(timer); pending = card; },
             onCreate:function () {
-              var node = card.render(true);
-              if (!node) return;
-              $(node).on("hover:focus.nflxCatalogHero hover:touch.nflxCatalogHero",function () { schedule(card,450); });
               if (!pending && !selected) schedule(card,0);
             },
             onDestroy:function () { if (pending === card) { clearTimeout(timer); pending = null; } }
@@ -5407,12 +5427,11 @@
             if (name === "category_full") bind(item);
             else if (item && item.use) item.use({onInstance:bind});
           },
-          onStart:function () { mount(); layout(); if (pending && !selected) schedule(pending,0); },
+          onStart:function () { paused = false; mount(); layout(); if (pending && pending !== selected) schedule(pending,0); },
           onResize:layout,
-          onPause:function () { clearTimeout(timer); },
+          onPause:function () { paused = true; clearTimeout(timer); },
           onDestroy:function () { dead = true; serial++; clearTimeout(timer); hero.remove(); }
         });
-        hero.addEventListener("click",open);
         return comp;
       }
       Catalog.nflxCatalogHero = true;
