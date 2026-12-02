@@ -40,3 +40,57 @@
     for(var i=index+direction;i>=0 && i<items.length;i+=direction)if(eligible(items[i]))return i;
     return -1;
   }
+  // Use the owning native items_line controller rather than registering a
+  // second global controller for one button outside the horizontal scroll.
+  function adaptCommentController(controller,root,item,getAction){
+    var nativeToggle=controller.toggle,nativeUp=controller.up,nativeDown=controller.down,nativeLeft=controller.left,nativeRight=controller.right;
+    function action(){return nativeFocusTarget(root,getAction());}
+    function active(){return nativeFocusTarget(root,root.querySelector(".selector.focus")) || nativeFocusTarget(root,item.last);}
+    function firstReview(){
+      var add=action(),items=item.items || [];
+      for(var i=0;i<items.length;i++){
+        var row=nativeDetailItemNode(items[i]);
+        if(row && row!==add){
+          var target=firstNativeFocus(root,row);
+          if(target && target!==add)return target;
+        }
+      }
+      return null;
+    }
+    function focus(target,reset){
+      if(!focusNativeTarget(root,target,reset))return false;
+      item.last=target;return true;
+    }
+    controller.toggle=function(){
+      var add=action(),target=nativeFocusTarget(root,item.last) || add || firstReview();
+      if(target===add && target && focus(target,true)){item.emit("toggle");return;}
+      if(target)item.last=target;
+      return nativeToggle.apply(this,arguments);
+    };
+    controller.up=function(){
+      var add=action();
+      if(add && active()!==add && focus(add,true)){item.emit("toggle");return;}
+      if(nativeUp)return nativeUp.apply(this,arguments);
+    };
+    controller.down=function(){
+      var add=action();
+      if(add && active()===add){
+        var target=firstReview();
+        if(target){
+          item.last=target;
+          // Rebuild the native horizontal collection before selecting a review.
+          return nativeToggle.apply(this,arguments);
+        }
+      }
+      if(nativeDown)return nativeDown.apply(this,arguments);
+    };
+    controller.left=function(){
+      if(action() && active()===action())return item.emit("left");
+      if(nativeLeft)return nativeLeft.apply(this,arguments);
+    };
+    controller.right=function(){
+      if(action() && active()===action())return;
+      if(nativeRight)return nativeRight.apply(this,arguments);
+    };
+    return controller;
+  }

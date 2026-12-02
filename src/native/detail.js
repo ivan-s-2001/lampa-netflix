@@ -30,12 +30,7 @@
   function descriptionFocusTarget(root,text,last) {
     // Native last may point to a tag moved into the hero, or a child of
     // a selector. A row controller must never focus outside its own row.
-    var target=last && (last.nodeType===1 ? last : last[0]);
-    if(target && root.contains(target)) {
-      var selector=target.closest(".selector");
-      if(selector && root.contains(selector) && !selector.hidden && !selector.classList.contains("hide") && selector.offsetParent!==null)return selector;
-    }
-    return text;
+    return nativeFocusTarget(root,last) || nativeFocusTarget(root,text) || firstNativeFocus(root,root) || text;
   }
   function descriptionOverflows(text) {
     return !!text && text.clientHeight>0 && text.scrollHeight>text.clientHeight+2;
@@ -97,11 +92,13 @@
       $(details).on("hover:focus.nflxDescription hover:hover.nflxDescription hover:touch.nflxDescription", ".nflx-descr-fact",function(){lastFact=this;item.last=this;factsScroll.update(this);});
     }
     function focusDescription(target){
-      if(!target)return;
-      item.last=target;Lampa.Controller.collectionFocus(target,root);
+      target=nativeFocusTarget(root,target);
+      if(!target || !focusNativeTarget(root,target,false))return false;
+      item.last=target;
       if(details && details.contains(target)){lastFact=target;if(factsScroll)factsScroll.update(target);}
+      return true;
     }
-    function facts(){return details?Array.from(details.querySelectorAll(".nflx-descr-fact.selector")):[];}
+    function facts(){return details?Array.from(details.querySelectorAll(".nflx-descr-fact.selector")).filter(function(el){return !!nativeFocusTarget(root,el);}):[];}
     var frame=null,disposed=false,opened=false;
     // The native template appends two empty breaks. They must not count
     // towards the measured overflow of a short synopsis.
@@ -151,14 +148,18 @@
       var sourceStyle=window.getComputedStyle(text);
       content.style.setProperty("--nflx-reader-font",sourceStyle.fontSize);
       content.style.setProperty("--nflx-reader-line",sourceStyle.lineHeight);
-      var controller=Lampa.Controller && Lampa.Controller.enabled && Lampa.Controller.enabled().name || "full_descr";
       opened=true;
       try{Lampa.Modal.open({
         title:String(data.title || data.name || (String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Подробно":"Details")),
         html:$(content),size:"full",scroll:{mask:false},
         onBack:function(){
           Lampa.Modal.close();opened=false;
-          if(!disposed && root.isConnected){item.last=text;Lampa.Controller.toggle(controller);}
+          if(!disposed && isDesignScreenActive(root)){
+            item.last=descriptionFocusTarget(root,text,text);
+            // Recreate this item's native controller; the global name may
+            // have been reused by a different description in the meantime.
+            item.toggle();
+          }
         }
       });
         var modal=Lampa.Modal.render && Lampa.Modal.render(),modalNode=modal && (modal.nodeType===1?modal:modal[0]);
@@ -191,7 +192,7 @@
         if(!controller || typeof controller.toggle!=="function")return;
         var nativeToggle=controller.toggle;
         controller.toggle=function(){
-          item.last=descriptionFocusTarget(root,text,item.last);refresh();
+          refresh();item.last=descriptionFocusTarget(root,text,item.last);
           return nativeToggle.apply(this,arguments);
         };
         ["left","right","up","down"].forEach(function(direction){
@@ -199,16 +200,21 @@
           controller[direction]=function(){
             var list=facts(),active=root.querySelector(".focus"),index=list.indexOf(active);
             if(index>=0){
-              if(direction==="up")return focusDescription(text);
-              if(direction==="left" || direction==="right")return focusDescription(list[index+(direction==="right"?1:-1)] || active);
+              if(direction==="up"){if(focusDescription(text))return;return item.emit("up");}
+              if(direction==="left" || direction==="right"){
+                var next=list[index+(direction==="right"?1:-1)];
+                if(next && focusDescription(next))return;
+                if(direction==="left")return item.emit("left");
+                return;
+              }
               if(direction==="down")return item.emit("down");
             }
-            if(active===text && direction==="down" && list.length)return focusDescription(list.indexOf(lastFact)>=0?lastFact:list[0]);
+            if(active===text && direction==="down" && list.length && focusDescription(list.indexOf(lastFact)>=0?lastFact:list[0]))return;
             if(nativeMove)return nativeMove.apply(this,arguments);
           };
         });
       },
-      onToggle:function(){opened=false;schedule();},
+      onToggle:function(){schedule();},
       onDestroy:function(){
         disposed=true;if(frame!==null)cancelAnimationFrame(frame);
         if(observer)observer.disconnect();
@@ -421,7 +427,13 @@
       var section=document.createElement("section");
       section.className="nflx-detail-page nflx-detail-group nflx-detail-group--"+name;
       var heading=first.querySelector(".items-line__head");
-      if(heading){var title=heading.cloneNode(true),caption=title.querySelector(".nflx-detail-section-label");if(caption)caption.textContent=label;section.appendChild(title);}
+      if(heading){var title=heading.cloneNode(true),caption=title.querySelector(".nflx-detail-section-label");if(caption)caption.textContent=label;
+        // The cloned group heading is decorative; the original row keeps
+        // all of its native actions and listeners.
+        title.classList.remove("selector","focus","hover","layer--visible");title.removeAttribute("tabindex");
+        Array.from(title.querySelectorAll(".selector,[tabindex]")).forEach(function(node){node.classList.remove("selector","focus","hover","layer--visible");node.removeAttribute("tabindex");});
+        section.appendChild(title);
+      }
       first.parentNode.insertBefore(section,first);
       items.forEach(function(item,index){
         var el=nativeDetailItemNode(item);if(index===0)el.classList.add("nflx-group-lead");section.appendChild(el);
@@ -517,36 +529,25 @@
     if(kind==="cards"){installRelatedCatalog(root,item,event);return;}
     if(kind==="discuss"){
       var empty=document.createElement("div");empty.className="nflx-comments-empty";empty.textContent="Здесь пока нет комментариев. Можно оставить первый.";root.querySelector(".items-line__body").insertAdjacentElement("beforebegin",empty);
-      var action=null,commentsVisited=false;
-      function focusCommentAction(){
-        if(!action)return;
-        commentsVisited=true;item.emit("toggle");
-        Lampa.Controller.add("nflx_comment_action",{
-          toggle:function(){Lampa.Controller.collectionSet(root);Lampa.Controller.collectionFocus(action,root);},
-          up:function(){item.emit("up");},
-          down:function(){
-            var first=(item.items || []).find(function(card){return nativeDetailItemNode(card)!==action;});
-            if(first){item.last=nativeDetailItemNode(first);item.toggle();}else item.emit("down");
-          },
-          left:function(){},right:function(){},back:function(){item.emit("back");}
-        });Lampa.Controller.toggle("nflx_comment_action");
-      }
+      var action=null;
       function labelCommentAction(){
-        empty.hidden=(item.data.results || []).some(function(comment){return !!(comment.text || comment.comment);});
+        empty.hidden=((item.data && item.data.results) || []).some(function(comment){return !!(comment.text || comment.comment);});
         var add=root.querySelector(".full-review-add");
-        if(add && !add.querySelector(".nflx-comment-action")){
+        if(!add){action=null;return;}
+        action=add;
+        if(!add.querySelector(".nflx-comment-action")){
           var label=document.createElement("span");label.className="nflx-comment-action";
           label.textContent=String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Оставить комментарий":"Add a comment";
-          add.appendChild(label);
-          action=add;add.setAttribute("role","button");add.setAttribute("aria-label",label.textContent);
+          add.appendChild(label);add.setAttribute("role","button");add.setAttribute("aria-label",label.textContent);
           empty.insertAdjacentElement("beforebegin",add);
-          $(add).off("hover:focus hover:touch").on("hover:focus hover:touch",function(){item.last=add;item.active=0;});
+          // Keep the original enter handler (QR/modal and permissions).
+          $(add).off("hover:focus hover:touch").on("hover:focus",function(){item.last=add;item.active=0;});
         }
       }
       item.use({onVisible:labelCommentAction,onToggle:labelCommentAction,onController:function(controller){
-        var toggle=controller.toggle;
-        controller.toggle=function(){if(action && (!commentsVisited || !item.last || item.last===action)){focusCommentAction();}else toggle();};
-        controller.up=focusCommentAction;
+        if(!controller || typeof controller.toggle!=="function")return;
+        labelCommentAction();
+        adaptCommentController(controller,root,item,function(){return action;});
       }});labelCommentAction();return;
     }
     if(kind==="persons")return;
