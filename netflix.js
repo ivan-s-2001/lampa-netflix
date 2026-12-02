@@ -4284,8 +4284,8 @@
     var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
     Lampa.SettingsApi.addParam({
       component:"nflx_appearance",
-      param:{name:"netflix_background_mode",type:"select",values:{black:ru?"Чёрный":"Black",artwork:ru?"Цвет обложки":"Artwork color"},"default":"artwork"},
-      field:{name:ru?"Фон интерфейса":"Interface background",description:ru?"Чёрный или тёмный оттенок изображения":"Black or dark artwork tint"}
+      param:{name:"netflix_background_mode",type:"select",values:{black:ru?"Чёрный":"Black",artwork:ru?"Цвет изображения hero-блока":"Hero artwork color"},"default":"artwork"},
+      field:{name:ru?"Фон интерфейса":"Interface background",description:ru?"Чёрный или тёмный оттенок фонового изображения hero-блока, без постеров":"Black or dark hero backdrop tint, excluding posters"}
     });
     var strengths={};for(var percent=0;percent<=100;percent+=10)strengths[String(percent)]=percent+"%";
     Lampa.SettingsApi.addParam({
@@ -4380,8 +4380,12 @@
     timer=setTimeout(function(){finish(null);},2500);
     image.src=state.url;
   }
-  function setAmbientArtwork(scope,image){
+  function ambientHeroImage(image,isPoster){
+    return image && !isPoster ? image : null;
+  }
+  function setAmbientArtwork(scope,image,isPoster){
     if(!scope)return;
+    image=ambientHeroImage(image,isPoster);
     var url=image && (image.currentSrc || image.src) || "",state=ambientStates.get(scope);
     if(!state || state.url!==url){
       state={url:url,image:image,palette:null,pending:false};
@@ -6225,7 +6229,7 @@
           target.nflxArtworkPending=false;
           if(!image || !target.isConnected || root[0].classList.contains("nflx-fixed-art-ready") || target.querySelector(".nflx-detail-banner")){artReady();return;}
           var chosen=paths.find(function(entry){return entry.url===url;});
-          setAmbientArtwork(root[0],image);
+          setAmbientArtwork(root[0],image,chosen && chosen.poster);
           if(!mountFixedDetailArt(root[0],scroll,target,image,chosen && chosen.poster)){
             image.className="nflx-detail-banner";image.alt="";
             if(chosen && chosen.poster)image.classList.add("nflx-detail-banner--poster");
@@ -6620,8 +6624,8 @@
         return buttons && remembered && buttons.contains(remembered)?remembered:firstNativeFocus(root,buttons);
       }
       function tintSlide(item){
-        var image=item && item.querySelector(".nflx-feed-art img");
-        if(item)setAmbientArtwork(item,image && image.complete && image.naturalWidth>0?image:null);
+        var art=item && item.querySelector(".nflx-feed-art"),image=art && art.querySelector("img");
+        if(item)setAmbientArtwork(item,image && image.complete && image.naturalWidth>0?image:null,art && art.classList.contains("nflx-feed-art--poster"));
       }
       function focusSlide(item) {
         var target=slideTarget(item),port=viewport();
@@ -7591,9 +7595,7 @@
           hero.classList.add("nflx-collection-preview");hero.classList.toggle("nflx-more-preview",!!model.more);hero.replaceChildren(tpl);hero.hidden=false;
           arrangeCatalogMetadata(right);layout();
           if(model.artwork){
-            var version=serial,paths=[];
-            if(model.artwork.poster_path)try{paths.push({url:Lampa.Api.img(model.artwork.poster_path,"w500"),poster:true});}catch(error){}
-            paths=paths.concat(heroArtworkCandidates(model.artwork));
+            var version=serial,paths=heroArtworkCandidates(model.artwork);
             if(paths.length){
               var ready=holdInitialAsset(version);
               cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
@@ -7601,7 +7603,7 @@
                   var chosen=paths.find(function(entry){return entry.url===url;});
                   image.alt="";if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
                   art.replaceChildren(image);art.hidden=false;
-                  if(!embedded)setAmbientArtwork(comp.render(true),image);
+                  if(!embedded)setAmbientArtwork(comp.render(true),image,chosen && chosen.poster);
                   image.getBoundingClientRect();image.classList.add("nflx-art-ready");
                 }
                 ready();
@@ -7665,7 +7667,7 @@
               var chosen=paths.find(function(entry){return entry.url===url;});
               if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
               trimCatalogArtwork(art,1);
-              art.appendChild(image);art.hidden=false;if(!embedded)setAmbientArtwork(comp.render(true),image);
+              art.appendChild(image);art.hidden=false;if(!embedded)setAmbientArtwork(comp.render(true),image,chosen && chosen.poster);
               image.getBoundingClientRect();
               image.classList.add("nflx-art-ready");
               clearTimeout(artworkTimer);
@@ -8443,7 +8445,7 @@
           image.alt="";
           var chosen=paths.find(function(entry){return entry.url===url;});
           if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
-          art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image);fit();image.classList.add("nflx-art-ready");
+          art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image,chosen && chosen.poster);fit();image.classList.add("nflx-art-ready");
         },3000);
         if(feedLogosEnabled()){
           var identity=feedLogoIdentity({data:data,source:object.source});
@@ -8682,7 +8684,7 @@
             if(dead || !image)return;
             image.alt="";var chosen=paths.find(function(entry){return entry.url===url;});
             if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
-            art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image);image.classList.add("nflx-art-ready");fit();
+            art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image,chosen && chosen.poster);image.classList.add("nflx-art-ready");fit();
           },3000);
           if(feedLogosEnabled()){
             var identity=feedLogoIdentity({data:data,source:object.source});
