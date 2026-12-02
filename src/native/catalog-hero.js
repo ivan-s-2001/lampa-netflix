@@ -93,7 +93,7 @@
     for(var i=cards.length-1;i>=0;i--){
       var card=cards[i];
       if(card && card.id && (card.title || card.name) && !card.adult && !card.blocked && !card.lgbt &&
-        card.media_type!=="person" && (card.poster_path || card.backdrop_path)){
+        card.media_type!=="person" && (card.poster_path || card.backdrop_path || card.background_image)){
         last=card;break;
       }
     }
@@ -293,8 +293,8 @@
               var preferred = Math.max(1,Math.ceil(heading.getBoundingClientRect().height));
               var other = Math.max(0,used()-heading.getBoundingClientRect().height);
               var limit = catalogLogoBudget(budget(),other,preferred,extra);
-              hero.style.setProperty("--nflx-logo-budget",Math.max(56*dp,limit)+"px");
-              if ((logo.tagName === "IMG" && logo.complete && !logo.naturalWidth) && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
+              hero.style.setProperty("--nflx-logo-budget",Math.max(0,limit)+"px");
+              if ((limit<32*dp || logo.tagName === "IMG" && logo.complete && !logo.naturalWidth) && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
             }
             fitLogo(reserve);
             if (used()+reserve > budget()-2 || hero.classList.contains("nflx-fit-text-title")) {
@@ -302,6 +302,7 @@
               hero.classList.remove("nflx-fit-text-title");
               fitLogo(reserve);
             }
+            if (logo && used()>budget()-2 && fallback && fallback.textContent) hero.classList.add("nflx-fit-text-title");
             if (used() > budget()-2) {
               // Preserve native and extension metadata at readable sizes.
               // Only grow the scene if necessary; never shrink it on focus.
@@ -618,6 +619,9 @@
           clearTimeout(timer);
           pending = card;
           if (paused) return;
+          // Cancel obsolete artwork before the debounce expires; keep the
+          // visible image until the next selection is ready.
+          if(!initialGate && selected && selected!==card){retryArtwork=stopArtwork() || retryArtwork;}
           if(selected && cardOwners.get(selected)!==cardOwners.get(card))delay=0;
           timer = setTimeout(function () {
             timer=null;

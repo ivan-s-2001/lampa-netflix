@@ -53,3 +53,12 @@ test('missing or duplicated scope markers fail rather than silently dropping sty
   const markers=['/* NFLX_NATIVE_SEASON_SCREEN */','/* NFLX_NATIVE_SEASON_SCREEN */','/* NFLX_NATIVE_PERSON_SCREEN */','/* NFLX_SHARED_CATALOG_SCOPE */'];
   assert.throws(()=>catalogScopedStyles(markers,styleCatalog()),/marker/);
 });
+
+test('conditional edge gradients are derived for every embedded hero',()=>{
+  const {css}=load();
+  for(const scope of ['.nflx-season-screen','.nflx-torrent-screen','.nflx-person-screen','.nflx-related-scope']){
+    const selector=scope+' .nflx-catalog-hero__art::before';
+    assert.ok(css.includes(selector),selector);
+  }
+  assert.ok(css.includes('@supports ((mask-image:'));
+});

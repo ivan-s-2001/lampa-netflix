@@ -66,8 +66,9 @@
         if(!/^\.(?:nflx-catalog-hero(?:__[\w-]+)?|nflx-catalog-scene|nflx-uniform-rail(?:--[\w-]+)?|items-line(?:__[\w-]+)?|card(?:-more)?)(?=$|[\s.:[>+~])/.test(tail) ||
            tail.indexOf(".nflx-catalog-preparing")>=0 || /\+\s*\.scroll\b/.test(tail))return;
         var hero=/\.nflx-catalog-hero(?:\b|__)|\.nflx-catalog-scene\b/.test(tail);
+        var heading=/^\.items-line__(?:head|title)\b/.test(tail);
         var rail=/\.nflx-uniform-rail\b|\.card \.card__|\.card\.focus|\.card\.hover|\.card-more\b/.test(tail);
-        if((hero || rail) && (tail.indexOf(".nflx-catalog-scene")<0 || tail.indexOf(".nflx-catalog-scene > .nflx-catalog-hero__art")===0)){
+        if((hero || rail || heading) && (tail.indexOf(".nflx-catalog-scene")<0 || tail.indexOf(".nflx-catalog-scene > .nflx-catalog-hero__art")===0)){
           mapped.related.push(scoped(selector,related,related,related+".nflx-uniform-rail"));
         }
         if(tail.indexOf(".items-line__more")<0 && /\.items-line__|\.nflx-uniform-rail\b|\.card(?:\b|__)|\.nflx-catalog-hero(?:\b|__)|\.nflx-catalog-scene\b/.test(tail)){
@@ -82,7 +83,7 @@
     }
     // Never derive from the complete screen stylesheet.
     catalogRules.forEach(function(rule){
-      if(rule.indexOf("@media")===0 && rule.endsWith("}")){
+      if(/^@(?:media|supports)\b/.test(rule) && rule.endsWith("}")){
         var at=rule.indexOf("{"),inner=rule.slice(at+1,-1),variantsByScope={related:[],person:[],explorer:[]};
         (inner.match(/[^{}]+\{[^{}]*\}/g)||[]).forEach(function(part){var v=variants(part);Object.keys(v).forEach(function(key){variantsByScope[key].push(v[key]);});});
         Object.keys(groups).forEach(function(key){if(variantsByScope[key].length)groups[key].push(rule.slice(0,at+1)+variantsByScope[key].join("")+"}");});

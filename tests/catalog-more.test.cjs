@@ -29,3 +29,8 @@ test('heading icons and outer scroll use shared geometry',()=>{
   assert.ok(styles.includes('--nflx-heading-icon-radius'));
   assert.ok(styles.includes('isolation:isolate;overflow:hidden;background:transparent!important;mask-image:none!important'));
 });
+
+test('More accepts an actual background image from its collection',()=>{
+  const item={id:7,title:'Backdrop only',background_image:'https://example.test/image.jpg'};
+  assert.equal(context.catalogMoreModel(row('Collection',[item]),true).artwork,item);
+});

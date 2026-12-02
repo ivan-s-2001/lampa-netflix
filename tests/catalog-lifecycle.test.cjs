@@ -42,3 +42,17 @@ test('the same cached metadata snapshot is applied only once per right column',(
   c.applyCatalogFullMetadata(tpl,key);
   assert.equal(writes,2);
 });
+
+test('partial detail snapshot does not discard known catalog year',()=>{
+  const c=fixture(),key='tmdb:movie:2';
+  const nodes=[];
+  function node(selector,text){return {hidden:false,textContent:text,classList:{contains:()=>false,add:()=>{}},matches:s=>s.split(',').includes(selector),querySelector:()=>null,remove(){nodes.splice(nodes.indexOf(this),1);}};}
+  const heading=node('.full-start-new__title','Title'),year=node('.full-start-new__head','2026');
+  nodes.push(heading,year);
+  const right={children:nodes,querySelector:s=>nodes.find(n=>n.matches(s))||null,insertBefore(n){nodes.push(n);}};
+  const tpl={querySelector:s=>s==='.full-start-new__right'?right:null};
+  c.unwrapCatalogMetadata=()=>{};c.arrangeCatalogMetadata=()=>{};c.refreshCatalogMetadataVisibility=()=>{};
+  c.catalogFullMetadata.set(key,{time:Date.now(),visual:[],extra:[]});
+  c.applyCatalogFullMetadata(tpl,key);
+  assert.ok(nodes.includes(year));
+});
