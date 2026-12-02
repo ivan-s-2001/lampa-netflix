@@ -4810,8 +4810,6 @@
       "body.nflx--catalog .items-line--type-cards {min-height:0}",
       "body.nflx--catalog .items-line__head {align-items:center;padding:0 var(--nflx-screen-inset);margin-bottom:calc(12 * var(--nflx-catalog-dp))}",
       "body.nflx--catalog .items-line__title {font-size:calc(24 * var(--nflx-catalog-dp));font-weight:600;line-height:1.333}",
-      "body.nflx--catalog .items-line__more {font-size:calc(14 * var(--nflx-catalog-dp));font-weight:600;color:#ddd;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.45em .9em;line-height:1.25}",
-      "body.nflx--catalog .items-line__more.focus {background:#f1f1f1;color:#0d0d0d}",
       "body.nflx--catalog .items-line__body .scroll__content {padding-left:var(--nflx-screen-inset);padding-right:var(--nflx-screen-inset)}",
       "body.nflx--catalog .mapping--line > .card:not(.card--wide):not(.card--collection) {width:var(--nflx-poster-width)}",
       "body.nflx--catalog .mapping--line > .card:not(:first-child) {margin-left:var(--nflx-rail-gap)}",
@@ -4979,7 +4977,6 @@
       "body.nflx--catalog .nflx-uniform-rail .items-line__title .full-person__body {flex:1 1 auto;min-width:0}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__title .full-person__name {font-size:inherit;line-height:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__title > img,body.nflx--catalog .nflx-uniform-rail .items-line__title > svg {max-height:calc(32 * var(--nflx-catalog-dp));max-width:100%;object-fit:contain;vertical-align:middle}",
-      "body.nflx--catalog .nflx-uniform-rail .items-line__more {flex:0 0 auto;white-space:nowrap;margin-left:0}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__body {height:auto;min-height:0;overflow:visible}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__body > .scroll {height:auto;min-height:0;-webkit-mask-image:none;mask-image:none}",
       "body.nflx--catalog .nflx-uniform-rail .items-line__body > .scroll > .scroll__content {padding-top:var(--nflx-rail-focus-gutter);padding-bottom:var(--nflx-rail-focus-gutter)}",
@@ -5002,6 +4999,7 @@
       "body.nflx--catalog .nflx-uniform-rail .card-more__box {height:var(--nflx-rail-poster-height)!important;border-radius:var(--nflx-poster-radius)}",
       "body.nflx--catalog .nflx-uniform-rail .card--wide.focus .card__view::after,body.nflx--catalog .nflx-uniform-rail .card--collection.focus .card__view::after,body.nflx--catalog .nflx-uniform-rail .card-more.focus .card-more__box::after {inset:0;border:var(--nflx-focus-width) solid #fff;border-radius:var(--nflx-poster-radius);z-index:3;pointer-events:none}",
       "body.nflx--catalog:not(.nflx--catalog-grid) .nflx-catalog-hero + .scroll > .scroll__content {padding-top:0;padding-bottom:0}",
+      "body.nflx--catalog .items-line__head .items-line__more {display:none!important}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -5816,6 +5814,12 @@
             if (name === "category_full") bind(item);
             else if (item && item.use) item.use({
               onInstance:bind,
+              onVisible:function() {
+                // Header actions are outside the native row controller. The
+                // native More module already appends a focusable end tile.
+                var row = item.render(true);
+                if (row) Array.from(row.querySelectorAll(".items-line__head .items-line__more")).forEach(function(button) { button.remove(); });
+              },
               onAppend:function(card) {
                 var row = item.render(true), node = card && card.render && card.render(true);
                 if (!row || !node || !node.classList.contains("card") || !node.querySelector(".card__view")) return;
