@@ -121,6 +121,7 @@ traverse(ast, {
   StringLiteral(p) { delete p.node.extra; }
 });
 const output = generate(ast, { comments: false, compact: false }).code;
-fs.writeFileSync(path.join(root, 'netflix.js'),
+fs.mkdirSync(path.join(root, 'output'), { recursive: true });
+fs.writeFileSync(path.join(root, 'output/restored-netflix.js'),
   '/* lampa-netflix: restored readable source. Upstream: https://github.com/adambenhassen/lampa-netflix */\n' + output + '\n');
-console.log(`Restored netflix.js: ${decoded} decoded strings`);
+console.log(`Restored output/restored-netflix.js: ${decoded} decoded strings`);

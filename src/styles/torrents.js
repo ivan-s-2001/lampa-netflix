@@ -1,0 +1,33 @@
+  function styleTorrents(){
+    return [
+      "/* NFLX_NATIVE_TORRENTS */",
+      "body.nflx-unified-shell .nflx-torrent-screen {width:100%;min-width:0;background:var(--nflx-color-bg,#000);color:var(--nflx-color-text,#fff)}",
+      "body.nflx-unified-shell .nflx-torrent-screen .explorer__left {display:none!important}",
+      "body.nflx-unified-shell .nflx-torrent-screen .explorer__files {width:100%!important;min-width:0;flex:1 1 100%}",
+      "body.nflx-unified-shell .nflx-torrent-screen .explorer__files-head {padding:0!important;position:relative;line-height:normal}",
+      "body.nflx-unified-shell .nflx-torrent-screen .nflx-torrent-hero.nflx-catalog-scene {position:relative;isolation:isolate;overflow:visible;background:var(--nflx-color-bg,#000)}",
+      "body.nflx-unified-shell .nflx-torrent-screen .nflx-torrent-hero > .nflx-catalog-hero {pointer-events:none}",
+      "body.nflx-unified-shell .nflx-torrent-screen .nflx-torrent-hero .full-start-new__right {max-height:100%;overflow:hidden}",
+      "body.nflx-unified-shell .nflx-torrent-screen .nflx-torrent-hero .nflx-catalog-hero__overview {display:none!important}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-filter {position:relative;z-index:3;display:flex;align-items:center;gap:calc(8 * var(--nflx-catalog-dp));padding:calc(8 * var(--nflx-catalog-dp)) var(--nflx-screen-inset);margin:0;box-sizing:border-box}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-filter .simple-button {flex:none;display:flex;align-items:center;gap:calc(6 * var(--nflx-catalog-dp));margin:0}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-filter .simple-button.hide {display:none!important}",
+      "body.nflx-unified-shell .nflx-torrent-screen .explorer__files-body > .scroll {position:relative;z-index:2;background:var(--nflx-color-bg,#000);mask-image:none!important;-webkit-mask-image:none!important}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-list {padding:calc(8 * var(--nflx-catalog-dp)) var(--nflx-screen-inset) calc(24 * var(--nflx-catalog-dp))}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item {box-sizing:border-box;position:relative;padding:calc(12 * var(--nflx-catalog-dp));margin:0 0 calc(8 * var(--nflx-catalog-dp));border-radius:var(--nflx-poster-radius);background:#171717;color:var(--nflx-color-text,#fff);line-height:1.35}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item.focus,body.nflx-unified-shell .nflx-torrent-screen .torrent-item.hover {background:#262626;outline:var(--nflx-focus-width) solid #fff;outline-offset:0}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item.focus::after {display:none}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__title {font-size:calc(15 * var(--nflx-catalog-dp));font-weight:550;word-break:normal;overflow-wrap:anywhere;line-height:1.35}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__details {display:flex;flex-wrap:wrap;gap:calc(6 * var(--nflx-catalog-dp)) calc(12 * var(--nflx-catalog-dp));font-size:var(--nflx-meta-size);font-weight:400;color:var(--nflx-color-muted,#b3b3b3);white-space:normal;margin-top:calc(8 * var(--nflx-catalog-dp))}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__details > * {margin:0!important}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__tracker {flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__size {background:#333;color:var(--nflx-color-text,#fff);border-radius:calc(4 * var(--nflx-catalog-dp));padding:.25em .6em;font-weight:600}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__seeds > span {color:#b4e8bd;background:transparent}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__ffprobe:not(.hide) {display:flex;flex-wrap:wrap;align-items:center;gap:calc(4 * var(--nflx-catalog-dp));padding-top:calc(8 * var(--nflx-catalog-dp));font-size:var(--nflx-meta-size)}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__ffprobe > div {float:none;white-space:normal;overflow-wrap:anywhere;margin:0;padding:.3em .55em;background:#303030;border-radius:calc(4 * var(--nflx-catalog-dp))}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__ffprobe > .m-resolution {background:#343434;box-shadow:none;font-weight:600}",
+      "body.nflx-unified-shell .nflx-torrent-screen .torrent-item__viewed {top:calc(4 * var(--nflx-catalog-dp));left:auto;right:calc(4 * var(--nflx-catalog-dp));width:1.25em;height:1.25em}",
+      designMedia.phone+"{body.nflx-unified-shell .nflx-torrent-screen .torrent-item__title {font-size:14px}body.nflx-unified-shell .nflx-torrent-screen .torrent-item__tracker {width:100%}}",
+      "body.nflx--catalog .nflx-mytorrents-screen .nflx-library-preview-caption {color:var(--nflx-color-muted,#b3b3b3);font-size:var(--nflx-meta-size);font-weight:500;order:-1}"
+    ];
+  }
