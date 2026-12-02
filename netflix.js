@@ -865,26 +865,11 @@
     return (cZ ? "d=" + encodeURIComponent(cZ) + "&" : "") + "p=netflix&v=" + encodeURIComponent("e4ef5b2");
   }
   var aU = ["simpsonsua", "streamed", "classics"];
+  // Keep the compatibility exports without upstream device tracking.
   function withUsage(cZ, d0) {
-    if (String(Lampa.Storage.get("nflx_telemetry","off"))!=="on" || aU.indexOf(d0) < 0 || !registeredTab(d0)) return cZ;
-    var d1 = cZ.indexOf("#"),
-      d2 = d1 < 0 ? "" : cZ.slice(d1),
-      d3 = d1 < 0 ? cZ : cZ.slice(0, d1);
-    return d3 + (d3.indexOf("?") < 0 ? "?" : "&") + usageQuery() + d2;
+    return cZ;
   }
-  function pingUsage() {
-    var cZ = function () {
-      try {
-        if(String(Lampa.Storage.get("nflx_telemetry","off"))!=="on")return;
-        var d0 = new XMLHttpRequest();
-        d0.open("GET", aH + "?" + usageQuery(), true), d0.send();
-      } catch (d1) {}
-    };
-    cZ();
-    try {
-      setInterval(cZ, 300000);
-    } catch (d0) {}
-  }
+  function pingUsage() {}
   function titleUrl(cZ, d0) {
     var d1 = sourceIdOf(cZ);
     return withUsage(providerBaseUrl(providerOf(cZ)) + "/title/" + (cZ.media_type === "tv" ? "tv" : "movie") + "/" + cZ.tmdb_id + (d0 || "") + "?" + countryLanguageQuery() + (d1 ? "&sid=" + encodeURIComponent(d1) : ""), providerOf(cZ));
@@ -4287,281 +4272,24 @@
         fr: "aucune URL de serveur"
       }
     };
-  function cT() {
-    var cZ = function (d0) {
-      Lampa.SettingsApi.addParam({
-        component: "netflix",
-        param: {
-          name: "netflix_country",
-          type: "select",
-          values: d0,
-          "default": "auto"
-        },
-        field: {
-          name: tr("nflx_country"),
-          description: tr("nflx_country_d")
-        }
-      });
-    };
-    new Lampa.Reguest().native(serverBaseUrl() + "/api/countries", function (d0) {
-      for (var d1 = {
-          auto: tr("nflx_auto")
-        }, d2 = 0, d3 = d0 && d0.countries || []; d2 < d3.length; d2++) {
-        var d4 = d3[d2];
-        d1[d4.code] = d4.name;
-      }
-      cZ(d1);
-    }, function () {
-      return cZ({
-        auto: tr("nflx_auto")
-      });
-    });
-  }
+  // Native UI owns its appearance. Legacy canvas options are not registered in Settings.
   function registerSettings() {
-    Lampa.Lang.add(cS), Lampa.SettingsApi.addComponent({
-      component: "netflix",
-      name: "Netflix",
-      icon: "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 3h16v18H4zM7 6v12h10V6z\"/></svg>"
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_server",
-        type: "input",
-        values: "",
-        "default": "",
-        placeholder: tr("nflx_default")
-      },
-      field: {
-        name: tr("nflx_server"),
-        description: tr("nflx_server_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_preview",
-        type: "select",
-        values: {
-          on: tr("nflx_on"),
-          muted: tr("nflx_muted"),
-          off: tr("nflx_off")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_preview"),
-        description: tr("nflx_preview_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_trailer_preview",
-        type: "select",
-        values: {
-          on: tr("nflx_on"),
-          off: tr("nflx_off")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_trailer_preview"),
-        description: tr("nflx_trailer_preview_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_continue",
-        type: "select",
-        values: {
-          on: tr("nflx_on"),
-          off: tr("nflx_off")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_continue"),
-        description: tr("nflx_continue_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_glass",
-        type: "select",
-        values: {
-          off: tr("nflx_off"),
-          on: tr("nflx_on")
-        },
-        "default": "off"
-      },
-      field: {
-        name: tr("nflx_glass"),
-        description: tr("nflx_glass_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_row_gap",
-        type: "select",
-        values: {
-          "0.4": tr("nflx_compact"),
-          "0.8": tr("nflx_normal"),
-          "1.6": tr("nflx_roomy")
-        },
-        "default": "0.8"
-      },
-      field: {
-        name: tr("nflx_row_gap"),
-        description: tr("nflx_row_gap_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_card_radius",
-        type: "select",
-        values: {
-          "0.25": tr("nflx_default"),
-          "0.6": tr("nflx_rounded"),
-          "1.2": tr("nflx_round")
-        },
-        "default": "0.25"
-      },
-      field: {
-        name: tr("nflx_corners"),
-        description: tr("nflx_corners_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_synopsis",
-        type: "select",
-        values: {
-          on: tr("nflx_on"),
-          off: tr("nflx_off")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_synopsis"),
-        description: tr("nflx_synopsis_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_card_text",
-        type: "select",
-        values: {
-          on: tr("nflx_on"),
-          off: tr("nflx_off")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_card_text"),
-        description: tr("nflx_card_text_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_providers",
-        type: "select",
-        values: {
-          off: tr("nflx_off"),
-          on: tr("nflx_on")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_providers"),
-        description: tr("nflx_providers_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_classics",
-        type: "select",
-        values: {
-          off: tr("nflx_off"),
-          on: tr("nflx_on")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_classics"),
-        description: tr("nflx_classics_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_strip",
-        type: "select",
-        values: {
-          icons: tr("nflx_strip_icons"),
-          wordmarks: tr("nflx_strip_wordmarks"),
-          pills: tr("nflx_strip_pills"),
-          tiles: tr("nflx_strip_tiles")
-        },
-        "default": "icons"
-      },
-      field: {
-        name: tr("nflx_strip"),
-        description: tr("nflx_strip_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_card_cache",
-        type: "select",
-        values: {
-          24: tr("nflx_size_tiny"),
-          40: tr("nflx_size_small"),
-          80: tr("nflx_size_normal"),
-          160: tr("nflx_size_large")
-        },
-        "default": "80"
-      },
-      field: {
-        name: tr("nflx_cache"),
-        description: tr("nflx_cache_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_webp",
-        type: "select",
-        values: {
-          on: tr("nflx_on"),
-          off: tr("nflx_off")
-        },
-        "default": "on"
-      },
-      field: {
-        name: tr("nflx_webp"),
-        description: tr("nflx_webp_d")
-      }
-    }), Lampa.SettingsApi.addParam({
-      component: "netflix",
-      param: {
-        name: "netflix_debug",
-        type: "select",
-        values: {
-          off: tr("nflx_off"),
-          on: tr("nflx_on")
-        },
-        "default": "off"
-      },
-      field: {
-        name: tr("nflx_debug"),
-        description: tr("nflx_debug_d")
-      }
+    Lampa.Lang.add(cS);
+    var russian=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+    Lampa.SettingsApi.addComponent({
+      component:"nflx_appearance",
+      name:russian?"Оформление":"Appearance",
+      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="3" stroke-width="2"/><path d="M3 9h18M9 9v11" stroke-width="2"/></svg>'
     });
     var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
     Lampa.SettingsApi.addParam({
-      component:"netflix",
+      component:"nflx_appearance",
       param:{name:"netflix_background_mode",type:"select",values:{black:ru?"Чёрный":"Black",artwork:ru?"Цвет обложки":"Artwork color"},"default":"artwork"},
       field:{name:ru?"Фон интерфейса":"Interface background",description:ru?"Чёрный или тёмный оттенок изображения":"Black or dark artwork tint"}
     });
     var strengths={};for(var percent=0;percent<=100;percent+=10)strengths[String(percent)]=percent+"%";
     Lampa.SettingsApi.addParam({
-      component:"netflix",
+      component:"nflx_appearance",
       param:{name:"netflix_background_strength",type:"select",values:strengths,"default":"50"},
       field:{name:ru?"Интенсивность подкрашивания":"Background tint intensity",description:ru?"0% — чёрный; 100% — максимальный тёмный оттенок":"0% — black; 100% — maximum dark tint"}
     });
@@ -8278,7 +8006,6 @@
       Lampa.SettingsApi.addComponent({component:"nflx_discovery",name:ru?"Умные подборки":"Smart discovery",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M7 12h10M10 19h4" stroke-width="2" stroke-linecap="round"/></svg>'});
       function setting(key,title,description,values,initial){Lampa.SettingsApi.addParam({component:"nflx_discovery",param:{name:key,type:"select",values:values,default:initial},field:{name:title,description:description}});}
       var offOn={off:ru?"Нет":"Off",on:ru?"Да":"On"};
-      setting("nflx_telemetry",ru?"Диагностика upstream":"Upstream telemetry",ru?"Разрешить унаследованный сетевой пинг с идентификатором устройства.":"Allow inherited network usage pings including device ID.",offOn,"off");
       setting("nflx_discovery_viewed",ru?"Скрывать просмотренное":"Hide watched",ru?"Только явно отмеченные просмотренными произведения в полках каталога.":"Only explicitly completed titles in discovery rows.",offOn,"off");
       setting("nflx_discovery_thrown",ru?"Скрывать брошенное":"Hide dropped",ru?"Закладки и история остаются без изменений.":"Library and history remain unchanged.",offOn,"off");
       setting("nflx_discovery_rating",ru?"Минимальный рейтинг TMDB":"Minimum TMDB rating",ru?"В полках каталога; произведения без оценки сохраняются.":"Discovery rows only; unrated titles remain.",{"0":ru?"Любой":"Any","6":"6+","7":"7+","7.5":"7.5+","8":"8+","9":"9+"},"0");
@@ -9179,8 +8906,8 @@
       }
     });
     if(Lampa.Storage.listener && Lampa.Storage.listener.follow)Lampa.Storage.listener.follow("change",refreshAmbientSettings);
-    Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
-      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
+    Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), Lampa.Listener.follow("app", function (d0) {
+      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cC());
     }), Lampa.Listener.follow("activity", function (d0) {
       if (d0.type === "start") {
         var nativeDetail = d0.component === "full";
@@ -9195,7 +8922,7 @@
         $("body").toggleClass("nflx--catalog-grid", isCatalogGridScreen(catalogComponent));
         var d1 = nativeDetail || d0.component === "netflix_detail";
         $("body").toggleClass("nflx--canvas-detail",d0.component === "netflix_detail");
-        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on");
+        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d0.component === "netflix_detail" && Lampa.Storage.get("netflix_glass", "off") === "on");
       }
     });
     // Migrate old bookmarks without touching unrelated card or search links.
