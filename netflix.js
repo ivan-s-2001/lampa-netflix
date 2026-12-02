@@ -4894,7 +4894,7 @@
       "body.nflx--catalog .nflx-catalog-hero .full-start-new__rate-line {gap:calc(8 * var(--nflx-catalog-dp));flex-wrap:wrap;max-width:100%}",
       "body.nflx--catalog .nflx-catalog-hero__overview {font-size:calc(12.6 * var(--nflx-catalog-dp));line-height:1.42857;letter-spacing:calc(.25 * var(--nflx-catalog-dp));color:#fff;-webkit-line-clamp:4;min-height:0}",
       "body.nflx--catalog .nflx-catalog-hero__addon-meta {display:flex;flex-wrap:wrap;align-items:center;gap:calc(8 * var(--nflx-catalog-dp));max-width:100%;font-size:calc(12 * var(--nflx-catalog-dp));line-height:1.33333;color:#b3b3b3}",
-      "body.nflx--catalog .nflx-catalog-hero__addon-meta:not(:has(> div:not(:empty))) {display:none}body.nflx--catalog .nflx-catalog-hero__snapshot:empty,body.nflx--catalog .nflx-catalog-hero__providers:empty {display:none}body.nflx--catalog .nflx-catalog-hero__snapshot,body.nflx--catalog .nflx-catalog-hero__providers {display:contents}",
+      "body.nflx--catalog .nflx-catalog-hero__addon-meta[hidden] {display:none!important}body.nflx--catalog .nflx-catalog-hero__snapshot,body.nflx--catalog .nflx-catalog-hero__providers {display:flex;flex-wrap:wrap;align-items:center;gap:inherit}body.nflx--catalog .nflx-catalog-hero__snapshot:empty,body.nflx--catalog .nflx-catalog-hero__providers:empty {display:none}",
       "body.nflx--catalog .nflx-catalog-hero__addon-meta img {max-height:calc(24 * var(--nflx-catalog-dp));width:auto;object-fit:contain}",
       "body.nflx--catalog .nflx-catalog-hero__addon-meta > * {max-width:100%;margin:0}",
       "body.nflx--catalog .nflx-catalog-hero--touch .nflx-catalog-hero__details {min-height:52px;padding:8px 16px;border-radius:12px}",
@@ -5342,7 +5342,7 @@
   // Reuse the native catalog card instances and full_start_new template.
   // Never send a synthetic "full" event or substitute Activity.active().
   // Metadata extensions: reuse actual full-page output, never replay full events.
-  var catalogFullMetadata = new Map(), catalogFullObserver = null, catalogFullTimer = null;
+  var catalogFullMetadata = new Map(), catalogFullObserver = null, catalogFullTimer = null, catalogFullCapture = null;
   function catalogMetadataKey(card, fallbackSource) {
     if (!card || !card.id || card.adult || card.blocked || card.lgbt) return "";
     var source = card.source || fallbackSource || "";
@@ -5366,6 +5366,8 @@
     if (catalogFullObserver) catalogFullObserver.disconnect();
     catalogFullObserver = null;
     clearTimeout(catalogFullTimer);
+    if (catalogFullCapture) catalogFullCapture();
+    catalogFullCapture = null;
   }
   function observeCatalogFullMetadata(event) {
     if (event.type !== "complite" || !event.data || !event.data.movie) return;
@@ -5386,6 +5388,7 @@
       catalogFullMetadata.set(key,{time:Date.now(),rate:rate && cloneCatalogMetadata(rate),head:head && cloneCatalogMetadata(head),details:details && cloneCatalogMetadata(details),extra:extra.map(cloneCatalogMetadata)});
       if (catalogFullMetadata.size > 80) catalogFullMetadata.delete(catalogFullMetadata.keys().next().value);
     }
+    catalogFullCapture = capture;
     capture();
     if (typeof MutationObserver === "function") {
       catalogFullObserver = new MutationObserver(function () {
@@ -5394,6 +5397,10 @@
       });
       catalogFullObserver.observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class","src","style","title"]});
     }
+  }
+  function refreshCatalogMetadataVisibility(tpl) {
+    var meta = tpl.querySelector(".nflx-catalog-hero__addon-meta");
+    if (meta) meta.hidden = !Array.from(meta.children).some(function (group) { return group.childElementCount > 0; });
   }
   function applyCatalogFullMetadata(tpl, key) {
     var snapshot = catalogFullMetadata.get(key);
@@ -5404,6 +5411,7 @@
     });
     var extra = tpl.querySelector(".nflx-catalog-hero__snapshot");
     if (extra) extra.replaceChildren.apply(extra,snapshot.extra.map(cloneCatalogMetadata));
+    refreshCatalogMetadataVisibility(tpl);
   }
   function installCatalogHeroes() {
     if (!Lampa.Component.get || !Lampa.Template.js) return;
@@ -5482,6 +5490,7 @@
           var right = tpl.querySelector(".full-start-new__right");
           var metadata = document.createElement("div"), snapshot = document.createElement("div"), addons = document.createElement("div");
           metadata.className = "nflx-catalog-hero__addon-meta";
+          metadata.hidden = true;
           snapshot.className = "nflx-catalog-hero__snapshot";
           addons.className = "nflx-catalog-hero__providers";
           metadata.appendChild(snapshot);
@@ -5499,6 +5508,7 @@
               label.textContent = String(value);
               addons.appendChild(label);
             }
+            refreshCatalogMetadataVisibility(tpl);
           }
           var overview = document.createElement("div");
           overview.className = "nflx-catalog-hero__overview";
@@ -5581,6 +5591,7 @@
     Lampa.Listener.follow("full", decorateNativeDetail);
     Lampa.Listener.follow("full", observeCatalogFullMetadata);
     Lampa.Listener.follow("activity",function(event){if(event.type === "start" && event.component !== "full") stopCatalogFullObservation();});
+    Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopCatalogFullObservation();catalogFullMetadata.clear();}});
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").append(Lampa.Template.get("nflx_style", {}, true)), addHeaderNavigation(), cT(), cC(), cb() && cg());
     }), Lampa.Listener.follow("activity", function (d0) {
