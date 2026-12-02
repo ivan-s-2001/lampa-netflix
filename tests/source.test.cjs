@@ -27,17 +27,20 @@ function load(file, ready = true) {
 }
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('restored bundle preserves public exports and initialization registrations', () => {
+test('restored bundle preserves public exports and supported initialization registrations', () => {
   const original = load('upstream/netflix.obfuscated.js', false);
   const restored = load('netflix.js', false);
   assert.deepEqual(Object.keys(restored.api), Object.keys(original.api));
-  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && call[1] === 'full'))).map(call => {
+  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && ['full', 'activity'].includes(call[1])) && !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1])) && !(call[0] === 'param' && call[1].param.name === 'netflix_home'))).map(call => {
     if (call[0] === 'settings') delete call[1].icon;
+    if (call[0] === 'language') { delete call[1].nflx_home; delete call[1].nflx_home_d; }
     if (call[0] === 'param' && call[1].param.name === 'netflix_card_radius') delete call[1].param.default;
     return call;
   });
   assert.deepEqual(behaviorRegistrations(restored.calls), behaviorRegistrations(original.calls));
-  assert.ok(restored.calls.some(call => call[0] === 'component'));
+  assert.deepEqual(restored.calls.filter(call => call[0] === 'component'), [['component', 'netflix_detail']]);
+  assert.ok(!restored.calls.some(call => call[0] === 'param' && call[1].param.name === 'netflix_home'));
+  assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'activity').length, 1);
   assert.ok(restored.calls.some(call => call[0] === 'listener' && call[1] === 'full'));
 });
 
