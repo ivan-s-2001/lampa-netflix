@@ -3,7 +3,7 @@
       "body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero {height:auto;min-height:calc(100vh - 4em);overflow:visible;display:flex;align-items:flex-end;padding:0;box-sizing:border-box}",
       "body.nflx--detail .nflx-native-root .nflx-detail-banner {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:top right;margin:0;z-index:var(--nflx-layer-art);opacity:1;pointer-events:none}",
       "body.nflx--detail .nflx-native-root .full-start-new.nflx-main-detail-hero::after {position:absolute;inset:0;z-index:var(--nflx-layer-scrim);pointer-events:none;background:linear-gradient(to right,#000000 0%,rgba(0,0,0,.92) 23%,rgba(0,0,0,.48) 56%,transparent 100%),linear-gradient(to top,#000000 0%,rgba(0,0,0,.55) 28%,transparent 80%)}",
-      "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__body {display:block;position:relative;width:100%;padding:var(--nflx-space-32) var(--nflx-screen-inset);box-sizing:border-box;z-index:var(--nflx-layer-content);align-self:flex-end}",
+      "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__body {display:block;position:relative;width:100%;min-height:0;padding:var(--nflx-space-32) var(--nflx-screen-inset);box-sizing:border-box;z-index:var(--nflx-layer-content);align-self:flex-end}",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__right {display:flex;flex-direction:column;align-items:flex-start;width:min(78%,calc(660 * var(--nflx-detail-dp)));max-width:100%;gap:var(--nflx-space-8);font-size:var(--nflx-font-body);margin:0;padding:0;overflow:visible}",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__right > * {max-width:100%;min-width:0;margin:0}",
       "body.nflx--detail .nflx-native-root .nflx-main-detail-hero .full-start-new__title {display:block;width:100%;height:auto;max-height:none;font-size:var(--nflx-font-display);line-height:1.15;overflow:visible;order:-3}",
@@ -42,7 +42,7 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page > .items-line__body > .scroll > .scroll__content {padding:var(--nflx-space-8) var(--nflx-page-inset) var(--nflx-space-12);box-sizing:border-box}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page .mapping--line {align-items:stretch}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page .mapping--line > * {margin-right:var(--nflx-space-12)}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add {width:calc(248 * var(--nflx-page-dp));min-height:calc(134 * var(--nflx-page-dp));padding:calc(14 * var(--nflx-page-dp));border-radius:var(--nflx-radius-panel);background:#151515;border:1px solid #303030;box-sizing:border-box;flex-shrink:0}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review,body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review-add {border-radius:var(--nflx-radius-panel);background:#151515;border:1px solid #303030;box-sizing:border-box;flex-shrink:0}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review {display:flex;flex-direction:column;justify-content:space-between;gap:1em}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review__text {font-size:1em;line-height:1.45;overflow-wrap:anywhere;white-space:normal;color:inherit}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .full-review__footer {margin-top:auto;font-size:.86em}",
@@ -54,7 +54,7 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode:not(.full-episode--next):not(.full-episode--wath-all) .full-episode__num {font-size:.8em;margin:0;color:#a8a8a8}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode__name {font-size:1em;font-weight:600;line-height:1.3}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--episodes .full-episode__date {font-size:.8em;color:#aaa;margin:0}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person {width:calc(118 * var(--nflx-page-dp));flex-shrink:0;text-align:left}",
+      "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person {flex-shrink:0;text-align:left}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__photo {width:100%;height:auto;aspect-ratio:2/3;border-radius:var(--nflx-radius-panel);overflow:hidden;background:#141414}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__photo img {width:100%;height:100%;object-fit:cover}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--persons .full-person__name {font-size:1em;font-weight:600;line-height:1.3}",
@@ -67,7 +67,6 @@
       "body.nflx--detail .nflx-native-root .nflx-section-preview__art::after {content:\"\";position:absolute;inset:0;background:linear-gradient(to right,#000,rgba(0,0,0,.7) 22%,transparent 80%),linear-gradient(to top,#000,transparent 55%);pointer-events:none}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview__title {font-size:calc(24 * var(--nflx-page-dp));font-weight:650;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}",
       "body.nflx--detail .nflx-native-root .nflx-section-preview__meta {font-size:.93em;color:#bcbcbc;line-height:1.4}",
-      "body.nflx--detail .nflx-native-root .nflx-section-preview__text {font-size:1em;line-height:1.45;color:#d7d7d7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}",
-      "body.nflx--detail .nflx-native-root .nflx-detail-page--discuss .nflx-section-preview {min-height:calc(146 * var(--nflx-page-dp))}"
+      "body.nflx--detail .nflx-native-root .nflx-section-preview__text {font-size:1em;line-height:1.45;color:#d7d7d7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}"
     ];
   }

@@ -42,26 +42,6 @@
       item && item.card || item && item.data && item.data.movie ||
       link && link.object && link.object.card || null;
   }
-  function descriptionFactPlan(values,maxColumns) {
-    var count=values.length;
-    if(!count)return [];
-    var capacity=Math.max(1,Math.min(maxColumns,count,count<=4?2:count<=9?3:4));
-    var rows=Math.ceil(count/capacity),base=Math.floor(count/rows),extra=count%rows;
-    var plan=[],offset=0;
-    for(var row=0;row<rows;row++){
-      var size=base+(row<extra?1:0),minSpan=Math.max(1,Math.floor(12/size)-1);
-      var spans=Array(size).fill(minSpan),remaining=12-minSpan*size;
-      var weights=values.slice(offset,offset+size).map(function(value){return 1+Math.min(3,String(value||"").length/40);});
-      while(remaining>0){
-        var best=0;
-        for(var i=1;i<size;i++)if(weights[i]/spans[i]>weights[best]/spans[best])best=i;
-        spans[best]++;remaining--;
-      }
-      spans.forEach(function(span,index){plan.push({index:offset+index,row:row,span:span});});
-      offset+=size;
-    }
-    return plan;
-  }
   function descriptionHeightBudget(available,natural,metadata,line,gap,count) {
     line=Math.max(1,line||24);
     available=Math.max(line,available||0);
@@ -228,38 +208,15 @@
   }
   // Each native row is a viewport-sized section. Keep its own controller,
   // horizontal Scroll, item instances and original enter callbacks.
-  function detailSectionPreviewData(kind,data) {
-    if(!data || data.adult || data.blocked || data.lgbt)return null;
-    var parts=[],title="",text="",path="";
-    if(kind==="cards"){
-      title=String(data.title || data.name || "");
-      if(!title)return null;
-      var date=String(data.release_date || data.first_air_date || "");
-      if(/^\d{4}/.test(date))parts.push(date.slice(0,4));
-      var rating=Number(data.vote_average);
-      if(isFinite(rating)&&rating>0)parts.push("TMDB "+rating.toFixed(1));
-      text=String(data.overview || "");path=data.backdrop_path || "";
-    }else if(kind==="episodes"){
-      if(data.episode_number==null)return null;
-      var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
-      title=String(data.name || (ru?"Серия ":"Episode ")+data.episode_number);
-      if(data.season_number!=null)parts.push((ru?"Сезон ":"Season ")+data.season_number);
-      parts.push((ru?"Серия ":"Episode ")+data.episode_number);
-      if(data.air_date)parts.push(String(data.air_date));
-      if(Number(data.runtime)>0)parts.push(data.runtime+(ru?" мин":" min"));
-      text=String(data.overview || "");path=data.still_path || "";
-    }else if(kind==="persons"){
-      title=String(data.name || "");if(!title)return null;
-      if(data.character)parts.push(String(data.character));
-      if(data.job)parts.push(String(data.job));
-      path=data.profile_path || "";
-    }else if(kind==="discuss"){
-      text=String(data.text || data.comment || "").trim();
-      if(!text)return null;
-      title=String(data.email || data.author || (String(Lampa.Storage.get("language","ru")).indexOf("ru")===0?"Комментарий":"Comment"));
-      if(data.liked!=null)parts.push((Number(data.liked)>0?"+":"")+String(data.liked));
-    }else return null;
-    return {title:title,meta:parts.join(" · "),text:text,path:path};
+  function episodeSectionPreviewData(data) {
+    if(!data || data.adult || data.blocked || data.lgbt || data.episode_number==null)return null;
+    var parts=[],ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+    var title=String(data.name || (ru?"Серия ":"Episode ")+data.episode_number);
+    if(data.season_number!=null)parts.push((ru?"Сезон ":"Season ")+data.season_number);
+    parts.push((ru?"Серия ":"Episode ")+data.episode_number);
+    if(data.air_date)parts.push(String(data.air_date));
+    if(Number(data.runtime)>0)parts.push(data.runtime+(ru?" мин":" min"));
+    return {title:title,meta:parts.join(" · "),text:String(data.overview || ""),path:data.still_path || ""};
   }
   // Context belongs to the original full activity, never the focused card.
   function relatedOwnerTitle(event) {
@@ -576,7 +533,7 @@
     function stopPreview(){if(cancelPreview)cancelPreview();cancelPreview=null;}
     function show(data){
       if(dead || data===last)return;
-      last=data;var model=detailSectionPreviewData("episodes",data),version=++serial;
+      last=data;var model=episodeSectionPreviewData(data),version=++serial;
       stopPreview();art.hidden=true;art.replaceChildren();
       if(!model){
         preview.hidden=true;
