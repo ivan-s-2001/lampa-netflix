@@ -5073,11 +5073,11 @@
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .nflx-descr-content {display:flow-root;width:100%;min-width:0;box-sizing:border-box;overflow-wrap:break-word}",
       "body.nflx--detail .nflx-native-root .nflx-detail-page--description .full-descr__info-body {font-variant-numeric:tabular-nums}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art {position:absolute;top:calc(-1 * var(--nflx-detail-top-inset,0px));left:0;right:0;height:var(--nflx-detail-hero-height,100vh);overflow:hidden;background:#000;pointer-events:none;z-index:0;isolation:isolate;opacity:var(--nflx-art-visible,1)}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > img {position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top right;display:block;filter:none;transform:none;animation:none}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > img {position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top right;display:block;z-index:0;filter:none;transform:none;animation:none}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art.nflx-fixed-art--poster > img {object-fit:contain;object-position:top right}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__hero-shade,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__dim {position:absolute;inset:0;pointer-events:none}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__hero-shade {opacity:calc(1 - var(--nflx-art-progress,0));background:linear-gradient(to right,#000 0%,rgba(0,0,0,.92) 23%,rgba(0,0,0,.48) 56%,transparent 100%),linear-gradient(to top,#000 0%,rgba(0,0,0,.8) 20%,rgba(0,0,0,.2) 58%,transparent 72%)}",
-      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__dim {opacity:var(--nflx-art-progress,0);background:linear-gradient(100deg,rgba(0,0,0,.93),rgba(0,0,0,.87) 62%,rgba(0,0,0,.84))}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__hero-shade,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__dim {position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;pointer-events:none}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__hero-shade {z-index:1;opacity:1!important;background:linear-gradient(to right,#000 0%,rgba(0,0,0,.95) 7.8%,rgba(0,0,0,.84) 17.16%,rgba(0,0,0,.70) 28.08%,rgba(0,0,0,.52) 40.56%,rgba(0,0,0,.34) 51.48%,rgba(0,0,0,.18) 60.84%,rgba(0,0,0,.07) 70.2%,transparent 85%),linear-gradient(to top,#000 0%,rgba(0,0,0,.97) 6.2%,rgba(0,0,0,.91) 13.64%,rgba(0,0,0,.78) 21.08%,rgba(0,0,0,.6) 29.76%,rgba(0,0,0,.38) 39.68%,rgba(0,0,0,.18) 48.36%,rgba(0,0,0,.05) 55.8%,transparent 62%)}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__dim {z-index:2;opacity:0;background:#000}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__body {position:relative;z-index:1;background:transparent!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__loader {z-index:2}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.activity--load > .nflx-detail-fixed-art,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready.nflx-detail-preparing > .nflx-detail-fixed-art {visibility:hidden}",
@@ -5086,7 +5086,7 @@
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-related-scope.nflx-detail-page,body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .nflx-detail-page--cards {background:#000!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero {background:transparent!important}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero::after {display:none!important}",
-      "@media(max-width:760px){body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > img {object-position:center top}body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__hero-shade {background:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 22%,#000 57%,#000 100%)}}",
+      "@media(max-width:760px){body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > img {object-position:center top}body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .nflx-detail-fixed-art > .nflx-fixed-art__hero-shade {background:linear-gradient(to bottom,rgba(0,0,0,.08) 0%,rgba(0,0,0,.15) 20%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.9) 72%,#000 100%)}}",
       "body.nflx-unified-shell .head {background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.65) 45%,rgba(0,0,0,0))!important;box-shadow:none!important;border-bottom:0!important;z-index:15}",
       "body.nflx-unified-shell .activitys__slides > .activity {transition:none!important}",
       "body.nflx-unified-shell .activitys__slides > .activity:not(.activity--active) {visibility:hidden!important;opacity:0!important;pointer-events:none!important}",
@@ -5735,7 +5735,7 @@
   // Backdrop lives outside the moving body and never follows individual
   // card focus. The related-title block is an opaque separate scene.
   function detailBackdropProgress(offset,heroHeight,viewportHeight) {
-    var range=Math.max(1,Math.min(heroHeight*.5,viewportHeight*.45));
+    var range=Math.max(1,Math.min(heroHeight*.33,viewportHeight*.30));
     var t=Math.max(0,Math.min(1,offset/range));
     return t*t*(3-2*t);
   }
@@ -5752,6 +5752,9 @@
     if(poster)layer.classList.add("nflx-fixed-art--poster");
     layer.setAttribute("aria-hidden","true");image.className="nflx-fixed-art__image";image.alt="";
     shade.className="nflx-fixed-art__hero-shade";dim.className="nflx-fixed-art__dim";
+    // Set opacity directly on the overlay, avoiding CSS calc/var opacity
+    // evaluation on older TV WebViews. Never fade out the permanent mask.
+    shade.style.opacity="1";dim.style.opacity="0";
     layer.append(image,shade,dim);root.insertBefore(layer,root.firstChild);
     root.classList.add("nflx-fixed-art-ready");
     var moving=scroll.querySelector(".scroll__body"),observer=null,frame=null,until=0,dead=false,last="";
@@ -5760,12 +5763,13 @@
       if(dead || !root.isConnected)return;
       var port=scroll.getBoundingClientRect(),rect=hero.getBoundingClientRect();
       if(port.height>0 && rect.height>0){
-        var offset=Math.max(0,port.top-rect.top,scroll.scrollTop||0);
+        var nativePosition=scroll.Scroll && typeof scroll.Scroll.position==="function"?Math.abs(Number(scroll.Scroll.position())||0):0;
+        var offset=Math.max(0,port.top-rect.top,scroll.scrollTop||0,nativePosition);
         var progress=detailBackdropProgress(offset,rect.height,port.height).toFixed(4);
         var first=moving && moving.querySelector(".nflx-detail-page--cards");
         var visible=detailBackdropVisibility(first?first.getBoundingClientRect().top:Infinity,port.top,port.height).toFixed(4);
         var key=progress+":"+visible;
-        if(key!==last){last=key;layer.style.setProperty("--nflx-art-progress",progress);layer.style.setProperty("--nflx-art-visible",visible);}
+        if(key!==last){last=key;dim.style.opacity=(Number(progress)*.88).toFixed(4);layer.style.opacity=visible;}
       }
       if(now<until)frame=requestAnimationFrame(tick);
     }
@@ -5774,12 +5778,16 @@
       observer=new MutationObserver(refresh);observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
     }
     scroll.addEventListener("scroll",refresh,{passive:true});
+    scroll.addEventListener("touchmove",refresh,{passive:true});
+    if(moving){moving.addEventListener("transitionend",refresh);moving.addEventListener("webkitTransitionEnd",refresh);}
     window.addEventListener("resize",refresh);
     root.nflxFixedArtRefresh=refresh;
     root.nflxFixedArtCleanup=function(){
       dead=true;if(frame!==null)cancelAnimationFrame(frame);
       if(observer)observer.disconnect();
-      scroll.removeEventListener("scroll",refresh);window.removeEventListener("resize",refresh);
+      scroll.removeEventListener("scroll",refresh);scroll.removeEventListener("touchmove",refresh);
+      if(moving){moving.removeEventListener("transitionend",refresh);moving.removeEventListener("webkitTransitionEnd",refresh);}
+      window.removeEventListener("resize",refresh);
       layer.remove();root.classList.remove("nflx-fixed-art-ready");
       delete root.nflxFixedArtCleanup;delete root.nflxFixedArtRefresh;
     };
