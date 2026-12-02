@@ -4792,14 +4792,17 @@
       }
       function mountHeader() {
         var root = rootNode(), port = viewport(), head = root.querySelector(".feed-head");
-        if (head && head.parentNode !== root) {
+        if (head && head.parentNode !== root && slides().length) {
           var hadFocus = head.classList.contains("focus");
           head.classList.remove("selector", "focus", "layer--visible");
           head.classList.add("nflx-feed-masthead");
           root.appendChild(head);
-          if (hadFocus && slides().length) {
+          var active = Lampa.Activity.active(), controller = Lampa.Controller.enabled && Lampa.Controller.enabled();
+          if (active && active.component === "feed" && controller && controller.name === "content") {
+            var focused = root.querySelector(".nflx-feed-hero .selector.focus");
             Lampa.Controller.collectionSet(root);
-            focusSlide(slides()[0]);
+            if (hadFocus || !focused) focusSlide(slides()[0]);
+            else Lampa.Controller.collectionFocus(focused, root);
           }
         }
         measure();
