@@ -1,0 +1,2952 @@
+{
+  "upstream": "NuvioMedia/NuvioTV",
+  "ref": "5c42715902560eefa80acf689319f095d571c9a6",
+  "defaultTheme": "WHITE",
+  "defaultFont": "INTER",
+  "files": {
+    "PrimitiveTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/PrimitiveTokens.kt",
+      "sha": "71a055a20570e75d7015dd3dd97cfd4fbffd84b4",
+      "values": [
+        {
+          "line": 6,
+          "value": "val transparent = Color.Transparent"
+        },
+        {
+          "line": 7,
+          "value": "val black = Color(0xFF000000)"
+        },
+        {
+          "line": 8,
+          "value": "val white = Color(0xFFFFFFFF)"
+        },
+        {
+          "line": 9,
+          "value": "val neutral950 = Color(0xFF0D0D0D)"
+        },
+        {
+          "line": 10,
+          "value": "val neutral925 = Color(0xFF111111)"
+        },
+        {
+          "line": 11,
+          "value": "val neutral900 = Color(0xFF1A1A1A)"
+        },
+        {
+          "line": 12,
+          "value": "val neutral875 = Color(0xFF1E1E1E)"
+        },
+        {
+          "line": 13,
+          "value": "val neutral850 = Color(0xFF222222)"
+        },
+        {
+          "line": 14,
+          "value": "val neutral825 = Color(0xFF242424)"
+        },
+        {
+          "line": 15,
+          "value": "val neutral800 = Color(0xFF2D2D2D)"
+        },
+        {
+          "line": 16,
+          "value": "val neutral750 = Color(0xFF333333)"
+        },
+        {
+          "line": 17,
+          "value": "val neutral700 = Color(0xFF4D4D4D)"
+        },
+        {
+          "line": 18,
+          "value": "val neutral650 = Color(0xFF6F6F6F)"
+        },
+        {
+          "line": 19,
+          "value": "val neutral600 = Color(0xFF808080)"
+        },
+        {
+          "line": 20,
+          "value": "val neutral500 = Color(0xFF9E9E9E)"
+        },
+        {
+          "line": 21,
+          "value": "val neutral400 = Color(0xFFB3B3B3)"
+        },
+        {
+          "line": 22,
+          "value": "val neutral200 = Color(0xFFE0E0E0)"
+        },
+        {
+          "line": 23,
+          "value": "val neutral100 = Color(0xFFF5F5F5)"
+        },
+        {
+          "line": 24,
+          "value": "val red500 = Color(0xFFE53935)"
+        },
+        {
+          "line": 25,
+          "value": "val red600 = Color(0xFFC62828)"
+        },
+        {
+          "line": 26,
+          "value": "val red300 = Color(0xFFFF5252)"
+        },
+        {
+          "line": 27,
+          "value": "val blue500 = Color(0xFF1E88E5)"
+        },
+        {
+          "line": 28,
+          "value": "val blue700 = Color(0xFF1565C0)"
+        },
+        {
+          "line": 29,
+          "value": "val blue300 = Color(0xFF42A5F5)"
+        },
+        {
+          "line": 30,
+          "value": "val violet500 = Color(0xFF8E24AA)"
+        },
+        {
+          "line": 31,
+          "value": "val violet700 = Color(0xFF6A1B9A)"
+        },
+        {
+          "line": 32,
+          "value": "val violet300 = Color(0xFFAB47BC)"
+        },
+        {
+          "line": 33,
+          "value": "val green500 = Color(0xFF43A047)"
+        },
+        {
+          "line": 34,
+          "value": "val green700 = Color(0xFF2E7D32)"
+        },
+        {
+          "line": 35,
+          "value": "val green300 = Color(0xFF66BB6A)"
+        },
+        {
+          "line": 36,
+          "value": "val amber500 = Color(0xFFFB8C00)"
+        },
+        {
+          "line": 37,
+          "value": "val amber700 = Color(0xFFEF6C00)"
+        },
+        {
+          "line": 38,
+          "value": "val amber300 = Color(0xFFFFA726)"
+        },
+        {
+          "line": 39,
+          "value": "val rose500 = Color(0xFFD81B60)"
+        },
+        {
+          "line": 40,
+          "value": "val rose700 = Color(0xFFC2185B)"
+        },
+        {
+          "line": 41,
+          "value": "val rose300 = Color(0xFFEC407A)"
+        },
+        {
+          "line": 42,
+          "value": "val rating = Color(0xFFFFD700)"
+        },
+        {
+          "line": 43,
+          "value": "val error = Color(0xFFCF6679)"
+        },
+        {
+          "line": 44,
+          "value": "val warning = Color(0xFFFFB74D)"
+        },
+        {
+          "line": 45,
+          "value": "val success = Color(0xFF4CAF50)"
+        },
+        {
+          "line": 46,
+          "value": "val info = Color(0xFF29B6F6)"
+        },
+        {
+          "line": 47,
+          "value": "val torrent = Color(0xFF7E57C2)"
+        },
+        {
+          "line": 48,
+          "value": "val premium = Color(0xFFFFD54F)"
+        },
+        {
+          "line": 49,
+          "value": "val trakt = Color(0xFFED1C24)"
+        },
+        {
+          "line": 50,
+          "value": "val tmdb = Color(0xFF01B4E4)"
+        },
+        {
+          "line": 51,
+          "value": "val imdb = Color(0xFFF5C518)"
+        },
+        {
+          "line": 52,
+          "value": "val mdblist = Color(0xFF7DD3FC)"
+        }
+      ]
+    },
+    "Color.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/Color.kt",
+      "sha": "f2803e291d9f1402ac84de2ea107845ff7e5679d",
+      "values": [
+        {
+          "line": 10,
+          "value": "val background: Color,"
+        },
+        {
+          "line": 11,
+          "value": "val raised: Color,"
+        },
+        {
+          "line": 12,
+          "value": "val card: Color,"
+        },
+        {
+          "line": 13,
+          "value": "val default: Color,"
+        },
+        {
+          "line": 14,
+          "value": "val variant: Color,"
+        },
+        {
+          "line": 15,
+          "value": "val panel: Color,"
+        },
+        {
+          "line": 16,
+          "value": "val overlay: Color,"
+        },
+        {
+          "line": 17,
+          "value": "val field: Color,"
+        },
+        {
+          "line": 18,
+          "value": "val menu: Color,"
+        },
+        {
+          "line": 19,
+          "value": "val modal: Color,"
+        },
+        {
+          "line": 20,
+          "value": "val playerOverlay: Color,"
+        },
+        {
+          "line": 21,
+          "value": "val divider: Color"
+        },
+        {
+          "line": 26,
+          "value": "val primary: Color,"
+        },
+        {
+          "line": 27,
+          "value": "val secondary: Color,"
+        },
+        {
+          "line": 28,
+          "value": "val tertiary: Color,"
+        },
+        {
+          "line": 29,
+          "value": "val disabled: Color,"
+        },
+        {
+          "line": 30,
+          "value": "val inverse: Color,"
+        },
+        {
+          "line": 31,
+          "value": "val onAccent: Color,"
+        },
+        {
+          "line": 32,
+          "value": "val onOverlay: Color,"
+        },
+        {
+          "line": 33,
+          "value": "val metadata: Color"
+        },
+        {
+          "line": 38,
+          "value": "val ring: Color,"
+        },
+        {
+          "line": 39,
+          "value": "val background: Color,"
+        },
+        {
+          "line": 40,
+          "value": "val content: Color,"
+        },
+        {
+          "line": 41,
+          "value": "val accent: Color,"
+        },
+        {
+          "line": 42,
+          "value": "val scrim: Color"
+        },
+        {
+          "line": 47,
+          "value": "val background: Color,"
+        },
+        {
+          "line": 48,
+          "value": "val foreground: Color,"
+        },
+        {
+          "line": 49,
+          "value": "val border: Color,"
+        },
+        {
+          "line": 50,
+          "value": "val mutedBackground: Color,"
+        },
+        {
+          "line": 51,
+          "value": "val mutedForeground: Color"
+        },
+        {
+          "line": 56,
+          "value": "val heroScrim: Color,"
+        },
+        {
+          "line": 57,
+          "value": "val imageScrim: Color,"
+        },
+        {
+          "line": 58,
+          "value": "val posterFallback: Color,"
+        },
+        {
+          "line": 59,
+          "value": "val videoControlsScrim: Color,"
+        },
+        {
+          "line": 60,
+          "value": "val glassPanelTop: Color,"
+        },
+        {
+          "line": 61,
+          "value": "val glassPanelMiddle: Color,"
+        },
+        {
+          "line": 62,
+          "value": "val glassPanelBottom: Color,"
+        },
+        {
+          "line": 63,
+          "value": "val glow: Color"
+        },
+        {
+          "line": 68,
+          "value": "val rating: Color,"
+        },
+        {
+          "line": 69,
+          "value": "val error: Color,"
+        },
+        {
+          "line": 70,
+          "value": "val warning: Color,"
+        },
+        {
+          "line": 71,
+          "value": "val success: Color,"
+        },
+        {
+          "line": 72,
+          "value": "val info: Color,"
+        },
+        {
+          "line": 73,
+          "value": "val watched: Color,"
+        },
+        {
+          "line": 74,
+          "value": "val unwatched: Color,"
+        },
+        {
+          "line": 75,
+          "value": "val cached: Color,"
+        },
+        {
+          "line": 76,
+          "value": "val torrent: Color,"
+        },
+        {
+          "line": 77,
+          "value": "val premium: Color"
+        },
+        {
+          "line": 82,
+          "value": "val container: Color,"
+        },
+        {
+          "line": 83,
+          "value": "val content: Color,"
+        },
+        {
+          "line": 84,
+          "value": "val border: Color,"
+        },
+        {
+          "line": 85,
+          "value": "val overlay: Color"
+        },
+        {
+          "line": 90,
+          "value": "val trakt: Color,"
+        },
+        {
+          "line": 91,
+          "value": "val tmdb: Color,"
+        },
+        {
+          "line": 92,
+          "value": "val imdb: Color,"
+        },
+        {
+          "line": 93,
+          "value": "val mdblist: Color"
+        },
+        {
+          "line": 98,
+          "value": "val foreground: Color,"
+        },
+        {
+          "line": 99,
+          "value": "val background: Color"
+        },
+        {
+          "line": 121,
+          "value": "val Divider = NuvioPrimitives.neutral750"
+        },
+        {
+          "line": 123,
+          "value": "val Primary = NuvioPrimitives.neutral500"
+        },
+        {
+          "line": 124,
+          "value": "val PrimaryVariant = NuvioPrimitives.neutral650"
+        },
+        {
+          "line": 125,
+          "value": "val OnPrimary = NuvioPrimitives.white"
+        },
+        {
+          "line": 131,
+          "value": "val TextPrimary = NuvioPrimitives.white"
+        },
+        {
+          "line": 132,
+          "value": "val TextSecondary = NuvioPrimitives.neutral400"
+        },
+        {
+          "line": 133,
+          "value": "val TextTertiary = NuvioPrimitives.neutral600"
+        },
+        {
+          "line": 134,
+          "value": "val TextDisabled = NuvioPrimitives.neutral700"
+        },
+        {
+          "line": 135,
+          "value": "val TextInverse = NuvioPrimitives.neutral925"
+        },
+        {
+          "line": 139,
+          "value": "val FocusContent = NuvioPrimitives.white"
+        },
+        {
+          "line": 140,
+          "value": "val FocusScrim = NuvioPrimitives.black.copy(alpha = 0.32f)"
+        },
+        {
+          "line": 142,
+          "value": "val Rating = NuvioPrimitives.rating"
+        },
+        {
+          "line": 143,
+          "value": "val Error = NuvioPrimitives.error"
+        },
+        {
+          "line": 144,
+          "value": "val Warning = NuvioPrimitives.warning"
+        },
+        {
+          "line": 145,
+          "value": "val Success = NuvioPrimitives.success"
+        },
+        {
+          "line": 146,
+          "value": "val Info = NuvioPrimitives.info"
+        },
+        {
+          "line": 147,
+          "value": "val Watched = NuvioPrimitives.success"
+        },
+        {
+          "line": 148,
+          "value": "val Unwatched = NuvioPrimitives.neutral600"
+        },
+        {
+          "line": 149,
+          "value": "val Cached = NuvioPrimitives.blue300"
+        },
+        {
+          "line": 150,
+          "value": "val Torrent = NuvioPrimitives.torrent"
+        },
+        {
+          "line": 151,
+          "value": "val Premium = NuvioPrimitives.premium"
+        },
+        {
+          "line": 153,
+          "value": "val Border = NuvioPrimitives.neutral750"
+        },
+        {
+          "line": 155,
+          "value": "val BorderMuted = NuvioPrimitives.neutral750.copy(alpha = 0.58f)"
+        },
+        {
+          "line": 157,
+          "value": "val Scrim = NuvioPrimitives.black.copy(alpha = 0.62f)"
+        },
+        {
+          "line": 158,
+          "value": "val ImageScrim = NuvioPrimitives.black.copy(alpha = 0.58f)"
+        },
+        {
+          "line": 159,
+          "value": "val VideoControlsScrim = NuvioPrimitives.black.copy(alpha = 0.72f)"
+        },
+        {
+          "line": 162,
+          "value": "val DisabledContainer = SurfaceVariant.copy(alpha = 0.42f)"
+        },
+        {
+          "line": 164,
+          "value": "val DisabledBorder = Border.copy(alpha = 0.48f)"
+        },
+        {
+          "line": 165,
+          "value": "val DisabledOverlay = NuvioPrimitives.black.copy(alpha = 0.42f)"
+        },
+        {
+          "line": 167,
+          "value": "val surfaces = NuvioSurfaceColors("
+        },
+        {
+          "line": 182,
+          "value": "val text = NuvioTextColors("
+        },
+        {
+          "line": 189,
+          "value": "onOverlay = NuvioPrimitives.white,"
+        },
+        {
+          "line": 193,
+          "value": "val focus = NuvioFocusColors("
+        },
+        {
+          "line": 201,
+          "value": "val selection = NuvioSelectionColors("
+        },
+        {
+          "line": 209,
+          "value": "val media = NuvioMediaColors("
+        },
+        {
+          "line": 214,
+          "value": "glassPanelTop = Color(0xD64A4F59),"
+        },
+        {
+          "line": 215,
+          "value": "glassPanelMiddle = Color(0xCC3F454F),"
+        },
+        {
+          "line": 216,
+          "value": "glassPanelBottom = Color(0xC640474F),"
+        },
+        {
+          "line": 217,
+          "value": "glow = FocusRing.copy(alpha = 0.32f)"
+        },
+        {
+          "line": 220,
+          "value": "val status = NuvioStatusColors("
+        },
+        {
+          "line": 233,
+          "value": "val disabled = NuvioDisabledColors("
+        },
+        {
+          "line": 240,
+          "value": "val source = NuvioSourceColors("
+        },
+        {
+          "line": 241,
+          "value": "trakt = NuvioPrimitives.trakt,"
+        },
+        {
+          "line": 242,
+          "value": "tmdb = NuvioPrimitives.tmdb,"
+        },
+        {
+          "line": 243,
+          "value": "imdb = NuvioPrimitives.imdb,"
+        },
+        {
+          "line": 244,
+          "value": "mdblist = NuvioPrimitives.mdblist"
+        },
+        {
+          "line": 247,
+          "value": "val contrastPairs = listOf("
+        },
+        {
+          "line": 258,
+          "value": "val Background: Color"
+        },
+        {
+          "line": 263,
+          "value": "val BackgroundElevated: Color"
+        },
+        {
+          "line": 268,
+          "value": "val BackgroundCard: Color"
+        },
+        {
+          "line": 273,
+          "value": "val Surface: Color"
+        },
+        {
+          "line": 278,
+          "value": "val SurfaceVariant: Color"
+        },
+        {
+          "line": 283,
+          "value": "val Primary = NuvioPrimitives.neutral500"
+        },
+        {
+          "line": 284,
+          "value": "val PrimaryVariant = NuvioPrimitives.neutral650"
+        },
+        {
+          "line": 285,
+          "value": "val OnPrimary = NuvioPrimitives.white"
+        },
+        {
+          "line": 286,
+          "value": "val TextPrimary = NuvioPrimitives.white"
+        },
+        {
+          "line": 287,
+          "value": "val TextSecondary = NuvioPrimitives.neutral400"
+        },
+        {
+          "line": 288,
+          "value": "val TextTertiary = NuvioPrimitives.neutral600"
+        },
+        {
+          "line": 289,
+          "value": "val TextDisabled = NuvioPrimitives.neutral700"
+        },
+        {
+          "line": 290,
+          "value": "val Rating = NuvioPrimitives.rating"
+        },
+        {
+          "line": 291,
+          "value": "val Error = NuvioPrimitives.error"
+        },
+        {
+          "line": 292,
+          "value": "val Success = NuvioPrimitives.success"
+        },
+        {
+          "line": 293,
+          "value": "val Warning = NuvioPrimitives.warning"
+        },
+        {
+          "line": 294,
+          "value": "val Info = NuvioPrimitives.info"
+        },
+        {
+          "line": 295,
+          "value": "val Border = NuvioPrimitives.neutral750"
+        },
+        {
+          "line": 297,
+          "value": "val Secondary: Color"
+        },
+        {
+          "line": 302,
+          "value": "val SecondaryVariant: Color"
+        },
+        {
+          "line": 307,
+          "value": "val OnSecondary: Color"
+        },
+        {
+          "line": 312,
+          "value": "val OnSecondaryVariant: Color"
+        },
+        {
+          "line": 317,
+          "value": "val FocusRing: Color"
+        },
+        {
+          "line": 322,
+          "value": "val FocusBackground: Color"
+        },
+        {
+          "line": 327,
+          "value": "val BorderFocused: Color"
+        }
+      ]
+    },
+    "ThemeColors.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/ThemeColors.kt",
+      "sha": "fae3dfe69a4e991b7be08c9568a34110e615500a",
+      "values": [
+        {
+          "line": 8,
+          "value": "val secondary: Color,"
+        },
+        {
+          "line": 9,
+          "value": "val secondaryVariant: Color,"
+        },
+        {
+          "line": 10,
+          "value": "val onSecondary: Color = NuvioPrimitives.white,"
+        },
+        {
+          "line": 11,
+          "value": "val onSecondaryVariant: Color = NuvioPrimitives.white,"
+        },
+        {
+          "line": 12,
+          "value": "val accentGradient: List<Color> = listOf(secondary),"
+        },
+        {
+          "line": 13,
+          "value": "val focusRing: Color,"
+        },
+        {
+          "line": 14,
+          "value": "val focusRingGradient: List<Color> = listOf(focusRing),"
+        },
+        {
+          "line": 15,
+          "value": "val focusBackground: Color,"
+        },
+        {
+          "line": 16,
+          "value": "val background: Color = NuvioPrimitives.neutral950,"
+        },
+        {
+          "line": 17,
+          "value": "val backgroundElevated: Color = NuvioPrimitives.neutral900,"
+        },
+        {
+          "line": 18,
+          "value": "val backgroundCard: Color = NuvioPrimitives.neutral825,"
+        },
+        {
+          "line": 19,
+          "value": "val surface: Color = NuvioPrimitives.neutral875,"
+        },
+        {
+          "line": 20,
+          "value": "val surfaceVariant: Color = NuvioPrimitives.neutral800,"
+        },
+        {
+          "line": 21,
+          "value": "val panel: Color = NuvioPrimitives.neutral900,"
+        },
+        {
+          "line": 22,
+          "value": "val overlay: Color = Color(0xD9000000),"
+        },
+        {
+          "line": 23,
+          "value": "val field: Color = NuvioPrimitives.neutral850,"
+        },
+        {
+          "line": 24,
+          "value": "val menu: Color = NuvioPrimitives.neutral875,"
+        },
+        {
+          "line": 25,
+          "value": "val modal: Color = NuvioPrimitives.neutral900,"
+        },
+        {
+          "line": 26,
+          "value": "val playerOverlay: Color = Color(0xCC000000)"
+        },
+        {
+          "line": 30,
+          "value": "val Crimson = ThemeColorPalette("
+        },
+        {
+          "line": 31,
+          "value": "secondary = NuvioPrimitives.red500,"
+        },
+        {
+          "line": 32,
+          "value": "secondaryVariant = NuvioPrimitives.red600,"
+        },
+        {
+          "line": 33,
+          "value": "focusRing = NuvioPrimitives.red300,"
+        },
+        {
+          "line": 34,
+          "value": "focusBackground = Color(0xFF3D1A1A),"
+        },
+        {
+          "line": 35,
+          "value": "backgroundCard = Color(0xFF241A1A)"
+        },
+        {
+          "line": 38,
+          "value": "val Ocean = ThemeColorPalette("
+        },
+        {
+          "line": 39,
+          "value": "secondary = NuvioPrimitives.blue500,"
+        },
+        {
+          "line": 40,
+          "value": "secondaryVariant = NuvioPrimitives.blue700,"
+        },
+        {
+          "line": 41,
+          "value": "focusRing = NuvioPrimitives.blue300,"
+        },
+        {
+          "line": 42,
+          "value": "focusBackground = Color(0xFF1A2D3D),"
+        },
+        {
+          "line": 43,
+          "value": "background = Color(0xFF0D0D0F),"
+        },
+        {
+          "line": 44,
+          "value": "backgroundElevated = Color(0xFF1A1A1E),"
+        },
+        {
+          "line": 45,
+          "value": "backgroundCard = Color(0xFF1A1F24)"
+        },
+        {
+          "line": 48,
+          "value": "val Violet = ThemeColorPalette("
+        },
+        {
+          "line": 49,
+          "value": "secondary = NuvioPrimitives.violet500,"
+        },
+        {
+          "line": 50,
+          "value": "secondaryVariant = NuvioPrimitives.violet700,"
+        },
+        {
+          "line": 51,
+          "value": "focusRing = NuvioPrimitives.violet300,"
+        },
+        {
+          "line": 52,
+          "value": "focusBackground = Color(0xFF2D1A3D),"
+        },
+        {
+          "line": 53,
+          "value": "background = Color(0xFF0D0D0F),"
+        },
+        {
+          "line": 54,
+          "value": "backgroundElevated = Color(0xFF1A1A1E),"
+        },
+        {
+          "line": 55,
+          "value": "backgroundCard = Color(0xFF1F1A24)"
+        },
+        {
+          "line": 58,
+          "value": "val Emerald = ThemeColorPalette("
+        },
+        {
+          "line": 59,
+          "value": "secondary = NuvioPrimitives.green500,"
+        },
+        {
+          "line": 60,
+          "value": "secondaryVariant = NuvioPrimitives.green700,"
+        },
+        {
+          "line": 61,
+          "value": "focusRing = NuvioPrimitives.green300,"
+        },
+        {
+          "line": 62,
+          "value": "focusBackground = Color(0xFF1A3D1E),"
+        },
+        {
+          "line": 63,
+          "value": "backgroundCard = Color(0xFF1A241A)"
+        },
+        {
+          "line": 66,
+          "value": "val Amber = ThemeColorPalette("
+        },
+        {
+          "line": 67,
+          "value": "secondary = NuvioPrimitives.amber500,"
+        },
+        {
+          "line": 68,
+          "value": "secondaryVariant = NuvioPrimitives.amber700,"
+        },
+        {
+          "line": 69,
+          "value": "focusRing = NuvioPrimitives.amber300,"
+        },
+        {
+          "line": 70,
+          "value": "focusBackground = Color(0xFF3D2D1A),"
+        },
+        {
+          "line": 71,
+          "value": "background = Color(0xFF0F0D0D),"
+        },
+        {
+          "line": 72,
+          "value": "backgroundElevated = Color(0xFF1E1A1A),"
+        },
+        {
+          "line": 73,
+          "value": "backgroundCard = Color(0xFF24201A)"
+        },
+        {
+          "line": 76,
+          "value": "val Rose = ThemeColorPalette("
+        },
+        {
+          "line": 77,
+          "value": "secondary = NuvioPrimitives.rose500,"
+        },
+        {
+          "line": 78,
+          "value": "secondaryVariant = NuvioPrimitives.rose700,"
+        },
+        {
+          "line": 79,
+          "value": "focusRing = NuvioPrimitives.rose300,"
+        },
+        {
+          "line": 80,
+          "value": "focusBackground = Color(0xFF3D1A2D),"
+        },
+        {
+          "line": 81,
+          "value": "backgroundCard = Color(0xFF241A1F)"
+        },
+        {
+          "line": 84,
+          "value": "val White = ThemeColorPalette("
+        },
+        {
+          "line": 85,
+          "value": "secondary = NuvioPrimitives.neutral100,"
+        },
+        {
+          "line": 86,
+          "value": "secondaryVariant = NuvioPrimitives.neutral200,"
+        },
+        {
+          "line": 87,
+          "value": "onSecondary = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 88,
+          "value": "onSecondaryVariant = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 89,
+          "value": "focusRing = NuvioPrimitives.white,"
+        },
+        {
+          "line": 90,
+          "value": "focusBackground = Color(0xFF303030),"
+        },
+        {
+          "line": 91,
+          "value": "backgroundCard = NuvioPrimitives.neutral850"
+        }
+      ]
+    },
+    "Type.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/Type.kt",
+      "sha": "a55e0dd91c1e6caf9e6c1cfc157fa661c5bace02",
+      "values": [
+        {
+          "line": 62,
+          "value": "fontWeight = FontWeight.Bold,"
+        },
+        {
+          "line": 63,
+          "value": "fontSize = 48.sp,"
+        },
+        {
+          "line": 64,
+          "value": "lineHeight = 56.sp,"
+        },
+        {
+          "line": 65,
+          "value": "letterSpacing = (-0.5).sp"
+        },
+        {
+          "line": 69,
+          "value": "fontWeight = FontWeight.Bold,"
+        },
+        {
+          "line": 70,
+          "value": "fontSize = 36.sp,"
+        },
+        {
+          "line": 71,
+          "value": "lineHeight = 44.sp,"
+        },
+        {
+          "line": 72,
+          "value": "letterSpacing = 0.sp"
+        },
+        {
+          "line": 76,
+          "value": "fontWeight = FontWeight.SemiBold,"
+        },
+        {
+          "line": 77,
+          "value": "fontSize = 28.sp,"
+        },
+        {
+          "line": 78,
+          "value": "lineHeight = 36.sp,"
+        },
+        {
+          "line": 79,
+          "value": "letterSpacing = 0.sp"
+        },
+        {
+          "line": 83,
+          "value": "fontWeight = FontWeight.SemiBold,"
+        },
+        {
+          "line": 84,
+          "value": "fontSize = 24.sp,"
+        },
+        {
+          "line": 85,
+          "value": "lineHeight = 32.sp,"
+        },
+        {
+          "line": 86,
+          "value": "letterSpacing = 0.sp"
+        },
+        {
+          "line": 90,
+          "value": "fontWeight = FontWeight.Medium,"
+        },
+        {
+          "line": 91,
+          "value": "fontSize = 20.sp,"
+        },
+        {
+          "line": 92,
+          "value": "lineHeight = 28.sp,"
+        },
+        {
+          "line": 93,
+          "value": "letterSpacing = 0.sp"
+        },
+        {
+          "line": 97,
+          "value": "fontWeight = FontWeight.Medium,"
+        },
+        {
+          "line": 98,
+          "value": "fontSize = 16.sp,"
+        },
+        {
+          "line": 99,
+          "value": "lineHeight = 24.sp,"
+        },
+        {
+          "line": 100,
+          "value": "letterSpacing = 0.15.sp"
+        },
+        {
+          "line": 104,
+          "value": "fontWeight = FontWeight.Medium,"
+        },
+        {
+          "line": 105,
+          "value": "fontSize = 14.sp,"
+        },
+        {
+          "line": 106,
+          "value": "lineHeight = 20.sp,"
+        },
+        {
+          "line": 107,
+          "value": "letterSpacing = 0.1.sp"
+        },
+        {
+          "line": 111,
+          "value": "fontWeight = FontWeight.Normal,"
+        },
+        {
+          "line": 112,
+          "value": "fontSize = 16.sp,"
+        },
+        {
+          "line": 113,
+          "value": "lineHeight = 24.sp,"
+        },
+        {
+          "line": 114,
+          "value": "letterSpacing = 0.5.sp"
+        },
+        {
+          "line": 118,
+          "value": "fontWeight = FontWeight.Normal,"
+        },
+        {
+          "line": 119,
+          "value": "fontSize = 14.sp,"
+        },
+        {
+          "line": 120,
+          "value": "lineHeight = 20.sp,"
+        },
+        {
+          "line": 121,
+          "value": "letterSpacing = 0.25.sp"
+        },
+        {
+          "line": 125,
+          "value": "fontWeight = FontWeight.Normal,"
+        },
+        {
+          "line": 126,
+          "value": "fontSize = 12.sp,"
+        },
+        {
+          "line": 127,
+          "value": "lineHeight = 16.sp,"
+        },
+        {
+          "line": 128,
+          "value": "letterSpacing = 0.4.sp"
+        },
+        {
+          "line": 132,
+          "value": "fontWeight = FontWeight.Medium,"
+        },
+        {
+          "line": 133,
+          "value": "fontSize = 14.sp,"
+        },
+        {
+          "line": 134,
+          "value": "lineHeight = 20.sp,"
+        },
+        {
+          "line": 135,
+          "value": "letterSpacing = 0.1.sp"
+        },
+        {
+          "line": 139,
+          "value": "fontWeight = FontWeight.Medium,"
+        },
+        {
+          "line": 140,
+          "value": "fontSize = 12.sp,"
+        },
+        {
+          "line": 141,
+          "value": "lineHeight = 16.sp,"
+        },
+        {
+          "line": 142,
+          "value": "letterSpacing = 0.5.sp"
+        },
+        {
+          "line": 146,
+          "value": "fontWeight = FontWeight.Medium,"
+        },
+        {
+          "line": 147,
+          "value": "fontSize = 10.sp,"
+        },
+        {
+          "line": 148,
+          "value": "lineHeight = 14.sp,"
+        },
+        {
+          "line": 149,
+          "value": "letterSpacing = 0.5.sp"
+        },
+        {
+          "line": 158,
+          "value": "display = typography.displayLarge,"
+        },
+        {
+          "line": 159,
+          "value": "displayCompact = typography.displayMedium,"
+        },
+        {
+          "line": 160,
+          "value": "headline = typography.headlineLarge,"
+        },
+        {
+          "line": 161,
+          "value": "sectionTitle = typography.headlineMedium,"
+        },
+        {
+          "line": 162,
+          "value": "cardTitle = typography.titleMedium,"
+        },
+        {
+          "line": 163,
+          "value": "body = typography.bodyLarge,"
+        },
+        {
+          "line": 164,
+          "value": "bodyCompact = typography.bodyMedium,"
+        },
+        {
+          "line": 165,
+          "value": "metadata = typography.labelMedium,"
+        },
+        {
+          "line": 166,
+          "value": "badge = typography.labelSmall.copy("
+        },
+        {
+          "line": 167,
+          "value": "fontWeight = FontWeight.SemiBold,"
+        },
+        {
+          "line": 168,
+          "value": "letterSpacing = 0.8.sp"
+        },
+        {
+          "line": 170,
+          "value": "button = typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),"
+        },
+        {
+          "line": 171,
+          "value": "tab = typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),"
+        },
+        {
+          "line": 172,
+          "value": "nav = typography.titleMedium,"
+        },
+        {
+          "line": 173,
+          "value": "playerControl = typography.titleLarge.copy(fontWeight = FontWeight.SemiBold)"
+        }
+      ]
+    },
+    "ComponentTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/ComponentTokens.kt",
+      "sha": "9f77c334f9f61a4a8b48a15b45718a2552489a95",
+      "values": [
+        {
+          "line": 88,
+          "value": "width = 126.dp,"
+        },
+        {
+          "line": 89,
+          "value": "height = 189.dp,"
+        },
+        {
+          "line": 90,
+          "value": "cornerRadius = 12.dp,"
+        },
+        {
+          "line": 91,
+          "value": "contentPadding = 8.dp,"
+        },
+        {
+          "line": 92,
+          "value": "focusedBorderWidth = 2.dp,"
+        },
+        {
+          "line": 93,
+          "value": "focusedScale = 1.02f"
+        },
+        {
+          "line": 96,
+          "value": "width = 320.dp,"
+        },
+        {
+          "line": 97,
+          "value": "height = 180.dp,"
+        },
+        {
+          "line": 98,
+          "value": "cornerRadius = 16.dp,"
+        },
+        {
+          "line": 99,
+          "value": "contentPadding = 16.dp,"
+        },
+        {
+          "line": 100,
+          "value": "focusedBorderWidth = 2.dp,"
+        },
+        {
+          "line": 101,
+          "value": "focusedScale = 1.02f"
+        },
+        {
+          "line": 104,
+          "value": "width = 320.dp,"
+        },
+        {
+          "line": 105,
+          "value": "height = 180.dp,"
+        },
+        {
+          "line": 106,
+          "value": "cornerRadius = 16.dp,"
+        },
+        {
+          "line": 107,
+          "value": "contentPadding = 16.dp,"
+        },
+        {
+          "line": 108,
+          "value": "focusedBorderWidth = 2.dp,"
+        },
+        {
+          "line": 109,
+          "value": "focusedScale = 1.02f"
+        },
+        {
+          "line": 112,
+          "value": "width = 260.dp,"
+        },
+        {
+          "line": 113,
+          "value": "height = 146.dp,"
+        },
+        {
+          "line": 114,
+          "value": "cornerRadius = 12.dp,"
+        },
+        {
+          "line": 115,
+          "value": "contentPadding = 12.dp,"
+        },
+        {
+          "line": 116,
+          "value": "focusedBorderWidth = 2.dp,"
+        },
+        {
+          "line": 117,
+          "value": "focusedScale = 1.02f"
+        },
+        {
+          "line": 120,
+          "value": "width = 320.dp,"
+        },
+        {
+          "line": 121,
+          "value": "height = 207.dp,"
+        },
+        {
+          "line": 122,
+          "value": "cornerRadius = 16.dp,"
+        },
+        {
+          "line": 123,
+          "value": "contentPadding = 16.dp,"
+        },
+        {
+          "line": 124,
+          "value": "focusedBorderWidth = 2.dp,"
+        },
+        {
+          "line": 125,
+          "value": "focusedScale = 1.02f"
+        },
+        {
+          "line": 128,
+          "value": "horizontalPadding = 48.dp,"
+        },
+        {
+          "line": 129,
+          "value": "verticalPadding = 6.dp,"
+        },
+        {
+          "line": 130,
+          "value": "itemSpacing = 12.dp,"
+        },
+        {
+          "line": 131,
+          "value": "titleBottomSpacing = 14.dp"
+        },
+        {
+          "line": 134,
+          "value": "legacyCollapsedWidth = 72.dp,"
+        },
+        {
+          "line": 135,
+          "value": "legacyExpandedWidth = 196.dp,"
+        },
+        {
+          "line": 136,
+          "value": "collapsedWidth = 184.dp,"
+        },
+        {
+          "line": 137,
+          "value": "expandedWidth = 230.dp,"
+        },
+        {
+          "line": 138,
+          "value": "itemHeight = 52.dp,"
+        },
+        {
+          "line": 139,
+          "value": "itemWidth = 148.dp,"
+        },
+        {
+          "line": 140,
+          "value": "iconSize = 22.dp,"
+        },
+        {
+          "line": 141,
+          "value": "leadingVisual = 34.dp,"
+        },
+        {
+          "line": 142,
+          "value": "panelRadius = 30.dp,"
+        },
+        {
+          "line": 143,
+          "value": "contentGap = 14.dp"
+        },
+        {
+          "line": 146,
+          "value": "maxWidth = 720.dp,"
+        },
+        {
+          "line": 147,
+          "value": "contentPadding = 24.dp,"
+        },
+        {
+          "line": 148,
+          "value": "cornerRadius = 16.dp,"
+        },
+        {
+          "line": 149,
+          "value": "actionSpacing = 12.dp"
+        },
+        {
+          "line": 152,
+          "value": "maxWidth = 420.dp,"
+        },
+        {
+          "line": 153,
+          "value": "contentPadding = 20.dp,"
+        },
+        {
+          "line": 154,
+          "value": "cornerRadius = 20.dp,"
+        },
+        {
+          "line": 155,
+          "value": "actionSpacing = 12.dp"
+        },
+        {
+          "line": 158,
+          "value": "containerRadius = 28.dp,"
+        },
+        {
+          "line": 159,
+          "value": "secondaryCardRadius = 18.dp,"
+        },
+        {
+          "line": 160,
+          "value": "railItemHeight = 56.dp,"
+        },
+        {
+          "line": 161,
+          "value": "workspacePadding = 20.dp,"
+        },
+        {
+          "line": 162,
+          "value": "rowGap = 16.dp"
+        },
+        {
+          "line": 165,
+          "value": "overlayHorizontalPadding = 52.dp,"
+        },
+        {
+          "line": 166,
+          "value": "overlayVerticalPadding = 36.dp,"
+        },
+        {
+          "line": 167,
+          "value": "controlSize = 44.dp,"
+        },
+        {
+          "line": 168,
+          "value": "sidePanelWidth = 360.dp,"
+        },
+        {
+          "line": 169,
+          "value": "railWidth = 280.dp,"
+        },
+        {
+          "line": 170,
+          "value": "progressHeight = 4.dp"
+        },
+        {
+          "line": 172,
+          "value": "buttonHeight = 52.dp,"
+        },
+        {
+          "line": 173,
+          "value": "chipHeight = 32.dp,"
+        },
+        {
+          "line": 174,
+          "value": "badgeHeight = 20.dp,"
+        },
+        {
+          "line": 175,
+          "value": "skeletonCornerRadius = 10.dp"
+        }
+      ]
+    },
+    "LayoutMediaTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/LayoutMediaTokens.kt",
+      "sha": "7d3628d328f8f4e91fa432181003212476fa2931",
+      "values": [
+        {
+          "line": 33,
+          "value": "tvSafeHorizontal = 48.dp,"
+        },
+        {
+          "line": 34,
+          "value": "tvSafeVertical = 24.dp,"
+        },
+        {
+          "line": 35,
+          "value": "compactSafeHorizontal = 32.dp,"
+        },
+        {
+          "line": 36,
+          "value": "compactSafeVertical = 16.dp,"
+        },
+        {
+          "line": 37,
+          "value": "sidebarContentOffset = 54.dp,"
+        },
+        {
+          "line": 38,
+          "value": "rowAnchor = 0.42f,"
+        },
+        {
+          "line": 39,
+          "value": "detailsHeroWidthFraction = 0.62f,"
+        },
+        {
+          "line": 40,
+          "value": "detailsHeroHeightFraction = 0.72f"
+        },
+        {
+          "line": 46,
+          "value": "posterAspectRatio = 2f / 3f,"
+        },
+        {
+          "line": 47,
+          "value": "backdropAspectRatio = 16f / 9f,"
+        },
+        {
+          "line": 48,
+          "value": "heroAspectRatio = 16f / 9f,"
+        },
+        {
+          "line": 49,
+          "value": "logoAspectRatio = 190f / 44f,"
+        },
+        {
+          "line": 50,
+          "value": "thumbnailAspectRatio = 16f / 9f,"
+        },
+        {
+          "line": 51,
+          "value": "posterFallbackIconFraction = 0.28f,"
+        },
+        {
+          "line": 52,
+          "value": "backdropGradientStops = listOf(0f, 0.55f, 1f),"
+        },
+        {
+          "line": 53,
+          "value": "playerOverlayGradientStops = listOf(0f, 0.65f, 1f)"
+        }
+      ]
+    },
+    "MotionFocusTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/MotionFocusTokens.kt",
+      "sha": "5f0f48fa0e208dfec46c27dd69653ab4f63810b6",
+      "values": [
+        {
+          "line": 35,
+          "value": "val standard: Easing,"
+        },
+        {
+          "line": 36,
+          "value": "val emphasized: Easing,"
+        },
+        {
+          "line": 37,
+          "value": "val decelerate: Easing,"
+        },
+        {
+          "line": 38,
+          "value": "val accelerate: Easing"
+        },
+        {
+          "line": 44,
+          "value": "val easings: NuvioMotionEasings,"
+        },
+        {
+          "line": 65,
+          "value": "instant = 0,"
+        },
+        {
+          "line": 66,
+          "value": "quick = 125,"
+        },
+        {
+          "line": 67,
+          "value": "fast = 180,"
+        },
+        {
+          "line": 68,
+          "value": "medium = 350,"
+        },
+        {
+          "line": 69,
+          "value": "slow = 450,"
+        },
+        {
+          "line": 70,
+          "value": "overlay = 400,"
+        },
+        {
+          "line": 71,
+          "value": "sidebarLabelIn = 125,"
+        },
+        {
+          "line": 72,
+          "value": "sidebarLabelOut = 145,"
+        },
+        {
+          "line": 73,
+          "value": "sidebarPanelIn = 345,"
+        },
+        {
+          "line": 74,
+          "value": "sidebarPanelOut = 385,"
+        },
+        {
+          "line": 75,
+          "value": "sidebarBloomOut = 395,"
+        },
+        {
+          "line": 76,
+          "value": "sidebarEnter = 385,"
+        },
+        {
+          "line": 77,
+          "value": "sidebarExit = 145,"
+        },
+        {
+          "line": 78,
+          "value": "hero = 450,"
+        },
+        {
+          "line": 79,
+          "value": "shimmer = 1200"
+        },
+        {
+          "line": 81,
+          "value": "easings = NuvioMotionEasings("
+        },
+        {
+          "line": 82,
+          "value": "standard = FastOutSlowInEasing,"
+        },
+        {
+          "line": 83,
+          "value": "emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f),"
+        },
+        {
+          "line": 84,
+          "value": "decelerate = LinearOutSlowInEasing,"
+        },
+        {
+          "line": 85,
+          "value": "accelerate = CubicBezierEasing(0.4f, 0f, 1f, 1f)"
+        },
+        {
+          "line": 87,
+          "value": "focusScale = 1.02f,"
+        },
+        {
+          "line": 88,
+          "value": "selectedScale = 1.01f,"
+        },
+        {
+          "line": 89,
+          "value": "pressedScale = 0.98f,"
+        },
+        {
+          "line": 90,
+          "value": "reducedMotionScale = 1f"
+        },
+        {
+          "line": 109,
+          "value": "scale = 1.02f,"
+        },
+        {
+          "line": 110,
+          "value": "subtleScale = 1.01f,"
+        },
+        {
+          "line": 111,
+          "value": "pressedScale = 0.98f,"
+        },
+        {
+          "line": 112,
+          "value": "disabledScale = 1f,"
+        },
+        {
+          "line": 113,
+          "value": "scrollViewportTarget = 0.42f,"
+        },
+        {
+          "line": 114,
+          "value": "longPressInitialDelayMillis = 360L,"
+        },
+        {
+          "line": 115,
+          "value": "longPressRepeatMillis = 72L"
+        }
+      ]
+    },
+    "ShapeTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/ShapeTokens.kt",
+      "sha": "b0ada2fa8bf2a2a0fa767ecac00e3bc183934e17",
+      "values": [
+        {
+          "line": 26,
+          "value": "val posterCard: Shape,"
+        },
+        {
+          "line": 27,
+          "value": "val backdropCard: Shape,"
+        },
+        {
+          "line": 28,
+          "value": "val collectionCard: Shape,"
+        },
+        {
+          "line": 29,
+          "value": "val button: Shape,"
+        },
+        {
+          "line": 30,
+          "value": "val iconButton: Shape,"
+        },
+        {
+          "line": 31,
+          "value": "val chip: Shape,"
+        },
+        {
+          "line": 32,
+          "value": "val badge: Shape,"
+        },
+        {
+          "line": 33,
+          "value": "val dialog: Shape,"
+        },
+        {
+          "line": 34,
+          "value": "val sidePanel: Shape,"
+        },
+        {
+          "line": 35,
+          "value": "val sidebar: Shape,"
+        },
+        {
+          "line": 36,
+          "value": "val navItem: Shape,"
+        },
+        {
+          "line": 37,
+          "value": "val progress: Shape,"
+        },
+        {
+          "line": 38,
+          "value": "val slider: Shape,"
+        },
+        {
+          "line": 39,
+          "value": "val field: Shape,"
+        },
+        {
+          "line": 40,
+          "value": "val menu: Shape,"
+        },
+        {
+          "line": 41,
+          "value": "val circle: Shape"
+        },
+        {
+          "line": 46,
+          "value": "none = 0.dp,"
+        },
+        {
+          "line": 47,
+          "value": "xxs = 2.dp,"
+        },
+        {
+          "line": 48,
+          "value": "xs = 4.dp,"
+        },
+        {
+          "line": 49,
+          "value": "sm = 8.dp,"
+        },
+        {
+          "line": 50,
+          "value": "md = 12.dp,"
+        },
+        {
+          "line": 51,
+          "value": "lg = 14.dp,"
+        },
+        {
+          "line": 52,
+          "value": "xl = 16.dp,"
+        },
+        {
+          "line": 53,
+          "value": "xxl = 20.dp,"
+        },
+        {
+          "line": 54,
+          "value": "panel = 28.dp,"
+        },
+        {
+          "line": 55,
+          "value": "full = 999.dp"
+        },
+        {
+          "line": 60,
+          "value": "val tokens = NuvioShapeTokens("
+        },
+        {
+          "line": 61,
+          "value": "posterCard = RoundedCornerShape(NuvioRadii.tokens.md),"
+        },
+        {
+          "line": 62,
+          "value": "backdropCard = RoundedCornerShape(NuvioRadii.tokens.xl),"
+        },
+        {
+          "line": 63,
+          "value": "collectionCard = RoundedCornerShape(NuvioRadii.tokens.xl),"
+        },
+        {
+          "line": 64,
+          "value": "button = RoundedCornerShape(NuvioRadii.tokens.md),"
+        },
+        {
+          "line": 65,
+          "value": "iconButton = RoundedCornerShape(NuvioRadii.tokens.md),"
+        },
+        {
+          "line": 66,
+          "value": "chip = RoundedCornerShape(NuvioRadii.tokens.full),"
+        },
+        {
+          "line": 67,
+          "value": "badge = RoundedCornerShape(NuvioRadii.tokens.xs),"
+        },
+        {
+          "line": 68,
+          "value": "dialog = RoundedCornerShape(NuvioRadii.tokens.xl),"
+        },
+        {
+          "line": 69,
+          "value": "sidePanel = RoundedCornerShape(NuvioRadii.tokens.xxl),"
+        },
+        {
+          "line": 70,
+          "value": "sidebar = RoundedCornerShape(30.dp),"
+        },
+        {
+          "line": 71,
+          "value": "navItem = RoundedCornerShape(NuvioRadii.tokens.full),"
+        },
+        {
+          "line": 72,
+          "value": "progress = RoundedCornerShape(NuvioRadii.tokens.xxs),"
+        },
+        {
+          "line": 73,
+          "value": "slider = RoundedCornerShape(NuvioRadii.tokens.full),"
+        },
+        {
+          "line": 74,
+          "value": "field = RoundedCornerShape(NuvioRadii.tokens.md),"
+        },
+        {
+          "line": 75,
+          "value": "menu = RoundedCornerShape(NuvioRadii.tokens.lg),"
+        },
+        {
+          "line": 76,
+          "value": "circle = CircleShape"
+        }
+      ]
+    },
+    "SizeTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/SizeTokens.kt",
+      "sha": "d109e8341c183275102521b2a89248da7384ee16",
+      "values": [
+        {
+          "line": 91,
+          "value": "xs = 14.dp,"
+        },
+        {
+          "line": 92,
+          "value": "sm = 18.dp,"
+        },
+        {
+          "line": 93,
+          "value": "md = 22.dp,"
+        },
+        {
+          "line": 94,
+          "value": "lg = 28.dp,"
+        },
+        {
+          "line": 95,
+          "value": "xl = 36.dp"
+        },
+        {
+          "line": 98,
+          "value": "compactHeight = 40.dp,"
+        },
+        {
+          "line": 99,
+          "value": "defaultHeight = 52.dp,"
+        },
+        {
+          "line": 100,
+          "value": "largeHeight = 64.dp,"
+        },
+        {
+          "line": 101,
+          "value": "minWidth = 96.dp"
+        },
+        {
+          "line": 104,
+          "value": "hiddenWidth = 0.dp,"
+        },
+        {
+          "line": 105,
+          "value": "compactWidth = 72.dp,"
+        },
+        {
+          "line": 106,
+          "value": "closedWidth = 184.dp,"
+        },
+        {
+          "line": 107,
+          "value": "expandedWidth = 262.dp,"
+        },
+        {
+          "line": 108,
+          "value": "expandedItemWidth = 148.dp,"
+        },
+        {
+          "line": 109,
+          "value": "railItemHeight = 52.dp,"
+        },
+        {
+          "line": 110,
+          "value": "leadingVisual = 34.dp"
+        },
+        {
+          "line": 113,
+          "value": "posterWidth = 126.dp,"
+        },
+        {
+          "line": 114,
+          "value": "posterHeight = 189.dp,"
+        },
+        {
+          "line": 115,
+          "value": "posterCompactWidth = 112.dp,"
+        },
+        {
+          "line": 116,
+          "value": "posterCompactHeight = 168.dp,"
+        },
+        {
+          "line": 117,
+          "value": "backdropWidth = 320.dp,"
+        },
+        {
+          "line": 118,
+          "value": "backdropHeight = 180.dp,"
+        },
+        {
+          "line": 119,
+          "value": "episodeWidth = 320.dp,"
+        },
+        {
+          "line": 120,
+          "value": "episodeHeight = 207.dp"
+        },
+        {
+          "line": 123,
+          "value": "sm = 34.dp,"
+        },
+        {
+          "line": 124,
+          "value": "md = 48.dp,"
+        },
+        {
+          "line": 125,
+          "value": "lg = 82.dp,"
+        },
+        {
+          "line": 126,
+          "value": "xl = 112.dp,"
+        },
+        {
+          "line": 127,
+          "value": "profile = 126.dp,"
+        },
+        {
+          "line": 128,
+          "value": "profileCompact = 104.dp"
+        },
+        {
+          "line": 131,
+          "value": "control = 44.dp,"
+        },
+        {
+          "line": 132,
+          "value": "compactControl = 40.dp,"
+        },
+        {
+          "line": 133,
+          "value": "timelineHeight = 4.dp,"
+        },
+        {
+          "line": 134,
+          "value": "sidePanelWidth = 360.dp,"
+        },
+        {
+          "line": 135,
+          "value": "railWidth = 280.dp"
+        },
+        {
+          "line": 138,
+          "value": "railWidth = 260.dp,"
+        },
+        {
+          "line": 139,
+          "value": "railItemHeight = 56.dp,"
+        },
+        {
+          "line": 140,
+          "value": "workspaceMinWidth = 720.dp,"
+        },
+        {
+          "line": 141,
+          "value": "rowMinHeight = 64.dp"
+        },
+        {
+          "line": 143,
+          "value": "logoWidth = 190.dp,"
+        },
+        {
+          "line": 144,
+          "value": "logoHeight = 44.dp,"
+        },
+        {
+          "line": 145,
+          "value": "menuItemHeight = 48.dp"
+        }
+      ]
+    },
+    "SpacingTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/SpacingTokens.kt",
+      "sha": "3997e495351acd8df41654253ace69e00460cac7",
+      "values": [
+        {
+          "line": 59,
+          "value": "none = 0.dp,"
+        },
+        {
+          "line": 60,
+          "value": "hairline = 1.dp,"
+        },
+        {
+          "line": 61,
+          "value": "xxs = 2.dp,"
+        },
+        {
+          "line": 62,
+          "value": "xs = 4.dp,"
+        },
+        {
+          "line": 63,
+          "value": "sm = 8.dp,"
+        },
+        {
+          "line": 64,
+          "value": "md = 12.dp,"
+        },
+        {
+          "line": 65,
+          "value": "lg = 16.dp,"
+        },
+        {
+          "line": 66,
+          "value": "xl = 24.dp,"
+        },
+        {
+          "line": 67,
+          "value": "xxl = 32.dp,"
+        },
+        {
+          "line": 68,
+          "value": "xxxl = 48.dp,"
+        },
+        {
+          "line": 69,
+          "value": "huge = 56.dp,"
+        },
+        {
+          "line": 71,
+          "value": "horizontal = 48.dp,"
+        },
+        {
+          "line": 72,
+          "value": "vertical = 24.dp,"
+        },
+        {
+          "line": 73,
+          "value": "compactHorizontal = 32.dp,"
+        },
+        {
+          "line": 74,
+          "value": "compactVertical = 16.dp,"
+        },
+        {
+          "line": 75,
+          "value": "overscanHorizontal = 56.dp,"
+        },
+        {
+          "line": 76,
+          "value": "overscanVertical = 36.dp"
+        },
+        {
+          "line": 79,
+          "value": "horizontalPadding = 48.dp,"
+        },
+        {
+          "line": 80,
+          "value": "verticalPadding = 6.dp,"
+        },
+        {
+          "line": 81,
+          "value": "rowGap = 24.dp,"
+        },
+        {
+          "line": 82,
+          "value": "itemGap = 12.dp,"
+        },
+        {
+          "line": 83,
+          "value": "headerBottom = 14.dp,"
+        },
+        {
+          "line": 84,
+          "value": "tailPadding = 200.dp"
+        },
+        {
+          "line": 87,
+          "value": "outer = 12.dp,"
+        },
+        {
+          "line": 88,
+          "value": "inner = 16.dp,"
+        },
+        {
+          "line": 89,
+          "value": "gap = 12.dp,"
+        },
+        {
+          "line": 90,
+          "value": "compactGap = 8.dp"
+        },
+        {
+          "line": 93,
+          "value": "outer = 32.dp,"
+        },
+        {
+          "line": 94,
+          "value": "inner = 24.dp,"
+        },
+        {
+          "line": 95,
+          "value": "gap = 16.dp,"
+        },
+        {
+          "line": 96,
+          "value": "compactGap = 12.dp"
+        },
+        {
+          "line": 99,
+          "value": "outer = 36.dp,"
+        },
+        {
+          "line": 100,
+          "value": "inner = 20.dp,"
+        },
+        {
+          "line": 101,
+          "value": "gap = 16.dp,"
+        },
+        {
+          "line": 102,
+          "value": "compactGap = 10.dp"
+        },
+        {
+          "line": 105,
+          "value": "outer = 52.dp,"
+        },
+        {
+          "line": 106,
+          "value": "inner = 16.dp,"
+        },
+        {
+          "line": 107,
+          "value": "gap = 14.dp,"
+        },
+        {
+          "line": 108,
+          "value": "compactGap = 8.dp"
+        },
+        {
+          "line": 111,
+          "value": "outer = 32.dp,"
+        },
+        {
+          "line": 112,
+          "value": "inner = 20.dp,"
+        },
+        {
+          "line": 113,
+          "value": "gap = 16.dp,"
+        },
+        {
+          "line": 114,
+          "value": "compactGap = 12.dp"
+        }
+      ]
+    },
+    "StrokeElevationEffectTokens.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/StrokeElevationEffectTokens.kt",
+      "sha": "99d41d7a1e0ba68f21aa78596c6dba5f0c6b3f80",
+      "values": [
+        {
+          "line": 47,
+          "value": "none = 0.dp,"
+        },
+        {
+          "line": 48,
+          "value": "hairline = 1.dp,"
+        },
+        {
+          "line": 49,
+          "value": "thin = 1.5.dp,"
+        },
+        {
+          "line": 50,
+          "value": "medium = 2.dp,"
+        },
+        {
+          "line": 51,
+          "value": "focus = 2.dp,"
+        },
+        {
+          "line": 52,
+          "value": "heavy = 3.dp,"
+        },
+        {
+          "line": 53,
+          "value": "progress = 4.dp,"
+        },
+        {
+          "line": 54,
+          "value": "divider = 1.dp"
+        },
+        {
+          "line": 60,
+          "value": "none = 0.dp,"
+        },
+        {
+          "line": 61,
+          "value": "card = 2.dp,"
+        },
+        {
+          "line": 62,
+          "value": "focused = 8.dp,"
+        },
+        {
+          "line": 63,
+          "value": "menu = 8.dp,"
+        },
+        {
+          "line": 64,
+          "value": "dialog = 12.dp,"
+        },
+        {
+          "line": 65,
+          "value": "overlay = 16.dp"
+        },
+        {
+          "line": 71,
+          "value": "blurSoft = 12.dp,"
+        },
+        {
+          "line": 72,
+          "value": "blurPanel = 26.dp,"
+        },
+        {
+          "line": 73,
+          "value": "blurStrong = 40.dp,"
+        },
+        {
+          "line": 74,
+          "value": "scrimLightAlpha = 0.28f,"
+        },
+        {
+          "line": 75,
+          "value": "scrimMediumAlpha = 0.52f,"
+        },
+        {
+          "line": 76,
+          "value": "scrimStrongAlpha = 0.78f,"
+        },
+        {
+          "line": 77,
+          "value": "glowSoftAlpha = 0.18f,"
+        },
+        {
+          "line": 78,
+          "value": "glowStrongAlpha = 0.38f,"
+        },
+        {
+          "line": 79,
+          "value": "imageOverlayAlpha = 0.62f,"
+        },
+        {
+          "line": 80,
+          "value": "disabledAlpha = 0.42f,"
+        },
+        {
+          "line": 81,
+          "value": "shimmerLowAlpha = 0.08f,"
+        },
+        {
+          "line": 82,
+          "value": "shimmerHighAlpha = 0.18f"
+        }
+      ]
+    },
+    "FocusRingStyle.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/FocusRingStyle.kt",
+      "sha": "4ed83653695ea881ad8dfe105d6ca14cd78ef67a",
+      "values": [
+        {
+          "line": 12,
+          "value": "val solidColor: Color,"
+        },
+        {
+          "line": 18,
+          "value": "val normalizedAlpha = alpha.coerceIn(0f, 1f)"
+        },
+        {
+          "line": 42,
+          "value": "solidColor = palette.focusRing,"
+        },
+        {
+          "line": 43,
+          "value": "gradientColors = palette.focusRingGradient"
+        }
+      ]
+    },
+    "CustomThemePalette.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/CustomThemePalette.kt",
+      "sha": "d41739d01c1cf035f765c01fd0bbdaf8b3b3ad4a",
+      "values": [
+        {
+          "line": 9,
+          "value": "val gradient = colors.map { Color(it or 0xFF000000.toInt()) }"
+        },
+        {
+          "line": 11,
+          "value": "val brushColors = if (isSolid) listOf(accent) else gradient"
+        },
+        {
+          "line": 20,
+          "value": "accentGradient = brushColors,"
+        },
+        {
+          "line": 22,
+          "value": "focusRingGradient = brushColors,"
+        },
+        {
+          "line": 23,
+          "value": "focusBackground = surface(0xFF242424, 0.18f),"
+        },
+        {
+          "line": 24,
+          "value": "background = surface(0xFF0C0D0F, 0.025f),"
+        },
+        {
+          "line": 25,
+          "value": "backgroundElevated = surface(0xFF17191D, 0.045f),"
+        },
+        {
+          "line": 26,
+          "value": "backgroundCard = surface(0xFF20242A, 0.06f),"
+        },
+        {
+          "line": 27,
+          "value": "surface = surface(0xFF1C1F23, 0.05f),"
+        },
+        {
+          "line": 28,
+          "value": "surfaceVariant = surface(0xFF292E35, 0.06f),"
+        },
+        {
+          "line": 29,
+          "value": "panel = surface(0xFF17191D, 0.045f),"
+        },
+        {
+          "line": 30,
+          "value": "field = surface(0xFF24282E, 0.055f),"
+        },
+        {
+          "line": 31,
+          "value": "menu = surface(0xFF1C1F23, 0.05f),"
+        },
+        {
+          "line": 32,
+          "value": "modal = surface(0xFF17191D, 0.045f)"
+        }
+      ]
+    },
+    "SupporterThemeColors.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/SupporterThemeColors.kt",
+      "sha": "2c78b726a16f8a4c20a8a446cc2a0b8e371993ec",
+      "values": [
+        {
+          "line": 38,
+          "value": "val Gold = ThemeColorPalette("
+        },
+        {
+          "line": 39,
+          "value": "secondary = Color(0xFFE8A91C),"
+        },
+        {
+          "line": 40,
+          "value": "secondaryVariant = Color(0xFF9A6200),"
+        },
+        {
+          "line": 41,
+          "value": "onSecondary = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 42,
+          "value": "onSecondaryVariant = NuvioPrimitives.white,"
+        },
+        {
+          "line": 44,
+          "value": "focusRing = Color(0xFFFFD45C),"
+        },
+        {
+          "line": 46,
+          "value": "focusBackground = Color(0xFF3D2D1A),"
+        },
+        {
+          "line": 47,
+          "value": "background = Color(0xFF0F0E0B),"
+        },
+        {
+          "line": 48,
+          "value": "backgroundElevated = Color(0xFF1D1A14),"
+        },
+        {
+          "line": 49,
+          "value": "backgroundCard = Color(0xFF262116),"
+        },
+        {
+          "line": 50,
+          "value": "surface = Color(0xFF211D16),"
+        },
+        {
+          "line": 51,
+          "value": "surfaceVariant = Color(0xFF302A1D),"
+        },
+        {
+          "line": 52,
+          "value": "panel = Color(0xFF1D1A14),"
+        },
+        {
+          "line": 53,
+          "value": "field = Color(0xFF292318),"
+        },
+        {
+          "line": 54,
+          "value": "menu = Color(0xFF211D16),"
+        },
+        {
+          "line": 55,
+          "value": "modal = Color(0xFF1D1A14)"
+        },
+        {
+          "line": 58,
+          "value": "val Jade = ThemeColorPalette("
+        },
+        {
+          "line": 59,
+          "value": "secondary = Color(0xFF22D37C),"
+        },
+        {
+          "line": 60,
+          "value": "secondaryVariant = Color(0xFF0BBF9A),"
+        },
+        {
+          "line": 61,
+          "value": "onSecondary = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 62,
+          "value": "onSecondaryVariant = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 64,
+          "value": "focusRing = Color(0xFF7BF08D),"
+        },
+        {
+          "line": 66,
+          "value": "focusBackground = Color(0xFF153A2C),"
+        },
+        {
+          "line": 67,
+          "value": "background = Color(0xFF0B0F0D),"
+        },
+        {
+          "line": 68,
+          "value": "backgroundElevated = Color(0xFF141D18),"
+        },
+        {
+          "line": 69,
+          "value": "backgroundCard = Color(0xFF16251D),"
+        },
+        {
+          "line": 70,
+          "value": "surface = Color(0xFF17221C),"
+        },
+        {
+          "line": 71,
+          "value": "surfaceVariant = Color(0xFF203128),"
+        },
+        {
+          "line": 72,
+          "value": "panel = Color(0xFF141D18),"
+        },
+        {
+          "line": 73,
+          "value": "field = Color(0xFF1B2A22),"
+        },
+        {
+          "line": 74,
+          "value": "menu = Color(0xFF17221C),"
+        },
+        {
+          "line": 75,
+          "value": "modal = Color(0xFF141D18)"
+        },
+        {
+          "line": 78,
+          "value": "val RoseGold = ThemeColorPalette("
+        },
+        {
+          "line": 79,
+          "value": "secondary = Color(0xFFEC70A9),"
+        },
+        {
+          "line": 80,
+          "value": "secondaryVariant = Color(0xFFB75AFF),"
+        },
+        {
+          "line": 81,
+          "value": "onSecondary = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 83,
+          "value": "focusRing = Color(0xFFFFB37A),"
+        },
+        {
+          "line": 85,
+          "value": "focusBackground = Color(0xFF442037),"
+        },
+        {
+          "line": 86,
+          "value": "background = Color(0xFF100C0F),"
+        },
+        {
+          "line": 87,
+          "value": "backgroundElevated = Color(0xFF1F161D),"
+        },
+        {
+          "line": 88,
+          "value": "backgroundCard = Color(0xFF281A24),"
+        },
+        {
+          "line": 89,
+          "value": "surface = Color(0xFF241921),"
+        },
+        {
+          "line": 90,
+          "value": "surfaceVariant = Color(0xFF34242F),"
+        },
+        {
+          "line": 91,
+          "value": "panel = Color(0xFF1F161D),"
+        },
+        {
+          "line": 92,
+          "value": "field = Color(0xFF2C1E28),"
+        },
+        {
+          "line": 93,
+          "value": "menu = Color(0xFF241921),"
+        },
+        {
+          "line": 94,
+          "value": "modal = Color(0xFF1F161D)"
+        },
+        {
+          "line": 97,
+          "value": "val ArcticBlue = ThemeColorPalette("
+        },
+        {
+          "line": 98,
+          "value": "secondary = Color(0xFF3185F5),"
+        },
+        {
+          "line": 99,
+          "value": "secondaryVariant = Color(0xFF4D55E8),"
+        },
+        {
+          "line": 101,
+          "value": "focusRing = Color(0xFF4DE3FF),"
+        },
+        {
+          "line": 103,
+          "value": "focusBackground = Color(0xFF172844),"
+        },
+        {
+          "line": 104,
+          "value": "background = Color(0xFF0B0E14),"
+        },
+        {
+          "line": 105,
+          "value": "backgroundElevated = Color(0xFF141A24),"
+        },
+        {
+          "line": 106,
+          "value": "backgroundCard = Color(0xFF161E2A),"
+        },
+        {
+          "line": 107,
+          "value": "surface = Color(0xFF171F2C),"
+        },
+        {
+          "line": 108,
+          "value": "surfaceVariant = Color(0xFF202B3B),"
+        },
+        {
+          "line": 109,
+          "value": "panel = Color(0xFF141A24),"
+        },
+        {
+          "line": 110,
+          "value": "field = Color(0xFF1B2533),"
+        },
+        {
+          "line": 111,
+          "value": "menu = Color(0xFF171F2C),"
+        },
+        {
+          "line": 112,
+          "value": "modal = Color(0xFF141A24)"
+        },
+        {
+          "line": 115,
+          "value": "val Graphite = ThemeColorPalette("
+        },
+        {
+          "line": 116,
+          "value": "secondary = Color(0xFFAAB2BE),"
+        },
+        {
+          "line": 117,
+          "value": "secondaryVariant = Color(0xFF687381),"
+        },
+        {
+          "line": 118,
+          "value": "onSecondary = NuvioPrimitives.neutral925,"
+        },
+        {
+          "line": 120,
+          "value": "focusRing = Color(0xFFF3F5F7),"
+        },
+        {
+          "line": 122,
+          "value": "focusBackground = Color(0xFF30343A),"
+        },
+        {
+          "line": 123,
+          "value": "background = Color(0xFF0C0D0F),"
+        },
+        {
+          "line": 124,
+          "value": "backgroundElevated = Color(0xFF17191D),"
+        },
+        {
+          "line": 125,
+          "value": "backgroundCard = Color(0xFF20242A),"
+        },
+        {
+          "line": 126,
+          "value": "surface = Color(0xFF1C1F23),"
+        },
+        {
+          "line": 127,
+          "value": "surfaceVariant = Color(0xFF292E35),"
+        },
+        {
+          "line": 128,
+          "value": "panel = Color(0xFF17191D),"
+        },
+        {
+          "line": 129,
+          "value": "field = Color(0xFF24282E),"
+        },
+        {
+          "line": 130,
+          "value": "menu = Color(0xFF1C1F23),"
+        },
+        {
+          "line": 131,
+          "value": "modal = Color(0xFF17191D)"
+        }
+      ]
+    },
+    "Theme.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt",
+      "sha": "5ebdb1ce28a240f3e32d19a595c3a6f0c833ad55",
+      "values": [
+        {
+          "line": 17,
+          "value": "val backgroundElevated: Color,"
+        },
+        {
+          "line": 18,
+          "value": "val backgroundCard: Color,"
+        },
+        {
+          "line": 19,
+          "value": "val textSecondary: Color,"
+        },
+        {
+          "line": 20,
+          "value": "val textTertiary: Color,"
+        },
+        {
+          "line": 21,
+          "value": "val focusRing: Color,"
+        },
+        {
+          "line": 22,
+          "value": "val focusBackground: Color,"
+        },
+        {
+          "line": 23,
+          "value": "val rating: Color"
+        },
+        {
+          "line": 26,
+          "value": "val LocalNuvioColors = staticCompositionLocalOf {"
+        },
+        {
+          "line": 30,
+          "value": "val LocalNuvioExtendedColors = staticCompositionLocalOf {"
+        },
+        {
+          "line": 32,
+          "value": "backgroundElevated = Color(0xFF1A1A1A),"
+        },
+        {
+          "line": 33,
+          "value": "backgroundCard = Color(0xFF242424),"
+        },
+        {
+          "line": 34,
+          "value": "textSecondary = Color(0xFFB3B3B3),"
+        },
+        {
+          "line": 35,
+          "value": "textTertiary = Color(0xFF808080),"
+        },
+        {
+          "line": 36,
+          "value": "focusRing = ThemeColors.Ocean.focusRing,"
+        },
+        {
+          "line": 37,
+          "value": "focusBackground = ThemeColors.Ocean.focusBackground,"
+        },
+        {
+          "line": 38,
+          "value": "rating = Color(0xFFFFD700)"
+        },
+        {
+          "line": 44,
+          "value": "val LocalAppTheme = staticCompositionLocalOf { AppTheme.WHITE }"
+        },
+        {
+          "line": 46,
+          "value": "val LocalThemePalette = staticCompositionLocalOf { ThemeColors.White }"
+        },
+        {
+          "line": 65,
+          "value": "val palette = androidx.compose.runtime.remember(appTheme, customThemeColors) {"
+        },
+        {
+          "line": 69,
+          "value": "val colorScheme = NuvioColorScheme("
+        },
+        {
+          "line": 74,
+          "value": "val typography = buildNuvioTypography(getFontFamily(appFont))"
+        },
+        {
+          "line": 75,
+          "value": "val textStyles = buildNuvioTextStyles(typography)"
+        },
+        {
+          "line": 77,
+          "value": "val materialColorScheme = darkColorScheme("
+        },
+        {
+          "line": 91,
+          "value": "val extendedColors = NuvioExtendedColors("
+        },
+        {
+          "line": 111,
+          "value": "colorScheme = materialColorScheme,"
+        },
+        {
+          "line": 112,
+          "value": "typography = typography,"
+        },
+        {
+          "line": 119,
+          "value": "val palette: ThemeColorPalette"
+        },
+        {
+          "line": 124,
+          "value": "val colors: NuvioColorScheme"
+        },
+        {
+          "line": 129,
+          "value": "val extendedColors: NuvioExtendedColors"
+        },
+        {
+          "line": 145,
+          "value": "val shapes: NuvioShapeTokens"
+        },
+        {
+          "line": 180,
+          "value": "val currentTheme: AppTheme"
+        }
+      ]
+    },
+    "ThemeBranding.kt": {
+      "path": "app/src/main/java/com/nuvio/tv/ui/theme/ThemeBranding.kt",
+      "sha": "5a8ab67a747002191da91396d24f8fc309ade860",
+      "values": [
+        {
+          "line": 8,
+          "value": "val AppTheme.brandWordmarkResource: Int"
+        }
+      ]
+    }
+  }
+}
