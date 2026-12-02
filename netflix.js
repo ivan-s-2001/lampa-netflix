@@ -5084,9 +5084,13 @@
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-intro {margin:0 0 var(--nflx-row-gap);padding:0;min-height:0;overflow:visible}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-intro .items-line__body,body.nflx-unified-shell .nflx-person-screen .nflx-person-intro .scroll {height:auto;min-height:0;overflow:visible;mask-image:none;-webkit-mask-image:none}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-intro .scroll__content {padding:0!important}",
-      "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits {margin-bottom:var(--nflx-row-gap)}",
-      "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits {position:relative;isolation:isolate;background:#000;overflow:hidden;min-height:var(--nflx-person-available,calc(100vh - 4em));box-sizing:border-box;padding-top:calc(8 * var(--nflx-catalog-dp));margin:0}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits.nflx-uniform-rail {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;background:#000;overflow:hidden;min-height:var(--nflx-person-viewport,100vh);height:var(--nflx-person-viewport,100vh);box-sizing:border-box;padding:calc(var(--nflx-person-top-inset,0px) + 10 * var(--nflx-catalog-dp)) 0 calc(24 * var(--nflx-catalog-dp));margin:0}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .items-line__head {flex:none}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits.nflx-uniform-rail > .items-line__body {flex:0 0 auto;min-height:0}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits.nflx-uniform-rail > .nflx-catalog-hero {flex:1 1 auto;min-height:0;max-height:var(--nflx-person-hero-cap,68vh);height:auto}",
+      "body.nflx-unified-shell .nflx-person-screen .nflx-person-intro {min-height:var(--nflx-person-viewport,100vh);margin:0;box-sizing:border-box}",
+      "@media(max-height:500px) and (orientation:landscape) and (max-width:1000px){body.nflx-unified-shell .nflx-person-screen .nflx-person-credits.nflx-uniform-rail {padding-bottom:8px}body.nflx-unified-shell .nflx-person-screen .nflx-person-credits .nflx-catalog-hero .full-start-new {padding-bottom:6px}}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .nflx-catalog-hero__art {top:0;right:0;clip-path:none}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .items-line__head,body.nflx-unified-shell .nflx-person-screen .nflx-person-credits > .items-line__body {position:relative;z-index:2;background:transparent!important}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-person-credits .items-line__title.nflx-related-heading {display:flex;align-items:center;gap:calc(8 * var(--nflx-catalog-dp));min-width:0;white-space:nowrap;overflow:hidden}",
@@ -5094,7 +5098,6 @@
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-owner {flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a6a6a6;font-weight:400}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-separator {flex:none;color:#707070;font-size:1.25em}",
       "body.nflx-unified-shell .nflx-person-screen .nflx-related-label {flex:0 0 auto;color:#fff;font-weight:600;white-space:nowrap}",
-      "@media(max-width:760px){body.nflx-unified-shell .nflx-person-screen .nflx-person-credits {min-height:0;margin-bottom:var(--nflx-row-gap)}}",
       "/* Person profile hero: a stable two-column composition, not a cropped movie backdrop. */",
       "body.nflx-unified-shell .nflx-person-screen .person-start {position:relative;isolation:isolate;box-sizing:border-box;width:100%;display:flex;flex-direction:column;justify-content:center;min-height:var(--nflx-person-viewport,100vh);padding:calc(var(--nflx-person-top-inset,0px) + 16 * var(--nflx-catalog-dp)) var(--nflx-screen-inset) calc(24 * var(--nflx-catalog-dp));background:#000;overflow:hidden}",
       "body.nflx-unified-shell .nflx-person-screen .person-start__body {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);grid-template-areas:'info photo';align-items:center;gap:calc(32 * var(--nflx-catalog-dp));width:100%;min-width:0;position:relative;z-index:1}",
@@ -7737,15 +7740,17 @@
       var viewport=Math.max(1,available+inset);
       root.style.setProperty("--nflx-person-top-inset",inset+"px");
       root.style.setProperty("--nflx-person-viewport",viewport+"px");
+      root.style.setProperty("--nflx-person-hero-cap",catalogHeroHeightLimit(available,window.innerHeight,catalogLogicalScale(window.innerWidth,window.innerHeight))+"px");
       if(port)port.classList.add("nflx-person-under-head");
     }
     function decorate(){
       if(dead)return;
       try{
+        fit();
         var intro=root.querySelector(".person-start");
         if(intro){
           var row=intro.closest(".items-line");
-          if(row)row.classList.add("nflx-person-intro");
+          if(row)row.classList.add("nflx-person-intro","nflx-person-page");
           var button=intro.querySelector(".button--info");
           if(button && !button.querySelector(".nflx-person-bio-label")){
             var label=document.createElement("span");label.className="nflx-person-bio-label";
@@ -7798,7 +7803,7 @@
           if(!row || row.querySelector(".person-start"))return;
           var card=row.querySelector(".mapping--line > .card");
           if(!card)return;
-          row.classList.add("nflx-uniform-rail","nflx-person-credits");
+          row.classList.add("nflx-uniform-rail","nflx-person-credits","nflx-person-page");
           if(card.classList.contains("card--wide"))row.classList.add("nflx-uniform-rail--wide");
           else if(card.classList.contains("card--collection"))row.classList.add("nflx-uniform-rail--collection");
           var title=row.querySelector(".items-line__head .items-line__title");
@@ -7818,7 +7823,6 @@
             if(row.nflxCatalogResume)row.nflxCatalogResume();
           }
         });
-        fit();
       }catch(error){console.warn("Netflix person screen styling",error);}
     }
     function schedule(){
