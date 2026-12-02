@@ -1,0 +1,15 @@
+{
+  "name": "lampa-netflix-source",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "normalize": "node tools/normalize.mjs",
+    "check": "node --check netflix.js && node tests/parity.cjs"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.26.10",
+    "@babel/traverse": "7.26.10",
+    "@babel/generator": "7.26.10",
+    "prettier": "3.5.3"
+  }
+}
