@@ -425,7 +425,6 @@
       first.parentNode.insertBefore(section,first);
       items.forEach(function(item,index){
         var el=nativeDetailItemNode(item);if(index===0)el.classList.add("nflx-group-lead");section.appendChild(el);
-        el.style.setProperty("background","transparent","important");
         // Retain every native row/controller. Only the vertical destination
         // is shared; up/down still visits each subtitle in order.
         item.use({onToggle:function(){link.scroll.update(section);}});
@@ -774,16 +773,6 @@
     var range=Math.max(1,viewportHeight*.25);
     return Math.max(0,Math.min(1,(firstRelatedTop-viewportTop)/range));
   }
-  var DETAIL_DIM_ALPHA=.90;
-  function detailDimColor(alpha){return "rgba(0,0,0,"+alpha+")";}
-  function shadeDetailRows(root) {
-    Array.from(root.querySelectorAll(".nflx-detail-page:not(.nflx-detail-page--cards):not(.nflx-related-scope)")).forEach(function(row){
-      if(row.parentNode && row.parentNode.classList.contains("nflx-detail-group")){row.style.setProperty("background","transparent","important");return;}
-      row.style.setProperty("background-color",detailDimColor(DETAIL_DIM_ALPHA),"important");
-      var descr=row.querySelector(".full-descr");
-      if(descr)descr.style.setProperty("background","transparent","important");
-    });
-  }
   function mountFixedDetailArt(root,scroll,hero,image,poster) {
     if(!root || !scroll || !hero || !image)return false;
     if(root.nflxFixedArtCleanup)root.nflxFixedArtCleanup();
@@ -795,23 +784,10 @@
     // are painted above this same image in the scrolling section surfaces.
     layer.appendChild(image);root.insertBefore(layer,root.firstChild);
     root.classList.add("nflx-fixed-art-ready");
-    hero.style.setProperty("background","transparent","important");
     gradient.className="nflx-hero-gradient";
     gradient.setAttribute("aria-hidden","true");
-    // Position, hit testing and depth belong to the CSS layer contract.
-    function configureGradient(){
-      // The old left-to-right shading stays at the upper part of the hero.
-      // Fade its contribution out before the bottom edge so the entire
-      // bottom line has exactly the same 90% black alpha as the next row.
-      gradient.style.background=window.innerWidth<=designMetrics.phoneWidth
-        ?"linear-gradient(to bottom,transparent 0%,transparent 24%,rgba(0,0,0,.55) 60%,"+detailDimColor(DETAIL_DIM_ALPHA)+" 100%)"
-        :"linear-gradient(to bottom,transparent 0%,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,"+detailDimColor(DETAIL_DIM_ALPHA)+" 100%)";
-      side.style.background=window.innerWidth<=designMetrics.phoneWidth?"none":"linear-gradient(to right,#000 0%,rgba(0,0,0,.92) 23%,rgba(0,0,0,.48) 56%,transparent 100%)";
-      var mask="linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)";
-      side.style.maskImage=mask;side.style.webkitMaskImage=mask;
-    }
+    // CSS owns paint, media queries and depth. JS only mounts the layers.
     gradient.appendChild(side);hero.insertBefore(gradient,hero.firstChild);
-    configureGradient();shadeDetailRows(root);
     var moving=scroll.querySelector(".scroll__body"),observer=null,frame=null,until=0,dead=false,last="";
     function tick(now){
       frame=null;
@@ -825,22 +801,21 @@
       if(now<until)frame=requestAnimationFrame(tick);
     }
     function refresh(){if(dead)return;until=performance.now()+380;if(frame===null)frame=requestAnimationFrame(tick);}
-    function resize(){configureGradient();refresh();}
     if(moving && typeof MutationObserver==="function"){
-      observer=new MutationObserver(function(records){if(records.some(function(record){return record.type==="childList";}))shadeDetailRows(root);refresh();});observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
+      observer=new MutationObserver(refresh);observer.observe(moving,{attributes:true,attributeFilter:["style","class"],childList:true});
     }
     scroll.addEventListener("scroll",refresh,{passive:true});
     scroll.addEventListener("touchmove",refresh,{passive:true});
     if(moving){moving.addEventListener("transitionend",refresh);moving.addEventListener("webkitTransitionEnd",refresh);}
-    window.addEventListener("resize",resize);
-    root.nflxFixedArtRefresh=function(){shadeDetailRows(root);resize();};
+    window.addEventListener("resize",refresh);
+    root.nflxFixedArtRefresh=refresh;
     root.nflxFixedArtCleanup=function(){
       dead=true;if(frame!==null)cancelAnimationFrame(frame);
       if(observer)observer.disconnect();
       scroll.removeEventListener("scroll",refresh);scroll.removeEventListener("touchmove",refresh);
       if(moving){moving.removeEventListener("transitionend",refresh);moving.removeEventListener("webkitTransitionEnd",refresh);}
-      window.removeEventListener("resize",resize);
-      gradient.remove();layer.remove();hero.style.removeProperty("background");root.classList.remove("nflx-fixed-art-ready");
+      window.removeEventListener("resize",refresh);
+      gradient.remove();layer.remove();root.classList.remove("nflx-fixed-art-ready");
       delete root.nflxFixedArtCleanup;delete root.nflxFixedArtRefresh;
     };
     refresh();return true;
