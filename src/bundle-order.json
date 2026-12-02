@@ -29,6 +29,7 @@
   "src/styles/accessibility.js",
   "src/design/register-templates.js",
   "src/native/focus.js",
+  "src/native/watch-progress.js",
   "src/native/detail.js",
   "src/native/feed-metadata.js",
   "src/native/artwork.js",

@@ -58,12 +58,20 @@
         if(event.type==="start" && root){
           if(root.nflxHeaderRefresh)root.nflxHeaderRefresh();
           if(root.nflxFixedArtRefresh)root.nflxFixedArtRefresh();
+          if(root.nflxProgressRefresh)root.nflxProgressRefresh();
           requestAnimationFrame(function(){if(!slide.classList.contains("activity--active"))return;Array.from(root.querySelectorAll(".nflx-related-scope")).forEach(function(row){if(row.nflxCatalogResume)try{row.nflxCatalogResume();}catch(error){console.warn("Netflix related preview",error);}});});
         }
         if(event.type==="destroy"){if(gate)gate.finish(true);var cleanupRoot=root || gate && gate.root;if(cleanupRoot && cleanupRoot.nflxHeaderCleanup)cleanupRoot.nflxHeaderCleanup();if(cleanupRoot && cleanupRoot.nflxFixedArtCleanup)cleanupRoot.nflxFixedArtCleanup();}
       }
     });
-    Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopNativeLogo();stopCatalogFullObservation();catalogFullMetadata.clear();}});
+    Lampa.Listener.follow("state:changed",function(event){
+      if(!event)return;
+      if(event.reason === "profile"){stopNativeLogo();stopCatalogFullObservation();catalogFullMetadata.clear();}
+      if(event.target==="timeline" || event.reason==="profile"){
+        var slide=document.querySelector(".activity.activity--active"),root=slide && (slide.classList.contains("nflx-native-root")?slide:slide.querySelector(".nflx-native-root"));
+        if(root && root.nflxProgressRefresh)root.nflxProgressRefresh();
+      }
+    });
     Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
       d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
     }), Lampa.Listener.follow("activity", function (d0) {

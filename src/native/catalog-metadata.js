@@ -44,7 +44,7 @@
   function catalogVisualNodes(root) {
     // All passive children in the metadata column, including unknown plugin
     // wrappers, replacements and custom classes. The original order is retained.
-    return Array.from(root.children).filter(function(node){return !node.matches(".nflx-detail-facts,.nflx-detail-tag-row,.full-start-new__reactions,.nflx-detail-overview");}).map(cloneCatalogMetadata).filter(Boolean);
+    return Array.from(root.children).filter(function(node){return !node.matches(".nflx-detail-facts,.nflx-detail-tag-row,.full-start-new__reactions,.nflx-detail-overview,.nflx-watch-progress");}).map(cloneCatalogMetadata).filter(Boolean);
   }
   function stopCatalogFullObservation() {
     if (catalogFullObserver) catalogFullObserver.disconnect();
@@ -172,6 +172,17 @@
   function catalogMediaType(card) {
     if (card.media_type === "movie" || card.type === "movie") return "movie";
     return card.media_type === "tv" || card.type === "tv" || card.first_air_date || card.original_name ? "tv" : "movie";
+  }
+  function catalogKnownMetadata(card,ru){
+    var result=[],type=catalogMediaType(card),date=String(card.release_date || card.first_air_date || "");
+    var runtime=Number(card.runtime || (Array.isArray(card.episode_run_time) && card.episode_run_time[0]) || 0);
+    if(/^\d{4}/.test(date))result.push(date.slice(0,4));
+    if(type==="tv" && Number(card.number_of_seasons)>0)result.push((ru?"Сезонов: ":"Seasons: ")+Math.floor(Number(card.number_of_seasons)));
+    else if(Number.isFinite(runtime) && runtime>0)result.push(Math.round(runtime)+(ru?" мин":" min"));
+    var countries=Array.isArray(card.production_countries)?card.production_countries:[];
+    var names=countries.map(function(country){return typeof country==="string"?country:country && country.name;}).filter(Boolean);
+    if(names.length)result.push(names.slice(0,2).join(", "));
+    return result;
   }
   function catalogStatusColor(status) {
     return {"canceled":"#FF5722","rumored":"#607D8B","returning_series":"#FFA000","pilot":"#FFA000","planned":"#42A5F5","in_production":"#42A5F5","post_production":"#42A5F5","released":"#38a564","ended":"#38a564"}[String(status || "").toLowerCase().replace(/ /g,"_")] || "";

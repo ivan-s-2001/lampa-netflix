@@ -1,12 +1,11 @@
   function buildCatalogHeroTemplate(data,source){
     var title=String(data.title || data.name || "");
     function setText(root,selector,text){var el=root.querySelector(selector);if(el){el.textContent=text || "";el.classList.toggle("hide",!text);}}
-          var year = String(data.release_date || data.first_air_date || "").slice(0,4);
           var vote = Number(data.vote_average || 0);
           var tpl = Lampa.Template.js("full_start_new",{title:title,original_title:data.original_title || data.original_name || "",rating:vote > 0 ? Math.min(10,vote).toFixed(1) : "",tagline:"",descr:"",genres:"",time:"",seasons:"",countries:"",episodes:""});
           if (!tpl || !tpl.querySelector(".full-start-new__right")) return null;
-          var runtime=Number(data.runtime || (Array.isArray(data.episode_run_time) && data.episode_run_time[0]) || 0);
-          setText(tpl,".full-start-new__head",[runtime>0?Math.round(runtime)+" мин":"",year].filter(Boolean).join(" · "));
+          var ru=String(Lampa.Storage.get("language","ru")).toLowerCase().indexOf("ru")===0;
+          setText(tpl,".full-start-new__head",catalogKnownMetadata(data,ru).join(" · "));
           var genres = Array.isArray(data.genres) ? data.genres.map(function (g) { return typeof g === "string" ? g : g && g.name; }).filter(Boolean) : [];
           if (!genres.length && Array.isArray(data.genre_ids)) {
             var genreProvider=Lampa.Api.sources && Lampa.Api.sources.tmdb;

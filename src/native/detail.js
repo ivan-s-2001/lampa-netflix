@@ -805,5 +805,11 @@
     section.find(".nflx-detail-overview").remove();
     dockNativeReactions(section[0]);
     if(event.type === "complite") enrichNativeDetail(event,section,movie);
+    // Keep progress under metadata and before the existing action row.
+    var progressRoot=root[0],progressSection=section[0];
+    progressRoot.nflxProgressRefresh=function(){
+      if(progressSection.isConnected)renderNativeWatchProgress(progressSection,movie);
+    };
+    progressRoot.nflxProgressRefresh();
     var gate=detailGates.get(event.object.activity);if(gate)gate.root=root[0];
   }
