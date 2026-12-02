@@ -5013,6 +5013,10 @@
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head,body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__body {position:relative;z-index:2;background:transparent!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head {margin:0 0 var(--nflx-header-gap);padding:0 var(--nflx-screen-inset);min-height:calc(24 * var(--nflx-catalog-dp))}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head .items-line__title {font-size:calc(16 * var(--nflx-catalog-dp));font-weight:600;line-height:1.5}",
+      "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head .items-line__title.nflx-related-heading {display:flex;align-items:baseline;gap:calc(8 * var(--nflx-catalog-dp));min-width:0;max-width:100%;white-space:nowrap;overflow:hidden}",
+      "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head .nflx-related-owner {flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a6a6a6;font-weight:400}",
+      "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head .nflx-related-separator {flex:none;color:#707070;font-weight:400}",
+      "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__head .nflx-related-label {flex:0 0 auto;color:#fff;font-weight:600;white-space:nowrap}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .items-line__body .scroll__content {padding:calc(4 * var(--nflx-catalog-dp)) var(--nflx-screen-inset) calc(8 * var(--nflx-catalog-dp))}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope .mapping--line > * {margin-right:0}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope .nflx-catalog-hero .full-start-new__right {max-height:100%;overflow:hidden}",
@@ -5238,7 +5242,30 @@
     }else return null;
     return {title:title,meta:parts.join(" · "),text:text,path:path};
   }
+  // Context belongs to the original full activity, never the focused card.
+  function relatedOwnerTitle(event) {
+    var link=event && event.link, movie=null;
+    if(link && link.props && typeof link.props.get==="function")movie=link.props.get("movie");
+    if(!movie && link && link.object)movie=link.object.card;
+    return String(movie && (movie.title || movie.name || movie.original_title || movie.original_name) || "").trim();
+  }
+  function decorateRelatedHeading(root,owner) {
+    if(!root || !owner)return;
+    var heading=root.querySelector(".items-line__head .items-line__title");
+    if(!heading)return;
+    var current=heading.querySelector(".nflx-related-owner");
+    if(current){current.textContent=owner;current.title=owner;return;}
+    var label=heading.textContent.trim();
+    if(!label)return;
+    var name=document.createElement("span"),separator=document.createElement("span"),section=document.createElement("span");
+    name.className="nflx-related-owner";name.textContent=owner;name.title=owner;
+    separator.className="nflx-related-separator";separator.textContent="/";separator.setAttribute("aria-hidden","true");
+    section.className="nflx-related-label";section.textContent=label;
+    heading.classList.add("nflx-related-heading");
+    heading.replaceChildren(name,separator,section);
+  }
   function installRelatedCatalog(root,item,event) {
+    decorateRelatedHeading(root,relatedOwnerTitle(event));
     var source=event.data && event.data.source || event.link && event.link.object && event.link.object.source || "";
     attachCatalogHero(item,{source:source,detail:event.link && event.link.object},"related",true);
   }
@@ -5459,6 +5486,7 @@
     var scroll=event.link && event.link.scroll && event.link.scroll.render(true) || root.find(".scroll--mask").first()[0];
     configureDetailViewport(root[0],scroll);
     var movie = event.data.movie;
+    Array.from(root[0].querySelectorAll(".nflx-related-scope")).forEach(function(row){decorateRelatedHeading(row,String(movie.title || movie.name || movie.original_title || movie.original_name || "").trim());});
     if (!section.find(".nflx-detail-banner").length) {
       var target=section[0], paths=heroArtworkCandidates(movie);
       if(!movie.adult && paths.length && !target.nflxArtworkPending){
