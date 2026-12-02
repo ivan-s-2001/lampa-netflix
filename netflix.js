@@ -5073,7 +5073,7 @@
       if(activity.loader===gate.wrappedLoader)activity.loader=gate.loader;
       if(activity.toggle===gate.wrappedToggle)activity.toggle=gate.toggle;
       gate.slide.classList.remove("nflx-detail-preparing");
-      if(gate.requested)gate.loader.call(activity,false);
+      if(gate.requested || force)gate.loader.call(activity,false);
       if(gate.toggleRequested && gate.slide.classList.contains("activity--active"))gate.toggle.call(activity);
     }
     gate.finish=finish;
@@ -5156,6 +5156,7 @@
     section.find(".nflx-detail-overview").remove();
     dockNativeReactions(section[0]);
     if(event.type === "complite") enrichNativeDetail(event,section,movie);
+    var gate=detailGates.get(event.object.activity);if(gate)gate.root=root[0];
   }
   // Keep the native feed data, pagination, buttons and navigation.
   // Both upstream feed templates use different parents for title and info.
@@ -6441,7 +6442,7 @@
       if(event.component==="full" && activity){
         var slide=activity.render(true),root=slide && slide.querySelector(".nflx-native-root"),gate=detailGates.get(activity);
         if(event.type==="start" && root && root.nflxHeaderRefresh)root.nflxHeaderRefresh();
-        if(event.type==="destroy"){if(gate)gate.finish(true);if(root && root.nflxHeaderCleanup)root.nflxHeaderCleanup();}
+        if(event.type==="destroy"){if(gate)gate.finish(true);var cleanupRoot=root || gate && gate.root;if(cleanupRoot && cleanupRoot.nflxHeaderCleanup)cleanupRoot.nflxHeaderCleanup();}
       }
     });
     Lampa.Listener.follow("state:changed",function(event){if(event && event.reason === "profile"){stopNativeLogo();stopCatalogFullObservation();catalogFullMetadata.clear();}});
