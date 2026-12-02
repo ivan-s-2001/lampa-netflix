@@ -44,7 +44,7 @@ function plain(value) {
 
 const before = load(original);
 const after = load(recovered);
-assert.deepEqual(Object.keys(after).filter(key => !['designTokens', 'heroLayout'].includes(key)).sort(), Object.keys(before).sort());
+assert.deepEqual(Object.keys(after).filter(key => !['designTokens', 'heroLayout', 'mediaRect', 'previewFit'].includes(key)).sort(), Object.keys(before).sort());
 for (const name of Object.keys(before)) {
   assert.equal(typeof after[name], typeof before[name], name);
   if (typeof before[name] !== 'function' && before[name] !== undefined) {
@@ -119,7 +119,31 @@ for (const [w,h,dpr=1] of [[1280,720],[1920,1080],[3840,2160],[390,844],[780,168
     renderer.live=true;
     const live=renderer.composeHero(hero,{width:440,height:200},false);
     assert.ok(live.getContext().calls.some(c=>c[0]==='image'));
-    assert.ok(!live.getContext().calls.some(c=>c[0]==='text'&&String(c[1]).includes('Описание')));
+    assert.equal(live.getContext().calls.some(c=>c[0]==='text'&&String(c[1]).includes('Описание')),geom.narrow);
+  }
+}
+// The same media rectangle drives the poster, video and transparent Canvas region.
+for (const [w,h,dpr] of [[390,844,1],[780,1688,2],[1920,1080,1]]) {
+  const geom=after.geometry(w,h,24,{dpr});
+  for (const detail of [false,true]) {
+    const rect=after.mediaRect(geom,detail);
+    assert.ok(rect.x>=0 && rect.x+rect.w<=w && rect.h<=geom.heroH);
+    if(geom.narrow) {
+      assert.equal(rect.w,w);
+      assert.equal(rect.h,Math.round(w*9/16));
+    }
+    const box={x:rect.x/dpr,y:0,w:rect.w/dpr,h:rect.h/dpr,narrow:geom.narrow};
+    for (const iframe of [false,true]) {
+      const first=after.previewFit(box,1920,1080,0,iframe);
+      const scrolled=after.previewFit(box,1920,1080,40,iframe);
+      assert.equal(scrolled.w,first.w);
+      assert.equal(scrolled.h,first.h);
+      assert.equal(scrolled.y,first.y-40);
+      if(geom.narrow) {
+        assert.equal(first.fit,'contain');
+        assert.ok(Math.abs(first.w/first.h-16/9)<0.02);
+      }
+    }
   }
 }
 assert.equal(after.designTokens.color.background, '#0D0D0D');
