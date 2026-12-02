@@ -120,7 +120,7 @@
           image.alt="";
           var chosen=paths.find(function(entry){return entry.url===url;});
           if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
-          art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image);fit();image.classList.add("nflx-art-ready");
+          art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image,chosen && chosen.poster);fit();image.classList.add("nflx-art-ready");
         },3000);
         if(feedLogosEnabled()){
           var identity=feedLogoIdentity({data:data,source:object.source});

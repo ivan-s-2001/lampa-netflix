@@ -9,7 +9,7 @@
       "body.nflx-unified-shell .activity.nflx-detail-preparing .activity__body {opacity:0!important;pointer-events:none;transition:none!important}",
       "body.nflx-unified-shell,body.nflx-unified-shell #app {background:var(--nflx-color-bg,#000)!important}",
       "body.nflx-unified-shell #app > .background {display:none!important}",
-      "body.nflx-unified-shell .activitys__slides > .activity {background:transparent}",
+      "body.nflx-unified-shell .activitys__slides > .activity {background:transparent!important}",
       "body.nflx-unified-shell .settings__content,body.nflx-unified-shell .modal__content,body.nflx-unified-shell .selectbox__content {background-color:var(--nflx-color-bg,#000)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
     ];
   }

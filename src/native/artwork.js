@@ -69,16 +69,18 @@
       if(finished)return false;
       finished=true;release(true);return true;
     }
-    function next(){
+    function next(retryUrl){
       if(finished)return;
-      if(i>=urls.length){finished=true;done(null);return;}
-      var img=current=document.createElement("img"),src=urls[i++];
+      if(!retryUrl && i>=urls.length){finished=true;done(null);return;}
+      var img=current=document.createElement("img"),src=retryUrl || urls[i++];
+      var anonymous=!retryUrl && /^(https?:)?\/\//i.test(src);
+      if(anonymous)img.crossOrigin="anonymous";
       function complete(ok){
         if(finished || current!==img)return;
         release(!ok);
-        if(ok){finished=true;rememberArtwork(src);done(img,src);}else next();
+        if(ok){finished=true;rememberArtwork(src);done(img,src);}else next(anonymous?src:null);
       }
-      timer=setTimeout(function(){complete(false);},timeout || 2500);
+      timer=setTimeout(function(){complete(false);},anonymous?Math.min(timeout || 2500,1800):timeout || 2500);
       img.onload=function(){complete(img.naturalWidth>0 && img.naturalHeight>0);};
       img.onerror=function(){complete(false);};
       img.src=src;

@@ -49,6 +49,7 @@
         stopCatalogWarm();
         suspendInactiveCatalogRows(document);
         syncActiveAmbient();
+        if(typeof requestAnimationFrame==="function")requestAnimationFrame(syncActiveAmbient);
         if(event.component !== "full"){stopNativeLogo();stopCatalogFullObservation();}
       }
       var activity=event.object && event.object.activity;
@@ -74,8 +75,8 @@
       }
     });
     if(Lampa.Storage.listener && Lampa.Storage.listener.follow)Lampa.Storage.listener.follow("change",refreshAmbientSettings);
-    Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), pingUsage(), Lampa.Listener.follow("app", function (d0) {
-      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cT(), cC());
+    Lampa.Component.add("netflix_detail", CanvasDetail), registerSettings(), registerTemplates(), Lampa.Listener.follow("app", function (d0) {
+      d0.type === "ready" && ($("body").addClass("nflx-unified-shell").toggleClass("nflx-tv-light",lightweightTV(typeof navigator==="undefined"?null:navigator)).append(Lampa.Template.get("nflx_style", {}, true)), cC());
     }), Lampa.Listener.follow("activity", function (d0) {
       if (d0.type === "start") {
         var nativeDetail = d0.component === "full";
@@ -90,7 +91,7 @@
         $("body").toggleClass("nflx--catalog-grid", isCatalogGridScreen(catalogComponent));
         var d1 = nativeDetail || d0.component === "netflix_detail";
         $("body").toggleClass("nflx--canvas-detail",d0.component === "netflix_detail");
-        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d1 && Lampa.Storage.get("netflix_glass", "off") === "on");
+        $("body").toggleClass("nflx--active", d1), $("body").toggleClass("nflx--glass", d0.component === "netflix_detail" && Lampa.Storage.get("netflix_glass", "off") === "on");
       }
     });
     // Migrate old bookmarks without touching unrelated card or search links.

@@ -1,4 +1,4 @@
-  // A near-black, read-only color projection of the artwork currently on screen.
+  // A dark, visible color projection of the actual hero artwork.
   var ambientNeutral=[0,0,0],ambientCache=new Map(),ambientStates=new WeakMap(),ambientJobs=0;
   function ambientStrength(mode,value){
     if(mode!=="artwork")return 0;
@@ -14,12 +14,13 @@
       if(pixels[i+3]<128)continue;
       var hi=Math.max(pixels[i],pixels[i+1],pixels[i+2]),lo=Math.min(pixels[i],pixels[i+1],pixels[i+2]);
       if(hi<12)continue;
-      var weight=.2+(hi-lo)/255;
+      var saturation=(hi-lo)/Math.max(hi,1);
+      var weight=.12+2*saturation*saturation;
       r+=pixels[i]*weight;g+=pixels[i+1]*weight;b+=pixels[i+2]*weight;total+=weight;
     }
     if(!total)return ambientNeutral;
     var rgb=[r/total,g/total,b/total],peak=Math.max.apply(Math,rgb);
-    var factor=Math.min(.23,42/Math.max(peak,1));
+    var factor=Math.min(.60,100/Math.max(peak,1));
     return rgb.map(function(channel){return Math.round(channel*factor);});
   }
   function ambientRGB(palette,strength){
@@ -59,18 +60,21 @@
     if(ambientCache.size>160)ambientCache.delete(ambientCache.keys().next().value);
   }
   function sampleAmbient(scope,state){
-    if(!ambientSettings() || !state.image || !state.url || state.pending || state.palette)return;
+    if(!ambientSettings() || !state.image || !state.url || state.pending || state.palette || (state.retryAfter || 0)>Date.now())return;
     var record=cachedAmbient(state.url);
     function apply(palette){
       if(ambientStates.get(scope)!==state)return;
-      state.pending=false;state.palette=palette || ambientNeutral;publishAmbient(scope,state);
+      state.pending=false;state.palette=palette || null;state.retryAfter=palette?0:Date.now()+60000;publishAmbient(scope,state);
     }
     if(record){apply(record.palette);return;}
     var palette=readArtworkPalette(state.image);
     if(palette){rememberAmbient(state.url,palette);apply(palette);return;}
     // Do not change the original image's CORS mode. At most two short
     // anonymous sampling attempts may be in flight, with a black fallback.
-    if(!isDesignScreenActive(scope) || ambientJobs>=2)return;
+    if(!isDesignScreenActive(scope) || ambientJobs>=2){
+      if(!state.retryTimer){state.retryTimer=setTimeout(function(){state.retryTimer=null;if(ambientStates.get(scope)===state && isDesignScreenActive(scope))sampleAmbient(scope,state);},180);}
+      return;
+    }
     ambientJobs++;state.pending=true;
     var image=document.createElement("img"),finished=false,timer=null;
     function finish(palette){
@@ -84,17 +88,23 @@
     timer=setTimeout(function(){finish(null);},2500);
     image.src=state.url;
   }
-  function setAmbientArtwork(scope,image){
+  function ambientHeroImage(image,isPoster){
+    return image && !isPoster ? image : null;
+  }
+  function setAmbientArtwork(scope,image,isPoster){
     if(!scope)return;
+    image=ambientHeroImage(image,isPoster);
     var url=image && (image.currentSrc || image.src) || "",state=ambientStates.get(scope);
     if(!state || state.url!==url){
-      state={url:url,image:image,palette:null,pending:false};
+      if(state && state.retryTimer)clearTimeout(state.retryTimer);
+      state={url:url,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
       ambientStates.set(scope,state);
     }else state.image=image;
     scope.classList.add("nflx-palette-scope");
     var activity=scope.closest && scope.closest(".activity");
     if(activity)activity.nflxAmbientOwner=scope;
-    publishAmbient(scope,state);sampleAmbient(scope,state);
+    sampleAmbient(scope,state);publishAmbient(scope,state);
+    if(typeof requestAnimationFrame==="function" && !isDesignScreenActive(scope))requestAnimationFrame(function(){if(ambientStates.get(scope)===state && isDesignScreenActive(scope)){sampleAmbient(scope,state);publishAmbient(scope,state);}});
   }
   function syncActiveAmbient(){
     if(!document.body)return;
@@ -108,7 +118,8 @@
     if(state){publishAmbient(owner,state);sampleAmbient(owner,state);}
   }
   function refreshAmbientSettings(event){
-    if(event && event.name && event.name!=="netflix_background_mode" && event.name!=="netflix_background_strength")return;
+    var key=event && (event.name || event.key);
+    if(key && key!=="netflix_background_mode" && key!=="netflix_background_strength")return;
     if(typeof document==="undefined")return;
     Array.from(document.querySelectorAll(".nflx-palette-scope")).forEach(function(scope){
       var state=ambientStates.get(scope);

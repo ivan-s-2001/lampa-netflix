@@ -65,3 +65,15 @@ test('synchronous provider error does not poison status cache',async()=>{
   advance(15001);
   assert.equal(await c.getCatalogStatus({get:(url,params,ok)=>ok({status:'Ended'})},'1'),'Ended');
 });
+
+test('remote hero tries CORS-readable image then preserves display fallback',()=>{
+  const {context:c,images,timers}=fixture();let result;
+  c.loadHeroImage(['https://example.test/hero.jpg'],(img,url)=>result={img,url});
+  assert.equal(images[0].crossOrigin,'anonymous');
+  images[0].onerror();
+  assert.equal(images.length,2);
+  assert.equal(images[1].crossOrigin,undefined);
+  images[1].onload();
+  assert.equal(result.url,'https://example.test/hero.jpg');
+  assert.equal(timers.size,0);
+});

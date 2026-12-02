@@ -42,7 +42,7 @@
             if(dead || !image)return;
             image.alt="";var chosen=paths.find(function(entry){return entry.url===url;});
             if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
-            art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image);image.classList.add("nflx-art-ready");fit();
+            art.appendChild(image);art.hidden=false;setAmbientArtwork(root,image,chosen && chosen.poster);image.classList.add("nflx-art-ready");fit();
           },3000);
           if(feedLogosEnabled()){
             var identity=feedLogoIdentity({data:data,source:object.source});

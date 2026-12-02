@@ -79,7 +79,6 @@
       Lampa.SettingsApi.addComponent({component:"nflx_discovery",name:ru?"Умные подборки":"Smart discovery",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M7 12h10M10 19h4" stroke-width="2" stroke-linecap="round"/></svg>'});
       function setting(key,title,description,values,initial){Lampa.SettingsApi.addParam({component:"nflx_discovery",param:{name:key,type:"select",values:values,default:initial},field:{name:title,description:description}});}
       var offOn={off:ru?"Нет":"Off",on:ru?"Да":"On"};
-      setting("nflx_telemetry",ru?"Диагностика upstream":"Upstream telemetry",ru?"Разрешить унаследованный сетевой пинг с идентификатором устройства.":"Allow inherited network usage pings including device ID.",offOn,"off");
       setting("nflx_discovery_viewed",ru?"Скрывать просмотренное":"Hide watched",ru?"Только явно отмеченные просмотренными произведения в полках каталога.":"Only explicitly completed titles in discovery rows.",offOn,"off");
       setting("nflx_discovery_thrown",ru?"Скрывать брошенное":"Hide dropped",ru?"Закладки и история остаются без изменений.":"Library and history remain unchanged.",offOn,"off");
       setting("nflx_discovery_rating",ru?"Минимальный рейтинг TMDB":"Minimum TMDB rating",ru?"В полках каталога; произведения без оценки сохраняются.":"Discovery rows only; unrated titles remain.",{"0":ru?"Любой":"Any","6":"6+","7":"7+","7.5":"7.5+","8":"8+","9":"9+"},"0");

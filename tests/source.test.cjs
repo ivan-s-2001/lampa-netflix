@@ -142,8 +142,12 @@ test('restored bundle preserves public exports and supported initialization regi
   });
   assert.deepEqual(behaviorRegistrations(restored.calls), behaviorRegistrations(original.calls));
   assert.deepEqual(restored.calls.filter(call => call[0] === 'component'), [['component', 'netflix_detail']]);
-  assert.deepEqual(restored.calls.filter(call => call[0] === 'settings').map(call => call[1].component), ['nflx_appearance']);
+  assert.deepEqual(restored.calls.filter(call => call[0] === 'settings').map(call => call[1].component), ['nflx_discovery', 'nflx_appearance']);
   assert.deepEqual(restored.calls.filter(call => call[0] === 'param').map(call => [call[1].component, call[1].param.name]), [
+    ['nflx_discovery', 'nflx_discovery_viewed'],
+    ['nflx_discovery', 'nflx_discovery_thrown'],
+    ['nflx_discovery', 'nflx_discovery_rating'],
+    ['nflx_discovery', 'nflx_discovery_year'],
     ['nflx_appearance', 'netflix_background_mode'],
     ['nflx_appearance', 'netflix_background_strength']
   ]);

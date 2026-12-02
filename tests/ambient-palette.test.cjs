@@ -16,10 +16,10 @@ test('black mode and intensity zero are exactly black',()=>{
   assert.equal(c.ambientRGB([42,20,10],c.ambientStrength('artwork',100)),'42,20,10');
   assert.equal(c.ambientStrength('artwork',200),1);
 });
-test('sampled hues stay near black, even at full strength',()=>{
+test('sampled hues remain dark, even at full strength',()=>{
   const c=fixture();
   for(const pixels of [[255,0,0,255],[0,255,0,255],[0,0,255,255],[255,255,255,255],[0,0,0,255],[255,0,0,0]]){
-    const color=c.darkArtworkPalette(pixels);assert.ok(color.every(x=>x>=0&&x<=42));
+    const color=c.darkArtworkPalette(pixels);assert.ok(color.every(x=>x>=0&&x<=100));
   }
   const red=c.darkArtworkPalette([220,70,30,255,255,255,255,255]);
   assert.ok(red[0]>red[1]&&red[1]>red[2]);
@@ -31,4 +31,11 @@ test('palette cache bounded and failures cached without retained image',()=>{
   assert.equal(c.ambientCache.size,160);
   c.rememberAmbient('cors',null);
   assert.equal(c.cachedAmbient('cors').palette,null);
+});
+
+test('hero colors are distinguishable at default intensity',()=>{
+  const c=fixture();
+  assert.equal(c.ambientRGB(c.darkArtworkPalette([255,0,0,255]),c.ambientSettings()),'50,0,0');
+  assert.equal(c.ambientRGB(c.darkArtworkPalette([0,0,255,255]),c.ambientSettings()),'0,0,50');
+  assert.equal(c.ambientHeroImage({src:'poster'},true),null);
 });

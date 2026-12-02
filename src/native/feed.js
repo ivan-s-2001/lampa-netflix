@@ -131,8 +131,8 @@
         return buttons && remembered && buttons.contains(remembered)?remembered:firstNativeFocus(root,buttons);
       }
       function tintSlide(item){
-        var image=item && item.querySelector(".nflx-feed-art img");
-        if(item)setAmbientArtwork(item,image && image.complete && image.naturalWidth>0?image:null);
+        var art=item && item.querySelector(".nflx-feed-art"),image=art && art.querySelector("img");
+        if(item)setAmbientArtwork(item,image && image.complete && image.naturalWidth>0?image:null,art && art.classList.contains("nflx-feed-art--poster"));
       }
       function focusSlide(item) {
         var target=slideTarget(item),port=viewport();

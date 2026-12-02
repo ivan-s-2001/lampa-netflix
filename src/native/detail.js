@@ -793,7 +793,7 @@
           target.nflxArtworkPending=false;
           if(!image || !target.isConnected || root[0].classList.contains("nflx-fixed-art-ready") || target.querySelector(".nflx-detail-banner")){artReady();return;}
           var chosen=paths.find(function(entry){return entry.url===url;});
-          setAmbientArtwork(root[0],image);
+          setAmbientArtwork(root[0],image,chosen && chosen.poster);
           if(!mountFixedDetailArt(root[0],scroll,target,image,chosen && chosen.poster)){
             image.className="nflx-detail-banner";image.alt="";
             if(chosen && chosen.poster)image.classList.add("nflx-detail-banner--poster");

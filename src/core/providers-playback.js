@@ -83,26 +83,11 @@
     return (cZ ? "d=" + encodeURIComponent(cZ) + "&" : "") + "p=netflix&v=" + encodeURIComponent("e4ef5b2");
   }
   var aU = ["simpsonsua", "streamed", "classics"];
+  // Keep the compatibility exports without upstream device tracking.
   function withUsage(cZ, d0) {
-    if (String(Lampa.Storage.get("nflx_telemetry","off"))!=="on" || aU.indexOf(d0) < 0 || !registeredTab(d0)) return cZ;
-    var d1 = cZ.indexOf("#"),
-      d2 = d1 < 0 ? "" : cZ.slice(d1),
-      d3 = d1 < 0 ? cZ : cZ.slice(0, d1);
-    return d3 + (d3.indexOf("?") < 0 ? "?" : "&") + usageQuery() + d2;
+    return cZ;
   }
-  function pingUsage() {
-    var cZ = function () {
-      try {
-        if(String(Lampa.Storage.get("nflx_telemetry","off"))!=="on")return;
-        var d0 = new XMLHttpRequest();
-        d0.open("GET", aH + "?" + usageQuery(), true), d0.send();
-      } catch (d1) {}
-    };
-    cZ();
-    try {
-      setInterval(cZ, 300000);
-    } catch (d0) {}
-  }
+  function pingUsage() {}
   function titleUrl(cZ, d0) {
     var d1 = sourceIdOf(cZ);
     return withUsage(providerBaseUrl(providerOf(cZ)) + "/title/" + (cZ.media_type === "tv" ? "tv" : "movie") + "/" + cZ.tmdb_id + (d0 || "") + "?" + countryLanguageQuery() + (d1 ? "&sid=" + encodeURIComponent(d1) : ""), providerOf(cZ));
