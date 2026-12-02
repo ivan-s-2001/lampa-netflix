@@ -4767,6 +4767,15 @@
       ".nflx-feed.nflx-feed--portrait .nflx-feed-title-logo {max-height:clamp(38px,12vw,60px)}",
       ".nflx-feed.nflx-feed--mobile:not(.nflx-feed--portrait) .nflx-feed-title-logo {max-height:clamp(34px,14vh,68px)}",
       ".nflx-feed.nflx-feed--compact .nflx-feed-title-logo {max-height:1.75em}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__buttons {align-self:stretch}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta--poster > .feed-item__buttons {justify-self:stretch}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__buttons .simple-button {flex:1}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__buttons .simple-button.focus {outline-offset:1px}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__title.nflx-feed-title--logo {width:100%;max-width:100%}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-title-logo {max-width:100%;max-height:clamp(38px,12vw,60px)}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta {flex:0 1 auto}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__descr {color:#eee}",
+      ".nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__info,.nflx-feed.nflx-feed--portrait .nflx-feed-meta .feed-item__tags {color:#ccc}",
       "@media (prefers-reduced-motion:reduce) {",
       "  body.nflx--active .wrap__left, body.nflx--active .wrap__content, .nflx-btn { transition:none; }",
       "}"
@@ -4861,6 +4870,12 @@
     if (feedLogoCache.size > 200) feedLogoCache.delete(feedLogoCache.keys().next().value);
     return promise;
   }
+  // A narrow browser window must use the same layout as a phone, even
+  // when Lampa has selected its TV/transform scrolling backend.
+  function feedLayout(width, height, actualTV, handheld) {
+    var mobile = !actualTV && (handheld || width <= 760 || width <= 1000 && height >= width);
+    return {mobile:mobile,portrait:mobile && height >= width};
+  }
   function installFeedHeroes() {
     if (!Lampa.Component.get) return;
     var NativeFeed = Lampa.Component.get("feed");
@@ -4948,9 +4963,10 @@
       var nativeMobile = !!Lampa.Platform.screen("mobile");
       var actualTV = typeof Lampa.Platform.tv === "function" && Lampa.Platform.tv();
       var phoneUA = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-      var mobile = !actualTV && (nativeMobile || phoneUA && navigator.maxTouchPoints > 0);
-      var portrait = mobile && window.innerHeight >= window.innerWidth;
-      var lastHeight = 0, scrollPort = null, resizeFrame = 0;
+      var handheld = nativeMobile || phoneUA && navigator.maxTouchPoints > 0;
+      var initialLayout = feedLayout(window.innerWidth,window.innerHeight,actualTV,handheld);
+      var mobile = initialLayout.mobile, portrait = initialLayout.portrait;
+      var lastHeight = 0, lastWidth = 0, scrollPort = null, resizeFrame = 0;
       function nearestSlide() {
         var port = viewport(), nearest = null, distance = Infinity;
         if (!port) return null;
@@ -4978,12 +4994,14 @@
       function measure() {
         var port = viewport();
         if (port && port.clientHeight > 0) {
-          var root = rootNode(), height = port.clientHeight;
-          var nextPortrait = mobile && window.innerHeight >= window.innerWidth;
-          var changed = lastHeight > 0 && (lastHeight !== height || portrait !== nextPortrait);
-          var keep = mobile && changed ? current || nearestSlide() : null;
-          portrait = nextPortrait;
+          var root = rootNode(), height = port.clientHeight, width = port.clientWidth || window.innerWidth;
+          var next = feedLayout(width,height,actualTV,handheld);
+          var changed = lastHeight > 0 && (lastHeight !== height || lastWidth !== width || mobile !== next.mobile || portrait !== next.portrait);
+          var keep = changed ? nearestSlide() || current : null;
+          mobile = next.mobile;
+          portrait = next.portrait;
           lastHeight = height;
+          lastWidth = width;
           root.classList.toggle("nflx-feed--mobile", mobile);
           root.classList.toggle("nflx-feed--portrait", portrait);
           root.classList.toggle("nflx-feed--transform", mobile && !nativeMobile);
@@ -4991,6 +5009,7 @@
           root.classList.toggle("nflx-feed--compact", height < 460);
           root.classList.toggle("nflx-feed--tiny", height < 300);
           refreshArrows();
+          configureFeedScroll(port);
           if (keep && port.Scroll) {
             if (resizeFrame) cancelAnimationFrame(resizeFrame);
             resizeFrame = requestAnimationFrame(function () {
@@ -5034,6 +5053,19 @@
           item.querySelector(".nflx-feed-down").hidden = mobile || i === items.length - 1;
         });
       }
+      function configureFeedScroll(port) {
+        if (!port || !port.Scroll) return;
+        // A desktop in portrait layout still needs wheel and keyboard input.
+        port.Scroll.onWheel = function (amount) {
+          if (!nativeMobile) step(amount > 0 ? 1 : -1);
+        };
+        if (mobile && !nativeMobile) port.Scroll.onAnimateEnd = settleTransformSwipe;
+        if (nativeMobile && scrollPort !== port) {
+          if (scrollPort) scrollPort.removeEventListener("scroll", trackMobileScroll);
+          scrollPort = port;
+          port.addEventListener("scroll", trackMobileScroll, {passive:true});
+        }
+      }
       function mountHeader() {
         var root = rootNode(), port = viewport(), head = root.querySelector(".feed-head");
         if (head && head.parentNode !== root && slides().length) {
@@ -5062,15 +5094,7 @@
         }
         measure();
         observeFeedLogos(port);
-        if (port && port.Scroll) {
-          port.Scroll.onWheel = mobile ? function () {} : function (amount) { step(amount > 0 ? 1 : -1); };
-          if (mobile && !nativeMobile) port.Scroll.onAnimateEnd = settleTransformSwipe;
-        }
-        if (port && mobile && nativeMobile && scrollPort !== port) {
-          if (scrollPort) scrollPort.removeEventListener("scroll", trackMobileScroll);
-          scrollPort = port;
-          port.addEventListener("scroll", trackMobileScroll, {passive:true});
-        }
+        configureFeedScroll(port);
         if (port && !observer && typeof ResizeObserver === "function") {
           observer = new ResizeObserver(measure);
           observer.observe(port);
@@ -5142,7 +5166,7 @@
       this.start = function () {
         var result = originalStart.apply(this, arguments);
         var active = Lampa.Controller.enabled && Lampa.Controller.enabled();
-        if (!mobile && active && active.name === "content" && active.controller) {
+        if (!nativeMobile && active && active.name === "content" && active.controller) {
           active.controller.up = function () { if (!step(-1, current)) Lampa.Controller.toggle("head"); };
           active.controller.down = function () { step(1, current); };
         }
