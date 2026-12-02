@@ -27,11 +27,111 @@ function load(file, ready = true) {
 }
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('episode thumbnail badges preserve season zero and episode identity', () => {
+  const ast = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'netflix.js'), 'utf8'));
+  let code;
+  require('@babel/traverse').default(ast, { FunctionDeclaration(p) { if (p.node.id.name === 'episodeBadge') code = require('@babel/generator').default(p.node).code; } });
+  const context = vm.createContext({});
+  vm.runInContext(code, context);
+  assert.equal(context.episodeBadge({season_number: 1, episode_number: 2}, true), 'С1 Э2');
+  assert.equal(context.episodeBadge({season_number: 0, episode_number: 3}, false), 'S0 E3');
+  assert.equal(context.episodeBadge({episode_number: 7}, true), 'Э7');
+  assert.equal(context.episodeBadge({}, true), '');
+});
+
+test('grouped detail screens retain native rows and share only their vertical destination', () => {
+  const ast = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'netflix.js'), 'utf8'));
+  const functions = [];
+  require('@babel/traverse').default(ast, {
+    FunctionDeclaration(p) {
+      if (['groupNativeDetailRows', 'nativeDetailItemNode'].includes(p.node.id.name)) functions.push(require('@babel/generator').default(p.node).code);
+    }
+  });
+  function element(className = '') {
+    return {
+      nodeType: 1, className, children: [], parentNode: null,
+      classList: {
+        contains(name) { return this.owner.className.split(' ').includes(name); },
+        add(name) { this.owner.className += ' ' + name; }
+      },
+      style: { setProperty() {} }, querySelector() { return null; },
+      closest(selector) { for (let e = this; e; e = e.parentNode) if (e.classList.contains(selector.slice(1))) return e; return null; },
+      appendChild(child) { if (child.parentNode) child.parentNode.children.splice(child.parentNode.children.indexOf(child), 1); child.parentNode = this; this.children.push(child); },
+      insertBefore(child, reference) { child.parentNode = this; this.children.splice(this.children.indexOf(reference), 0, child); }
+    };
+  }
+  function make(className) { const el = element(className); el.classList.owner = el; return el; }
+  const body = make();
+  const items = ['metadata_chart', 'metadata_tags', 'persons', 'persons', 'cards'].map(kind => {
+    const node = make('nflx-detail-page--' + kind), hooks = [];
+    body.appendChild(node);
+    return { render: () => node, use: hook => hooks.push(hook), hooks };
+  });
+  const destinations = [];
+  const link = { items, scroll: { update: node => destinations.push(node) } };
+  const context = vm.createContext({ document: { createElement: () => make() }, Lampa: { Storage: { get: () => 'ru' } } });
+  vm.runInContext(functions.join('\n'), context);
+  context.groupNativeDetailRows(link);
+  context.groupNativeDetailRows(link);
+  assert.equal(body.children.length, 3);
+  assert.equal(body.children[0].children.length, 2);
+  assert.equal(body.children[1].children.length, 2);
+  assert.equal(items[4].render().parentNode, body);
+  items.slice(0, 4).forEach(item => { assert.equal(item.hooks.length, 1); item.hooks[0].onToggle(); });
+  assert.equal(destinations[0], destinations[1]);
+  assert.equal(destinations[2], destinations[3]);
+  assert.notEqual(destinations[0], destinations[2]);
+});
+
+test('catalog metadata excludes full-page shading but retains passive badges', () => {
+  const ast = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'netflix.js'), 'utf8'));
+  const names = new Set(['catalogActionSelector', 'catalogDecorationSelector', 'cloneCatalogMetadata']);
+  const pieces = [];
+  require('@babel/traverse').default(ast, {
+    VariableDeclarator(p) { if (names.has(p.node.id.name)) pieces.push('var ' + require('@babel/generator').default(p.node).code + ';'); },
+    FunctionDeclaration(p) { if (p.node.id.name === 'cloneCatalogMetadata') pieces.push(require('@babel/generator').default(p.node).code); }
+  });
+  const context = vm.createContext({});
+  vm.runInContext(pieces.join('\n'), context);
+  function node(className, children = []) {
+    return {
+      nodeType: 1, tagName: 'SPAN', attributes: [], classList: { remove() {} }, children,
+      matches(selector) { return selector.split(',').includes('.' + className); },
+      cloneNode() {
+        const copy = node(className);
+        copy.children = this.children.map(child => {
+          const nested = child.cloneNode();
+          nested.remove = () => { copy.children.splice(copy.children.indexOf(nested), 1); };
+          return nested;
+        });
+        return copy;
+      },
+      querySelectorAll(selector) { return selector === '*' ? this.children : this.children.filter(child => child.matches(selector)); }
+    };
+  }
+  for (const decoration of ['nflx-hero-gradient', 'nflx-detail-fixed-art', 'nflx-detail-banner']) {
+    assert.equal(context.cloneCatalogMetadata(node(decoration)), null);
+  }
+  assert.ok(context.cloneCatalogMetadata(node('custom-rating-badge')));
+  assert.equal(context.cloneCatalogMetadata(node('plugin-wrapper', [node('nflx-hero-gradient'), node('custom-rating-badge')])).children.length, 1);
+});
+
+test('DOM insertion respects Lampa single-child append override', () => {
+  const ast = require('@babel/parser').parse(fs.readFileSync(path.join(root, 'netflix.js'), 'utf8'));
+  const invalid = [];
+  require('@babel/traverse').default(ast, {
+    CallExpression({ node }) {
+      if (node.callee.type === 'MemberExpression' && node.callee.property.name === 'append' && node.arguments.length > 1) invalid.push(node.loc.start.line);
+    }
+  });
+  assert.deepEqual(invalid, [], 'Lampa replaces Element.append with a single-child API; extra arguments disappear');
+});
+
 test('restored bundle preserves public exports and supported initialization registrations', () => {
   const original = load('upstream/netflix.obfuscated.js', false);
   const restored = load('netflix.js', false);
   assert.deepEqual(Object.keys(restored.api), Object.keys(original.api));
-  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && ['full', 'activity'].includes(call[1])) && !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1])) && !(call[0] === 'param' && call[1].param.name === 'netflix_home'))).map(call => {
+  const behaviorRegistrations = calls => plain(calls.filter(call => !(call[0] === 'template' && call[1] === 'nflx_style') && !(call[0] === 'listener' && ['full', 'activity', 'state:changed'].includes(call[1])) && !(call[0] === 'component' && ['netflix', 'netflix_genre'].includes(call[1])) && !(call[0] === 'param' && call[1].param.name === 'netflix_home'))).map(call => {
     if (call[0] === 'settings') delete call[1].icon;
     if (call[0] === 'language') { delete call[1].nflx_home; delete call[1].nflx_home_d; }
     if (call[0] === 'param' && call[1].param.name === 'netflix_card_radius') delete call[1].param.default;
@@ -40,8 +140,9 @@ test('restored bundle preserves public exports and supported initialization regi
   assert.deepEqual(behaviorRegistrations(restored.calls), behaviorRegistrations(original.calls));
   assert.deepEqual(restored.calls.filter(call => call[0] === 'component'), [['component', 'netflix_detail']]);
   assert.ok(!restored.calls.some(call => call[0] === 'param' && call[1].param.name === 'netflix_home'));
-  assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'activity').length, 1);
+  assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'activity').length, 2);
   assert.ok(restored.calls.some(call => call[0] === 'listener' && call[1] === 'full'));
+  assert.equal(restored.calls.filter(call => call[0] === 'listener' && call[1] === 'state:changed').length, 1);
 });
 
 test('ordinary catalogue cards open the real full component for addon compatibility', () => {
