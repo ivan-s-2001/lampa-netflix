@@ -5067,6 +5067,16 @@
       ".nflx-season-screen .mapping--list {padding-top:calc(8 * var(--nflx-catalog-dp))}",
       "@media(max-width:760px){body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new {padding-top:12px}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__body {width:100%}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-hero__overview {-webkit-line-clamp:2}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .season-info {gap:5px;margin-bottom:8px}}",
       "@media(max-height:500px) and (orientation:landscape){body.nflx-unified-shell .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .nflx-catalog-hero__overview {-webkit-line-clamp:1}body.nflx-unified-shell .nflx-season-screen .nflx-season-scene .full-start-new__title img {max-height:42px!important}}",
+      "body.nflx--seasons .wrap__left,body.nflx--seasons .wrap__left * {visibility:hidden!important}",
+      "body.nflx--seasons .wrap__content {margin-left:0!important;left:0!important;width:100%!important;min-width:0!important}",
+      "body.nflx--seasons .activity--active .activity__body {width:100%!important}",
+      "body.nflx--seasons .nflx-season-screen {width:100%!important;min-width:0!important}",
+      "body.nflx--seasons .nflx-season-screen .nflx-season-scene {position:relative;z-index:3;isolation:isolate;margin:0!important;flex:none}",
+      "body.nflx--seasons .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {display:flex!important;min-height:clamp(150px,29vh,380px)}",
+      "body.nflx--seasons .nflx-season-screen .nflx-season-scene .full-start-new {display:flex!important;align-items:flex-end!important}",
+      "body.nflx--seasons .nflx-season-screen .nflx-season-scene .full-start-new__right {display:flex!important;visibility:visible!important}",
+      "@supports selector(body:has(.activity--active .season-info)){body:has(.activity--active .season-info) .wrap__left {display:none!important;width:0!important;margin:0!important;visibility:hidden!important}body:has(.activity--active .season-info) .wrap__content {width:100%!important;transform:none!important;margin-left:0!important}body:has(.activity--active .season-info) .head__menu-icon {display:none!important}body:has(.activity--active .season-info) .head .nflx-headnav {display:flex}}",
+      "@media(max-width:760px){body.nflx--seasons .nflx-season-screen .nflx-season-scene > .nflx-catalog-hero {min-height:0}}",
       "/* NFLX_SHARED_CATALOG_SCOPE */",
       "body.nflx--detail .nflx-native-root .nflx-related-scope.nflx-detail-page {min-height:var(--nflx-page-height);padding-top:calc(var(--nflx-detail-top-inset,4em) + 10 * var(--nflx-catalog-dp));overflow:hidden;background:#000!important}",
       "body.nflx--detail .nflx-native-root .nflx-related-scope > .nflx-catalog-hero {flex:none;pointer-events:none;z-index:1}",
@@ -7465,9 +7475,14 @@
     return {title:card.name || card.title || card.original_name || card.original_title || "",meta:meta.join(" · "),overview:card.overview || "",backdrop:card.backdrop_path || "",ru:ru};
   }
   function decorateNativeSeasonScreen(comp, object) {
-    var root=comp.render(true),scene=null,dead=false,seasonControl=null,resizeObserver=null,originalUpdate=null;
-    if(!root || !root.classList || typeof comp.use!=="function")return comp;
+    var root=comp.render(true),scene=null,dead=false,seasonControl=null,resizeObserver=null,originalUpdate=null,domObserver=null,frame=null;
+    if(!root || !root.classList || typeof comp.use!=="function" || root.nflxSeasonInstalled)return comp;
+    root.nflxSeasonInstalled=true;
     root.classList.add("nflx-season-screen");
+    function scheduleBuild(){
+      if(dead || frame!==null)return;
+      frame=requestAnimationFrame(function(){frame=null;if(!dead)build();});
+    }
     function fit(){
       if(scene && root.isConnected && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(root);
     }
@@ -7488,8 +7503,18 @@
         }
         if(scene || !model.title)return;
         var data=Object.assign({},card,{name:card.name || model.title});
-        var built=buildCatalogHeroTemplate(data,object.source);
-        if(!built)return;
+        var built=null;
+        try{built=buildCatalogHeroTemplate(data,object.source);}catch(error){console.warn("Netflix season template fallback",error);}
+        if(!built){
+          var tpl=document.createElement("div"),body=document.createElement("div"),right=document.createElement("div"),overview=document.createElement("div");
+          tpl.className="full-start-new";body.className="full-start-new__body";right.className="full-start-new__right";
+          [["full-start-new__title",model.title],["nflx-catalog-primary",model.meta]].forEach(function(entry){
+            if(!entry[1])return;
+            var node=document.createElement("div");node.className=entry[0];node.textContent=entry[1];right.appendChild(node);
+          });
+          overview.className="nflx-catalog-hero__overview";overview.textContent=model.overview;right.appendChild(overview);
+          body.appendChild(right);tpl.appendChild(body);built={tpl:tpl,overview:overview};
+        }
         var next=document.createElement("div");next.className="nflx-season-scene nflx-catalog-scene";
         var hero=document.createElement("section");hero.className="nflx-catalog-hero";
         var art=document.createElement("div");art.className="nflx-catalog-hero__art";art.setAttribute("aria-hidden","true");art.hidden=true;
@@ -7498,22 +7523,25 @@
         // Keep the real season selector and its native hover:enter handler.
         // Place it outside the translated Scroll body, alongside the shared hero.
         var port=comp.scroll && comp.scroll.render(true);
-        if(!port || port.parentNode!==root)return;
-        root.insertBefore(next,port);scene=next;seasonControl=season;
+        if(!port)port=season.closest(".scroll");
+        if(!port || !port.parentNode)return;
+        // The scroll may be wrapped by the installed Lampa build. Pin to its
+        // actual parent instead of assuming it is a direct child of render().
+        port.parentNode.insertBefore(next,port);scene=next;seasonControl=season;
         next.appendChild(season);
         // Page virtualization must never detach the pinned selector.
         Object.keys(comp.pages || {}).forEach(function(key){
           var page=comp.pages[key];
-          page.items=page.items.filter(function(item){return nativeDetailItemNode(item)!==season;});
+          if(page && Array.isArray(page.items))page.items=page.items.filter(function(item){return nativeDetailItemNode(item)!==season;});
         });
-        if(typeof comp.scroll.update==="function"){
+        if(comp.scroll && typeof comp.scroll.update==="function"){
           originalUpdate=comp.scroll.update;
           comp.scroll.update=function(target,center){
             if(target===season || target && target[0]===season)return;
             return originalUpdate.call(comp.scroll,target,center);
           };
         }
-        comp.scroll.minus(next);
+        if(comp.scroll && typeof comp.scroll.minus==="function")comp.scroll.minus(next);
         if(typeof ResizeObserver==="function"){resizeObserver=new ResizeObserver(fit);resizeObserver.observe(next);}
         fit();
         var paths=heroArtworkCandidates(data);
@@ -7540,8 +7568,9 @@
         }
       }catch(error){console.warn("Netflix native season styling",error);}
     }
+    if(typeof MutationObserver==="function"){domObserver=new MutationObserver(scheduleBuild);domObserver.observe(root,{childList:true,subtree:true});}
     comp.use({
-      onBuild:build,onStart:function(){build();fit();},onResize:fit,
+      onCreate:scheduleBuild,onBuild:build,onStart:function(){build();fit();},onResize:fit,
       onController:function(controller){
         if(!scene)return;
         var toggle=controller.toggle,up=controller.up;
@@ -7567,11 +7596,12 @@
         };
       },
       onDestroy:function(){
-        dead=true;if(resizeObserver)resizeObserver.disconnect();
+        dead=true;if(resizeObserver)resizeObserver.disconnect();if(domObserver)domObserver.disconnect();if(frame!==null)cancelAnimationFrame(frame);
         if(originalUpdate && comp.scroll)comp.scroll.update=originalUpdate;
         if(scene)scene.remove();scene=null;seasonControl=null;
       }
     });
+    scheduleBuild();
     return comp;
   }
   function installNativeSeasonScreen() {
@@ -7584,6 +7614,16 @@
   }
   function initializePlugin() {
     installNativeSeasonScreen();
+    // Hook the actual activity as well: another plugin can replace the
+    // registered component after our initial installation.
+    Lampa.Listener.follow("activity",function(event){
+      var object=event.object || {},activity=object.activity,comp=activity && activity.component;
+      if(event.component!=="episodes" && object.component!=="episodes")return;
+      if(event.type==="init" || event.type==="create" || event.type==="start"){
+        document.body.classList.add("nflx--seasons");
+        if(comp && typeof comp.render==="function")decorateNativeSeasonScreen(comp,object);
+      }
+    });
     installFeedHeroes();
     installCatalogHeroes();
     Lampa.Listener.follow("full",function(event){
@@ -7636,8 +7676,8 @@
         var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#000000");
         $("body").toggleClass("nflx--detail", nativeDetail);
         var wasSeason=document.body.classList.contains("nflx--seasons");
-        $("body").toggleClass("nflx--seasons", d0.component==="episodes");
-        if(wasSeason || d0.component==="episodes"){if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update();}
+        $("body").toggleClass("nflx--seasons", d0.component==="episodes" || d0.object && d0.object.component==="episodes");
+        if(wasSeason || document.body.classList.contains("nflx--seasons")){if(Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update();}
         $("body").toggleClass("nflx--feed", d0.component === "feed");
         $("body").toggleClass("nflx--catalog", d0.component === "main" || d0.component === "category" || d0.component === "category_full");
         $("body").toggleClass("nflx--catalog-grid", d0.component === "category_full");
