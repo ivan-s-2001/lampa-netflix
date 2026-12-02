@@ -44,7 +44,7 @@ function plain(value) {
 
 const before = load(original);
 const after = load(recovered);
-assert.deepEqual(Object.keys(after).filter(key => !['designTokens', 'heroLayout', 'mediaRect', 'previewFit'].includes(key)).sort(), Object.keys(before).sort());
+assert.deepEqual(Object.keys(after).filter(key => !['designTokens', 'heroLayout', 'mediaRect', 'previewFit', 'mobileLayout', 'mobileButtons'].includes(key)).sort(), Object.keys(before).sort());
 for (const name of Object.keys(before)) {
   assert.equal(typeof after[name], typeof before[name], name);
   if (typeof before[name] !== 'function' && before[name] !== undefined) {
@@ -62,7 +62,7 @@ for (const args of [
   if (a.narrow) {
     assert.ok(b.nuvioUnit>0);
     assert.ok(b.topW>0 && b.topH>b.topW);
-    assert.ok(b.heroH<=b.h);
+    assert.ok(b.heroH>0 && b.heroH<b.h*2);
     assert.ok(b.btnH>=32*(args[3].dpr||1)*0.75);
     assert.ok(after.heroLayout(b,false,false).width>=b.w*0.8);
   } else {
@@ -99,9 +99,9 @@ for (const [w,h,dpr=1] of [[1280,720],[1920,1080],[3840,2160],[390,844],[780,168
       buttons:[{id:'play',text:'Смотреть'},{id:'info',text:'Подробнее'}],
       nuvioDetail:detail
     };
-    const scene = {hero,rows:detail?[]:[{style:'providers'}]};
+    const scene = {hero,rows:detail?[]:[{style:'providers',cardH:geom.stripH,cards:[]}]};
     const renderer = new after.Renderer(fakeCanvas(),geom,{});
-    renderer.sceneData=scene;
+    renderer.setScene(scene);
     const layout = after.heroLayout(geom,detail,!detail);
     assert.ok(layout.top < layout.buttonY);
     assert.ok(layout.buttonY + geom.btnH <= geom.heroH);
@@ -116,6 +116,24 @@ for (const [w,h,dpr=1] of [[1280,720],[1920,1080],[3840,2160],[390,844],[780,168
     assert.equal(faces.length,2);
     const hit=renderer.hitTest(faces[0].x+faces[0].w/2,layout.buttonY+geom.btnH/2);
     assert.equal(hit.button,0);
+    if(geom.narrow){
+      const media=after.mediaRect(geom,detail);
+      assert.ok(media.y>=geom.headH);
+      assert.ok(layout.titleY>=media.y+media.h);
+      assert.ok(layout.metaY>=layout.titleY+layout.titleH);
+      assert.ok(layout.buttonY>layout.descriptionY);
+      assert.equal(geom.heroH,layout.bottom);
+      const hit2=renderer.hitTest(faces[1].x+faces[1].w/2,layout.buttonY+faces[1].y+geom.btnH/2);
+      assert.equal(hit2.button,1);
+      for(const count of [1,2,4,7,9]){
+        const positions=after.mobileButtons(geom,count);
+        assert.equal(positions.length,count);
+        for(const p of positions){assert.ok(p.w>geom.btnH);assert.ok(p.x+p.w<=geom.w-geom.pad+1);}
+        for(let i=0;i<positions.length;i++)for(let j=i+1;j<positions.length;j++){
+          const a=positions[i],b=positions[j];assert.ok(a.y!==b.y||a.x+a.w<=b.x||b.x+b.w<=a.x);
+        }
+      }
+    }
     renderer.live=true;
     const live=renderer.composeHero(hero,{width:440,height:200},false);
     assert.ok(live.getContext().calls.some(c=>c[0]==='image'));
