@@ -434,7 +434,7 @@
           serial++;stopArtwork();retryArtwork=false;selected=card;pending=card;
           if(initialGate){initialGate.version=serial;initialGate.assets=0;initialGate.baseReady=true;}
           stopLabels();stopMetadataFit();
-          art.replaceChildren();art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
+          art.replaceChildren();art.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);
           var tpl=document.createElement("div"),body=document.createElement("div"),right=document.createElement("div");
           tpl.className="full-start-new";body.className="full-start-new__body";right.className="full-start-new__right";
           var heading=document.createElement("div");heading.className="full-start-new__title";heading.textContent=model.title;
@@ -480,7 +480,7 @@
                   var chosen=paths.find(function(entry){return entry.url===url;});
                   image.alt="";if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
                   art.replaceChildren(image);art.hidden=false;
-                  if(!embedded)setAmbientArtwork(comp.render(true),image,chosen && chosen.poster);
+                  setAmbientArtwork(comp.render(true),image,chosen && chosen.poster,embedded);
                   image.getBoundingClientRect();image.classList.add("nflx-art-ready");
                 }
                 ready();
@@ -491,7 +491,7 @@
         }
         function clearPreview(){
           serial++;stopArtwork();retryArtwork=false;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
-          stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
+          stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);
           if(initialGate){initialGate.baseReady=true;initialGate.assets=0;maybeFinishInitial();}
           if(!embedded && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(comp.render(true));
         }
@@ -521,7 +521,7 @@
           hero.classList.remove("nflx-collection-preview","nflx-more-preview");
           if(oldOwner && newOwner && oldOwner!==newOwner){
             clearTimeout(artworkTimer);art.replaceChildren();art.hidden=true;
-            if(!embedded)setAmbientArtwork(comp.render(true),null);
+            setAmbientArtwork(comp.render(true),null,false,embedded);
           }
           selected = card;
           var version = ++serial, title = String(data.title || data.name);
@@ -538,13 +538,13 @@
             cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
               if (dead || paused || serial !== version) {backdropReady();return;}
               if(!image){
-                clearTimeout(artworkTimer);art.textContent="";art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);backdropReady();return;
+                clearTimeout(artworkTimer);art.textContent="";art.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);backdropReady();return;
               }
               image.alt="";
               var chosen=paths.find(function(entry){return entry.url===url;});
               if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
               trimCatalogArtwork(art,1);
-              art.appendChild(image);art.hidden=false;if(!embedded)setAmbientArtwork(comp.render(true),image,chosen && chosen.poster);
+              art.appendChild(image);art.hidden=false;setAmbientArtwork(comp.render(true),image,chosen && chosen.poster,embedded);
               image.getBoundingClientRect();
               image.classList.add("nflx-art-ready");
               clearTimeout(artworkTimer);
@@ -557,7 +557,7 @@
               warmNeighbor(card,version);
             },3000);
           } else {
-            clearTimeout(artworkTimer);art.textContent="";art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
+            clearTimeout(artworkTimer);art.textContent="";art.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);
           }
           // A plugin can supply display-only metadata asynchronously for this preview.
           function addMetadata(value) {
@@ -675,8 +675,8 @@
           }
           bound.add(card);
           card.use({
-            onFocus:function () { schedule(card,450); },
-            onTouch:function () { schedule(card,450); },
+            onFocus:function () { schedule(card,180); },
+            onTouch:function () { schedule(card,180); },
             onEnter:function () { stopCatalogWarm(hero);clearTimeout(timer); pending = card; },
             onCreate:function () {
               if (!pending && !selected) schedule(card,0);
@@ -701,6 +701,7 @@
             stopArtwork();stopLabels();stopMetadataFit();
             // Keep the native row, focus and reserved hero geometry.
             art.replaceChildren();art.hidden=true;
+            setAmbientArtwork(root,null,false,true);
             retryArtwork=!!selected;
           }
           function resume(force){

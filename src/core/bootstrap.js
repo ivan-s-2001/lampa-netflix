@@ -80,7 +80,8 @@
     }), Lampa.Listener.follow("activity", function (d0) {
       if (d0.type === "start") {
         var nativeDetail = d0.component === "full";
-        var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#000000");
+        // The active ambient owner publishes the actual theme color.
+        if(typeof requestAnimationFrame==="function")requestAnimationFrame(syncActiveAmbient);
         $("body").toggleClass("nflx--detail", nativeDetail);
         var wasSeason=document.body.classList.contains("nflx--seasons");
         $("body").toggleClass("nflx--seasons", d0.component==="episodes" || d0.object && d0.object.component==="episodes");

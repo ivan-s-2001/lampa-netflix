@@ -67,8 +67,10 @@
   function publishAmbient(scope,state){
     writeAmbient(scope,state.palette || ambientNeutral);
     var activity=scope.closest && scope.closest(".activity");
-    if(activity && activity.nflxAmbientOwner===scope && activity.classList.contains("activity--active"))
+    if(!state.localOnly && activity && activity.nflxAmbientOwner===scope && activity.classList.contains("activity--active")){
       writeAmbient(document.body,state.palette || ambientNeutral);
+      var meta=document.querySelector('meta[name="theme-color"]');if(meta){var rgb=ambientRGB(state.palette || ambientNeutral,ambientSettings()).split(",");meta.setAttribute("content","#"+rgb.map(function(v){return ("0"+Number(v).toString(16)).slice(-2);}).join(""));}
+    }
   }
   function readArtworkPalette(image){
     try{
@@ -136,7 +138,7 @@
   function ambientHeroImage(image,isPoster){
     return image && !isPoster ? image : null;
   }
-  function setAmbientArtwork(scope,image,isPoster){
+  function setAmbientArtwork(scope,image,isPoster,localOnly){
     if(!scope)return;
     image=ambientHeroImage(image,isPoster);
     var url=image && (image.currentSrc || image.src) || "",state=ambientStates.get(scope);
@@ -145,9 +147,11 @@
       state={url:url,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
       ambientStates.set(scope,state);
     }else state.image=image;
+    state.localOnly=!!localOnly;
     scope.classList.add("nflx-palette-scope");
+    scope.classList.toggle("nflx-palette-local",state.localOnly);
     var activity=scope.closest && scope.closest(".activity");
-    if(activity)activity.nflxAmbientOwner=scope;
+    if(activity && !state.localOnly)activity.nflxAmbientOwner=scope;
     sampleAmbient(scope,state);publishAmbient(scope,state);
     if(typeof requestAnimationFrame==="function" && !isDesignScreenActive(scope))requestAnimationFrame(function(){if(ambientStates.get(scope)===state && isDesignScreenActive(scope)){sampleAmbient(scope,state);publishAmbient(scope,state);}});
   }
@@ -155,10 +159,11 @@
     if(!document.body)return;
     var activity=document.querySelector(".activity.activity--active"),owner=activity && activity.nflxAmbientOwner;
     if(activity && (!owner || !activity.contains(owner))){
-      owner=activity.classList.contains("nflx-palette-scope")?activity:activity.querySelector(".nflx-palette-scope");
+      owner=activity.classList.contains("nflx-palette-scope") && !activity.classList.contains("nflx-palette-local")?activity:activity.querySelector(".nflx-palette-scope:not(.nflx-palette-local)");
       activity.nflxAmbientOwner=owner;
     }
     var state=owner && ambientStates.get(owner);
+    if(state && state.localOnly)state=null;
     writeAmbient(document.body,state && state.palette || ambientNeutral);
     if(state){publishAmbient(owner,state);sampleAmbient(owner,state);}
   }

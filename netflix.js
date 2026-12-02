@@ -4365,8 +4365,10 @@
   function publishAmbient(scope,state){
     writeAmbient(scope,state.palette || ambientNeutral);
     var activity=scope.closest && scope.closest(".activity");
-    if(activity && activity.nflxAmbientOwner===scope && activity.classList.contains("activity--active"))
+    if(!state.localOnly && activity && activity.nflxAmbientOwner===scope && activity.classList.contains("activity--active")){
       writeAmbient(document.body,state.palette || ambientNeutral);
+      var meta=document.querySelector('meta[name="theme-color"]');if(meta){var rgb=ambientRGB(state.palette || ambientNeutral,ambientSettings()).split(",");meta.setAttribute("content","#"+rgb.map(function(v){return ("0"+Number(v).toString(16)).slice(-2);}).join(""));}
+    }
   }
   function readArtworkPalette(image){
     try{
@@ -4434,7 +4436,7 @@
   function ambientHeroImage(image,isPoster){
     return image && !isPoster ? image : null;
   }
-  function setAmbientArtwork(scope,image,isPoster){
+  function setAmbientArtwork(scope,image,isPoster,localOnly){
     if(!scope)return;
     image=ambientHeroImage(image,isPoster);
     var url=image && (image.currentSrc || image.src) || "",state=ambientStates.get(scope);
@@ -4443,9 +4445,11 @@
       state={url:url,image:image,palette:null,pending:false,retryAfter:0,retryTimer:null};
       ambientStates.set(scope,state);
     }else state.image=image;
+    state.localOnly=!!localOnly;
     scope.classList.add("nflx-palette-scope");
+    scope.classList.toggle("nflx-palette-local",state.localOnly);
     var activity=scope.closest && scope.closest(".activity");
-    if(activity)activity.nflxAmbientOwner=scope;
+    if(activity && !state.localOnly)activity.nflxAmbientOwner=scope;
     sampleAmbient(scope,state);publishAmbient(scope,state);
     if(typeof requestAnimationFrame==="function" && !isDesignScreenActive(scope))requestAnimationFrame(function(){if(ambientStates.get(scope)===state && isDesignScreenActive(scope)){sampleAmbient(scope,state);publishAmbient(scope,state);}});
   }
@@ -4453,10 +4457,11 @@
     if(!document.body)return;
     var activity=document.querySelector(".activity.activity--active"),owner=activity && activity.nflxAmbientOwner;
     if(activity && (!owner || !activity.contains(owner))){
-      owner=activity.classList.contains("nflx-palette-scope")?activity:activity.querySelector(".nflx-palette-scope");
+      owner=activity.classList.contains("nflx-palette-scope") && !activity.classList.contains("nflx-palette-local")?activity:activity.querySelector(".nflx-palette-scope:not(.nflx-palette-local)");
       activity.nflxAmbientOwner=owner;
     }
     var state=owner && ambientStates.get(owner);
+    if(state && state.localOnly)state=null;
     writeAmbient(document.body,state && state.palette || ambientNeutral);
     if(state){publishAmbient(owner,state);sampleAmbient(owner,state);}
   }
@@ -5256,6 +5261,8 @@
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient {position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:var(--nflx-layer-scrim);background:linear-gradient(to bottom,transparent 0%,transparent 38%,rgba(var(--nflx-ambient-rgb,0,0,0),.35) 58%,rgba(var(--nflx-ambient-rgb,0,0,0),.68) 78%,var(--nflx-detail-dim,rgba(0,0,0,.90)) 100%)}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient > div {position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(to right,var(--nflx-color-bg,#000) 0%,rgba(var(--nflx-ambient-rgb,0,0,0),.92) 23%,rgba(var(--nflx-ambient-rgb,0,0,0),.48) 56%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}",
       "@supports ((mask-image:linear-gradient(#000,transparent)) or (-webkit-mask-image:linear-gradient(#000,transparent))) {",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient {background:none}",
+      "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient::before {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 58%,var(--nflx-color-bg,#000) 100%),var(--nflx-edge-bottom,linear-gradient(#000,#000));mask-image:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 38%,rgba(0,0,0,.35) 58%,rgba(0,0,0,.68) 78%,#000 100%)}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready .full-start-new.nflx-main-detail-hero > .nflx-hero-gradient > div {background:var(--nflx-edge-left,linear-gradient(#000,#000));mask-image:linear-gradient(to right,#000,rgba(0,0,0,.9) 23%,rgba(0,0,0,.48) 56%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000,rgba(0,0,0,.9) 23%,rgba(0,0,0,.48) 56%,transparent 100%)}",
       "}",
       "body.nflx--detail .nflx-native-root.nflx-fixed-art-ready > .activity__body {position:relative;z-index:var(--nflx-layer-scrim);background:transparent!important}",
@@ -6291,12 +6298,13 @@
           target.nflxArtworkPending=false;
           if(!image || !target.isConnected || root[0].classList.contains("nflx-fixed-art-ready") || target.querySelector(".nflx-detail-banner")){artReady();return;}
           var chosen=paths.find(function(entry){return entry.url===url;});
-          setAmbientArtwork(root[0],image,chosen && chosen.poster);
           if(!mountFixedDetailArt(root[0],scroll,target,image,chosen && chosen.poster)){
             image.className="nflx-detail-banner";image.alt="";
             if(chosen && chosen.poster)image.classList.add("nflx-detail-banner--poster");
             target.prepend(image);
           }
+          // Measure the actual mounted backdrop, not the unloaded hero geometry.
+          setAmbientArtwork(root[0],image,chosen && chosen.poster);
           artReady();
         },3000);
       }
@@ -7626,7 +7634,7 @@
           serial++;stopArtwork();retryArtwork=false;selected=card;pending=card;
           if(initialGate){initialGate.version=serial;initialGate.assets=0;initialGate.baseReady=true;}
           stopLabels();stopMetadataFit();
-          art.replaceChildren();art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
+          art.replaceChildren();art.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);
           var tpl=document.createElement("div"),body=document.createElement("div"),right=document.createElement("div");
           tpl.className="full-start-new";body.className="full-start-new__body";right.className="full-start-new__right";
           var heading=document.createElement("div");heading.className="full-start-new__title";heading.textContent=model.title;
@@ -7672,7 +7680,7 @@
                   var chosen=paths.find(function(entry){return entry.url===url;});
                   image.alt="";if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
                   art.replaceChildren(image);art.hidden=false;
-                  if(!embedded)setAmbientArtwork(comp.render(true),image,chosen && chosen.poster);
+                  setAmbientArtwork(comp.render(true),image,chosen && chosen.poster,embedded);
                   image.getBoundingClientRect();image.classList.add("nflx-art-ready");
                 }
                 ready();
@@ -7683,7 +7691,7 @@
         }
         function clearPreview(){
           serial++;stopArtwork();retryArtwork=false;clearTimeout(timer);clearTimeout(artworkTimer);selected=null;pending=null;
-          stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
+          stopLabels();stopMetadataFit();art.replaceChildren();art.hidden=true;hero.replaceChildren();hero.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);
           if(initialGate){initialGate.baseReady=true;initialGate.assets=0;maybeFinishInitial();}
           if(!embedded && Lampa.Layer && Lampa.Layer.update)Lampa.Layer.update(comp.render(true));
         }
@@ -7713,7 +7721,7 @@
           hero.classList.remove("nflx-collection-preview","nflx-more-preview");
           if(oldOwner && newOwner && oldOwner!==newOwner){
             clearTimeout(artworkTimer);art.replaceChildren();art.hidden=true;
-            if(!embedded)setAmbientArtwork(comp.render(true),null);
+            setAmbientArtwork(comp.render(true),null,false,embedded);
           }
           selected = card;
           var version = ++serial, title = String(data.title || data.name);
@@ -7730,13 +7738,13 @@
             cancelArtwork=loadHeroImage(paths.map(function(entry){return entry.url;}),function(image,url){
               if (dead || paused || serial !== version) {backdropReady();return;}
               if(!image){
-                clearTimeout(artworkTimer);art.textContent="";art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);backdropReady();return;
+                clearTimeout(artworkTimer);art.textContent="";art.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);backdropReady();return;
               }
               image.alt="";
               var chosen=paths.find(function(entry){return entry.url===url;});
               if(chosen && chosen.poster)image.classList.add("nflx-catalog-hero__poster");
               trimCatalogArtwork(art,1);
-              art.appendChild(image);art.hidden=false;if(!embedded)setAmbientArtwork(comp.render(true),image,chosen && chosen.poster);
+              art.appendChild(image);art.hidden=false;setAmbientArtwork(comp.render(true),image,chosen && chosen.poster,embedded);
               image.getBoundingClientRect();
               image.classList.add("nflx-art-ready");
               clearTimeout(artworkTimer);
@@ -7749,7 +7757,7 @@
               warmNeighbor(card,version);
             },3000);
           } else {
-            clearTimeout(artworkTimer);art.textContent="";art.hidden=true;if(!embedded)setAmbientArtwork(comp.render(true),null);
+            clearTimeout(artworkTimer);art.textContent="";art.hidden=true;setAmbientArtwork(comp.render(true),null,false,embedded);
           }
           // A plugin can supply display-only metadata asynchronously for this preview.
           function addMetadata(value) {
@@ -7867,8 +7875,8 @@
           }
           bound.add(card);
           card.use({
-            onFocus:function () { schedule(card,450); },
-            onTouch:function () { schedule(card,450); },
+            onFocus:function () { schedule(card,180); },
+            onTouch:function () { schedule(card,180); },
             onEnter:function () { stopCatalogWarm(hero);clearTimeout(timer); pending = card; },
             onCreate:function () {
               if (!pending && !selected) schedule(card,0);
@@ -7893,6 +7901,7 @@
             stopArtwork();stopLabels();stopMetadataFit();
             // Keep the native row, focus and reserved hero geometry.
             art.replaceChildren();art.hidden=true;
+            setAmbientArtwork(root,null,false,true);
             retryArtwork=!!selected;
           }
           function resume(force){
@@ -8983,7 +8992,8 @@
     }), Lampa.Listener.follow("activity", function (d0) {
       if (d0.type === "start") {
         var nativeDetail = d0.component === "full";
-        var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.setAttribute("content","#000000");
+        // The active ambient owner publishes the actual theme color.
+        if(typeof requestAnimationFrame==="function")requestAnimationFrame(syncActiveAmbient);
         $("body").toggleClass("nflx--detail", nativeDetail);
         var wasSeason=document.body.classList.contains("nflx--seasons");
         $("body").toggleClass("nflx--seasons", d0.component==="episodes" || d0.object && d0.object.component==="episodes");

@@ -53,3 +53,15 @@ test('edge palette preserves separate colors and ignores the central scene',()=>
   assert.ok(c.ambientEdgeGradient(p.left,.5,'to bottom',p).includes('100%'));
   assert.equal(c.ambientEdgeGradient(p.bottom,0,'to right').match(/rgb\(0,0,0\)/g).length,5);
 });
+
+test('related rows keep local palettes without overriding the detail artwork',()=>{
+  const c=fixture(),body={style:{}},activity={classList:{contains:()=>true}},writes=[];
+  c.document={body,querySelector:()=>null};
+  c.writeAmbient=(scope,palette)=>writes.push([scope,palette]);
+  const detail={closest:()=>activity},row={closest:()=>activity};
+  activity.nflxAmbientOwner=detail;
+  c.publishAmbient(detail,{palette:[10,20,30],localOnly:false});
+  c.publishAmbient(row,{palette:[30,20,10],localOnly:true});
+  assert.equal(writes.length,3);assert.equal(writes[1][0],body);assert.equal(writes[2][0],row);
+  assert.equal(activity.nflxAmbientOwner,detail);
+});
