@@ -47,6 +47,8 @@
       var art=catalogArtGeometry(boundary,view.dp);
       setDesignStyle(scene,"--nflx-catalog-art-height",art.height+"px");
       setDesignStyle(scene,"--nflx-art-fade",art.fade.gradient);
+      setDesignStyle(scene,"--nflx-art-mask",art.fade.mask);
+      setDesignStyle(scene,"--nflx-art-tail",art.fade.end.toFixed(3)+"px");
       pinnedCatalogGeometry.set(scene,{key:key,hero:hero});
       return true;
     }
@@ -75,5 +77,6 @@
       stops.push("rgba(var(--nflx-ambient-rgb,0,0,0),"+alpha.toFixed(5)+") "+(start+(end-start)*t).toFixed(3)+"px");
     }
     stops.push("var(--nflx-color-bg,#000) 100%");
-    return {start:start,end:end,gradient:"linear-gradient(to bottom,"+stops.join(",")+")"};
+    var mask=stops.join(",").split("var(--nflx-ambient-rgb,0,0,0)").join("0,0,0").split("var(--nflx-color-bg,#000)").join("#000");
+    return {start:start,end:end,gradient:"linear-gradient(to bottom,"+stops.join(",")+")",mask:"linear-gradient(to bottom,"+mask+")"};
   }

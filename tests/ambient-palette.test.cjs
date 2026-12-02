@@ -19,9 +19,9 @@ test('black mode and intensity zero are exactly black',()=>{
 test('sampled hues remain dark, even at full strength',()=>{
   const c=fixture();
   for(const pixels of [[255,0,0,255],[0,255,0,255],[0,0,255,255],[255,255,255,255],[0,0,0,255],[255,0,0,0]]){
-    const color=c.darkArtworkPalette(pixels);assert.ok(color.every(x=>x>=0&&x<=100));
+    const color=c.darkArtworkPalette(pixels);assert.ok(color.every(x=>x>=0&&x<=82));
   }
-  const red=c.darkArtworkPalette([220,70,30,255,255,255,255,255]);
+  const red=c.darkArtworkPalette([220,70,30,255]);
   assert.ok(red[0]>red[1]&&red[1]>red[2]);
   assert.equal(c.ambientRGB(c.darkArtworkPalette([0,0,0,255]),1),'0,0,0');
 });
@@ -35,7 +35,21 @@ test('palette cache bounded and failures cached without retained image',()=>{
 
 test('hero colors are distinguishable at default intensity',()=>{
   const c=fixture();
-  assert.equal(c.ambientRGB(c.darkArtworkPalette([255,0,0,255]),c.ambientSettings()),'50,0,0');
-  assert.equal(c.ambientRGB(c.darkArtworkPalette([0,0,255,255]),c.ambientSettings()),'0,0,50');
+  assert.ok(c.darkArtworkPalette([255,0,0,255]).left[0][0]>0);
+  assert.ok(c.darkArtworkPalette([0,0,255,255]).bottom[0][2]>0);
   assert.equal(c.ambientHeroImage({src:'poster'},true),null);
+});
+
+test('edge palette preserves separate colors and ignores the central scene',()=>{
+  const c=fixture(),w=48,h=32,pixels=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const rgb=x<8?(y<16?[180,30,20]:[20,100,180]):y>24?[20,170,40]:[255,0,255];
+    pixels.push(...rgb,255);
+  }
+  const p=c.darkArtworkPalette(pixels,w,h);
+  assert.equal(p.left.length,5);assert.equal(p.bottom.length,5);
+  assert.ok(p.left[0][0]>p.left[0][2]);assert.ok(p.left[4][2]>p.left[4][0]);
+  assert.ok(p.bottom[4][1]>p.bottom[4][0]);
+  assert.ok(c.ambientEdgeGradient(p.left,.5,'to bottom',p).includes('100%'));
+  assert.equal(c.ambientEdgeGradient(p.bottom,0,'to right').match(/rgb\(0,0,0\)/g).length,5);
 });

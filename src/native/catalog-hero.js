@@ -375,6 +375,8 @@
             scenePaintKey = paintKey;
             root.style.setProperty("--nflx-catalog-art-height",mediaHeight + "px");
             root.style.setProperty("--nflx-art-fade",fade.gradient);
+            root.style.setProperty("--nflx-art-mask",fade.mask);
+            root.style.setProperty("--nflx-art-tail",fade.end.toFixed(3)+"px");
             if (!embedded && Lampa.Layer && Lampa.Layer.update) Lampa.Layer.update(root);
             var port = comp.scroll.render(true);
             if (port && port.clientHeight > 0) root.style.setProperty("--nflx-catalog-rows-height",port.clientHeight + "px");
