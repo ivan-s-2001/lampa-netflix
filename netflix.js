@@ -1759,7 +1759,19 @@
           if (!this.live) {
             var dj = d4 || d9;
             var picture = dj || da;
-            if (picture) this.containedHeroImage(d1, picture, d3);
+            if (picture) {
+              var bounds = this.containedHeroImage(d1, picture, d3);
+              // Fade to the scene color at the actual image edge, not the hero container.
+              if (d2.narrow || bounds.y + bounds.height < d3 + d2.heroH - 1) {
+                var bottom = bounds.y + bounds.height;
+                var fade = d1.createLinearGradient(0, bounds.y + bounds.height * 0.38, 0, bottom);
+                [0, 0.05, 0.18, 0.38, 0.60, 0.78, 0.91, 0.97, 1].forEach(function (alpha, index) {
+                  fade.addColorStop([0, 0.1, 0.22, 0.36, 0.52, 0.66, 0.78, 0.9, 1][index], "rgba(13,13,13," + alpha + ")");
+                });
+                d1.fillStyle = fade;
+                d1.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+              }
+            }
           }
           d1.drawImage(this.heroBmp, 0, dh, d2.w, di, 0, d3 + dh, d2.w, di), this.heroButtons(d3, d0);
         }
@@ -1769,7 +1781,9 @@
       var top = geom.narrow ? geom.bannerTop : 0;
       var scale = Math.min(geom.w / image.width, boxHeight / image.height);
       var width = image.width * scale, height = image.height * scale;
-      ctx.drawImage(image, (geom.w - width) / 2, offset + top + (boxHeight - height) / 2, width, height);
+      var x = (geom.w - width) / 2, y = offset + top + (boxHeight - height) / 2;
+      ctx.drawImage(image, x, y, width, height);
+      return { x: x, y: y, width: width, height: height };
     }, cZ.prototype.wordmark = function (d0, d1, d2, d3) {
       for (var d4 = Math.round(d2 * 0.7), d5 = Math.round(d3 * 0.34), d6 = Math.max(this.em(0.8), Math.round(d3 * 0.09)), d7 = Math.round(d3 * 0.17), d8 = [];;) {
         d0.font = "900 " + d7 + "px " + bR, d8 = bI(d0, d1, d4, 2);
@@ -4546,6 +4560,7 @@
       ".nflx-canvas { position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; background:#0d0d0d; font-family:Roboto,Arial,sans-serif; }",
       ".nflx-canvas canvas { position:relative; display:block; width:100%; height:100%; touch-action:none; }",
       ".nflx-preview { position:absolute; top:0; left:0; width:100%; max-width:none; object-fit:cover; background:#000; display:none; }",
+      ".nflx-preview, body.nflx--detail .nflx-detail-banner { -webkit-mask-image:linear-gradient(to bottom,#000 38%,rgba(0,0,0,.95) 44.2%,rgba(0,0,0,.82) 51.64%,rgba(0,0,0,.62) 60.32%,rgba(0,0,0,.4) 70.24%,rgba(0,0,0,.22) 78.92%,rgba(0,0,0,.09) 86.36%,rgba(0,0,0,.03) 93.8%,transparent 100%); mask-image:linear-gradient(to bottom,#000 38%,rgba(0,0,0,.95) 44.2%,rgba(0,0,0,.82) 51.64%,rgba(0,0,0,.62) 60.32%,rgba(0,0,0,.4) 70.24%,rgba(0,0,0,.22) 78.92%,rgba(0,0,0,.09) 86.36%,rgba(0,0,0,.03) 93.8%,transparent 100%); }",
       ".nflx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.6em 1.5em; border-radius:.6em; background:#242424; color:#f1f1f1; font-weight:700; }",
       ".nflx-btn.focus, .nflx-btn:focus-visible { background:#f1f1f1; color:#0d0d0d; outline:3px solid #fff; outline-offset:3px; }",
       ".nflx-error { position:relative; padding:6em 1.5em; text-align:center; }",
@@ -4606,10 +4621,10 @@
       "body.nflx--detail .full-start-new__buttons > .button--play { background:#f1f1f1; color:#0d0d0d; }",
       "body.nflx--detail .nflx-detail-banner { display:block; position:absolute; inset:0; width:100%; max-width:none; height:100%; object-fit:contain; object-position:center; opacity:1; z-index:-1; }",
       "@media (min-width:701px) {",
-      "  body.nflx--detail .nflx-detail-banner { grid-area:1 / 1; position:static; inset:auto; width:100%; height:auto; aspect-ratio:auto; align-self:start; margin:0; }",
+      "  body.nflx--detail .nflx-detail-banner { grid-area:1 / 1; position:static; inset:auto; width:100%; height:auto; max-height:100%; object-fit:cover; object-position:top center; aspect-ratio:auto; align-self:start; margin:0; }",
       "  body.nflx--detail .full-start-new { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); padding:0; height:calc(100vh - 4em); height:calc(100dvh - 4em); min-height:0; overflow:hidden; }",
       "  body.nflx--detail .full-start-new__body { grid-area:1 / 1; align-self:end; position:relative; z-index:1; min-height:0; width:100%; box-sizing:border-box; padding:3vh 2.5em 1.25em; align-items:flex-end; }",
-      "  body.nflx--detail .full-start-new::after { content:\"\"; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,rgba(13,13,13,1) 0%,rgba(13,13,13,0.95) 7.8%,rgba(13,13,13,0.84) 17.16%,rgba(13,13,13,0.7) 28.08%,rgba(13,13,13,0.52) 40.56%,rgba(13,13,13,0.34) 51.48%,rgba(13,13,13,0.18) 60.84%,rgba(13,13,13,0.07) 70.2%,rgba(13,13,13,0) 78%),linear-gradient(180deg,rgba(13,13,13,0) 38%,rgba(13,13,13,0.05) 44.2%,rgba(13,13,13,0.18) 51.64%,rgba(13,13,13,0.38) 60.32%,rgba(13,13,13,0.6) 70.24%,rgba(13,13,13,0.78) 78.92%,rgba(13,13,13,0.91) 86.36%,rgba(13,13,13,0.97) 93.8%,rgba(13,13,13,1) 100%); }",
+      "  body.nflx--detail .full-start-new::after { content:\"\"; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,rgba(13,13,13,1) 0%,rgba(13,13,13,0.95) 7.8%,rgba(13,13,13,0.84) 17.16%,rgba(13,13,13,0.7) 28.08%,rgba(13,13,13,0.52) 40.56%,rgba(13,13,13,0.34) 51.48%,rgba(13,13,13,0.18) 60.84%,rgba(13,13,13,0.07) 70.2%,rgba(13,13,13,0) 78%); }",
       "  body.nflx--detail .full-start-new { background:linear-gradient(90deg,rgba(13,13,13,.92),rgba(13,13,13,.55) 60%,transparent); }",
       "}",
       "@media (max-width:700px) {",
@@ -4627,7 +4642,7 @@
       "  body.nflx--detail .full-start-new { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) min-content min-content min-content; }",
       "  body.nflx--detail .full-start-new__body, body.nflx--detail .full-start-new__right { display:contents; }",
       "  body.nflx--detail .nflx-detail-banner { grid-column:1; grid-row:1 / 5; margin:0 -16px; filter:none; align-self:start; }",
-      "  body.nflx--detail .full-start-new::after { content:\"\"; grid-column:1; grid-row:1 / 5; margin:0 -16px; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(13,13,13,1) 0%,rgba(13,13,13,0.95) 7.8%,rgba(13,13,13,0.84) 17.16%,rgba(13,13,13,0.7) 28.08%,rgba(13,13,13,0.52) 40.56%,rgba(13,13,13,0.34) 51.48%,rgba(13,13,13,0.18) 60.84%,rgba(13,13,13,0.07) 70.2%,rgba(13,13,13,0) 78%),linear-gradient(180deg,rgba(13,13,13,0) 38%,rgba(13,13,13,0.05) 44.2%,rgba(13,13,13,0.18) 51.64%,rgba(13,13,13,0.38) 60.32%,rgba(13,13,13,0.6) 70.24%,rgba(13,13,13,0.78) 78.92%,rgba(13,13,13,0.91) 86.36%,rgba(13,13,13,0.97) 93.8%,rgba(13,13,13,1) 100%); }",
+      "  body.nflx--detail .full-start-new::after { content:\"\"; grid-column:1; grid-row:1 / 5; margin:0 -16px; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(13,13,13,1) 0%,rgba(13,13,13,0.95) 7.8%,rgba(13,13,13,0.84) 17.16%,rgba(13,13,13,0.7) 28.08%,rgba(13,13,13,0.52) 40.56%,rgba(13,13,13,0.34) 51.48%,rgba(13,13,13,0.18) 60.84%,rgba(13,13,13,0.07) 70.2%,rgba(13,13,13,0) 78%); }",
       "  body.nflx--detail .full-start-new__head, body.nflx--detail .full-start-new__title, body.nflx--detail .full-start-new__tagline { position:relative; z-index:2; grid-column:1; margin:0; color:#f1f1f1; }",
       "  body.nflx--detail .full-start-new__head { grid-row:2; font-size:.85em; padding-bottom:.3em; }",
       "  body.nflx--detail .full-start-new__title { grid-row:3; padding-bottom:.2em; }",
